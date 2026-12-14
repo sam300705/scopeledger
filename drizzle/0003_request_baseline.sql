@@ -1,0 +1,1 @@
+ALTER TABLE `changes` ADD `baseline_id` text REFERENCES baseline_versions(id);

@@ -12,7 +12,7 @@ export function estimateAmount(minutes:number,rate:number){return Math.round(min
 export function csvCell(value:unknown){let s=String(value??"");if(/^[\s]*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';}
 export type Workspace={id:string;name:string;currency:string;demo:number;role:Role};
 export type Project={id:string;name:string;client:string;client_email:string;scope:string;budget:number;rate:number;due_date:string;created_at:string};
-export type Change={id:string;project_id:string;title:string;description:string;source:string;minutes:number;rate:number;amount:number;delay_days:number;due_date:string;status:string;approver:string;evidence:string;created_by:string;created_at:string;updated_at:string;version:number};
+export type Change={baseline_id:string|null;id:string;project_id:string;title:string;description:string;source:string;minutes:number;rate:number;amount:number;delay_days:number;due_date:string;status:string;approver:string;evidence:string;created_by:string;created_at:string;updated_at:string;version:number};
 export type AuditEvent={id:string;entity_id:string;action:string;actor:string;detail:string;created_at:string};
 export type Member={id:string;email:string;role:Role};
 export type WorkspaceData={metrics?:ProjectMetrics[];user:{email:string;displayName:string};workspaces:Workspace[];workspace:Workspace|null;projects:Project[];changes:Change[];events:AuditEvent[];members:Member[]};

@@ -11,6 +11,7 @@ export const projects = sqliteTable("projects", {
  id:text("id").primaryKey(), workspace_id:text("workspace_id").notNull().references(()=>workspaces.id), name:text("name").notNull(), client:text("client").notNull(), client_email:text("client_email").notNull(), scope:text("scope").notNull(), budget:integer("budget").notNull(), rate:integer("rate").notNull(), due_date:text("due_date").notNull(), created_at:text("created_at").notNull()
 },t=>[index("idx_projects_workspace").on(t.workspace_id)]);
 export const changes = sqliteTable("changes", {
+ baseline:text("baseline_id").references(()=>baselineVersions.id),
  id:text("id").primaryKey(), workspace_id:text("workspace_id").notNull().references(()=>workspaces.id), project_id:text("project_id").notNull().references(()=>projects.id), title:text("title").notNull(), description:text("description").notNull(), source:text("source").notNull(), minutes:integer("minutes").notNull(), rate:integer("rate").notNull(), amount:integer("amount").notNull(), delay_days:integer("delay_days").notNull(), due_date:text("due_date").notNull(), status:text("status").notNull().default("pending"), approver:text("approver").notNull().default(""), evidence:text("evidence").notNull().default(""), created_by:text("created_by").notNull(), created_at:text("created_at").notNull(), updated_at:text("updated_at").notNull(), version:integer("version").notNull().default(1)
 },t=>[index("idx_changes_workspace").on(t.workspace_id),index("idx_changes_project").on(t.project_id)]);
 export const events = sqliteTable("events", {

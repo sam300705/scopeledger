@@ -483,6 +483,11 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await decide(draft.id,2,'discard')).status,409);
   assert.equal((await save({...base,draft:draft.id,revision:2})).status,409);
   const original=await snapshot(draft.id);
+  const created=await changes.POST(req('changes?workspace='+wid,'POST',{...change,project_id:pid}));
+  assert.equal(created.status,201);
+  const changeId=(await created.json()).id;
+  const linked=()=>database.prepare('SELECT baseline_id FROM changes WHERE id=?').get(changeId).baseline_id;
+  assert.equal(linked(),draft.id);
   const revised=await (await upload('amended.txt','Three revision rounds.','&predecessor='+first.id)).json();
   assert.equal((await list()).effective,draft.id);
   const amendment={...base,parent:draft.id,version:2,source:revised.id,effective:'2099-01-01',
@@ -497,6 +502,8 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await decide(next.id)).status,200);
   assert.equal((await list()).effective,draft.id);
   assert.deepEqual(await snapshot(draft.id),original);
+  assert.equal(linked(),draft.id);
+  assert.equal(database.prepare("SELECT baseline_id FROM changes WHERE id=?").get(cid).baseline_id,null);
   const terms=(await snapshot(next.id)).terms;
   assert.equal(terms.length,3);
   assert.equal(terms[2].text,'Three revision rounds.');

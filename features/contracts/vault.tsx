@@ -18,8 +18,8 @@ function write(method:string,payload:unknown) {
 function message(error:unknown) {
   return error instanceof Error ? error.message : "Request failed. Try again.";
 }
-type Props={workspace:string;projects:Project[];role:Role;initial:string};
-export function EvidenceVault({workspace,projects,role,initial}:Props) {
+type Props={workspace:string;projects:Project[];role:Role;initial:string;baseline?:string};
+export function EvidenceVault({workspace,projects,role,initial,baseline}:Props) {
   const [selected,setSelected]=useState(initial);
   const project=projects.find(p=>p.id===selected)??projects[0];
   if(!project) return <p className="panel p-6">Create a project before uploading an agreement.</p>;
@@ -34,13 +34,13 @@ export function EvidenceVault({workspace,projects,role,initial}:Props) {
       <summary>Original project scope · {project.name}</summary>
       <p className="mt-3 whitespace-pre-wrap">{project.scope}</p>
     </details>
-    <ProjectVault key={query} query={query} role={role}/>
+    <ProjectVault key={query} query={query} role={role} linked={project.id===initial?baseline:undefined}/>
   </div>;
 }
 
-function ProjectVault({query,role}:{query:string;role:Role}) {
+function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string}) {
   const [vault,setVault]=useState<Vault>();
-  const [selected,setSelected]=useState("");
+  const [selected,setSelected]=useState(linked??"");
   const [busy,setBusy]=useState(false);
   const [error,setError]=useState("");
   const [notice,setNotice]=useState("");
