@@ -37,3 +37,38 @@ test("sample history supports keyboard navigation and a narrow viewport", async 
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.deepEqual(errors, []);
 });
+
+test("request pages, client search and details use the same sample workspace", async t => {
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+  t.after(() => browser.close());
+  const page = await browser.newPage({baseURL:"http://localhost:5173"});
+  page.setDefaultTimeout(9000);
+  const [response] = await Promise.all([
+    page.waitForResponse(r => new URL(r.url()).pathname === "/api/workspace"),
+    page.goto("/signin-with-chatgpt"),
+  ]);
+  const snapshot = await response.json();
+  assert.equal(snapshot.workspace?.demo,1);
+  assert.ok(snapshot.metrics.length);
+  await page.route("**/api/changes?*",route=>{
+    const url=new URL(route.request().url());
+    url.searchParams.set("limit","2");
+    return route.continue({url:url.href});
+  });
+  await page.getByRole("button",{name:/^Change requests/}).press("Enter");
+  await page.getByText(/Page 1 · Showing 2/).waitFor();
+  const titles = page.locator(".request-title");
+  const first = await titles.allTextContents();
+  await page.getByRole("button",{name:"Older requests"}).press("Enter");
+  await page.getByText(/Page 2 · Showing 2/).waitFor();
+  assert.notDeepEqual(await titles.allTextContents(),first);
+  const search=page.getByLabel("Search requests");
+  await search.fill("no such request");
+  await page.getByText(/No matching requests/).waitFor();
+  await search.fill("orbit logistics");
+  await page.getByText(/Page 1 · Showing 1/).waitFor();
+  assert.deepEqual(await titles.allTextContents(),["SMS shipment notifications"]);
+  await titles.first().press("Enter");
+  await page.getByRole("dialog").getByText("Request history").waitFor();
+  await page.locator(".detail-event").first().waitFor();
+});

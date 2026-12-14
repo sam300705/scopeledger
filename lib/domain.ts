@@ -15,4 +15,14 @@ export type Project={id:string;name:string;client:string;client_email:string;sco
 export type Change={id:string;project_id:string;title:string;description:string;source:string;minutes:number;rate:number;amount:number;delay_days:number;due_date:string;status:string;approver:string;evidence:string;created_by:string;created_at:string;updated_at:string;version:number};
 export type AuditEvent={id:string;entity_id:string;action:string;actor:string;detail:string;created_at:string};
 export type Member={id:string;email:string;role:Role};
-export type WorkspaceData={user:{email:string;displayName:string};workspaces:Workspace[];workspace:Workspace|null;projects:Project[];changes:Change[];events:AuditEvent[];members:Member[]};
+export type WorkspaceData={metrics?:ProjectMetrics[];user:{email:string;displayName:string};workspaces:Workspace[];workspace:Workspace|null;projects:Project[];changes:Change[];events:AuditEvent[];members:Member[]};
+export type ProjectMetrics = {
+  project_id: string;
+  count: number;
+  pendingCount: number;
+  pendingAmount: number;
+  approvedAmount: number;
+  minutes: number;
+  overdueCount: number;
+  overdueAmount: number;
+};

@@ -90,7 +90,7 @@ test('unexpected errors correlate with redacted logs',async t=>{
 });
 
 test('request filters leave commercial totals and project counts intact',()=>{
-  const { summarize, total } = load('features/requests/summary.ts');
+  const { summarize, total } = load('tests/reference-summary.ts');
   const projects = [{id:'a',client:'Orbit'}, {id:'b',client:'Other'}];
   const changes = ['pending','approved','delivered','rejected','withdrawn','pending']
     .map((status,i)=>({status,amount:101+i,project_id:i===2?'b':'a',
@@ -133,4 +133,71 @@ test('Sites adapter keeps provider subject separate from normalized email',async
     user = null;
     assert.equal(await chatGPTSitesIdentityProvider.getUser(),null);
   } finally { user = saved; }
+});
+
+test('paged register and bounded dashboard agree with the full workspace', async () => {
+  const {dashboardTotals} = load('features/requests/summary.ts');
+  const {summarize,total} = load('tests/reference-summary.ts');
+  const demo = database.prepare('SELECT id FROM workspaces WHERE demo=1').get().id;
+  const snapshot = async mode => (await workspace.GET(req('workspace?id='+demo+mode))).json();
+  const original = await snapshot('');
+  const projectId = original.projects[0].id;
+  const at = '2025-01-01T00:00:00.000Z';
+  const insert = database.prepare(`INSERT INTO changes
+    (id,workspace_id,project_id,title,description,source,minutes,rate,amount,delay_days,due_date,status,created_by,created_at,updated_at)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+  for(let i=0;i<120;i++) {
+    insert.run('page-'+String(i).padStart(3,'0'),demo,projectId,
+      i===46?'100%_coverage':'Item '+i,'Example description','Fixture',60,12500,12500,
+      0,'2020-01-01',i%2?'pending':'approved','fixture',at,at);
+  }
+  const full = await snapshot('');
+  const dashboard = await snapshot('&mode=dashboard');
+  const expected = summarize(full.changes,full.projects,{
+    filter:'all',projectFilter:'all',search:'',today:new Date().toISOString().slice(0,10)
+  });
+  const totals = dashboardTotals(dashboard.metrics);
+  assert.equal(totals.count,125);
+  assert.equal(totals.pendingCount,expected.pending.length);
+  assert.equal(totals.pendingAmount,total(expected.pending));
+  assert.equal(totals.approvedAmount,total(expected.approved));
+  assert.equal(totals.overdueCount,expected.overdue.length);
+  assert.equal(totals.overdueAmount,total(expected.overdue));
+  assert.equal(totals.minutes,[...expected.pending,...expected.approved].reduce((n,c)=>n+c.minutes,0));
+  for(const [id,row] of expected.byProject){
+    assert.equal(totals.byProject.get(id).approvedAmount,row.approvedAmount);
+    assert.equal(totals.byProject.get(id).count,row.count);
+  }
+  assert.equal(dashboard.events.length,4);
+  assert.equal(dashboard.changes.length,5);
+  assert.ok(dashboard.changes.every(c=>c.status==='pending' && c.due_date==='2020-01-01'));
+
+  const read = query=>changes.GET(req('changes?workspace='+demo+'&'+query));
+  const ids=[];
+  let cursor='';
+  do {
+    const response=await read('limit=25'+(cursor?'&cursor='+cursor:''));
+    assert.equal(response.status,200);
+    const page=await response.json();
+    ids.push(...page.items.map(c=>c.id));
+    assert.ok(ids.length<=125);
+    cursor=page.next_cursor;
+  } while(cursor);
+  assert.deepEqual(ids,full.changes.map(c=>c.id));
+  const literal=await (await read('search=100%25_&status=approved&project='+projectId)).json();
+  assert.deepEqual(literal.items.map(c=>c.id),['page-046']);
+  const overdue=await (await read('status=overdue&limit=100')).json();
+  assert.equal(overdue.items.length,totals.overdueCount);
+  const foreign=await (await read('project='+pid)).json();
+  assert.equal(foreign.items.length,0);
+  for(const query of ['cursor=bad','status=unknown','limit=101','search='+'a'.repeat(161)])
+    assert.equal((await read(query)).status,400);
+  const saved=user;
+  try {
+    user={id:'bob',email:'bob@example.com'};
+    assert.equal((await read('')).status,404);
+    assert.equal((await workspace.GET(req('workspace?id='+demo+'&mode=dashboard'))).status,404);
+    user=null;
+    assert.equal((await read('')).status,401);
+  } finally { user=saved; }
 });
