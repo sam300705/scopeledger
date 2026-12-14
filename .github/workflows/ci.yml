@@ -16,5 +16,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node --test tests/integration.cjs
+      - run: pnpm exec eslint features/activity app/api/events
       - run: node node_modules/typescript/bin/tsc --noEmit
       - run: pnpm run build

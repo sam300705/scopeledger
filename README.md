@@ -24,7 +24,7 @@ Authentication uses the hosting platform’s ChatGPT sign-in and trusted forward
 
 A staff member records a client's existing written approval. This is not a client signature or proof that the client personally used this app. Email sending, reminders, file uploads, AI classification, subscriptions, invoices and payment collection are not implemented. Proposals are copied for manual review/sending. Approved value is not revenue collected. Schedule impact is not automatically summed into delivery dates because requests may overlap.
 
-Baselines and requests are not editable after creation; withdraw pending mistakes with a reason and create a replacement. There is no automated customer data deletion or full backup/restore workflow yet. Record content should be limited to what the workflow needs. The pilot has soft caps of 20 workspaces/account, 200 projects/workspace and 2,000 change requests/workspace. The activity screen shows the latest 500 entries; export includes full activity history.
+Baselines and requests are not editable after creation; withdraw pending mistakes with a reason and create a replacement. There is no automated customer data deletion or full backup/restore workflow yet. Record content should be limited to what the workflow needs. The pilot has soft caps of 20 workspaces/account, 200 projects/workspace and 2,000 change requests/workspace. The activity screen pages through history; export includes full activity history.
 
 No browser/visual or live multi-account acceptance test has been run in this turn. The WebMCP filter tool is feature-detected, but supported-browser invocation validation was unavailable. Production deployment success is distinct from verification of real customer sign-in and usage.
 
