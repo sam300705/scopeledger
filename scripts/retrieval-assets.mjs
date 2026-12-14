@@ -21,3 +21,5 @@ await copyFile(ort+"ort-wasm-simd-threaded.wasm",out+"runtime.wasm");
 await copyFile(ort+"ort-wasm-simd-threaded.mjs",out+"ort-wasm-simd-threaded.mjs");
 await build({entryPoints:[root+"features/retrieval/worker.ts"],bundle:true,format:"esm",platform:"browser",
   alias:{"onnxruntime-web":ort+"ort.wasm.bundle.min.mjs"},minify:true,outfile:out+"search.js"});
+await copyFile(root+"scripts/onnxruntime-license.txt",out+"ONNX-LICENSE.txt");
+await copyFile(root+"node_modules/@huggingface/tokenizers/LICENSE",out+"TOKENIZERS-LICENSE.txt");

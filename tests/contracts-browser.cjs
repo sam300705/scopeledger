@@ -90,6 +90,11 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await search.fill('pages');
   await button('Search clauses').click();
   await retrieval.getByText('Up to two pages.',{exact:true}).waitFor();
+  await page.context().route('**/retrieval-v1/model.onnx',route=>route.abort());
+  await retrieval.getByLabel('Search method').selectOption('hybrid');
+  await button('Search clauses').click();
+  await retrieval.getByText(/Showing keywords only/).waitFor();
+  await retrieval.getByText('Up to two pages.',{exact:true}).waitFor();
   await page.setViewportSize({width:390,height:844});
   await page.getByText('Excludes hosting.',{exact:true}).first().waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
