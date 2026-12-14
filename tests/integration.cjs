@@ -10,9 +10,10 @@ const database=new DatabaseSync(':memory:');
 database.exec('PRAGMA foreign_keys=ON');
 for(const name of fs.readdirSync('drizzle').filter(n=>n.endsWith('.sql')).sort())database.exec(fs.readFileSync('drizzle/'+name,'utf8'));
 let user={id:'alice',email:'alice@example.com'};
-const env={DB:{prepare(sql){return {args:[],bind(...args){this.args=args;return this},async first(){return database.prepare(sql).get(...this.args)||null},async all(){return {results:database.prepare(sql).all(...this.args)}},_run(){const stmt=database.prepare(sql);if(/^SELECT/i.test(sql.trim()))return {results:stmt.all(...this.args),meta:{changes:0}};const r=stmt.run(...this.args);return {results:[],meta:{changes:Number(r.changes)}}}}},async batch(statements){database.exec('BEGIN');try{const result=statements.map(s=>s._run());database.exec('COMMIT');return result}catch(e){database.exec('ROLLBACK');throw e}}}};
+let sessionCookie="";
+const env={AUTH_MODE:"sites",DB:{prepare(sql){return {args:[],bind(...args){this.args=args;return this},async first(){return database.prepare(sql).get(...this.args)||null},async all(){return {results:database.prepare(sql).all(...this.args)}},_run(){const stmt=database.prepare(sql);if(/^SELECT/i.test(sql.trim()))return {results:stmt.all(...this.args),meta:{changes:0}};const r=stmt.run(...this.args);return {results:[],meta:{changes:Number(r.changes)}}}}},async batch(statements){database.exec('BEGIN');try{const result=statements.map(s=>s._run());database.exec('COMMIT');return result}catch(e){database.exec('ROLLBACK');throw e}}}};
 const cache=new Map();
-function load(file){const abs=path.resolve(file);if(cache.has(abs))return cache.get(abs).exports;const mod={exports:{}};cache.set(abs,mod);const code=ts.transpileModule(fs.readFileSync(abs,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;const req=(name)=>{if(name==='cloudflare:workers')return {env};if(name==='next/headers')return {headers:async()=>new Headers(user?{'oai-authenticated-user-id':user.id,'oai-authenticated-user-email':user.email}:{})};if(name==='next/navigation')return {redirect:()=>{throw Error('Unexpected redirect')}};if(name.startsWith('@/'))return load(name.slice(2)+'.ts');if(name.startsWith('.'))return load(path.join(path.dirname(abs),name)+'.ts');return require(name)};new Function('require','module','exports',code)(req,mod,mod.exports);return mod.exports;}
+function load(file){const abs=path.resolve(file);if(cache.has(abs))return cache.get(abs).exports;const mod={exports:{}};cache.set(abs,mod);const code=ts.transpileModule(fs.readFileSync(abs,'utf8'),{compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,esModuleInterop:true}}).outputText;const req=(name)=>{if(name==='cloudflare:workers')return {env};if(name==='next/headers')return {headers:async()=>new Headers(user?{cookie:sessionCookie,'oai-authenticated-user-id':user.id,'oai-authenticated-user-email':user.email}:{})};if(name==='next/navigation')return {redirect:()=>{throw Error('Unexpected redirect')}};if(name.startsWith('@/'))return load(name.slice(2)+'.ts');if(name.startsWith('.'))return load(path.join(path.dirname(abs),name)+'.ts');return require(name)};new Function('require','module','exports',code)(req,mod,mod.exports);return mod.exports;}
 const workspace=load('app/api/workspace/route.ts'),projects=load('app/api/projects/route.ts'),changes=load('app/api/changes/route.ts'),members=load('app/api/members/route.ts'),exporter=load('app/api/export/route.ts'),domain=load('lib/domain.ts');
 function req(route,method='GET',payload,extra={}){return new Request('https://scopeledger.test/api/'+route,{method,headers:{'Content-Type':'application/json',Origin:'https://scopeledger.test',...extra},body:payload===undefined?undefined:JSON.stringify(payload)})}
 let wid,pid,cid;
@@ -286,4 +287,103 @@ test('dashboard payload stays bounded at the 2,000-request pilot limit',async t=
   const page=await (await changes.GET(req('changes?workspace='+workspaceId+'&limit=25'))).json();
   assert.equal(page.items.length,25);
   assert.ok(page.has_more);
+});
+
+test('independent OIDC, organization membership and invitation lifecycle',async t=>{
+  const issuer='https://identity.example.test';
+  const audience='scopeledger-test';
+  Object.assign(env,{AUTH_MODE:'oidc',OIDC_ISSUER:issuer,OIDC_CLIENT_ID:audience,APP_ORIGIN:'https://scopeledger.test'});
+  t.after(()=>{env.AUTH_MODE='sites';sessionCookie='';});
+  const login=load('app/api/auth/login/route.ts');
+  const callback=load('app/api/auth/callback/route.ts');
+  const logout=load('app/api/auth/logout/route.ts');
+  const invites=load('app/api/invitations/route.ts');
+  const {generateKeyPairSync,sign,createHash}=require('node:crypto');
+  const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048});
+  const encode = data=>Buffer.from(JSON.stringify(data)).toString('base64url');
+  let authorization,claims;
+  t.mock.method(globalThis,'fetch',async (url,options)=>{
+    switch(String(url)){
+      case issuer+'/.well-known/openid-configuration':
+        return Response.json({issuer,authorization_endpoint:issuer+'/authorize',token_endpoint:issuer+'/token',
+          jwks_uri:issuer+'/keys',id_token_signing_alg_values_supported:['RS256']});
+      case issuer+'/keys':
+        return Response.json({keys:[{...publicKey.export({format:'jwk'}),kid:'test',alg:'RS256'}]});
+      case issuer+'/token': {
+        const verifier=new URLSearchParams(options.body).get('code_verifier');
+        assert.equal(createHash('sha256').update(verifier).digest('base64url'),authorization.get('code_challenge'));
+        const now=Math.floor(Date.now()/1000);
+        const content=encode({alg:'RS256',kid:'test'})+'.'+encode({
+          iss:issuer,aud:audience,iat:now,exp:now+600,nonce:authorization.get('nonce'),...claims});
+        const signature=sign('sha256',Buffer.from(content),privateKey).toString('base64url');
+        return Response.json({token_type:'Bearer',access_token:'fixture',id_token:content+'.'+signature});
+      }
+      default: throw new Error('Unexpected OIDC request');
+    }
+  });
+  async function signIn(sub,email,verified=true) {
+    claims={sub,email,email_verified:verified};
+    const start=await login.GET(req('auth/login'));
+    assert.equal(start.status,303);
+    authorization=new URL(start.headers.get('location')).searchParams;
+    assert.equal(authorization.get('code_challenge_method'),'S256');
+    const flow=start.headers.get('set-cookie').split(';')[0];
+    const result=await callback.GET(req('auth/callback?code=local&state='+authorization.get('state'),'GET',undefined,{Cookie:flow}));
+    if (!verified) {
+      assert.equal(result.headers.get('location'),'/?signin=failed');
+      return;
+    }
+    assert.equal(result.headers.get('location'),'/');
+    const issued=result.headers.getSetCookie().find(c=>c.startsWith('__Host-scopeledger='));
+    assert.match(issued,/HttpOnly; Secure; SameSite=Lax/);
+    sessionCookie=issued.split(';')[0];
+    return sessionCookie;
+  }
+  const get=async id=>workspace.GET(req('workspace'+(id?'?id='+id:'')));
+  assert.equal((await get()).status,401);
+  await signIn('one','alice@example.com',false);
+  assert.equal((await get()).status,401);
+  const owner=await signIn('one','alice@example.com');
+  assert.equal((await get(wid)).status,404);
+  const org=(await (await workspace.POST(req('workspace','POST',{name:'Independent',currency:'USD'}))).json()).id;
+  assert.ok(org);
+  const memberPath='members?workspace='+org;
+  const person={email:'guest@example.com',role:'viewer'};
+  const issue=()=>invites.POST(req('invitations?workspace='+org,'POST',person));
+  const decide=(id,action)=>invites.PATCH(req('invitations','PATCH',{id,action}));
+  assert.equal((await members.POST(req(memberPath,'POST',person))).status,404);
+  const first=await issue();
+  assert.equal(first.status,201);
+  const {id}=await first.json();
+  assert.equal((await issue()).status,409);
+  assert.equal((await decide(id,'accept')).status,404);
+  assert.equal((await decide(id,'revoke')).status,200);
+  assert.equal((await decide(id,'accept')).status,404);
+  const second=(await (await issue()).json()).id;
+  const guest=await signIn('two',person.email);
+  assert.equal((await get(org)).status,404);
+  assert.equal((await (await invites.GET(req('invitations'))).json())[0].id,second);
+  assert.equal((await decide(second,'accept')).status,200);
+  assert.equal((await decide(second,'accept')).status,404);
+  assert.equal((await (await get(org)).json()).workspace.role,'viewer');
+  assert.equal((await issue()).status,403);
+  assert.equal((await projects.POST(req('projects?workspace='+org,'POST',project))).status,403);
+  await signIn('other',person.email);
+  assert.equal((await get(org)).status,404);
+  sessionCookie=owner;
+  assert.equal((await members.POST(req(memberPath,'POST',{...person,role:'editor'}))).status,200);
+  sessionCookie=guest;
+  assert.equal((await projects.POST(req('projects?workspace='+org,'POST',project))).status,201);
+  sessionCookie=owner;
+  assert.equal((await members.DELETE(req(memberPath,'DELETE',{email:person.email}))).status,200);
+  const expired=(await (await issue()).json()).id;
+  database.prepare('UPDATE organization_invites SET expires_at=0 WHERE id=?').run(expired);
+  sessionCookie=guest;
+  assert.equal((await decide(expired,'accept')).status,404);
+  assert.equal((await get(org)).status,404);
+  assert.equal((await logout.POST(req('auth/logout','POST',{}, {Cookie:guest}))).status,303);
+  assert.equal((await get()).status,401);
+  sessionCookie=owner;
+  database.exec('UPDATE sessions SET expires_at=0');
+  assert.equal((await get()).status,401);
 });
