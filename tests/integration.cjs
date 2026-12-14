@@ -88,3 +88,35 @@ test('unexpected errors correlate with redacted logs',async t=>{
   ]);
   assert.doesNotMatch(JSON.stringify(body),/private contract/);
 });
+
+test('request filters leave commercial totals and project counts intact',()=>{
+  const { summarize, total } = load('features/requests/summary.ts');
+  const projects = [{id:'a',client:'Orbit'}, {id:'b',client:'Other'}];
+  const changes = ['pending','approved','delivered','rejected','withdrawn','pending']
+    .map((status,i)=>({status,amount:101+i,project_id:i===2?'b':'a',
+      due_date:i===5?'2026-01-02':'2026-01-01',title:'Request '+i}));
+  const result = summarize(changes,projects,{
+    today:'2026-01-02',filter:'overdue',projectFilter:'a',search:'ORBIT'
+  });
+  assert.deepEqual(result.filtered,[changes[0]]);
+  assert.deepEqual(result.overdue,[changes[0]]);
+  assert.equal(total(result.pending),207);
+  assert.equal(total(result.approved),205);
+  assert.deepEqual(result.byProject.get('a'),{count:5,approvedAmount:102});
+  assert.deepEqual(result.byProject.get('b'),{count:1,approvedAmount:103});
+});
+
+test('all role and status pairs enforce the decision matrix',()=>{
+  const allowed = {
+    owner:['pending:approved','pending:rejected','pending:withdrawn','approved:delivered'],
+    reviewer:['pending:approved','pending:rejected'],
+    editor:['pending:withdrawn','approved:delivered'],
+    viewer:[],
+  };
+  const states=['pending','approved','rejected','withdrawn','delivered'];
+  for(const [role,edges] of Object.entries(allowed))
+    for(const from of states) for(const to of states)
+      assert.equal(domain.canTransition(role,from,to),edges.includes(from+':'+to));
+  assert.equal(domain.estimateAmount(1,30),1);
+  assert.equal(domain.estimateAmount(600000,100000000),1000000000000);
+});
