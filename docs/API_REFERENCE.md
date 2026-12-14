@@ -29,3 +29,11 @@ The UI uses GET /api/workspace?mode=dashboard with optional id. The batch includ
 GET /api/changes and GET /api/members require workspace and use the events pagination envelope, descending created_at and id. Default limit 50, range 1–100. The register requests 25. Changes accepts status (all, pending, approved, delivered, withdrawn, rejected or overdue), project ID and search (up to 160 characters). Search matches a literal substring of title and client using SQLite lower(), with ASCII case folding. Clear the cursor on filter changes. Each page checks authorization.
 
 GET /api/export streams CSV in ascending time and ID order, up to 100 rows at a time. New rows above the starting rowid are excluded. Existing records can change during download. A revoked membership or late stream failure can interrupt a download. Discard partial files. A consistent historical snapshot and durable export job remain future work.
+
+## Phase 2
+
+GET /api/auth/login starts a provider redirect. GET /api/auth/callback completes sign-in. POST /api/auth/logout requires same-origin form submission. The cookie authenticates subsequent API calls.
+
+POST /api/workspace creates an organization with name, currency and optional demo flag. GET /api/workspace?id=… selects an accessible organization. Both discovery and resource access use the same membership predicate.
+
+GET /api/invitations returns the current recipient's pending inbox. Supply workspace for an owner-only pending list. POST /api/invitations?workspace=… accepts email and role and returns 201 with id. PATCH /api/invitations accepts id and action (accept, decline, revoke). Accept returns workspace. Owners revoke, recipients accept or decline. Consumed invitations are removed, with the event retained. POST /api/members?workspace=… updates email/role for an existing independent membership. DELETE takes email. See PHASE_2_AUTH for compatibility behavior.

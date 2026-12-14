@@ -17,3 +17,9 @@ No hosted dispatcher, external client, cloud D1, performance SLA, accessibility 
 - At the pilot limit of 2,000 synthetic pending requests for one project with 1,000-character descriptions, raw JSON was 2,871,284 bytes for the full response and 8,881 bytes for dashboard mode. One run of 20 in-process SQLite dashboard reads measured p50 2.22 ms and p95 4.95 ms. Only the payload reduction is asserted. These measurements exclude network and hosted D1 overhead.
 - Local Playwright and Chromium passed 2/2 checks using the fictional workspace. Coverage includes Team access, keyboard pagination, 390px activity layout, request search and details, and CSV download. Browser paging uses a two-row page size against local D1.
 - Targeted CI ESLint, TypeScript no-emit and production build passed. Vinext repeated its route classification advisory. No staging deployment or external sign-in was exercised.
+
+## Phase 2
+
+33/33 integration checks passed. The independent flow uses real oauth4webapi validation against synthetic discovery, token and JWKS responses with an ephemeral RSA signing key. Checks include verified email, PKCE, organization creation and switching, account separation, invite acceptance/decline/revocation/expiry, roles, removal, sign-out, session expiry, verified address changes and configuration failure. A separate SQLite migration test preserves prior project terms and membership. Local Wrangler applied 0001 once and found no remaining migrations.
+
+3/3 Chromium tests passed on the portable Sites fixture including owner sign-in, invitation creation and revocation, and sign-out. Frozen pnpm install, targeted CI ESLint, TypeScript and production build passed. No live OIDC, staging, recovery, transactional email or public deployment was tested.

@@ -113,3 +113,15 @@ All tenant rows carry organization ID and unique (organization,id). Reference pa
 ## Migration order
 
 Inventory applied versions and verify a restore first. Resolve PR migrations before assigning new numbers. Expand with nullable mappings. Copy workspace IDs and demo flags, attach owners via verified identity mapping and quarantine unmatched members. Create clients per project until manually reconciled. Copy project terms into legacy baseline v1 without implying signed document verification. Preserve IDs and staff decisions as historical records. Backfill by stable key with checkpoints and unique source IDs. Compare per-tenant counts, hashes, currency totals, foreign_key_check and repeated-run results. Dual-read and compare before switching writers. Roll back reads by flag while writes remain compatible, otherwise pause writes and forward-fix from the verified snapshot plus event reconciliation. Never edit 0000.
+
+## 0001_organization_identity
+
+|Table|Added fields and constraints|
+|---|---|
+|workspaces|auth_mode defaults to sites for existing organizations. OIDC owner_id is the internal user ID|
+|users|id primary key, issuer and subject unique together, verified email, created_at UTC|
+|sessions|digest primary key, user_id foreign key, audience, expires_at epoch milliseconds with expiry index|
+|members|optional principal references users.id, unique per workspace. Legacy Sites rows retain null|
+|organization_invites|id primary key, workspace_id foreign key, email unique per workspace, role, inviter ID, created_at UTC, expires_at epoch milliseconds. Indexed by email and expiry|
+
+Invitations hold pending state. Acceptance, decline and revocation remove the row and write history. Expired rows are ignored and cleaned on subsequent invitation creation for that organization.

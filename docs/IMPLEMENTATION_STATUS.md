@@ -20,3 +20,7 @@ Phase 0 local audit and design recorded. Separate report comparison pending. Pha
 The register uses the query and cursor conventions from #2 where compatible with 0000. Reconcile its dates, search semantics and financial fields before adopting #2. Its overview expects archived_at and approved_amount absent on main. Rehearse pending migrations against a disposable restore and verify partial deliveries. The dashboard still returns all pilot projects and workspace choices. Measure staging latency, export query limits and multi-account access before releasing.
 
 Phase 2 needs an approved issuer, redirect origin, session storage and recovery policy. Require a separate staging deployment and verified identity mapping before migrating accounts. Provider-specific work and downstream phases remain open.
+
+## Phase 2 · local implementation
+
+Independent OIDC, organization creation and switching, an in-app invitation inbox, acceptance, decline, owner revocation, role changes and removal are implemented. Existing Sites projects stay in their original organizations. The selected provider, verified staging journeys and any requested cross-provider transfer remain open. See PHASE_2_AUTH.md. Separate client/contact entities and external-client decisions remain future work.
