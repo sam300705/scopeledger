@@ -222,3 +222,30 @@ test('team roster pages stay separate from the workspace dashboard',async()=>{
     assert.equal((await read('')).status,401);
   } finally {user=saved;}
 });
+
+test('CSV exports stream in stable batches without leaking internal audit IDs', async()=>{
+  const demo=database.prepare('SELECT id FROM workspaces WHERE demo=1').get().id;
+  const response=await exporter.GET(req('export?workspace='+demo));
+  const lines=(await response.text()).split('\r\n');
+  assert.equal(lines.length,126);
+  assert.equal(new Set(lines.slice(1).map(line=>line.split(',')[0])).size,125);
+  assert.ok(lines.every(line=>line.endsWith('"INR"')||line.endsWith('"currency"')));
+  const audit=await exporter.GET(req('export?workspace='+wid+'&type=audit'));
+  const count=database.prepare('SELECT COUNT(*) AS n FROM events WHERE workspace_id=?').get(wid).n;
+  database.prepare('INSERT INTO events VALUES(?,?,?,?,?,?,?)')
+    .run('later',wid,'new','Later','test','not in this download','2040-01-01T00:00:00.000Z');
+  const history=(await audit.text()).split('\r\n');
+  assert.equal(history[0],'"entity_id","action","actor","detail","created_at","currency"');
+  assert.equal(history.length,count+1);
+  assert.equal(history.filter(line=>line.includes('"fixture","Added"')).length,506);
+  assert.ok(!history.some(line=>line.includes('not in this download')));
+});
+
+test('history download stops if access is withdrawn mid-stream',async()=>{
+  const response=await exporter.GET(req('export?workspace='+wid+'&type=audit'));
+  const saved=user;
+  try {
+    user={id:'viewer',email:'viewer@example.com'};
+    await assert.rejects(response.text(),e=>e.status===404);
+  } finally {user=saved;}
+});

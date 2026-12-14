@@ -52,6 +52,10 @@ test("request pages, client search and details use the same sample workspace", a
   const snapshot = await response.json();
   assert.equal(snapshot.workspace?.demo,1);
   assert.ok(snapshot.metrics.length);
+  const download = await page.request.get("/api/export?workspace="+snapshot.workspace.id);
+  assert.equal(download.status(),200);
+  assert.match(download.headers()["content-type"],/text\/csv/);
+  assert.match(await download.text(),/SMS shipment notifications/);
   await page.route("**/api/changes?*",route=>{
     const url=new URL(route.request().url());
     url.searchParams.set("limit","2");
