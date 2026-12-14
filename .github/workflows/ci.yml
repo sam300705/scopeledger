@@ -18,6 +18,6 @@ jobs:
       - run: node --test tests/integration.cjs
       - run: pnpm exec tsx --test tests/retrieval-bench.test.ts
       - run: pnpm run bench dev
-      - run: pnpm exec eslint features bench/metrics.ts bench/run.ts tests/retrieval-bench.test.ts app/api/retrieval app/api/baselines app/api/documents app/api/auth app/api/invitations app/api/events app/api/export hooks/use-cursor-page.ts lib/pagination.ts
+      - run: pnpm exec eslint features app/api/analyses bench/metrics.ts bench/run.ts tests/retrieval-bench.test.ts app/api/retrieval app/api/baselines app/api/documents app/api/auth app/api/invitations app/api/events app/api/export hooks/use-cursor-page.ts lib/pagination.ts
       - run: node node_modules/typescript/bin/tsc --noEmit
       - run: pnpm run build

@@ -1,0 +1,194 @@
+"use client";
+
+import {useEffect,useRef,useState,type FormEvent} from "react";
+import {Button} from "@/components/ui/button";
+import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle,DialogTrigger} from "@/components/ui/dialog";
+import type {Change,Role} from "@/lib/domain";
+import type {Snapshot} from "@/features/contracts/model";
+import {infer} from "@/features/retrieval/infer";
+import {decompose,labels,names,type Analysis,type Entry,type Label} from "./domain";
+
+type Props={change:Change;workspace:string;role:Role};
+type Data={history:{id:string;sequence:number;created_at:string}[];entry:Entry|null;provider:boolean};
+
+async function call<T>(url:string,method="GET",data?:unknown,signal?:AbortSignal){
+  const response=await fetch(url,{method,signal,cache:"no-store",
+    headers:data?{"Content-Type":"application/json"}:{},body:data?JSON.stringify(data):undefined});
+  const result=await response.json() as T & {error?:string};
+  if(!response.ok)throw Error(result.error??"Could not load scope analysis.");
+  return result;
+}
+
+export function AnalysisPanel(props:Props){
+  return <Dialog>
+    <DialogTrigger asChild><Button variant="outline">Analyze scope</Button></DialogTrigger>
+    <DialogContent className="analysis-dialog">
+      <DialogHeader>
+        <DialogTitle>Scope review · {props.change.title}</DialogTitle>
+        <DialogDescription>Check each item against the agreement. Scope review leaves pricing and client approval unchanged.</DialogDescription>
+      </DialogHeader>
+      <Workbench key={props.change.id} {...props}/>
+    </DialogContent>
+  </Dialog>;
+}
+
+function Workbench({workspace,change,role}:Props){
+  const query="?"+new URLSearchParams({workspace,project:change.project_id});
+  const url="/api/analyses"+query+"&change="+change.id;
+  const [items,setItems]=useState(()=>decompose(change.description).join("\n"));
+  const [data,setData]=useState<Data>();
+  const [busy,setBusy]=useState(false);
+  const [error,setError]=useState("");
+  const [notice,setNotice]=useState("");
+  const [selected,setSelected]=useState(0);
+  const [revision,setRevision]=useState(0);
+  const ongoing=useRef<AbortController|null>(null);
+  const run=data?.entry?.result;
+  const decision=data?.entry?.review;
+  const latest=data?.history[0];
+  const canReview=role==="owner"||role==="reviewer";
+  useEffect(()=>{
+    const controller=new AbortController();
+    call<Data>(url,"GET",undefined,controller.signal).then(setData).catch(e=>{
+      if(!controller.signal.aborted)setError(e.message);
+    });
+    return ()=>{controller.abort();ongoing.current?.abort();};
+  },[url,revision]);
+
+  async function perform(task:(signal:AbortSignal)=>Promise<void>){
+    setBusy(true);setError("");setNotice("");
+    const controller=new AbortController();
+    ongoing.current=controller;
+    try {await task(controller.signal);}
+    catch(e){if(!controller.signal.aborted){setError(e instanceof Error?e.message:"Please retry.");setNotice("");}}
+    finally {setBusy(false);}
+  }
+  async function load(signal:AbortSignal,id?:string){
+    const result=await call<Data>(url+(id?"&run="+id:""),"GET",undefined,signal);
+    setData(result);setSelected(0);
+  }
+  function analyze(mode:Analysis["mode"]){
+    const lines=items.split("\n").map(s=>s.trim()).filter(Boolean);
+    if(!lines.length||lines.length>10||lines.some(s=>s.length<2||s.length>1000)){
+      setError("Use 1–10 items, each 2–1,000 characters.");return;
+    }
+    void perform(async signal=>{
+      let semantic:string[][]|undefined;
+      if(mode!=="manual"){
+        setNotice("Retrieving evidence on this device…");
+        const snapshot=await call<Snapshot>("/api/baselines"+query+"&id="+change.baseline_id,"GET",undefined,signal);
+        let worker:Worker|undefined;
+        try {
+          worker=new Worker("/retrieval-v1/search.js",{type:"module"});
+          semantic=[];
+          for(const line of lines){
+            const matches=await infer(worker,snapshot.terms,line,signal);
+            semantic.push(matches.slice(0,10).map(hit=>hit.id));
+          }
+        } catch {
+          if(signal.aborted)return;
+          semantic=undefined;
+        } finally {worker?.terminate();}
+      }
+      setNotice("Saving review material…");
+      await call(url,"POST",{items:lines,mode,semantic,sequence:latest?.sequence??0},signal);
+      await load(signal);
+      setNotice(mode==="manual"?"Manual review started.":semantic?"Evidence checked. Human review required.":"Semantic retrieval unavailable. Used keywords only.");
+    });
+  }
+  function review(event:FormEvent<HTMLFormElement>){
+    event.preventDefault();
+    if(!run)return;
+    const form=new FormData(event.currentTarget);
+    const choices=run.request_items.map((_,i)=>String(form.get("item"+i)) as Label);
+    const changed=choices.some((label,i)=>label!==run.per_item_classification[i].classification);
+    const action=run.mode==="manual"?"manual":form.has("clarify")?"clarify":changed?"correct":"confirm";
+    void perform(async signal=>{
+      await call(url,"PATCH",{id:run.analysis_id,labels:choices,action,note:form.get("note")},signal);
+      await load(signal);
+      setNotice("Human review saved to the request history.");
+    });
+  }
+  const item=run?.per_item_classification[selected];
+  return <div className="vault">
+    {error&&<div role="alert">{error} <Button variant="outline" disabled={busy} onClick={()=>{setError("");setRevision(n=>n+1);}}>Refresh history</Button></div>}
+    {notice&&<p role="status">{notice}</p>}
+    {!data&&!error&&<p role="status">Loading analysis history…</p>}
+    {data&&<div className="analysis-grid">
+      <section>
+        <h2>Client request</h2>
+        <p>{change.description}</p>
+        <details><summary>Original source</summary><p>{change.source}</p></details>
+        {role!=="viewer"&&<>
+          <label>Request items · one per line
+            <textarea rows={6} value={items} disabled={busy} onChange={e=>setItems(e.target.value)}/>
+          </label>
+          <small>Check the suggested split before running. Edits apply to a new analysis only.</small>
+          {change.baseline_id?<div className="grid gap-2">
+            <Button disabled={busy} onClick={()=>analyze("local")}>Analyze items</Button>
+            <small>Local MiniLM retrieval and evidence rules. Scores are uncalibrated.</small>
+            {data.provider&&<><Button disabled={busy} variant="outline" onClick={()=>analyze("provider")}>Use configured model</Button>
+              <small>Sends items and candidate clauses to the configured private service.</small></>}
+          </div>:<p>No baseline was linked at creation. Record a manual assessment using the original agreement.</p>}
+          {canReview&&<Button disabled={busy} variant="outline" onClick={()=>analyze("manual")}>Start manual review</Button>}
+        </>}
+        {run&&<label>Analysis history
+          <select disabled={busy} value={run.analysis_id} onChange={e=>{
+            const id=e.target.value;void perform(signal=>load(signal,id));
+          }}>{data.history.map(h=><option key={h.id} value={h.id}>Run {h.sequence} · {h.created_at.slice(0,10)}</option>)}</select>
+        </label>}
+      </section>
+      <section>
+        <h2>Contract evidence</h2>
+        {!run&&<p>Run an analysis to see the passages behind each recommendation.</p>}
+        {run&&item&&<>
+          <label>Inspect item<select value={selected} onChange={e=>setSelected(Number(e.target.value))}>
+            {run.request_items.map((text,i)=><option key={i} value={i}>{i+1}. {text.slice(0,60)}</option>)}
+          </select></label>
+          <p>{item.item}</p>
+          {run.mode!=="manual"&&<>
+            <strong>{names[item.classification]}</strong><p>{item.concise_evidence_based_rationale}</p>
+            {[...item.unresolved_questions,...item.missing_information].map((q,i)=><p key={i}>{q}</p>)}
+            {!item.retrieval_candidates.length&&<small>No matching evidence.</small>}
+            {item.retrieval_candidates.map(id=>{
+              const term=run.evidence.find(c=>c.id===id);
+              if(!term)return null;
+              return <div key={id} className="vault-clause">
+                <strong>{item.conflicting_evidence.includes(id)?"Conflicting":item.supporting_evidence.includes(id)?"Cited":"Candidate"} · {term.category}</strong>
+                <p>{term.text}</p>
+                <a href={"/api/documents"+query+"&id="+term.source+"&download=1"}>{term.file.filename} · r{term.file.revision} · {term.anchor}</a>
+                <small>Clause {term.id}</small>
+              </div>;
+            })}
+          </>}
+          <details><summary>Analysis details</summary>
+            <p>{run.model_identifier} · {run.retrieval_version}</p>
+            <small>Run {run.analysis_id} · {data.entry?.actor} · {data.entry?.created_at}</small>
+            <small>Baseline {run.baseline_version_id??"unlinked"}</small>
+          </details>
+        </>}
+      </section>
+      <section>
+        <h2>Human review</h2>
+        {run&&run.mode!=="manual"&&<p>Recommendation · <strong>{names[run.overall_classification]}</strong></p>}
+        {decision?<div role="status">
+          <strong>{names[decision.overall]} · {decision.action}</strong>
+          {decision.labels.map((label,i)=><p key={i}>{i+1}. {names[label]}</p>)}
+          <p>{decision.note}</p>
+          <small>{data.entry?.reviewed_by} · {data.entry?.reviewed_at}</small>
+        </div>:run&&canReview&&latest?.id===run.analysis_id?
+          <form className="grid gap-3" key={run.analysis_id} onSubmit={review}>
+            {run.per_item_classification.map((finding,i)=><label key={i}>Decision {i+1} · {finding.item}
+              <select name={"item"+i} defaultValue={run.mode==="manual"?"":finding.classification} required>
+                <option value="">Choose scope</option>
+                {labels.map(label=><option key={label} value={label}>{names[label]}</option>)}
+              </select>
+            </label>)}
+            {run.mode!=="manual"&&<label className="vault-check"><input type="checkbox" name="clarify"/> Request clarification for ambiguous or missing evidence</label>}
+            <label>Review notes<textarea name="note" rows={4} minLength={5} maxLength={1500} required/></label>
+            <Button disabled={busy}>Save human review</Button>
+          </form>:<p>Only the owner or a reviewer can decide the latest run.</p>}
+      </section>
+    </div>}
+  </div>;
+}

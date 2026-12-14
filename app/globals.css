@@ -103,3 +103,11 @@ body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI"
   .vault-fields { grid-template-columns:repeat(2,minmax(0,1fr)); }
   .vault aside { max-height:80vh; overflow-y:auto; }
 }
+
+.analysis-dialog { width:min(1180px,96vw)!important; max-width:96vw!important; max-height:92dvh; overflow:auto; align-content:start; }
+.analysis-grid { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; }
+.analysis-grid > section { min-width:0; padding:16px; border:1px solid var(--border); border-radius:12px; }
+.analysis-grid > section > * + * { margin-top:12px; }
+.analysis-grid button { white-space:normal; min-height:40px; height:auto; max-width:100%; }
+.analysis-grid textarea { resize:vertical; }
+@media(min-width:960px){ .analysis-grid { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(0,1fr); } }
