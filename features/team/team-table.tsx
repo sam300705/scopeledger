@@ -9,6 +9,8 @@ import type { Member } from "@/lib/domain";
 type Props = {
   workspace: string;
   ownerEmail?: string;
+  onRole: (email: string, role: string) => void;
+  busy: boolean;
   onRemove: (email: string) => void;
 };
 
@@ -19,7 +21,7 @@ const permissions = {
   viewer: "Read and export records",
 };
 
-export function TeamTable({workspace, ownerEmail, onRemove}: Props) {
+export function TeamTable({workspace, ownerEmail, onRemove, onRole, busy}: Props) {
   const {status, stack, page, failed, navigate} = useCursorPage<Member>(
     "/api/members", new URLSearchParams({workspace}).toString()
   );
@@ -41,7 +43,13 @@ export function TeamTable({workspace, ownerEmail, onRemove}: Props) {
         </TableRow>}
         {page?.items.map(member => <TableRow key={member.id}>
           <TableCell>{member.email}</TableCell>
-          <TableCell className="capitalize">{member.role}</TableCell>
+          <TableCell className="capitalize">{ownerEmail ?
+            <select aria-label={`Role for ${member.email}`} className="rounded-md border p-2" disabled={busy}
+              value={member.role} onChange={event=>onRole(member.email,event.target.value)}>
+              <option value="editor">Editor</option>
+              <option value="reviewer">Reviewer</option>
+              <option value="viewer">Viewer</option>
+            </select> : member.role}</TableCell>
           <TableCell>{permissions[member.role]}</TableCell>
           <TableCell>{ownerEmail && <Button variant="ghost" size="icon"
             aria-label={`Remove ${member.email}`} onClick={() => onRemove(member.email)}>

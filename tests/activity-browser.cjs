@@ -78,3 +78,34 @@ test("request pages, client search and details use the same sample workspace", a
   await page.getByRole("dialog").getByText("Request history").waitFor();
   await page.locator(".detail-event").first().waitFor();
 });
+
+test("local owner signs in, invites and revokes, then signs out",async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({baseURL:"http://localhost:5173"});
+  page.setDefaultTimeout(12000);
+  await page.goto("/");
+  const login=page.getByRole("link",{name:/Sign in or create/});
+  const [result]=await Promise.all([
+    page.waitForResponse(r=>new URL(r.url()).pathname==="/api/workspace"&&r.ok()),
+    login.click(),
+  ]);
+  const data=await result.json();
+  assert.equal(data.workspace?.demo,1);
+  assert.equal(data.workspace.role,"owner");
+  await page.getByRole("button",{name:"Team access"}).click();
+  await page.getByRole("button",{name:"Invite teammate"}).click();
+  const email="fixture-"+crypto.randomUUID()+"@example.test";
+  await page.locator('input[name="email"]').fill(email);
+  await page.getByRole("button",{name:"Create invitation"}).click();
+  const recipient=page.getByText(email,{exact:true});
+  await recipient.waitFor();
+  const [revoked]=await Promise.all([
+    page.waitForResponse(r=>r.request().method()==="PATCH" && r.url().includes("/api/invitations")),
+    recipient.locator("../..").getByRole("button",{name:"Revoke"}).click(),
+  ]);
+  assert.equal(revoked.status(),200);
+  await recipient.waitFor({state:"hidden"});
+  await page.getByRole("button",{name:"Sign out"}).click();
+  await login.waitFor();
+});
