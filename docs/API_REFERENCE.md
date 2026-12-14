@@ -15,3 +15,9 @@ Use authenticated organization paths /organizations/{org}/projects/{project} wit
 |POST /client/versions/{id}/decision|verified recipient only, current unexpired issue → approved, declined or revision requested once. Revoked and superseded versions refuse writes|
 |POST deliveries, invoices, payments|approved → delivered → invoiced → partial → settled. Corrections append credits|
 |GET evidence, POST exports|tenant-filtered cursor list or job with expiring download|
+
+## Implemented on the foundation branch
+
+GET /api/events?workspace={id}&entity={optionalId}&limit=50 accepts 1–100 items. Omit entity for the entire workspace. Each response contains items, has_more and next_cursor. Pass the returned opaque cursor as cursor on the next request with unchanged filters. Order is descending (created_at,id). Refresh from the beginning for newer rows. Authorization runs on every page. Invalid cursor or limit returns 400. Requests without identity return 401. Missing access returns 404. This branch implements the #2 cursor format without its search or date filters.
+
+GET /api/workspace?history=summary returns four recent events for the dashboard. The default retains the legacy 500-row window. The activity and request views load their own pages.

@@ -2,7 +2,7 @@
 
 Current field dictionary generated from migration 0000. TEXT IDs are opaque, timestamps UTC, due dates calendar dates. Budget and amount are integer minor units, rate per hour, currency inherited from workspace. Demo is a boolean integer. Version increments on transitions. Actor and created_by currently carry email. Entity ID is polymorphic.
 
-### changes 
+### changes
 
 |Field|Type|Required|Default|Key|
 |---|---|---|---|---|
@@ -25,7 +25,7 @@ Current field dictionary generated from migration 0000. TEXT IDs are opaque, tim
 |updated_at|TEXT|True|—||
 |version|INTEGER|True|1||
 
-### events 
+### events
 
 |Field|Type|Required|Default|Key|
 |---|---|---|---|---|
@@ -37,7 +37,7 @@ Current field dictionary generated from migration 0000. TEXT IDs are opaque, tim
 |detail|TEXT|True|—||
 |created_at|TEXT|True|—||
 
-### members 
+### members
 
 |Field|Type|Required|Default|Key|
 |---|---|---|---|---|
@@ -47,7 +47,7 @@ Current field dictionary generated from migration 0000. TEXT IDs are opaque, tim
 |role|TEXT|True|—||
 |created_at|TEXT|True|—||
 
-### projects 
+### projects
 
 |Field|Type|Required|Default|Key|
 |---|---|---|---|---|
@@ -62,7 +62,7 @@ Current field dictionary generated from migration 0000. TEXT IDs are opaque, tim
 |due_date|TEXT|True|—||
 |created_at|TEXT|True|—||
 
-### workspaces 
+### workspaces
 
 |Field|Type|Required|Default|Key|
 |---|---|---|---|---|
