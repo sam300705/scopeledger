@@ -22,6 +22,8 @@ test("sample history supports keyboard navigation and a narrow viewport", async 
     url.searchParams.set("limit", "2");
     return route.continue({ url: url.href });
   });
+  await page.getByRole("button", { name: "Team access" }).press("Enter");
+  await page.getByText(/No additional teammates|Team access · Page 1/).waitFor();
   await page.getByRole("button", { name: "Activity log" }).press("Enter");
   const rows = page.locator(".audit-row");
   await page.getByText("Page 1 · 2 events").waitFor();

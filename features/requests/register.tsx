@@ -1,10 +1,9 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
+import { useCursorPage } from "@/hooks/use-cursor-page";
 import { Button } from "@/components/ui/button";
 import type { Change } from "@/lib/domain";
-
-type Page = { items: Change[]; next_cursor: string | null };
 
 type Props = {
   query: string;
@@ -13,42 +12,7 @@ type Props = {
 };
 
 export function RequestRegister({ query, count, renderTable }: Props) {
-  const [stack, setStack] = useState([""]);
-  const [page, setPage] = useState<Page>();
-  const [failed, setFailed] = useState(false);
-  const [attempt, setAttempt] = useState(0);
-  const status = useRef<HTMLParagraphElement>(null);
-  const cursor = stack.at(-1);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const params = new URLSearchParams(query);
-    if (cursor) params.set("cursor", cursor);
-    const timer = setTimeout(async () => {
-      try {
-        const response = await fetch("/api/changes?" + params, {
-          signal: controller.signal, cache: "no-store",
-        });
-        if (!response.ok) throw new Error();
-        const result = await response.json() as Page;
-        if (!controller.signal.aborted) setPage(result);
-      } catch {
-        if (!controller.signal.aborted) setFailed(true);
-      }
-    }, params.get("search") && !cursor ? 200 : 0);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query, cursor, attempt]);
-
-  function navigate(next: string[]) {
-    status.current?.focus();
-    setPage(undefined);
-    setFailed(false);
-    setStack(next);
-    setAttempt(value => value + 1);
-  }
+  const { status, stack, page, failed, navigate } = useCursorPage<Change>("/api/changes", query);
 
   return <>
     <p className="px-4 py-3 text-sm" tabIndex={-1} role="status" ref={status}>

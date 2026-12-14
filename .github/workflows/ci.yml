@@ -16,6 +16,6 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node --test tests/integration.cjs
-      - run: pnpm exec eslint features/activity features/requests app/api/events
+      - run: pnpm exec eslint features app/api/events hooks/use-cursor-page.ts lib/pagination.ts
       - run: node node_modules/typescript/bin/tsc --noEmit
       - run: pnpm run build

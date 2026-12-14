@@ -201,3 +201,24 @@ test('paged register and bounded dashboard agree with the full workspace', async
     assert.equal((await read('')).status,401);
   } finally { user=saved; }
 });
+
+test('team roster pages stay separate from the workspace dashboard',async()=>{
+  const read=query=>members.GET(req('members?workspace='+wid+query));
+  const dashboard=await (await workspace.GET(req('workspace?id='+wid+'&mode=dashboard'))).json();
+  assert.deepEqual(dashboard.members,[]);
+  const expected=database.prepare('SELECT id FROM members WHERE workspace_id=? ORDER BY created_at DESC,id DESC').all(wid);
+  assert.ok(expected.length>=2);
+  const first=await (await read('&limit=1')).json();
+  assert.equal(first.items[0].id,expected[0].id);
+  const rest=await (await read('&cursor='+first.next_cursor)).json();
+  assert.deepEqual(rest.items.map(row=>row.id),expected.slice(1).map(row=>row.id));
+  assert.equal((await read('&limit=101')).status,400);
+  assert.equal((await read('&cursor=bad')).status,400);
+  const saved=user;
+  try {
+    user={id:'viewer',email:'viewer@example.com'};
+    assert.equal((await read('&cursor='+first.next_cursor)).status,404);
+    user=null;
+    assert.equal((await read('')).status,401);
+  } finally {user=saved;}
+});

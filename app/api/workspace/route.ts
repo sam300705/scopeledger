@@ -14,12 +14,12 @@ export async function GET(request:Request){try{
      : "SELECT * FROM changes WHERE workspace_id=? ORDER BY created_at DESC,id DESC").bind(id),
    db().prepare("SELECT * FROM events WHERE workspace_id=? ORDER BY created_at DESC,id DESC LIMIT ?")
      .bind(id,dashboard || params.get("history")==="summary" ? 4 : 500),
-   db().prepare("SELECT id,email,role FROM members WHERE workspace_id=? ORDER BY created_at").bind(id),
-   ...(dashboard ? [dashboardStatement(id)] : []),
+   dashboard ? dashboardStatement(id) :
+     db().prepare("SELECT id,email,role FROM members WHERE workspace_id=? ORDER BY created_at").bind(id),
  ]);
  return json({...empty,workspace:{id:w.id,name:w.name,currency:w.currency,demo:w.demo,role:w.role},
    projects:results[0].results,changes:results[1].results,events:results[2].results,
-   members:results[3].results,metrics:results[4]?.results});
+   members:dashboard ? [] : results[3].results,metrics:dashboard ? results[3].results : undefined});
 }catch(e){return failure(e);}}
 export async function POST(request:Request){try{
  const u=await identity();const input=workspaceInput.parse(await body(request));const count=await db().prepare("SELECT COUNT(*) AS n FROM workspaces WHERE owner_id=?").bind(u.userId).first<{n:number}>();if((count?.n||0)>=20)throw new ApiError(409,"This account has reached the 20-workspace pilot limit.");
