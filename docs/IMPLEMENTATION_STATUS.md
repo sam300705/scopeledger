@@ -9,8 +9,14 @@ Phase 0 local audit and design recorded. Separate report comparison pending. Pha
 - 909c34b extracted request summaries with one pass over requests. Project and client maps replace repeated scans. Totals remain independent of filters.
 - The hosted provider adapter was taken explicitly from #2 at c8f978f. No PR merge, public identity fallback, production migration or deployment.
 
+### Register and roster follow-up
+
+- e1b3371 moves request filtering and pagination to D1. The dashboard reads per-project totals and five pending decisions. The prior in-memory calculation serves as a regression oracle.
+- 082cd87 moves the roster to Team access. History, team and register share cancellable page loading.
+- ae25018 streams exports and checks membership between batches. The 2,000-request smoke test is documented in TEST_REPORT.
+
 ### Remaining gates
 
-Resolve overlapping work against #2 before bringing over the overview, project and request APIs. Its overview reads archived_at, approved_amount and other fields absent from 0000. Do not copy those queries into the pilot unchanged. Validate migration order on a disposable restored dataset, compare totals including partial deliveries, then switch the register to paged data with server-side search. Member lists and exports still need bounds. Benchmark representative tenant sizes on staging. The browser check covers activity only.
+The register uses the query and cursor conventions from #2 where compatible with 0000. Reconcile its dates, search semantics and financial fields before adopting #2. Its overview expects archived_at and approved_amount absent on main. Rehearse pending migrations against a disposable restore and verify partial deliveries. The dashboard still returns all pilot projects and workspace choices. Measure staging latency, export query limits and multi-account access before releasing.
 
 Phase 2 needs an approved issuer, redirect origin, session storage and recovery policy. Require a separate staging deployment and verified identity mapping before migrating accounts. Provider-specific work and downstream phases remain open.

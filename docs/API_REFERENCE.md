@@ -21,3 +21,11 @@ Use authenticated organization paths /organizations/{org}/projects/{project} wit
 GET /api/events?workspace={id}&entity={optionalId}&limit=50 accepts 1–100 items. Omit entity for the entire workspace. Each response contains items, has_more and next_cursor. Pass the returned opaque cursor as cursor on the next request with unchanged filters. Order is descending (created_at,id). Refresh from the beginning for newer rows. Authorization runs on every page. Invalid cursor or limit returns 400. Requests without identity return 401. Missing access returns 404. This branch implements the #2 cursor format without its search or date filters.
 
 GET /api/workspace?history=summary returns four recent events for the dashboard. The default retains the legacy 500-row window. The activity and request views load their own pages.
+
+## Dashboard and register
+
+The UI uses GET /api/workspace?mode=dashboard with optional id. The batch includes all pilot projects, four recent events, up to five pending changes ordered by due date and metrics grouped by project. Members is empty in this mode. Approved totals include delivered work. Overdue means pending with due date before the current UTC day. The default full response remains for compatibility.
+
+GET /api/changes and GET /api/members require workspace and use the events pagination envelope, descending created_at and id. Default limit 50, range 1–100. The register requests 25. Changes accepts status (all, pending, approved, delivered, withdrawn, rejected or overdue), project ID and search (up to 160 characters). Search matches a literal substring of title and client using SQLite lower(), with ASCII case folding. Clear the cursor on filter changes. Each page checks authorization.
+
+GET /api/export streams CSV in ascending time and ID order, up to 100 rows at a time. New rows above the starting rowid are excluded. Existing records can change during download. A revoked membership or late stream failure can interrupt a download. Discard partial files. A consistent historical snapshot and durable export job remain future work.

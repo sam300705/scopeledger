@@ -10,3 +10,10 @@ Baseline 6ab8cda, Node 24.22.3 (CI targets 22), pnpm 11.25.0. Frozen install pas
 - CHROMIUM_PATH=/usr/bin/chromium node --test tests/activity-browser.cjs passed 1/1 using environment Playwright and Chromium with a labelled local sample workspace. The script requires Playwright available to Node and the portable dev server. It requests two rows per page from real local D1, moves forward and back by keyboard and checks document width at 390px. Early exploratory attempts acted before hydration. The saved test waits for workspace loading. Browser tooling is not pinned in this repo.
 
 No hosted dispatcher, external client, cloud D1, performance SLA, accessibility audit, backup restore or production rollout verified.
+
+## Register, roster and export follow-up
+
+- 30/30 Node tests passed. The 125-request case compares every ID, project count and commercial totals with the original calculation. Tests cover literal wildcards, client filters, empty results, rejected cursors, tied timestamps, unauthorized reads, roster boundaries, CSV continuity and interruption after access loss.
+- At the pilot limit of 2,000 synthetic pending requests for one project with 1,000-character descriptions, raw JSON was 2,871,284 bytes for the full response and 8,881 bytes for dashboard mode. One run of 20 in-process SQLite dashboard reads measured p50 2.22 ms and p95 4.95 ms. Only the payload reduction is asserted. These measurements exclude network and hosted D1 overhead.
+- Local Playwright and Chromium passed 2/2 checks using the fictional workspace. Coverage includes Team access, keyboard pagination, 390px activity layout, request search and details, and CSV download. Browser paging uses a two-row page size against local D1.
+- Targeted CI ESLint, TypeScript no-emit and production build passed. Vinext repeated its route classification advisory. No staging deployment or external sign-in was exercised.

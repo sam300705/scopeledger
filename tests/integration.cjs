@@ -249,3 +249,41 @@ test('history download stops if access is withdrawn mid-stream',async()=>{
     await assert.rejects(response.text(),e=>e.status===404);
   } finally {user=saved;}
 });
+
+test('dashboard payload stays bounded at the 2,000-request pilot limit',async t=>{
+  const workspaceId=(await (await workspace.POST(req('workspace','POST',{
+    name:'Synthetic load test',currency:'EUR',demo:false
+  }))).json()).id;
+  const projectId=(await (await projects.POST(req('projects?workspace='+workspaceId,'POST',project))).json()).id;
+  const insert=database.prepare(`INSERT INTO changes
+    (id,workspace_id,project_id,title,description,source,minutes,rate,amount,delay_days,due_date,status,created_by,created_at,updated_at)
+    VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)`);
+  const at='2025-01-01T00:00:00.000Z';
+  database.exec('BEGIN');
+  try {
+    for(let i=0;i<2000;i++) {
+      insert.run('load-'+i,workspaceId,projectId,'Request '+i,'X'.repeat(1000),
+        'Synthetic email',60,250000,250000,0,'2025-01-02','pending','fixture',at,at);
+    }
+    database.exec('COMMIT');
+  } catch(error) { database.exec('ROLLBACK'); throw error; }
+  const url='workspace?id='+workspaceId;
+  const full=await (await workspace.GET(req(url))).text();
+  const times=[];
+  let compact;
+  for(let i=0;i<20;i++){
+    const start=performance.now();
+    compact=await (await workspace.GET(req(url+'&mode=dashboard'))).text();
+    times.push(performance.now()-start);
+  }
+  const data=JSON.parse(compact);
+  assert.equal(data.changes.length,5);
+  assert.equal(data.metrics[0].pendingCount,2000);
+  assert.equal(data.metrics[0].pendingAmount,500000000);
+  assert.ok(Buffer.byteLength(compact)<Buffer.byteLength(full)/100);
+  times.sort((a,b)=>a-b);
+  t.diagnostic(`SQLite response bytes: full ${Buffer.byteLength(full)}, dashboard ${Buffer.byteLength(compact)}. 20 dashboard calls p50 ${times[9].toFixed(2)} ms, p95 ${times[18].toFixed(2)} ms.`);
+  const page=await (await changes.GET(req('changes?workspace='+workspaceId+'&limit=25'))).json();
+  assert.equal(page.items.length,25);
+  assert.ok(page.has_more);
+});
