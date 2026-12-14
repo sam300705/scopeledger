@@ -6,6 +6,7 @@ strictDepBuilds: true
 allowBuilds:
   esbuild: true
   fsevents: true
+  protobufjs: false
   sharp: true
   unrs-resolver: true
   workerd: true
@@ -19,3 +20,4 @@ verifyDepsBeforeRun: false
 optimisticRepeatInstall: false
 overrides:
   miniflare>sharp: 0.35.4
+  "@ryanstark24/sfgraph-models>@xenova/transformers": "-"

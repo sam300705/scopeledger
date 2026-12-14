@@ -1,4 +1,5 @@
 "use client";
+import {ClauseSearch} from "@/features/retrieval/search";
 
 import {useEffect,useState,type FormEvent} from "react";
 import {FileText,Layers,Upload} from "lucide-react";
@@ -208,6 +209,7 @@ function Review({query,source,sources,version,previous,allowSave,canRetry,blocke
       <p>Effective {version.effective_date} · Reviewed by {version.reviewer} on {version.reviewed_at.slice(0,10)}</p>
       {version.published_at&&<p>Published by {version.published_by} on {version.published_at.slice(0,10)}</p>}
       <p>{version.reason}</p>
+      {version.published_at&&<ClauseSearch key={query+version.id} query={query} version={version.id} terms={selected}/>}
       <Comparison prior={loaded.prior} terms={selected} sources={sources} query={query}/>
       <p>{loaded.snapshot?.ignored.length} source clauses marked outside this baseline.</p>
       {allowSave&&<div className="mt-4 grid gap-3">

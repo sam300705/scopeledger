@@ -66,6 +66,16 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await upload('change.txt','Up to three pages.');
   await page.getByLabel('Relationship').selectOption({index:1});
   await publish(2);
+  const retrieval=page.getByRole('region',{name:'Clause retrieval'});
+  const search=retrieval.getByRole('searchbox');
+  await search.fill('hosting');
+  await button('Search clauses').click();
+  await retrieval.getByText(/Semantic rank/).first().waitFor({timeout:60000});
+  assert.equal(await retrieval.locator('blockquote').first().innerText(),'Excludes hosting.');
+  await retrieval.getByLabel('Search method').selectOption('semantic');
+  await search.fill('three pages');
+  await button('Search clauses').press('Enter');
+  await retrieval.getByText('Up to three pages.',{exact:true}).waitFor();
   await page.getByText('Modified',{exact:true}).waitFor();
   await page.getByText('Retained',{exact:true}).waitFor();
   await button('Version 1 · Historical').press('Enter');
@@ -75,6 +85,11 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await button(requestTitle).click();
   await button('View linked baseline').click();
   await page.getByRole('heading',{name:'Version 1 · Published'}).waitFor();
+  assert.equal(await retrieval.locator('blockquote').count(),0);
+  await retrieval.getByLabel('Search method').selectOption('keyword');
+  await search.fill('pages');
+  await button('Search clauses').click();
+  await retrieval.getByText('Up to two pages.',{exact:true}).waitFor();
   await page.setViewportSize({width:390,height:844});
   await page.getByText('Excludes hosting.',{exact:true}).first().waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
