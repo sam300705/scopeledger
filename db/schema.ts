@@ -1,4 +1,4 @@
-import { sqliteTable, text, integer, uniqueIndex, index } from "drizzle-orm/sqlite-core";
+import { blob, sqliteTable, text, integer, uniqueIndex, index } from "drizzle-orm/sqlite-core";
 export const workspaces = sqliteTable("workspaces", {
  authMode:text("auth_mode").notNull().default("sites"),
  id:text("id").primaryKey(), owner_id:text("owner_id").notNull(), name:text("name").notNull(), currency:text("currency").notNull(), created_at:text("created_at").notNull(), demo:integer("demo").notNull().default(0)
@@ -41,3 +41,44 @@ export const organizationInvites = sqliteTable("organization_invites", {
   expires: integer("expires_at").notNull(),
   inviter: text("inviter").notNull(),
 }, t => [uniqueIndex("invite_recipient").on(t.workspace,t.email),index("invite_email").on(t.email,t.expires)]);
+
+export const contractSources = sqliteTable("contract_sources", {
+  id:text("id").primaryKey(),
+  workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+  project:text("project_id").notNull().references(()=>projects.id),
+  filename:text("filename").notNull(),
+  kind:text("kind").notNull(),
+  sha256:text("sha256").notNull(),
+  original:blob("original",{mode:"buffer"}).notNull(),
+  predecessor:text("predecessor"),
+  revision:integer("revision").notNull(),
+  status:text("status").notNull(),
+  clauses:text("clauses"),
+  issue:text("issue"),
+  uploadedBy:text("uploaded_by").notNull(),
+  created:text("created_at").notNull(),
+},t=>[
+  uniqueIndex("source_hash").on(t.workspace,t.project,t.sha256),
+  uniqueIndex("source_successor").on(t.workspace,t.project,t.predecessor),
+  index("project_sources").on(t.workspace,t.project,t.created),
+]);
+
+export const baselineVersions = sqliteTable("baseline_versions", {
+  id:text("id").primaryKey(),
+  workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+  project:text("project_id").notNull().references(()=>projects.id),
+  source:text("source_id").notNull().references(()=>contractSources.id),
+  parent:text("parent_id"),
+  version:integer("version").notNull(),
+  revision:integer("revision").notNull(),
+  decisions:text("decisions").notNull(),
+  effective:text("effective_date").notNull(),
+  reason:text("reason").notNull(),
+  reviewer:text("reviewer").notNull(),
+  reviewedAt:text("reviewed_at").notNull(),
+  publishedBy:text("published_by"),
+  publishedAt:text("published_at"),
+},t=>[
+  uniqueIndex("project_baselines").on(t.workspace,t.project,t.version),
+  uniqueIndex("baseline_source").on(t.workspace,t.project,t.source),
+]);

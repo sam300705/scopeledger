@@ -1,0 +1,108 @@
+import {z} from "zod";
+import {ApiError, body, checkOrigin, db, failure, json, requireRole} from "@/lib/server";
+import {context,record} from "@/features/contracts/access";
+import {extract} from "@/features/contracts/extract";
+import {kinds,maxBytes,type Source} from "@/features/contracts/model";
+
+type Scope = Awaited<ReturnType<typeof context>>;
+type Stored = Source & {original:ArrayBuffer; clauses:string|null};
+
+async function readUpload(request:Request) {
+  const reader=request.body?.getReader();
+  if(!reader) throw new ApiError(400,"Choose a document.");
+  const data=new Uint8Array(maxBytes);
+  let size=0;
+  while(true){
+    const {value,done}=await reader.read();
+    if(done) break;
+    if(size+value.length>maxBytes) {
+      await reader.cancel();
+      throw new ApiError(413,"File exceeds 512 KiB.");
+    }
+    data.set(value,size);
+    size+=value.length;
+  }
+  if(!size) throw new ApiError(400,"The file is empty.");
+  return data.slice(0,size);
+}
+
+async function source(scope:Scope,id:string) {
+  const row=await db().prepare("SELECT * FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=?")
+    .bind(...scope.keys,id).first<Stored>();
+  if(!row) throw new ApiError(404,"Document unavailable.");
+  return row;
+}
+
+async function processSource(scope:Scope,id:string) {
+  const row=await source(scope,id);
+  if(row.status!=="uploaded") return json({id,status:row.status,issue:row.issue});
+  const result=await extract(new Uint8Array(row.original),row.filename,id);
+  const status=result.clauses?"ready":"quarantined";
+  await db().batch([
+    db().prepare(`UPDATE contract_sources SET clauses=?,issue=?,status=?
+      WHERE workspace_id=? AND project_id=? AND id=? AND status='uploaded'`)
+      .bind(result.clauses?JSON.stringify(result.clauses):null,result.issue,status,...scope.keys,id),
+    record(scope.w.id,id,"Document "+status,scope.u.email,row.filename+" · "+(result.issue??"Review required")),
+  ]);
+  return json({id,status,issue:result.issue});
+}
+
+export async function GET(request:Request) {
+  try {
+    const scope=await context(request);
+    const row=await source(scope,scope.params.get("id")??"");
+    if(row.status!=="ready") throw new ApiError(409,"This file is not available for review.");
+    if(scope.params.get("download")==="1") {
+      return new Response(new Uint8Array(row.original),{headers:{
+        "Content-Type":"application/octet-stream","X-Content-Type-Options":"nosniff",
+        "Cache-Control":"private, no-store","Content-Security-Policy":"sandbox",
+        "Content-Disposition":"attachment; filename*=UTF-8''"+encodeURIComponent(row.filename).replaceAll("'","%27"),
+      }});
+    }
+    return json({id:row.id,clauses:JSON.parse(row.clauses!)});
+  } catch(error) {return failure(error);}
+}
+
+export async function POST(request:Request) {
+  try {
+    const scope=await context(request);
+    requireRole(scope.w.role,["owner","editor"]);
+    checkOrigin(request);
+    if(request.headers.get("content-type")!=="application/octet-stream") throw new ApiError(415,"Use a binary upload.");
+    const filename=z.string().trim().min(5).max(160).regex(/^[^/\\]+\.(txt|docx|pdf)$/i).parse(scope.params.get("filename"));
+    const kind=z.enum(kinds).parse(scope.params.get("kind"));
+    const predecessor=scope.params.get("predecessor");
+    let revision=1;
+    if(predecessor!==null) {
+      const parent=await source(scope,predecessor);
+      revision=parent.revision+1;
+    }
+    const bytes=await readUpload(request);
+    const hash=Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",bytes)),b=>b.toString(16).padStart(2,"0")).join("");
+    const id=crypto.randomUUID();
+    const results=await db().batch([
+      db().prepare(`INSERT OR IGNORE INTO contract_sources
+        (id,workspace_id,project_id,filename,kind,sha256,original,predecessor,revision,status,uploaded_by,created_at)
+        SELECT ?,?,?,?,?,?,?,?,?,'uploaded',?,?
+        WHERE (SELECT count(*) FROM contract_sources WHERE workspace_id=? AND project_id=?)<50`)
+        .bind(id,...scope.keys,filename,kind,hash,bytes,predecessor,revision,scope.u.email,new Date().toISOString(),...scope.keys),
+      record(scope.w.id,id,"Document uploaded",scope.u.email,filename+" · SHA-256 "+hash),
+    ]);
+    if(!results[0].meta.changes) {
+      const existing=await db().prepare("SELECT id FROM contract_sources WHERE workspace_id=? AND project_id=? AND sha256=?")
+        .bind(...scope.keys,hash).first<{id:string}>();
+      if(existing) return await processSource(scope,existing.id);
+      throw new ApiError(409,"Choose the latest document revision or check the 50-file project limit.");
+    }
+    return await processSource(scope,id);
+  } catch(error) {return failure(error);}
+}
+
+export async function PATCH(request:Request) {
+  try {
+    const scope=await context(request);
+    requireRole(scope.w.role,["owner","editor"]);
+    const {id}=z.object({id:z.string().uuid()}).strict().parse(await body(request));
+    return await processSource(scope,id);
+  } catch(error) {return failure(error);}
+}
