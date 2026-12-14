@@ -592,7 +592,7 @@ test('analysis uses pinned evidence, preserves human correction and never approv
   const payload={items:['Deliver a web shop','Build mobile apps'],mode:'local',sequence:0};
   assert.equal((await post(payload,path+cid)).status,409);
   assert.equal((await post({...payload,mode:'provider'})).status,503);
-  assert.equal((await post({...payload,semantic:[['unknown'],[]]})).status,409);
+  assert.equal((await post({...payload,semantic:[[{id:'unknown',score:0.8}],[]]})).status,409);
   const result=await post(payload);
   assert.equal(result.status,201);
   const run=await result.json();

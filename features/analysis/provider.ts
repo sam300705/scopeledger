@@ -31,6 +31,10 @@ export async function classifyWithModel(binding:Binding,items:Finding[],evidence
     const all=[...support,...conflict];
     if(new Set(all).size!==all.length||all.some(id=>!item.retrieval_candidates.includes(id)))throw Error("Invalid citation");
     if(classification!=="insufficient_evidence"&&!support.length)throw Error("Missing citations");
+    const positive=support.some(id=>evidence.some(c=>c.id===id&&["Deliverable","Quantity limit","Revision limit"].includes(c.category)));
+    if(classification==="in_scope"&&(!positive||item.classification==="out_of_scope"))throw Error("Unsupported inclusion");
+    if(classification==="partially_in_scope"&&(!positive||support.length<2))throw Error("Incomplete support");
+    if(item.conflicting_evidence.some(id=>!all.includes(id)))throw Error("Conflict omitted");
     if(conflict.length&&classification!=="ambiguous")throw Error("Unresolved conflict");
     if(classification==="out_of_scope"&&!support.some(id=>evidence.some(c=>c.id===id&&c.category==="Exclusion"))&&
       item.classification!=="out_of_scope")throw Error("Unjustified exclusion");

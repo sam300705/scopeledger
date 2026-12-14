@@ -73,7 +73,7 @@ function Workbench({workspace,change,role}:Props){
       setError("Use 1–10 items, each 2–1,000 characters.");return;
     }
     void perform(async signal=>{
-      let semantic:string[][]|undefined;
+      let semantic:{id:string;score:number}[][]|undefined;
       if(mode!=="manual"){
         setNotice("Retrieving evidence on this device…");
         const snapshot=await call<Snapshot>("/api/baselines"+query+"&id="+change.baseline_id,"GET",undefined,signal);
@@ -83,7 +83,7 @@ function Workbench({workspace,change,role}:Props){
           semantic=[];
           for(const line of lines){
             const matches=await infer(worker,snapshot.terms,line,signal);
-            semantic.push(matches.slice(0,10).map(hit=>hit.id));
+            semantic.push(matches.slice(0,10));
           }
         } catch {
           if(signal.aborted)return;
@@ -146,6 +146,7 @@ function Workbench({workspace,change,role}:Props){
             {run.request_items.map((text,i)=><option key={i} value={i}>{i+1}. {text.slice(0,60)}</option>)}
           </select></label>
           <p>{item.item}</p>
+          {[...item.deadlines,...item.integrations,...item.assumptions].map((s,i)=><small key={i}>Request detail · {s}</small>)}
           {run.mode!=="manual"&&<>
             <strong>{names[item.classification]}</strong><p>{item.concise_evidence_based_rationale}</p>
             {[...item.unresolved_questions,...item.missing_information].map((q,i)=><p key={i}>{q}</p>)}

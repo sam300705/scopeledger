@@ -1,0 +1,262 @@
+{
+  "hash": "53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30",
+  "split": "test",
+  "algorithm": "bm25-minilm-rrf-v1",
+  "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+  "method": "reviewed-term-rules-v2",
+  "macroF1": 0.5346031746031745,
+  "citationPrecision": 0.8235294117647058,
+  "citationRecall": 0.5833333333333334,
+  "metrics": [
+    {
+      "label": "in_scope",
+      "actual": 4,
+      "predicted": 1,
+      "precision": 1,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    {
+      "label": "out_of_scope",
+      "actual": 4,
+      "predicted": 3,
+      "precision": 1,
+      "recall": 0.75,
+      "f1": 0.8571428571428571
+    },
+    {
+      "label": "partially_in_scope",
+      "actual": 4,
+      "predicted": 1,
+      "precision": 1,
+      "recall": 0.25,
+      "f1": 0.4
+    },
+    {
+      "label": "ambiguous",
+      "actual": 4,
+      "predicted": 5,
+      "precision": 0.4,
+      "recall": 0.5,
+      "f1": 0.4444444444444444
+    },
+    {
+      "label": "insufficient_evidence",
+      "actual": 4,
+      "predicted": 10,
+      "precision": 0.4,
+      "recall": 1,
+      "f1": 0.5714285714285714
+    }
+  ],
+  "results": [
+    {
+      "id": "identity-1",
+      "expected": "in_scope",
+      "predicted": "in_scope",
+      "cited": [
+        "C1"
+      ],
+      "gold": [
+        "C1"
+      ]
+    },
+    {
+      "id": "identity-2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "cited": [
+        "C3"
+      ],
+      "gold": [
+        "C3"
+      ]
+    },
+    {
+      "id": "identity-3",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "cited": [
+        "C1",
+        "C5",
+        "C3"
+      ],
+      "gold": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "identity-4",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "cited": [
+        "C1",
+        "C5"
+      ],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "identity-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    },
+    {
+      "id": "property-1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C1"
+      ]
+    },
+    {
+      "id": "property-2",
+      "expected": "out_of_scope",
+      "predicted": "ambiguous",
+      "cited": [
+        "C2",
+        "C1"
+      ],
+      "gold": [
+        "C2"
+      ]
+    },
+    {
+      "id": "property-3",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [
+        "C1"
+      ],
+      "gold": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "property-4",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "property-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    },
+    {
+      "id": "inventory-1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C2"
+      ]
+    },
+    {
+      "id": "inventory-2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "cited": [
+        "C3"
+      ],
+      "gold": [
+        "C3"
+      ]
+    },
+    {
+      "id": "inventory-3",
+      "expected": "partially_in_scope",
+      "predicted": "partially_in_scope",
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "gold": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "inventory-4",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "cited": [
+        "C4"
+      ],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "inventory-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    },
+    {
+      "id": "publishing-1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C1"
+      ]
+    },
+    {
+      "id": "publishing-2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "cited": [
+        "C2"
+      ],
+      "gold": [
+        "C2"
+      ]
+    },
+    {
+      "id": "publishing-3",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "gold": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "publishing-4",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "publishing-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    }
+  ]
+}

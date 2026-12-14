@@ -1,6 +1,6 @@
 import type {Term} from "@/features/contracts/model";
 import type {verifyEvidence} from "@/features/retrieval/verify";
-import {tokens} from "@/features/retrieval/rank";
+import {tokens,type Score} from "@/features/retrieval/rank";
 
 export const labels=["in_scope","out_of_scope","partially_in_scope","ambiguous","insufficient_evidence"] as const;
 export type Label=typeof labels[number];
@@ -22,12 +22,24 @@ export function overall(values:Label[]):Label{
 
 const numbers=["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve"];
 const ordinals=["zeroth","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth","eleventh","twelfth"];
+const concepts=new Map<string,string>();
+for(const group of [
+  "booking appointment visit", "reschedule move", "monthly month", "spending expenses expense",
+  "purchase buy buying", "sms texting", "notification alert", "reminder remind", "photograph photo picture image",
+  "mobile cellphone", "staff employee", "account login", "map mapping", "revision revise",
+  "call calling", "automatic automatically automated", "storage store", "authentication authenticate",
+  "shipment shipping", "attachment attach", "deadline due", "download downloading", "customer buyer",
+]){
+  const words=group.split(" ");
+  for(const word of words)concepts.set(word,words[0]);
+}
 function normalized(text:string){
   return tokens(text).map(word=>ordinals.includes(word)?String(ordinals.indexOf(word)):numbers.includes(word)?String(numbers.indexOf(word)):word.replace(/([a-z]{3,})s$/,"$1"));
 }
 const generic=new Set("add allow enable provide build implement include exclude deliver create support make give client new additional extra want need use our request scope please more up maximum limit limited only".split(" "));
 function topics(text:string){
-  return normalized(text).filter(t=>!generic.has(t)&&!/^\d+$/.test(t));
+  return normalized(text.replace(/text messages?/gi,"SMS").replace(/pictures? of the screen/gi,"screenshots"))
+    .filter(t=>!generic.has(t)&&!/^\d+$/.test(t)).map(t=>concepts.get(t)??t);
 }
 
 export function amount(text:string){
@@ -44,7 +56,8 @@ export type Finding={
   item:string;classification:Label;supporting_evidence:string[];conflicting_evidence:string[];
   applicable_constraints:string[];concise_evidence_based_rationale:string;
   unresolved_questions:string[];missing_information:string[];
-  retrieval_candidates:string[];quantity:ReturnType<typeof amount>;
+  retrieval_candidates:string[];semantic_candidates:Score[];quantity:ReturnType<typeof amount>;
+  deadlines:string[];integrations:string[];assumptions:string[];
 };
 export type Evidence=Awaited<ReturnType<typeof verifyEvidence>>[number];
 export type Analysis={
@@ -58,7 +71,8 @@ export type Review={labels:Label[];overall:Label;note:string;action:"confirm"|"c
 export type Entry={sequence:number;actor:string;created_at:string;result:Analysis;review:Review|null;
   reviewed_by:string|null;reviewed_at:string|null};
 
-export function classify(item:string,candidates:Term[]):Finding{
+export function classify(item:string,candidates:Term[],semantic:Score[]=[]):Finding{
+  const scores=new Map(semantic.map(s=>[s.id,s.score]));
   const query=new Set(topics(item));
   const quantity=amount(item);
   const yes:string[]=[],no:string[]=[],limits:string[]=[],unclear:string[]=[];
@@ -66,7 +80,13 @@ export function classify(item:string,candidates:Term[]):Finding{
   for(const c of candidates){
     const subject=new Set(topics(c.text));
     const common=[...query].filter(t=>subject.has(t));
-    if(!common.length||common.length/query.size<0.6)continue;
+    const similarity=scores.get(c.id)??0;
+    const coverage=common.length/query.size;
+    const grounded=similarity>=0.50 && common.length>0 && (coverage>=0.33||common.length>=2);
+    if(!common.length||(!grounded&&coverage<0.6))continue;
+    const channel=/\b(sms|email|phone|push|fax)\b/;
+    const requestedChannel=[...query].find(w=>channel.test(w));
+    if(requestedChannel && !subject.has(requestedChannel) && [...subject].some(w=>channel.test(w)))continue;
     const exclusion=c.category==="Exclusion"||/\b(excludes?|excluded|not included|out of scope)\b/i.test(c.text);
     const constrained=["Quantity limit","Revision limit"].includes(c.category);
     if(constrained){
@@ -82,7 +102,8 @@ export function classify(item:string,candidates:Term[]):Finding{
     } else if(exclusion){
       no.push(c.id);
       explanations.push("A matching term explicitly excludes the requested work.");
-    } else if(c.category==="Deliverable" && common.length===query.size && !/\b(if|unless|except|not|subject to)\b/i.test(c.text)){
+    } else if(c.category==="Deliverable" && (common.length===query.size||grounded) &&
+      !/\b(if|unless|except|not|subject to|only|prohibits?|restricted|separately)\b/i.test(c.text)){
       if(amount(c.text)||quantity) {unclear.push(c.id);continue;}
       yes.push(c.id);
       explanations.push("The request matches a reviewed deliverable.");
@@ -97,6 +118,10 @@ export function classify(item:string,candidates:Term[]):Finding{
   const missing=classification==="insufficient_evidence";
   return {
     item,quantity,classification,retrieval_candidates:candidates.map(c=>c.id),
+    semantic_candidates:semantic.filter(s=>candidates.some(c=>c.id===s.id)),
+    deadlines:item.match(/\b(?:by|before|within|due)\s+(?:\d{4}-\d{2}-\d{2}|\d+\s+(?:days?|weeks?|months?)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/gi)??[],
+    integrations:item.match(/\b(?:integrate with|sync with|connect to|import from|export to)\s+[\w.-]+/gi)??[],
+    assumptions:item.match(/\b(?:assuming|if|provided that|subject to)\s+[^.;]+/gi)??[],
     supporting_evidence:[...yes,...(conflict?[]:no),...unclear],conflicting_evidence:conflict?no:[],
     applicable_constraints:limits,
     concise_evidence_based_rationale:missing?"No direct contractual basis was established. Silence does not establish exclusion.":

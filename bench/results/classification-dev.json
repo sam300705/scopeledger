@@ -1,0 +1,207 @@
+{
+  "hash": "53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30",
+  "split": "dev",
+  "algorithm": "bm25-minilm-rrf-v1",
+  "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+  "method": "reviewed-term-rules-v2",
+  "macroF1": 0.6,
+  "citationPrecision": 1,
+  "citationRecall": 0.5555555555555556,
+  "metrics": [
+    {
+      "label": "in_scope",
+      "actual": 3,
+      "predicted": 1,
+      "precision": 1,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    },
+    {
+      "label": "out_of_scope",
+      "actual": 3,
+      "predicted": 3,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1
+    },
+    {
+      "label": "partially_in_scope",
+      "actual": 3,
+      "predicted": 1,
+      "precision": 1,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    },
+    {
+      "label": "ambiguous",
+      "actual": 3,
+      "predicted": 1,
+      "precision": 1,
+      "recall": 0.3333333333333333,
+      "f1": 0.5
+    },
+    {
+      "label": "insufficient_evidence",
+      "actual": 3,
+      "predicted": 9,
+      "precision": 0.3333333333333333,
+      "recall": 1,
+      "f1": 0.5
+    }
+  ],
+  "results": [
+    {
+      "id": "appointments-1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C1"
+      ]
+    },
+    {
+      "id": "appointments-2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "cited": [
+        "C3"
+      ],
+      "gold": [
+        "C3"
+      ]
+    },
+    {
+      "id": "appointments-3",
+      "expected": "partially_in_scope",
+      "predicted": "partially_in_scope",
+      "cited": [
+        "C2",
+        "C3"
+      ],
+      "gold": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "appointments-4",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "appointments-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    },
+    {
+      "id": "reporting-1",
+      "expected": "in_scope",
+      "predicted": "in_scope",
+      "cited": [
+        "C1"
+      ],
+      "gold": [
+        "C1"
+      ]
+    },
+    {
+      "id": "reporting-2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "cited": [
+        "C3"
+      ],
+      "gold": [
+        "C3"
+      ]
+    },
+    {
+      "id": "reporting-3",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [
+        "C2"
+      ],
+      "gold": [
+        "C2",
+        "C3"
+      ]
+    },
+    {
+      "id": "reporting-4",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "cited": [
+        "C4",
+        "C5"
+      ],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "reporting-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    },
+    {
+      "id": "support-1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C1"
+      ]
+    },
+    {
+      "id": "support-2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "cited": [
+        "C2"
+      ],
+      "gold": [
+        "C2"
+      ]
+    },
+    {
+      "id": "support-3",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "cited": [
+        "C1"
+      ],
+      "gold": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "support-4",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "support-5",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "cited": [],
+      "gold": []
+    }
+  ]
+}

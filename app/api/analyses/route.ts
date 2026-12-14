@@ -10,7 +10,8 @@ import {ApiError,body,db,failure,json,requireRole} from "@/lib/server";
 const create=z.object({
   mode:z.enum(["local","manual","provider"]),
   items:z.array(z.string().trim().min(2).max(1000)).min(1).max(10),
-  semantic:z.array(z.array(z.string().min(1).max(44)).max(10)).max(10).optional(),
+  semantic:z.array(z.array(z.object({id:z.string().min(1).max(44),score:z.number().min(0.24).max(1.00001)}).strict()).max(10)
+    .refine(rows=>new Set(rows.map(r=>r.id)).size===rows.length)).max(10).optional(),
   sequence:z.number().int().nonnegative(),
 }).strict();
 const decision=z.object({
@@ -55,6 +56,7 @@ export async function POST(request:Request){
     requireRole(w.role,["owner","editor","reviewer"]);
     const input=create.parse(await body(request));
     const manual=input.mode==="manual";
+    if(manual)requireRole(w.role,["owner","reviewer"]);
     if(!manual&&!row.baseline_id)throw new ApiError(409,"No published baseline was linked. Use manual review.");
     if(input.semantic&&input.semantic.length!==input.items.length)throw new ApiError(400,"Invalid retrieval input.");
     const latest=await db().prepare(`SELECT max(sequence) AS seq FROM analysis_runs WHERE workspace_id=? AND project_id=? AND change_id=?`)
@@ -69,17 +71,17 @@ export async function POST(request:Request){
       snapshot=JSON.parse(baseline.decisions);
     }
     const ranks=input.items.map((item,i)=>{
-      const semantic=(input.semantic?.[i]??[]).map(key=>({id:key,score:0}));
+      const semantic=[...(input.semantic?.[i]??[])].sort((a,b)=>b.score-a.score);
       return fuse(bm25(snapshot.terms,item),semantic).slice(0,6);
     });
     const ids=[...new Set(ranks.flat().map(c=>c.id))];
     const evidence=ids.length?await verifyEvidence(keys,row.baseline_id!,ids):[];
-    let findings=input.items.map((item,i)=>classify(item,ranks[i].map(c=>evidence.find(e=>e.id===c.id)!)));
-    let model=manual?"none":"reviewed-term-rules-v1";
+    let findings=input.items.map((item,i)=>classify(item,ranks[i].map(c=>evidence.find(e=>e.id===c.id)!),input.semantic?.[i]));
+    let model=manual?"none":"reviewed-term-rules-v2";
     if(input.mode==="provider"){
       const binding=provider();
       if(!binding)throw new ApiError(503,"Model service unavailable. Choose local or manual review.");
-      const usage=await db().prepare("SELECT count(*) AS n FROM analysis_runs WHERE workspace_id=? AND created_at>=?")
+      const usage=await db().prepare("SELECT count(*) AS n FROM analysis_runs WHERE workspace_id=? AND json_extract(result,'$.mode')='provider' AND created_at>=?")
         .bind(w.id,new Date(Date.now()-3600000).toISOString()).first<{n:number}>();
       if((usage?.n??0)>=30)throw new ApiError(429,"Organization model limit reached. Use manual review.");
       try {
