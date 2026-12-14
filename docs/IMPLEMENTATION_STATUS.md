@@ -28,3 +28,7 @@ Independent OIDC, organization creation and switching, an in-app invitation inbo
 ## Phase 3 · local implementation
 
 The evidence vault supports bounded TXT, DOCX and PDF ingestion, classification suggestions, manual review, explicit amendment precedence, published version history, original downloads and request-time baseline links. See EVIDENCE_VAULT.md. No external processing or storage was provisioned. Large documents, production scanning, OCR, deletion, hosted validation and search indexing remain open.
+
+## Phase 4 · local implementation
+
+Browser BM25, local MiniLM embedding, exact cosine ranking, reciprocal rank fusion, source revalidation and [ScopeChangeBench](../bench/README.md) E0–E3 are implemented. The reference dataset has 50 synthetic cases. Remaining gates include hosted asset delivery, representative scale and latency, independent annotation and a larger frozen evaluation. No automatic scope recommendation is made.

@@ -21,7 +21,7 @@ The server checks organization and project, bounds the upload and saves immutabl
 - Up to 50 PDF pages, 150 extracted passages and 60,000 characters per source. The same term and character limits apply to a baseline. Textless PDF pages require a checked OCR copy. Scanned regions on mixed pages can be missed. PDF coordinates, visual layout, images and table reconstruction are unavailable.
 - DOCX reads word/document.xml only, up to 2 MB expanded and 500 archive entries. It rejects detected tracked edits and selected embedded content. Footnotes, headers, comments and other parts may be absent.
 - Use trusted synthetic or approved test documents. Format checks and quarantine do not provide malware scanning. Production requires resource-isolated parsing, scanning, retention and deletion controls, storage quotas, backups and staging tests. Do not open an untrusted original just because text extraction succeeded.
-- No automatic OCR, model calls, background workers, search or vector index. Retrieval work belongs to Phase 4.
+- No automatic OCR or background extraction queue. Published versions support [local hybrid search](RETRIEVAL.md).
 
 ## Reproducing the checks
 

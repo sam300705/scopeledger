@@ -8,6 +8,7 @@ A working B2B pilot for fixed-scope service firms: record the original agreement
 - Owner, editor, reviewer and viewer roles; in-app invitations and organization-scoped membership.
 - Project scope, original budget, hourly change rate, and original delivery date.
 - [Evidence vault](docs/EVIDENCE_VAULT.md) with TXT, PDF and DOCX uploads, human review, amendment comparisons and versioned scope references.
+- [Hybrid evidence search](docs/RETRIEVAL.md) with local MiniLM embeddings, BM25 and source verification. See [ScopeChangeBench](bench/README.md) for reproducible pilot results.
 - Extra-work requests with source excerpts, estimated minutes, deadline and schedule impact.
 - Server-calculated prices stored in integer currency minor units.
 - Pending → approved/declined/withdrawn; approved → delivered, with role and version checks.

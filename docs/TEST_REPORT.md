@@ -29,3 +29,9 @@ No hosted dispatcher, external client, cloud D1, performance SLA, accessibility 
 34/34 integration checks passed. Tests use synthetic PDF, DOCX and TXT files and cover anchors, digest reuse, download, invalid and oversized files, tracked changes, stale revisions, review completeness, roles, cross-project and organization reads, immutable history, request links and a future amendment. Local Wrangler applied 0002 and 0003 and subsequently found no pending migrations.
 
 4/4 Chromium tests passed with local D1 using the portable identity fixture. The new flow posts DOCX and PDF through the Worker, uploads TXT through the UI, publishes two versions with an explicit replacement, checks the historical request link and verifies a 390px viewport. An initial browser run navigated before hydration. The test now waits for workspace data and the overview heading. Frozen dependency install, CI-targeted ESLint, TypeScript no-emit and production build passed. Vinext retains its route classification advisory. No real customer documents or hosted staging were used.
+
+## Phase 4
+
+35/35 Node integration checks, 2/2 benchmark checks and 4/4 local Chromium workflows passed. Coverage includes duplicate and tied ranks, stale or altered evidence, draft denial, cross-project reads, model inference, historical switching and explicitly blocked model downloads. The first worker test uncovered a missing ONNX runtime module. Adding that same-origin module resolved loading. Frozen installation, targeted ESLint, TypeScript and production build passed. Verified model files in dist/client/retrieval-v1.
+
+The 20-case synthetic test split produced 80 rankings across E0–E3. An independent rerun in the same environment reproduced all 80 rankings. See [reference results and failure analysis](../bench/README.md). No hosted deployment, independent human annotation or downstream classification evaluation occurred.

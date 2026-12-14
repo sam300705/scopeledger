@@ -52,3 +52,7 @@ All routes below require workspace and project query parameters. Responses are p
 |PATCH /api/baselines|Supply id, revision, action publish or discard and confirmed true. A stale or already closed draft returns 409.|
 
 POST /api/changes now resolves baseline_id in the insert statement. A client cannot select a different baseline.
+
+## Phase 4
+
+POST /api/retrieval?workspace=…&project=… verifies an ordered selection of published clause IDs. Supply JSON with version (baseline UUID) and ids (up to ten distinct clause IDs). Returns version and ordered items, each including the verified term and file metadata. Invalid inputs return 400, inaccessible projects and unpublished versions 404, mismatched evidence 409. [Search and ranking](RETRIEVAL.md) run locally before this request.
