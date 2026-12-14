@@ -440,7 +440,7 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   const {pdf,docx}=require('./contract-fixtures.cjs');
   const query='?workspace='+wid+'&project='+pid;
   const upload=async(filename,content,extra='')=>docs.POST(new Request('https://scopeledger.test/api/documents'+query+
-    '&kind=Agreement&filename='+filename+extra,{method:'POST',headers:{'Content-Type':'application/octet-stream',Origin:'https://scopeledger.test'},body:content}));
+    '&kind=Agreement'+extra,{method:'POST',headers:{'Content-Type':'application/octet-stream','X-Document-Name':encodeURIComponent(filename),Origin:'https://scopeledger.test'},body:content}));
   const list=async()=> (await baselines.GET(req('baselines'+query))).json();
   const read=async id=>(await docs.GET(req('documents'+query+'&id='+id))).json();
   const save=payload=>baselines.POST(req('baselines'+query,'POST',payload));
@@ -461,6 +461,11 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   const bad=await (await upload('broken.pdf','not a PDF')).json();
   assert.equal(bad.status,'quarantined');
   assert.equal((await docs.GET(req('documents'+query+'&id='+bad.id+'&download=1'))).status,409);
+  assert.equal((await upload('unsupported.exe','invalid')).status,400);
+  const tracked=require('fflate').zipSync({'word/document.xml':Buffer.from('<doc><ins>unresolved</ins></doc>')});
+  const held=await (await upload('changes.docx',tracked)).json();
+  assert.equal(held.status,'quarantined');
+  assert.match(held.issue,/tracked changes/);
   const word=await (await upload('example.docx',docx())).json();
   assert.equal(word.status,'ready');
   assert.equal((await read(word.id)).clauses[0].text,'Includes two pages.');
@@ -499,6 +504,7 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   user={id:'editor',email:'editor@example.com'};
   assert.equal((await decide(next.id)).status,403);
   user={id:'reviewer',email:'reviewer@example.com'};
+  assert.equal((await upload('forbidden.txt','sample')).status,403);
   assert.equal((await decide(next.id)).status,200);
   assert.equal((await list()).effective,draft.id);
   assert.deepEqual(await snapshot(draft.id),original);

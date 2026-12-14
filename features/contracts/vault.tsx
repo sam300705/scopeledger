@@ -68,13 +68,13 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
     const fields=new FormData(form);
     const file=fields.get("file") as File;
     if(!file.size||file.size>maxBytes){setError("Choose a nonempty file up to 512 KiB.");return;}
-    const params=new URLSearchParams({filename:file.name,kind:String(fields.get("kind"))});
+    const params=new URLSearchParams({kind:String(fields.get("kind"))});
     const previous=fields.get("previous");
     if(previous) params.set("predecessor",String(previous));
     setBusy(true);setError("");setNotice("");
     try {
       const result=await api<Source>("documents"+query+"&"+params,{
-        method:"POST",headers:{"Content-Type":"application/octet-stream"},body:file,
+        method:"POST",headers:{"Content-Type":"application/octet-stream","X-Document-Name":encodeURIComponent(file.name)},body:file,
       });
       form.reset();
       refresh(result.id,result.status==="ready"?"Source available for review. Identical files reuse the original record.":"File quarantined. Check the reason below.");
@@ -266,7 +266,10 @@ function Comparison({prior,terms,sources,query}:{prior:Term[];terms:Term[];sourc
       const next=terms.find(t=>t.id===old.id||t.replaces===old.id);
       return <div key={old.id} className="vault-clause">
         <strong>{!next?"Removed":old.id===next.id?"Retained":"Modified"}</strong>
-        <div className="vault-fields">{evidence(old)}{next&&old.id!==next.id&&evidence(next)}</div>
+        {next&&old.id!==next.id?<div className="vault-fields">
+          <div><strong>Previous</strong>{evidence(old)}</div>
+          <div><strong>Replacement</strong>{evidence(next)}</div>
+        </div>:evidence(old)}
       </div>;
     })}
     {terms.filter(t=>!priorIds.has(t.id)&&(!t.replaces||!priorIds.has(t.replaces))).map(t=>

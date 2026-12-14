@@ -12,7 +12,7 @@ export const reviewInput=z.object({
     replaces:z.string().max(44).optional(),
   }).strict()).max(150),
   retired:z.array(z.string().max(44)).max(150),
-}).strict();
+}).strict().refine(v=>v.revision===0 ? !v.draft : !!v.draft,"Draft ID and revision must agree.");
 
 export function review(input:z.infer<typeof reviewInput>,clauses:Clause[],prior:Term[]): Snapshot {
   if(clauses.length!==input.decisions.length) throw new ApiError(400,"Review every extracted clause.");

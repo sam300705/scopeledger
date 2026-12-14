@@ -69,7 +69,11 @@ export async function POST(request:Request) {
     requireRole(scope.w.role,["owner","editor"]);
     checkOrigin(request);
     if(request.headers.get("content-type")!=="application/octet-stream") throw new ApiError(415,"Use a binary upload.");
-    const filename=z.string().trim().min(5).max(160).regex(/^[^/\\]+\.(txt|docx|pdf)$/i).parse(scope.params.get("filename"));
+    let name:string;
+    try {name=decodeURIComponent(request.headers.get("X-Document-Name")??"");}
+    catch {throw new ApiError(400,"Invalid file name.");}
+    if([...name].some(char=>char.charCodeAt(0)<32)) throw new ApiError(400,"Invalid file name.");
+    const filename=z.string().trim().min(5).max(160).regex(/^[^/\\]+\.(txt|docx|pdf)$/i).parse(name);
     const kind=z.enum(kinds).parse(scope.params.get("kind"));
     const predecessor=scope.params.get("predecessor");
     let revision=1;

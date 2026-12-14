@@ -28,8 +28,8 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   const id=(await project.json()).id;
   const query='?workspace='+data.workspace.id+'&project='+id;
   for(const [filename,bytes] of [['check.docx',Buffer.from(docx())],['check.pdf',pdf()]]){
-    const result=await page.request.post('/api/documents'+query+'&kind=Agreement&filename='+filename,{
-      data:bytes,headers:{Origin:'http://localhost:5173','Content-Type':'application/octet-stream'},
+    const result=await page.request.post('/api/documents'+query+'&kind=Agreement',{
+      data:bytes,headers:{Origin:'http://localhost:5173','Content-Type':'application/octet-stream','X-Document-Name':filename},
     });
     assert.equal((await result.json()).status,'ready');
   }
@@ -55,6 +55,13 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await upload('terms.txt','Up to two pages.\nExcludes hosting.');
   await page.getByLabel('Clause 2 category').selectOption('Exclusion');
   await publish(1);
+  const requestTitle='Scope check '+id.slice(0,8);
+  const request=await page.request.post('/api/changes?workspace='+data.workspace.id,{
+    headers:{Origin:'http://localhost:5173'},
+    data:{project_id:id,title:requestTitle,description:'Add a third page.',source:'Fictional request',
+      minutes:45,delay_days:1,due_date:'2027-01-15'},
+  });
+  assert.equal(request.status(),201);
   await page.getByLabel('Document type').selectOption('Amendment');
   await upload('change.txt','Up to three pages.');
   await page.getByLabel('Relationship').selectOption({index:1});
@@ -62,6 +69,11 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await page.getByText('Modified',{exact:true}).waitFor();
   await page.getByText('Retained',{exact:true}).waitFor();
   await button('Version 1 · Historical').press('Enter');
+  await page.getByRole('heading',{name:'Version 1 · Published'}).waitFor();
+  await page.getByRole('button',{name:/^Change requests/}).click();
+  await page.getByLabel('Search requests').fill(requestTitle);
+  await button(requestTitle).click();
+  await button('View linked baseline').click();
   await page.getByRole('heading',{name:'Version 1 · Published'}).waitFor();
   await page.setViewportSize({width:390,height:844});
   await page.getByText('Excludes hosting.',{exact:true}).first().waitFor();
