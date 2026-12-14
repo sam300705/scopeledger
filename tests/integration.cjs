@@ -120,3 +120,17 @@ test('all role and status pairs enforce the decision matrix',()=>{
   assert.equal(domain.estimateAmount(1,30),1);
   assert.equal(domain.estimateAmount(600000,100000000),1000000000000);
 });
+
+test('Sites adapter keeps provider subject separate from normalized email',async()=>{
+  const {chatGPTSitesIdentityProvider} = load('lib/identity.ts');
+  const saved = user;
+  try {
+    user = {id:'immutable-123',email:'Case@Example.com'};
+    const actor = await chatGPTSitesIdentityProvider.getUser();
+    assert.equal(actor.userId,'immutable-123');
+    assert.equal(actor.email,'case@example.com');
+    assert.equal(actor.provider,'chatgpt-sites');
+    user = null;
+    assert.equal(await chatGPTSitesIdentityProvider.getUser(),null);
+  } finally { user = saved; }
+});
