@@ -39,3 +39,52 @@ test('API lifecycle, access control, export, and transactional history',async t=
  await t.test('sample data is explicitly flagged and separated',async()=>{const r=await workspace.POST(req('workspace','POST',{name:'Demo',currency:'INR',demo:true}));assert.equal(r.status,201);const id=(await r.json()).id;const d=await (await workspace.GET(req('workspace?id='+id))).json();assert.equal(d.workspace.demo,1);assert.equal(d.projects.length,3);assert.equal(d.changes.length,5);assert.match(d.changes.find(c=>c.status==='approved').evidence,/Fictional/);const original=await (await workspace.GET(req('workspace?id='+wid))).json();assert.equal(original.projects.length,1);assert.equal(original.changes.length,1)});
  await t.test('SQLite foreign keys and indexed isolation queries are enabled',()=>{assert.equal(database.prepare('PRAGMA foreign_keys').get().foreign_keys,1);const plan=database.prepare('EXPLAIN QUERY PLAN SELECT * FROM changes WHERE workspace_id=?').all(wid);assert.ok(plan.some(x=>x.detail.includes('idx_changes_workspace')))});
 });
+
+test('history pages preserve equal timestamps, workspace and entity boundaries', async () => {
+  const events = load('app/api/events/route.ts');
+  const read = query => events.GET(req('events?workspace='+wid+query));
+  const insert = database.prepare('INSERT INTO events VALUES(?,?,?,?,?,?,?)');
+  const at = '2030-01-01T00:00:00.000Z';
+  for (let i=0; i<505; i++) {
+    insert.run('event-'+String(i).padStart(3,'0'),wid,'fixture','Added','test','fixture',at);
+  }
+  const page = await (await read('&entity=fixture&limit=100')).json();
+  assert.equal(page.items.length,100);
+  assert.equal(page.items[0].id,'event-504');
+  insert.run('event-999',wid,'fixture','Added','test','newer',at);
+  const ids = page.items.map(row=>row.id);
+  let cursor = page.next_cursor;
+  while (cursor) {
+    const next = await (await read('&entity=fixture&limit=100&cursor='+cursor)).json();
+    ids.push(...next.items.map(row=>row.id));
+    assert.ok(ids.length<=505);
+    cursor = next.next_cursor;
+  }
+  assert.deepEqual(ids,Array.from({length:505},(_,i)=>'event-'+String(504-i).padStart(3,'0')));
+  const all = await (await read('')).json();
+  assert.equal(all.items.length,50);
+  const other = database.prepare('SELECT id FROM workspaces WHERE demo=1').get().id;
+  const isolated = await events.GET(req('events?workspace='+other+'&entity=fixture'));
+  assert.deepEqual((await isolated.json()).items,[]);
+  for (const query of ['&limit=0','&limit=101','&limit=1.5','&cursor=bad','&entity='])
+    assert.equal((await read(query)).status,400);
+  const original = user;
+  try {
+    user={id:'viewer',email:'viewer@example.com'};
+    assert.equal((await read('&cursor='+page.next_cursor)).status,404);
+    user=null;
+    assert.equal((await read('')).status,401);
+  } finally { user=original; }
+});
+
+test('unexpected errors correlate with redacted logs',async t=>{
+  const log = t.mock.method(console,'error',()=>{});
+  const result = load('lib/server.ts').failure(new Error('private contract'));
+  assert.equal(result.status,503);
+  const body=await result.json();
+  assert.ok(body.reference);
+  assert.deepEqual(log.mock.calls[0].arguments,[
+    JSON.stringify({event:'operation_failed',status:503,reference:body.reference})
+  ]);
+  assert.doesNotMatch(JSON.stringify(body),/private contract/);
+});
