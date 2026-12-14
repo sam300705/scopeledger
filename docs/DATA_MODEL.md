@@ -1,0 +1,115 @@
+# Data model
+
+Current field dictionary generated from migration 0000. TEXT IDs are opaque, timestamps UTC, due dates calendar dates. Budget and amount are integer minor units, rate per hour, currency inherited from workspace. Demo is a boolean integer. Version increments on transitions. Actor and created_by currently carry email. Entity ID is polymorphic.
+
+### changes 
+
+|Field|Type|Required|Default|Key|
+|---|---|---|---|---|
+|id|TEXT|True|—|PK|
+|workspace_id|TEXT|True|—|workspaces.id|
+|project_id|TEXT|True|—|projects.id|
+|title|TEXT|True|—||
+|description|TEXT|True|—||
+|source|TEXT|True|—||
+|minutes|INTEGER|True|—||
+|rate|INTEGER|True|—||
+|amount|INTEGER|True|—||
+|delay_days|INTEGER|True|—||
+|due_date|TEXT|True|—||
+|status|TEXT|True|'pending'||
+|approver|TEXT|True|''||
+|evidence|TEXT|True|''||
+|created_by|TEXT|True|—||
+|created_at|TEXT|True|—||
+|updated_at|TEXT|True|—||
+|version|INTEGER|True|1||
+
+### events 
+
+|Field|Type|Required|Default|Key|
+|---|---|---|---|---|
+|id|TEXT|True|—|PK|
+|workspace_id|TEXT|True|—|workspaces.id|
+|entity_id|TEXT|True|—||
+|action|TEXT|True|—||
+|actor|TEXT|True|—||
+|detail|TEXT|True|—||
+|created_at|TEXT|True|—||
+
+### members 
+
+|Field|Type|Required|Default|Key|
+|---|---|---|---|---|
+|id|TEXT|True|—|PK|
+|workspace_id|TEXT|True|—|workspaces.id|
+|email|TEXT|True|—||
+|role|TEXT|True|—||
+|created_at|TEXT|True|—||
+
+### projects 
+
+|Field|Type|Required|Default|Key|
+|---|---|---|---|---|
+|id|TEXT|True|—|PK|
+|workspace_id|TEXT|True|—|workspaces.id|
+|name|TEXT|True|—||
+|client|TEXT|True|—||
+|client_email|TEXT|True|—||
+|scope|TEXT|True|—||
+|budget|INTEGER|True|—||
+|rate|INTEGER|True|—||
+|due_date|TEXT|True|—||
+|created_at|TEXT|True|—||
+
+### workspaces 
+
+|Field|Type|Required|Default|Key|
+|---|---|---|---|---|
+|id|TEXT|True|—|PK|
+|owner_id|TEXT|True|—||
+|name|TEXT|True|—||
+|currency|TEXT|True|—||
+|created_at|TEXT|True|—||
+|demo|INTEGER|True|0||
+
+## Proposed relationships
+
+```mermaid
+erDiagram
+ users ||--o{ sessions : holds
+ users ||--o{ memberships : joins
+ organizations ||--o{ memberships : grants
+ organizations ||--o{ invitations : issues
+ organizations ||--o{ clients : serves
+ clients ||--o{ client_contacts : names
+ clients ||--o{ projects : commissions
+ projects ||--o{ documents : receives
+ documents ||--|{ document_versions : preserves
+ document_versions ||--o{ clauses : anchors
+ projects ||--|| project_baselines : owns
+ project_baselines ||--|{ baseline_versions : publishes
+ baseline_versions ||--o{ baseline_clauses : selects
+ clauses ||--o{ baseline_clauses : participates
+ projects ||--o{ change_requests : collects
+ change_requests ||--|{ request_items : decomposes
+ request_items ||--o{ analysis_runs : evaluates
+ baseline_versions ||--o{ analysis_runs : grounds
+ analysis_runs ||--o{ analysis_evidence : cites
+ clauses ||--o{ analysis_evidence : supports
+ analysis_runs ||--o{ analysis_reviews : records
+ change_requests ||--o{ estimates : prices
+ estimates ||--o{ proposal_versions : snapshots
+ proposals ||--|{ proposal_versions : issues
+ proposal_versions ||--o{ approval_tokens : restricts
+ proposal_versions ||--o| client_decisions : resolves
+ client_decisions ||--o{ delivery_records : permits
+ delivery_records ||--o{ invoices : bills
+ invoices ||--o{ payments : reconciles
+```
+
+All tenant rows carry organization ID and unique (organization,id). Reference parents with both keys. Index lists by organization, parent, created_at and id. Unique (parent,version) within tenant. Session and invitation secrets stored as digests with expiry and revocation. Version rows contain immutable snapshots, hash and effective date. Clause relationships encode explicit precedence. Deliverables and scope_constraints reference clause and typed quantity/unit. Request sources preserve original message. Estimate, proposal and invoice line items preserve currency, units, rate and rounded amount. Keep costs internal. Payments and credits append signed adjustments. Audit events record actor, action, target version and UTC time. Outbox events, processing, export and deletion jobs track attempts, next retry and deduplication key. Notifications reference recipients, integration connections reference credential handles, usage records track provider units and cost. Final DDL depends on PR reconciliation.
+
+## Migration order
+
+Inventory applied versions and verify a restore first. Resolve PR migrations before assigning new numbers. Expand with nullable mappings. Copy workspace IDs and demo flags, attach owners via verified identity mapping and quarantine unmatched members. Create clients per project until manually reconciled. Copy project terms into legacy baseline v1 without implying signed document verification. Preserve IDs and staff decisions as historical records. Backfill by stable key with checkpoints and unique source IDs. Compare per-tenant counts, hashes, currency totals, foreign_key_check and repeated-run results. Dual-read and compare before switching writers. Roll back reads by flag while writes remain compatible, otherwise pause writes and forward-fix from the verified snapshot plus event reconciliation. Never edit 0000.
