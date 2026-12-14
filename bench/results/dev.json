@@ -1,0 +1,797 @@
+{
+  "dataset": "0.1.0",
+  "sha256": "53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30",
+  "split": "dev",
+  "algorithm": "bm25-minilm-rrf-v1",
+  "settings": {
+    "k1": 1.2,
+    "b": 0.75,
+    "floor": 0.24,
+    "k": 60,
+    "depth": 20
+  },
+  "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+  "runtime": "v24.22.3",
+  "lockfile": "d0c76ef0d93463d6087e6d8e8fe55d24b383981ade646c86995dac3b5bb1f850",
+  "baselines": [
+    {
+      "family": "appointments",
+      "sha256": "6cfe9ee6aec8e4cef6b3b43b21cf03588168453d0f01209f83911d27d549ada9",
+      "indexMs": 90.47346699999991
+    },
+    {
+      "family": "reporting",
+      "sha256": "a1284c87a7d34071e35fe9d9586cf3b44a55bbcb5c76ecc9224f509c7e6290ed",
+      "indexMs": 36.33900900000003
+    },
+    {
+      "family": "support",
+      "sha256": "5d074773a4de5b2617d5fbabbdf0dddf2410338570d83fb6c89a5f42b35f9d0a",
+      "indexMs": 38.32585500000005
+    }
+  ],
+  "metrics": {
+    "E0-overlap": {
+      "positive": 12,
+      "negative": 3,
+      "recall1": 0.3333333333333333,
+      "recall3": 0.4583333333333333,
+      "mrr": 0.5,
+      "ndcg3": 0.4677622660637882,
+      "emptyOnMissing": 0.6666666666666666,
+      "p50ms": 0.023394999999936772,
+      "p95ms": 0.6427699999999277
+    },
+    "E1-bm25": {
+      "positive": 12,
+      "negative": 3,
+      "recall1": 0.3333333333333333,
+      "recall3": 0.4583333333333333,
+      "mrr": 0.5,
+      "ndcg3": 0.4677622660637882,
+      "emptyOnMissing": 0.6666666666666666,
+      "p50ms": 0.01802599999996346,
+      "p95ms": 0.2961479999999028
+    },
+    "E2-minilm": {
+      "positive": 12,
+      "negative": 3,
+      "recall1": 0.75,
+      "recall3": 0.9583333333333334,
+      "mrr": 1,
+      "ndcg3": 0.9677622660637882,
+      "emptyOnMissing": 0.3333333333333333,
+      "p50ms": 5.6994569999999385,
+      "p95ms": 8.528691000000208
+    },
+    "E3-rrf": {
+      "positive": 12,
+      "negative": 3,
+      "recall1": 0.75,
+      "recall3": 0.9583333333333334,
+      "mrr": 1,
+      "ndcg3": 0.9677622660637882,
+      "emptyOnMissing": 0.3333333333333333,
+      "p50ms": 5.41600799999992,
+      "p95ms": 8.765480000000025
+    }
+  },
+  "predictions": [
+    {
+      "family": "appointments",
+      "id": "appointments-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.6427699999999277
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.2961479999999028
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C6"
+      ],
+      "ms": 6.311381999999867
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C6"
+      ],
+      "ms": 6.054020999999921
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.035282000000051994
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.029223000000001775
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C3",
+        "C2"
+      ],
+      "ms": 4.743813000000046
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C3",
+        "C2"
+      ],
+      "ms": 4.972761999999875
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C2",
+        "C3"
+      ],
+      "ms": 0.08356400000002395
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C2",
+        "C3"
+      ],
+      "ms": 0.12987199999997756
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "ms": 7.295826000000034
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "ms": 7.197732000000087
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.02680000000009386
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.01802599999996346
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C4",
+        "C1",
+        "C6",
+        "C5"
+      ],
+      "ms": 5.6994569999999385
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C4",
+        "C1",
+        "C6",
+        "C5"
+      ],
+      "ms": 6.032789999999977
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.05785500000001775
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.022193000000015672
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [],
+      "ms": 4.3314839999998185
+    },
+    {
+      "family": "appointments",
+      "id": "appointments-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [],
+      "ms": 4.213398999999981
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.030084999999871798
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.02218300000004092
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 4.445201999999881
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 4.372324999999819
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 0.019609000000173182
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 0.019068000000061147
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 4.3876970000001165
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 4.4610660000000735
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C2",
+        "C3"
+      ],
+      "ms": 0.023394999999936772
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C2",
+        "C3"
+      ],
+      "ms": 0.015924000000040905
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2",
+        "C3",
+        "C1"
+      ],
+      "ms": 8.528691000000208
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-3",
+      "gold": [
+        "C2",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2",
+        "C3",
+        "C1"
+      ],
+      "ms": 8.765480000000025
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C4",
+        "C5"
+      ],
+      "ms": 0.021022000000129992
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C4",
+        "C5"
+      ],
+      "ms": 0.016603999999915686
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C4",
+        "C5"
+      ],
+      "ms": 5.724173000000064
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C4",
+        "C5"
+      ],
+      "ms": 5.667670000000044
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.01685500000007778
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.012227999999822714
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 4.3242740000000595
+    },
+    {
+      "family": "reporting",
+      "id": "reporting-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 4.587602999999945
+    },
+    {
+      "family": "support",
+      "id": "support-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.02792200000021694
+    },
+    {
+      "family": "support",
+      "id": "support-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.019058000000086395
+    },
+    {
+      "family": "support",
+      "id": "support-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 5.7611279999998715
+    },
+    {
+      "family": "support",
+      "id": "support-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 5.893444000000045
+    },
+    {
+      "family": "support",
+      "id": "support-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 0.01999999999998181
+    },
+    {
+      "family": "support",
+      "id": "support-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 0.016795000000001892
+    },
+    {
+      "family": "support",
+      "id": "support-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 6.385581999999886
+    },
+    {
+      "family": "support",
+      "id": "support-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 5.41600799999992
+    },
+    {
+      "family": "support",
+      "id": "support-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 0.01914800000008654
+    },
+    {
+      "family": "support",
+      "id": "support-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 0.015051999999968757
+    },
+    {
+      "family": "support",
+      "id": "support-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 6.712113999999929
+    },
+    {
+      "family": "support",
+      "id": "support-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 6.7216379999999845
+    },
+    {
+      "family": "support",
+      "id": "support-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.019919999999956417
+    },
+    {
+      "family": "support",
+      "id": "support-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.013069000000086817
+    },
+    {
+      "family": "support",
+      "id": "support-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C5",
+        "C4"
+      ],
+      "ms": 5.545519000000013
+    },
+    {
+      "family": "support",
+      "id": "support-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C5",
+        "C4"
+      ],
+      "ms": 5.301058999999896
+    },
+    {
+      "family": "support",
+      "id": "support-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 0.020681000000195127
+    },
+    {
+      "family": "support",
+      "id": "support-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 0.014622000000144908
+    },
+    {
+      "family": "support",
+      "id": "support-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [
+        "C6",
+        "C1"
+      ],
+      "ms": 3.988497000000052
+    },
+    {
+      "family": "support",
+      "id": "support-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C6"
+      ],
+      "ms": 3.9703299999998762
+    }
+  ]
+}

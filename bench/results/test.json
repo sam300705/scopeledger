@@ -1,0 +1,1074 @@
+{
+  "dataset": "0.1.0",
+  "sha256": "53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30",
+  "split": "test",
+  "algorithm": "bm25-minilm-rrf-v1",
+  "settings": {
+    "k1": 1.2,
+    "b": 0.75,
+    "floor": 0.24,
+    "k": 60,
+    "depth": 20
+  },
+  "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+  "runtime": "v24.22.3",
+  "lockfile": "d0c76ef0d93463d6087e6d8e8fe55d24b383981ade646c86995dac3b5bb1f850",
+  "baselines": [
+    {
+      "family": "identity",
+      "sha256": "626937432b8b29a13e814e4737d5e9ea42ccefc7568d0563b3bcef9fe9abc6a1",
+      "indexMs": 121.84753899999998
+    },
+    {
+      "family": "property",
+      "sha256": "1ec3f6e7b355fd6ed03f0aa30111f01eb18829387b113d6dffd8656e0f1163ce",
+      "indexMs": 44.642187000000035
+    },
+    {
+      "family": "inventory",
+      "sha256": "d105fc23cb5347a9228a73e855d1c20dc1dcc5977b26bcdbff927ece44af9e12",
+      "indexMs": 47.68163199999992
+    },
+    {
+      "family": "publishing",
+      "sha256": "556d6cb1d30dc6c24d1a713924bcecf83c7b6bddc8af311bd632f5b89973e07d",
+      "indexMs": 42.31405499999994
+    }
+  ],
+  "metrics": {
+    "E0-overlap": {
+      "positive": 16,
+      "negative": 4,
+      "recall1": 0.53125,
+      "recall3": 0.625,
+      "mrr": 0.75,
+      "ndcg3": 0.6482693475131263,
+      "emptyOnMissing": 1,
+      "p50ms": 0.03537200000005214,
+      "p95ms": 0.12043800000003557
+    },
+    "E1-bm25": {
+      "positive": 16,
+      "negative": 4,
+      "recall1": 0.53125,
+      "recall3": 0.625,
+      "mrr": 0.75,
+      "ndcg3": 0.6482693475131263,
+      "emptyOnMissing": 1,
+      "p50ms": 0.023475000000075852,
+      "p95ms": 0.053840000000036525
+    },
+    "E2-minilm": {
+      "positive": 16,
+      "negative": 4,
+      "recall1": 0.6875,
+      "recall3": 0.9375,
+      "mrr": 0.96875,
+      "ndcg3": 0.9235590580156601,
+      "emptyOnMissing": 0.75,
+      "p50ms": 6.395857999999976,
+      "p95ms": 8.23204400000003
+    },
+    "E3-rrf": {
+      "positive": 16,
+      "negative": 4,
+      "recall1": 0.6875,
+      "recall3": 1,
+      "mrr": 0.96875,
+      "ndcg3": 0.9668982082417396,
+      "emptyOnMissing": 0.75,
+      "p50ms": 6.220428999999967,
+      "p95ms": 8.402275000000031
+    }
+  },
+  "predictions": [
+    {
+      "family": "identity",
+      "id": "identity-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 0.7371600000000171
+    },
+    {
+      "family": "identity",
+      "id": "identity-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 0.3165880000000243
+    },
+    {
+      "family": "identity",
+      "id": "identity-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C5",
+        "C6",
+        "C2"
+      ],
+      "ms": 8.23204400000003
+    },
+    {
+      "family": "identity",
+      "id": "identity-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C5",
+        "C6",
+        "C2"
+      ],
+      "ms": 7.990327000000036
+    },
+    {
+      "family": "identity",
+      "id": "identity-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 0.04475600000000668
+    },
+    {
+      "family": "identity",
+      "id": "identity-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 0.04719000000000051
+    },
+    {
+      "family": "identity",
+      "id": "identity-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C3",
+        "C5"
+      ],
+      "ms": 5.580832999999984
+    },
+    {
+      "family": "identity",
+      "id": "identity-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C3",
+        "C5"
+      ],
+      "ms": 5.1850469999999405
+    },
+    {
+      "family": "identity",
+      "id": "identity-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C1",
+        "C5",
+        "C4"
+      ],
+      "ms": 0.031886999999983345
+    },
+    {
+      "family": "identity",
+      "id": "identity-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C1",
+        "C5",
+        "C4"
+      ],
+      "ms": 0.02897300000006453
+    },
+    {
+      "family": "identity",
+      "id": "identity-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C5",
+        "C3",
+        "C6"
+      ],
+      "ms": 8.771251000000007
+    },
+    {
+      "family": "identity",
+      "id": "identity-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C5",
+        "C3",
+        "C4",
+        "C6"
+      ],
+      "ms": 9.196460000000002
+    },
+    {
+      "family": "identity",
+      "id": "identity-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C5",
+        "C1",
+        "C4"
+      ],
+      "ms": 0.03780599999993228
+    },
+    {
+      "family": "identity",
+      "id": "identity-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C5",
+        "C1",
+        "C4"
+      ],
+      "ms": 0.04673000000002503
+    },
+    {
+      "family": "identity",
+      "id": "identity-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C5",
+        "C1",
+        "C3",
+        "C6",
+        "C4"
+      ],
+      "ms": 6.854457000000025
+    },
+    {
+      "family": "identity",
+      "id": "identity-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C5",
+        "C1",
+        "C4",
+        "C3",
+        "C6"
+      ],
+      "ms": 6.97677699999997
+    },
+    {
+      "family": "identity",
+      "id": "identity-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.12043800000003557
+    },
+    {
+      "family": "identity",
+      "id": "identity-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.024396000000024287
+    },
+    {
+      "family": "identity",
+      "id": "identity-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [],
+      "ms": 4.7258789999999635
+    },
+    {
+      "family": "identity",
+      "id": "identity-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [],
+      "ms": 4.703886000000011
+    },
+    {
+      "family": "property",
+      "id": "property-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.03688499999998385
+    },
+    {
+      "family": "property",
+      "id": "property-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.026599000000032902
+    },
+    {
+      "family": "property",
+      "id": "property-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2",
+        "C1",
+        "C4"
+      ],
+      "ms": 5.779496999999992
+    },
+    {
+      "family": "property",
+      "id": "property-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2",
+        "C1",
+        "C4"
+      ],
+      "ms": 5.785326000000055
+    },
+    {
+      "family": "property",
+      "id": "property-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "ms": 0.03788600000007136
+    },
+    {
+      "family": "property",
+      "id": "property-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C2",
+        "C4",
+        "C5"
+      ],
+      "ms": 0.028672000000028675
+    },
+    {
+      "family": "property",
+      "id": "property-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2",
+        "C1",
+        "C4",
+        "C5"
+      ],
+      "ms": 7.587831000000051
+    },
+    {
+      "family": "property",
+      "id": "property-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2",
+        "C4",
+        "C5",
+        "C1"
+      ],
+      "ms": 6.394666000000029
+    },
+    {
+      "family": "property",
+      "id": "property-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 0.03797600000007151
+    },
+    {
+      "family": "property",
+      "id": "property-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C3",
+        "C1"
+      ],
+      "ms": 0.0237449999999626
+    },
+    {
+      "family": "property",
+      "id": "property-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C2"
+      ],
+      "ms": 8.226795000000038
+    },
+    {
+      "family": "property",
+      "id": "property-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C3",
+        "C2"
+      ],
+      "ms": 8.402275000000031
+    },
+    {
+      "family": "property",
+      "id": "property-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C4"
+      ],
+      "ms": 0.06734999999991942
+    },
+    {
+      "family": "property",
+      "id": "property-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C4"
+      ],
+      "ms": 0.053840000000036525
+    },
+    {
+      "family": "property",
+      "id": "property-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C5",
+        "C4",
+        "C2"
+      ],
+      "ms": 7.963315999999963
+    },
+    {
+      "family": "property",
+      "id": "property-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C4",
+        "C5",
+        "C2"
+      ],
+      "ms": 7.8588119999999435
+    },
+    {
+      "family": "property",
+      "id": "property-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.048410999999987325
+    },
+    {
+      "family": "property",
+      "id": "property-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.048922000000061416
+    },
+    {
+      "family": "property",
+      "id": "property-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [],
+      "ms": 5.060424000000012
+    },
+    {
+      "family": "property",
+      "id": "property-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [],
+      "ms": 5.244574999999941
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-1",
+      "gold": [
+        "C2"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 0.03236800000001949
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-1",
+      "gold": [
+        "C2"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 0.023475000000075852
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-1",
+      "gold": [
+        "C2"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "ms": 7.204613999999992
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-1",
+      "gold": [
+        "C2"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2",
+        "C3",
+        "C4"
+      ],
+      "ms": 7.773224999999911
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.025527000000010958
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.014221000000020467
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C3",
+        "C1"
+      ],
+      "ms": 5.130808000000002
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-2",
+      "gold": [
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C3",
+        "C1"
+      ],
+      "ms": 4.878575000000069
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 0.023244000000090637
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C3"
+      ],
+      "ms": 0.017596000000025924
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 7.488153000000011
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C3",
+        "C1"
+      ],
+      "ms": 7.109963999999991
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C4"
+      ],
+      "ms": 0.024877000000060434
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C4"
+      ],
+      "ms": 0.015953999999965163
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C4",
+        "C5"
+      ],
+      "ms": 6.508334999999988
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C4",
+        "C5"
+      ],
+      "ms": 6.547060999999985
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.02202199999999266
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.01283899999998539
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 4.579070999999999
+    },
+    {
+      "family": "inventory",
+      "id": "inventory-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1"
+      ],
+      "ms": 4.255653000000052
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.029002999999988788
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.019057999999972708
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C6"
+      ],
+      "ms": 6.395857999999976
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-1",
+      "gold": [
+        "C1"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C6"
+      ],
+      "ms": 6.220428999999967
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 0.0591069999999263
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 0.017165000000090913
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 6.746938
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-2",
+      "gold": [
+        "C2"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C2"
+      ],
+      "ms": 6.854056000000014
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E0-overlap",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 0.03537200000005214
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E1-bm25",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 0.01934799999992265
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 6.38927799999999
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-3",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C1",
+        "C3"
+      ],
+      "ms": 5.987344000000007
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.027161000000091917
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.014481000000046151
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E2-minilm",
+      "ranked": [
+        "C5",
+        "C4"
+      ],
+      "ms": 5.810422000000017
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-4",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "method": "E3-rrf",
+      "ranked": [
+        "C5",
+        "C4"
+      ],
+      "ms": 5.787207999999964
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-5",
+      "gold": [],
+      "method": "E0-overlap",
+      "ranked": [],
+      "ms": 0.023004000000014457
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-5",
+      "gold": [],
+      "method": "E1-bm25",
+      "ranked": [],
+      "ms": 0.011828000000036809
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-5",
+      "gold": [],
+      "method": "E2-minilm",
+      "ranked": [],
+      "ms": 5.311384999999973
+    },
+    {
+      "family": "publishing",
+      "id": "publishing-5",
+      "gold": [],
+      "method": "E3-rrf",
+      "ranked": [],
+      "ms": 5.250674000000004
+    }
+  ]
+}

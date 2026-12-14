@@ -1,0 +1,986 @@
+{
+  "version": "0.1.0",
+  "synthetic": true,
+  "contracts": [
+    {
+      "family": "store",
+      "split": "train",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "The storefront includes card checkout."
+        },
+        {
+          "id": "C2",
+          "text": "Customers may save up to ten delivery addresses."
+        },
+        {
+          "id": "C3",
+          "text": "Digital wallets are expressly excluded."
+        },
+        {
+          "id": "C4",
+          "text": "The order form includes guest purchases."
+        },
+        {
+          "id": "C5",
+          "text": "Appendix A requires registration before any purchase."
+        },
+        {
+          "id": "C6",
+          "text": "Tax rates are supplied by the merchant."
+        }
+      ],
+      "cases": [
+        {
+          "id": "store-1",
+          "request": "Let buyers pay by credit card",
+          "items": [
+            "Let buyers pay by credit card"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Card checkout is included.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "store-2",
+          "request": "Save eleven shipping locations",
+          "items": [
+            "Save eleven shipping locations"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C2"
+          ],
+          "rationale": "The address cap is ten.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "store-3",
+          "request": "Accept Visa cards and enable mobile wallets",
+          "items": [
+            "Accept Visa cards",
+            "enable mobile wallets"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Card checkout is covered, wallets excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "store-4",
+          "request": "Allow checkout without an account",
+          "items": [
+            "Allow checkout without an account"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Guest purchases conflict with mandatory registration.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "store-5",
+          "request": "Add gift wrapping",
+          "items": [
+            "Add gift wrapping"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "No packing service is specified.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "dispatch",
+      "split": "train",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "Dispatch includes a live map showing van locations."
+        },
+        {
+          "id": "C2",
+          "text": "Driver routes refresh every five minutes."
+        },
+        {
+          "id": "C3",
+          "text": "Route optimization is out of scope."
+        },
+        {
+          "id": "C4",
+          "text": "The driver app must work offline."
+        },
+        {
+          "id": "C5",
+          "text": "The service schedule limits app use to connected sessions."
+        },
+        {
+          "id": "C6",
+          "text": "SMS credits are billed separately."
+        }
+      ],
+      "cases": [
+        {
+          "id": "dispatch-1",
+          "request": "Show where each vehicle is now",
+          "items": [
+            "Show where each vehicle is now"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Vehicle locations appear on the map.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "dispatch-2",
+          "request": "Automatically choose the shortest itinerary",
+          "items": [
+            "Automatically choose the shortest itinerary"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C3"
+          ],
+          "rationale": "Route optimization is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "dispatch-3",
+          "request": "Display live van positions and calculate optimal routes",
+          "items": [
+            "Display live van positions",
+            "calculate optimal routes"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Only vehicle tracking is included.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "dispatch-4",
+          "request": "Let drivers use the app without internet",
+          "items": [
+            "Let drivers use the app without internet"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Offline support conflicts with connected sessions.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "dispatch-5",
+          "request": "Record parcel weights",
+          "items": [
+            "Record parcel weights"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "No scale or weight fields are specified.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "learning",
+      "split": "train",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "Students can download lesson transcripts."
+        },
+        {
+          "id": "C2",
+          "text": "Instructor access is limited to four accounts."
+        },
+        {
+          "id": "C3",
+          "text": "Live streaming is excluded."
+        },
+        {
+          "id": "C4",
+          "text": "A completion certificate is mandatory for each course."
+        },
+        {
+          "id": "C5",
+          "text": "The addendum describes certificates as optional extras."
+        },
+        {
+          "id": "C6",
+          "text": "Video storage lasts one year."
+        }
+      ],
+      "cases": [
+        {
+          "id": "learning-1",
+          "request": "Save a written copy of the lecture",
+          "items": [
+            "Save a written copy of the lecture"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Transcripts are downloadable.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "learning-2",
+          "request": "Set up five teacher logins",
+          "items": [
+            "Set up five teacher logins"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C2"
+          ],
+          "rationale": "Five exceeds four.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "learning-3",
+          "request": "Download class notes from transcripts and stream live classes",
+          "items": [
+            "Download class notes from transcripts",
+            "stream live classes"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Transcripts are included but broadcasting is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "learning-4",
+          "request": "Generate a certificate after each course",
+          "items": [
+            "Generate a certificate after each course"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Mandatory and optional certificate terms conflict.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "learning-5",
+          "request": "Provide plagiarism detection",
+          "items": [
+            "Provide plagiarism detection"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "No originality checker is described.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "appointments",
+      "split": "dev",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "The calendar supports rescheduling booked visits."
+        },
+        {
+          "id": "C2",
+          "text": "Email reminders are included."
+        },
+        {
+          "id": "C3",
+          "text": "SMS reminders are excluded."
+        },
+        {
+          "id": "C4",
+          "text": "The clinic requests appointment history for one year."
+        },
+        {
+          "id": "C5",
+          "text": "The retention policy removes all visits after ninety days."
+        },
+        {
+          "id": "C6",
+          "text": "Practitioners may block holiday dates."
+        }
+      ],
+      "cases": [
+        {
+          "id": "appointments-1",
+          "request": "Move a booking to a different date",
+          "items": [
+            "Move a booking to a different date"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Rescheduling is supported.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "appointments-2",
+          "request": "Send reminder text messages",
+          "items": [
+            "Send reminder text messages"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C3"
+          ],
+          "rationale": "SMS is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "appointments-3",
+          "request": "Remind patients by email and send SMS reminders",
+          "items": [
+            "Remind patients by email",
+            "send SMS reminders"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C2",
+            "C3"
+          ],
+          "rationale": "Only the email channel is included.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "appointments-4",
+          "request": "Show appointments from six months ago",
+          "items": [
+            "Show appointments from six months ago"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "One year and ninety days disagree.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "appointments-5",
+          "request": "Accept insurance payments",
+          "items": [
+            "Accept insurance payments"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "Insurance processing is unmentioned.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "reporting",
+      "split": "dev",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "A finance dashboard displays monthly expenses."
+        },
+        {
+          "id": "C2",
+          "text": "CSV downloads are included."
+        },
+        {
+          "id": "C3",
+          "text": "Automatic bank synchronization is excluded."
+        },
+        {
+          "id": "C4",
+          "text": "Managers may view every department."
+        },
+        {
+          "id": "C5",
+          "text": "The access matrix restricts managers to their department."
+        },
+        {
+          "id": "C6",
+          "text": "Figures use the organization currency."
+        }
+      ],
+      "cases": [
+        {
+          "id": "reporting-1",
+          "request": "Show spending by month",
+          "items": [
+            "Show spending by month"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Monthly expenses are included.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "reporting-2",
+          "request": "Import bank transactions automatically",
+          "items": [
+            "Import bank transactions automatically"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C3"
+          ],
+          "rationale": "Automatic synchronization is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "reporting-3",
+          "request": "Download a spreadsheet as CSV and connect live bank feeds",
+          "items": [
+            "Download a spreadsheet as CSV",
+            "connect live bank feeds"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C2",
+            "C3"
+          ],
+          "rationale": "Downloads are covered but bank feeds are excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "reporting-4",
+          "request": "Give managers company-wide department visibility",
+          "items": [
+            "Give managers company-wide department visibility"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Access rules conflict.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "reporting-5",
+          "request": "Forecast next quarter sales",
+          "items": [
+            "Forecast next quarter sales"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "Forecasting is unspecified.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "support",
+      "split": "dev",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "Agents can attach screenshots to tickets."
+        },
+        {
+          "id": "C2",
+          "text": "Each attachment may contain at most 5 MB."
+        },
+        {
+          "id": "C3",
+          "text": "Voice calls are excluded."
+        },
+        {
+          "id": "C4",
+          "text": "The service schedule promises weekend coverage."
+        },
+        {
+          "id": "C5",
+          "text": "The staffing plan rules out Saturday and Sunday work."
+        },
+        {
+          "id": "C6",
+          "text": "Ticket status updates appear in the portal."
+        }
+      ],
+      "cases": [
+        {
+          "id": "support-1",
+          "request": "Add pictures of the screen to cases",
+          "items": [
+            "Add pictures of the screen to cases"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Screenshots are allowed.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "support-2",
+          "request": "Allow a 12 MB file attachment",
+          "items": [
+            "Allow a 12 MB file attachment"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C2"
+          ],
+          "rationale": "The limit is 5 MB.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "support-3",
+          "request": "Attach a screenshot and start a phone call",
+          "items": [
+            "Attach a screenshot",
+            "start a phone call"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Images are supported but calls are excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "support-4",
+          "request": "Staff the help desk on Saturdays",
+          "items": [
+            "Staff the help desk on Saturdays"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Weekend coverage is disputed.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "support-5",
+          "request": "Translate incoming tickets",
+          "items": [
+            "Translate incoming tickets"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "Language services are unspecified.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "identity",
+      "split": "test",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "Staff can recover forgotten passwords by email."
+        },
+        {
+          "id": "C2",
+          "text": "The portal supports one corporate identity provider."
+        },
+        {
+          "id": "C3",
+          "text": "Fingerprint login is expressly excluded."
+        },
+        {
+          "id": "C4",
+          "text": "A security appendix requires a second factor for staff."
+        },
+        {
+          "id": "C5",
+          "text": "The sign-in schedule permits password-only staff access."
+        },
+        {
+          "id": "C6",
+          "text": "Each login is recorded for audit."
+        }
+      ],
+      "cases": [
+        {
+          "id": "identity-1",
+          "request": "Email employees a reset link when they forget their credentials",
+          "items": [
+            "Email employees a reset link when they forget their credentials"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Password recovery uses email.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "identity-2",
+          "request": "Enable fingerprint authentication",
+          "items": [
+            "Enable fingerprint authentication"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C3"
+          ],
+          "rationale": "Biometric fingerprint sign-in is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "identity-3",
+          "request": "Let staff reset passwords by email and sign in with fingerprints",
+          "items": [
+            "Let staff reset passwords by email",
+            "sign in with fingerprints"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Recovery is covered, fingerprint login excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "identity-4",
+          "request": "Let staff log in with only a password",
+          "items": [
+            "Let staff log in with only a password"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Second-factor rules conflict.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "identity-5",
+          "request": "Offer social profile pictures",
+          "items": [
+            "Offer social profile pictures"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "Avatars are not addressed.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "property",
+      "split": "test",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "The agency can publish listings with a photo gallery."
+        },
+        {
+          "id": "C2",
+          "text": "A listing permits up to twelve images."
+        },
+        {
+          "id": "C3",
+          "text": "Virtual walkthroughs are excluded."
+        },
+        {
+          "id": "C4",
+          "text": "The main agreement includes a map for each listing."
+        },
+        {
+          "id": "C5",
+          "text": "The pricing schedule charges separately for all listing maps."
+        },
+        {
+          "id": "C6",
+          "text": "Enquiries go to a shared inbox."
+        }
+      ],
+      "cases": [
+        {
+          "id": "property-1",
+          "request": "Show a collection of property photographs",
+          "items": [
+            "Show a collection of property photographs"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Listing galleries are included.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "property-2",
+          "request": "Attach fifteen pictures to one listing",
+          "items": [
+            "Attach fifteen pictures to one listing"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C2"
+          ],
+          "rationale": "The limit is twelve.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "property-3",
+          "request": "Add a gallery of photos and provide a virtual apartment tour",
+          "items": [
+            "Add a gallery of photos",
+            "provide a virtual apartment tour"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Photos are included but virtual tours are excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "property-4",
+          "request": "Display a map with every home at no extra cost",
+          "items": [
+            "Display a map with every home at no extra cost"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Map pricing contradicts inclusion.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "property-5",
+          "request": "Estimate mortgage repayments",
+          "items": [
+            "Estimate mortgage repayments"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "No lending calculation appears.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "inventory",
+      "split": "test",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "Warehouse staff can scan product barcodes."
+        },
+        {
+          "id": "C2",
+          "text": "A daily stock summary is emailed to operations."
+        },
+        {
+          "id": "C3",
+          "text": "Automated purchase orders are excluded."
+        },
+        {
+          "id": "C4",
+          "text": "The warehouse annex requires batch expiry dates."
+        },
+        {
+          "id": "C5",
+          "text": "The catalog specification prohibits storage of expiry information."
+        },
+        {
+          "id": "C6",
+          "text": "The importer accepts UTF-8 CSV files."
+        }
+      ],
+      "cases": [
+        {
+          "id": "inventory-1",
+          "request": "Send operations an email each day showing available quantities",
+          "items": [
+            "Send operations an email each day showing available quantities"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C2"
+          ],
+          "rationale": "Stock summaries are delivered daily.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "inventory-2",
+          "request": "Automatically order more supplies",
+          "items": [
+            "Automatically order more supplies"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C3"
+          ],
+          "rationale": "Purchase automation is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "inventory-3",
+          "request": "Read barcode labels and create purchase orders automatically",
+          "items": [
+            "Read barcode labels",
+            "create purchase orders automatically"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Scanning is included but automatic ordering excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "inventory-4",
+          "request": "Store the expiration date for each batch",
+          "items": [
+            "Store the expiration date for each batch"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "The annex and catalog disagree on expiry.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "inventory-5",
+          "request": "Print shelf labels",
+          "items": [
+            "Print shelf labels"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "Printing is unmentioned.",
+          "ambiguity": "missing"
+        }
+      ]
+    },
+    {
+      "family": "publishing",
+      "split": "test",
+      "clauses": [
+        {
+          "id": "C1",
+          "text": "Editors may schedule articles for future publication."
+        },
+        {
+          "id": "C2",
+          "text": "Two rounds of layout revisions are included and no further rounds are covered."
+        },
+        {
+          "id": "C3",
+          "text": "Audio narration is excluded."
+        },
+        {
+          "id": "C4",
+          "text": "The newsroom policy requires anonymous comments."
+        },
+        {
+          "id": "C5",
+          "text": "The moderation annex requires every commenter to sign in."
+        },
+        {
+          "id": "C6",
+          "text": "Authors receive a preview link."
+        }
+      ],
+      "cases": [
+        {
+          "id": "publishing-1",
+          "request": "Queue a story to go live tomorrow",
+          "items": [
+            "Queue a story to go live tomorrow"
+          ],
+          "label": "in_scope",
+          "gold": [
+            "C1"
+          ],
+          "rationale": "Scheduling is supported.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "publishing-2",
+          "request": "Provide a third round of layout changes",
+          "items": [
+            "Provide a third round of layout changes"
+          ],
+          "label": "out_of_scope",
+          "gold": [
+            "C2"
+          ],
+          "rationale": "Two rounds are the maximum.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "publishing-3",
+          "request": "Schedule articles and add spoken narration",
+          "items": [
+            "Schedule articles",
+            "add spoken narration"
+          ],
+          "label": "partially_in_scope",
+          "gold": [
+            "C1",
+            "C3"
+          ],
+          "rationale": "Scheduling is included but audio is excluded.",
+          "ambiguity": "none"
+        },
+        {
+          "id": "publishing-4",
+          "request": "Let visitors comment without logging in",
+          "items": [
+            "Let visitors comment without logging in"
+          ],
+          "label": "ambiguous",
+          "gold": [
+            "C4",
+            "C5"
+          ],
+          "rationale": "Anonymous comments conflict with mandatory login.",
+          "ambiguity": "conflict"
+        },
+        {
+          "id": "publishing-5",
+          "request": "Add a crossword puzzle",
+          "items": [
+            "Add a crossword puzzle"
+          ],
+          "label": "insufficient_evidence",
+          "gold": [],
+          "rationale": "No puzzle component is specified.",
+          "ambiguity": "missing"
+        }
+      ]
+    }
+  ]
+}
