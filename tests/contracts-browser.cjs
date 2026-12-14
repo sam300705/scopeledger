@@ -1,0 +1,70 @@
+// Run against the local portable server with a fictional owner workspace only.
+const {chromium}=require('playwright');
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {pdf,docx}=require('./contract-fixtures.cjs');
+
+test('owner reviews source evidence, publishes and verifies an amendment',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({baseURL:'http://localhost:5173'});
+  page.setDefaultTimeout(12000);
+  const errors=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'),
+    page.goto('/signin-with-chatgpt'),
+  ]);
+  const data=await response.json();
+  assert.equal(data.workspace?.demo,1);
+  assert.equal(data.workspace.role,'owner');
+  const button=name=>page.getByRole('button',{name,exact:true});
+  const name='Evidence fixture '+crypto.randomUUID().slice(0,8);
+  const project=await page.request.post('/api/projects?workspace='+data.workspace.id,{
+    headers:{Origin:'http://localhost:5173'},
+    data:{name,client:'Synthetic',client_email:'test@example.test',scope:'Two original pages.',budget:20000,rate:1000,due_date:'2027-02-01'},
+  });
+  assert.equal(project.status(),201);
+  const id=(await project.json()).id;
+  const query='?workspace='+data.workspace.id+'&project='+id;
+  for(const [filename,bytes] of [['check.docx',Buffer.from(docx())],['check.pdf',pdf()]]){
+    const result=await page.request.post('/api/documents'+query+'&kind=Agreement&filename='+filename,{
+      data:bytes,headers:{Origin:'http://localhost:5173','Content-Type':'application/octet-stream'},
+    });
+    assert.equal((await result.json()).status,'ready');
+  }
+  await Promise.all([page.waitForResponse(r=>new URL(r.url()).pathname==="/api/workspace"&&r.ok()),page.reload()]);
+  await page.getByRole("heading",{name:"Your scope, under control."}).waitFor();
+  await button("Evidence vault").press("Enter");
+  await page.locator('.vault > label select').selectOption(id);
+  async function upload(filename,text){
+    await page.locator('.vault input[type=file]').setInputFiles({name:filename,mimeType:'text/plain',buffer:Buffer.from(text)});
+    await button('Upload & extract').click();
+    await page.getByRole('heading',{name:filename,exact:true}).waitFor();
+    await page.getByLabel('Clause 1 category').selectOption('Quantity limit');
+  }
+  async function publish(version){
+    await page.getByLabel('Review and precedence notes').fill('Confirmed against the fictional signed agreement.');
+    await button('Save reviewed draft').click();
+    await page.getByRole('heading',{name:'Version '+version+' · Draft'}).waitFor();
+    assert.equal(await button('Publish baseline').isDisabled(),true);
+    await page.getByLabel(/I verified the original/).check();
+    await button('Publish baseline').click();
+    await page.getByRole('heading',{name:'Version '+version+' · Published'}).waitFor();
+  }
+  await upload('terms.txt','Up to two pages.\nExcludes hosting.');
+  await page.getByLabel('Clause 2 category').selectOption('Exclusion');
+  await publish(1);
+  await page.getByLabel('Document type').selectOption('Amendment');
+  await upload('change.txt','Up to three pages.');
+  await page.getByLabel('Relationship').selectOption({index:1});
+  await publish(2);
+  await page.getByText('Modified',{exact:true}).waitFor();
+  await page.getByText('Retained',{exact:true}).waitFor();
+  await button('Version 1 · Historical').press('Enter');
+  await page.getByRole('heading',{name:'Version 1 · Published'}).waitFor();
+  await page.setViewportSize({width:390,height:844});
+  await page.getByText('Excludes hosting.',{exact:true}).first().waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  assert.deepEqual(errors,[]);
+});

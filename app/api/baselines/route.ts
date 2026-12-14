@@ -57,7 +57,7 @@ export async function POST(request:Request) {
     const result=await db().batch([save,record(w.id,input.source,"Baseline reviewed",u.email,
       `v${input.version} · revision ${input.revision+1} · ${input.reason}`)]);
     if(!result[0].meta.changes) throw new ApiError(409,"Draft changed or this document was already used. Refresh the vault.");
-    return json({version:input.version,revision:input.revision+1});
+    return json({id:input.draft??id,version:input.version,revision:input.revision+1});
   } catch(error) {return failure(error);}
 }
 
