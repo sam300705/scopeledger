@@ -15,3 +15,7 @@ Every stage requires applicable automated tests, typecheck, production build and
 |8|Accessible mobile and desktop journeys, consent and pilot. Interview 5–10 firms if recruited. Track decision time, quote frequency, weekly use, upload willingness and payment intent using SALES_PLAYBOOK|
 |9|Freeze data, run E0–E5, reproduce plots and dissertation tables and rehearse demo including outage|
 |10|Only after P0, evaluate graph, assistant, languages and one integration against measured demand|
+
+## Phase 5 · Scope analysis
+
+Local scope analysis is implemented. Before live use, validate hosted inference, spending limits and calibration on independent examples. Phase 6 covers estimates and client decisions.

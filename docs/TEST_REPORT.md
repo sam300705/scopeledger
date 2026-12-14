@@ -35,3 +35,7 @@ No hosted dispatcher, external client, cloud D1, performance SLA, accessibility 
 35/35 Node integration checks, 2/2 benchmark checks and 4/4 local Chromium workflows passed. Coverage includes duplicate and tied ranks, stale or altered evidence, draft denial, cross-project reads, model inference, historical switching and explicitly blocked model downloads. The first worker test uncovered a missing ONNX runtime module. Adding that same-origin module resolved loading. Frozen installation, targeted ESLint, TypeScript and production build passed. Verified model files in dist/client/retrieval-v1.
 
 The 20-case synthetic test split produced 80 rankings across E0–E3. An independent rerun in the same environment reproduced all 80 rankings. See [reference results and failure analysis](../bench/README.md). No hosted deployment, independent human annotation or downstream classification evaluation occurred.
+
+## Phase 5 · Scope analysis
+
+Local verification passed 37 integration, 2 benchmark and 4 Chromium tests, frozen install, targeted ESLint, TypeScript and production build. Development macro-F1 was 0.600 (15 cases). Test macro-F1 was 0.535 (20 cases), citation precision 82.4% and recall 58.3%. Ten test predictions were insufficient evidence against four gold examples. Provider tests used a fixture. Live inference and staging were skipped because no service was configured.

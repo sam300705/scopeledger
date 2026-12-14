@@ -56,3 +56,7 @@ POST /api/changes now resolves baseline_id in the insert statement. A client can
 ## Phase 4
 
 POST /api/retrieval?workspace=…&project=… verifies an ordered selection of published clause IDs. Supply JSON with version (baseline UUID) and ids (up to ten distinct clause IDs). Returns version and ordered items, each including the verified term and file metadata. Invalid inputs return 400, inaccessible projects and unpublished versions 404, mismatched evidence 409. [Search and ranking](RETRIEVAL.md) run locally before this request.
+
+## Phase 5 · Scope analysis
+
+Use /api/analyses with workspace, project and change query parameters. GET returns up to 50 history entries and the selected run (optional run parameter, latest by default). POST accepts mode (local, manual or provider), items, sequence and optional semantic rankings per item. PATCH records id, action (confirm, correct, clarify or manual), labels and note. Refresh after a 409. A 503 requires an explicit retry or alternate mode.

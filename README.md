@@ -24,7 +24,7 @@ This is an internal pilot, not a self-service billing platform or a certified en
 
 Independent deployments support managed OIDC. See [Phase 2 setup](docs/PHASE_2_AUTH.md) for required bindings, invitation behavior and staging checks. The existing private Sites mode uses ChatGPT sign-in and trusted forwarded identity headers. The Cloudflare Worker must stay behind that trusted dispatcher. **Do not deploy this Worker directly on an untrusted public endpoint accepting spoofable identity headers.** Use OIDC mode on independent hosts.
 
-A staff member records a client's existing written approval. This is not a client signature or proof that the client personally used this app. Email sending, reminders, AI classification, subscriptions, invoices and payment collection are not implemented. Proposals are copied for manual review/sending. Approved value is not revenue collected. Schedule impact is not automatically summed into delivery dates because requests may overlap.
+A staff member records a client's existing written approval. This is not a client signature or proof that the client personally used this app. Email sending, reminders, subscriptions, invoices and payment collection are not implemented. Proposals are copied for manual review/sending. Approved value is not revenue collected. Schedule impact is not automatically summed into delivery dates because requests may overlap.
 
 Published baselines are read-only. Publish a reviewed amendment to revise scope. Requests are not editable after creation; withdraw pending mistakes with a reason and create a replacement. There is no automated customer data deletion or full backup/restore workflow yet. Record content should be limited to what the workflow needs. The pilot has soft caps of 20 workspaces/account, 200 projects/workspace and 2,000 change requests/workspace. The activity screen pages through history; export includes full activity history.
 
@@ -72,3 +72,5 @@ Imported from the validated application source. GitHub Actions runs the API inte
 ## Ownership
 
 No open-source licence is granted by this repository. Application-specific work is intended for the project owner; dependencies retain their own licences. Review their notices before redistribution or a commercial deployment.
+
+Open a change request and choose **Analyze scope** to review its items against the original baseline. See [scope analysis](docs/SCOPE_ANALYSIS.md) for local inference, manual decisions and benchmark limitations.

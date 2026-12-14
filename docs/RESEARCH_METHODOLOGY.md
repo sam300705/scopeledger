@@ -7,3 +7,7 @@ Use in_scope for evidenced inclusion, out_of_scope for exclusion or exceeded lim
 Authorize candidates against published versions. Check exact quotation and anchor before display. Reject unsupported outputs. Save run ID, baseline, summary, item and overall labels, evidence both ways, constraints, rationale, questions, missing facts, review flag, confidence score/status, candidates, provider/model, prompt/retrieval versions, latency and estimated cost separately from review. Use adapters with timeouts, bounded retries and manual fallback.
 
 Record preprocessing, seed, thresholds, versions and raw predictions. Report per-class P/R/F1, macro-F1, Recall@K, MRR, nDCG, citation precision, unsupported claims, invented clauses, abstention coverage/error, calibration curves, correction frequency, p50/p95 latency and cost. Bootstrap by contract. Publish failure analysis and negative results. The first synthetic retrieval experiments are recorded in [ScopeChangeBench](../bench/README.md).
+
+## Phase 5 · Scope analysis
+
+The synthetic pilot uses provided item boundaries and approximated clause categories. Rules were adjusted on development data. The test families were used previously for retrieval evaluation. Treat results as exploratory. See bench/README.md for reproduction.

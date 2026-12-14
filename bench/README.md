@@ -31,3 +31,7 @@ For each of 16 cases with evidence, recall is the fraction of gold clause IDs pr
 The conflict in identity-4 requires both the security appendix and the sign-in schedule. MiniLM placed one clause fifth. Fusion brought it to third. On property-1 the hybrid result ranked a photograph count limit ahead of the gallery deliverable. On inventory-5 both semantic methods returned the barcode clause for a shelf-label printing request. No gold clause covered printing. These examples show why a reviewer needs original terms and why ranking alone cannot decide scope.
 
 Only four test families and six clauses per family make this an engineering smoke test. Similar case structures, fixed clause ordering, synthetic language and provisional labels limit generalization. The dataset is below the 250–500 case research target. Independent annotation, larger realistic agreements, leakage review, calibrated abstention, E4 reranking/NLI, E5 classification, cost and human correction studies remain future work. No accuracy or commercial benefit is established by these results.
+
+## Scope classification
+
+Run `pnpm run bench:classify dev` or `pnpm run bench:classify test`. Reports under outputs/scopechangebench include per-case predictions, cited IDs, five-class macro-F1 and pooled citation precision and recall. Reference runs are in results/classification-*.json. Input uses supplied item splits and heuristic clause categories. This evaluates local rules and retrieval together, excluding decomposition, human review and hosted inference.

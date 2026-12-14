@@ -32,3 +32,7 @@ The evidence vault supports bounded TXT, DOCX and PDF ingestion, classification 
 ## Phase 4 · local implementation
 
 Browser BM25, local MiniLM embedding, exact cosine ranking, reciprocal rank fusion, source revalidation and [ScopeChangeBench](../bench/README.md) E0–E3 are implemented. The reference dataset has 50 synthetic cases. Remaining gates include hosted asset delivery, representative scale and latency, independent annotation and a larger frozen evaluation. No automatic scope recommendation is made.
+
+## Phase 5 · Scope analysis
+
+The local workflow supports editable items, five outcomes, pinned citations, manual review and separate corrections. See [scope analysis](SCOPE_ANALYSIS.md). Hosted inference and staging remain unverified.
