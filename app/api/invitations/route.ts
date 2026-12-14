@@ -68,7 +68,7 @@ export async function PATCH(request:Request) {
     } else if (invite.email!==u.email) throw new ApiError(404,"Invitation unavailable.");
     const accept = action==="accept";
     const result = await db().batch([
-      ...(accept ? [db().prepare(`INSERT INTO members(id,workspace_id,email,role,created_at,principal)
+      ...(accept ? [db().prepare(`INSERT OR IGNORE INTO members(id,workspace_id,email,role,created_at,principal)
         SELECT ?,workspace_id,email,role,?,? FROM organization_invites WHERE id=? AND email=? AND expires_at>?`)
         .bind(crypto.randomUUID(),new Date().toISOString(),u.provider==="oidc"?u.userId:null,id,u.email,Date.now())] : []),
       db().prepare("DELETE FROM organization_invites WHERE id=?"+(accept?" AND changes()=1":"")).bind(id),

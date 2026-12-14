@@ -57,6 +57,9 @@ export async function createSession(issuer:string, audience:string, subject:stri
   await env.DB.batch([
     env.DB.prepare("DELETE FROM sessions WHERE expires_at<=? OR digest=?")
       .bind(now,await digest(previous??"")),
+    env.DB.prepare(`DELETE FROM sessions WHERE user_id IN
+      (SELECT id FROM users WHERE issuer=? AND subject=? AND email<>?)`)
+      .bind(issuer,subject,email),
     env.DB.prepare(`INSERT INTO users(id,issuer,subject,email,created_at) VALUES(?,?,?,?,?)
       ON CONFLICT(issuer,subject) DO UPDATE SET email=excluded.email`)
       .bind(crypto.randomUUID(),issuer,subject,email,new Date(now).toISOString()),

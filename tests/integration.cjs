@@ -344,9 +344,13 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   await signIn('one','alice@example.com',false);
   assert.equal((await get()).status,401);
   const owner=await signIn('one','alice@example.com');
+  assert.equal((await workspace.POST(req('workspace','POST',{name:'Wrong origin',currency:'USD'},{Origin:'https://elsewhere.test'}))).status,403);
   assert.equal((await get(wid)).status,404);
   const org=(await (await workspace.POST(req('workspace','POST',{name:'Independent',currency:'USD'}))).json()).id;
   assert.ok(org);
+  const otherOrg=(await (await workspace.POST(req('workspace','POST',{name:'Second',currency:'EUR'}))).json()).id;
+  assert.equal((await (await get()).json()).workspaces.length,2);
+  assert.equal((await (await get(otherOrg)).json()).workspace.currency,'EUR');
   const memberPath='members?workspace='+org;
   const person={email:'guest@example.com',role:'viewer'};
   const issue=()=>invites.POST(req('invitations?workspace='+org,'POST',person));
@@ -359,13 +363,21 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   assert.equal((await decide(id,'accept')).status,404);
   assert.equal((await decide(id,'revoke')).status,200);
   assert.equal((await decide(id,'accept')).status,404);
-  const second=(await (await issue()).json()).id;
+  let second=(await (await issue()).json()).id;
   const guest=await signIn('two',person.email);
+  assert.equal((await decide(second,'decline')).status,200);
+  sessionCookie=owner;
+  const replacement=await issue();
+  assert.equal(replacement.status,201);
+  second=(await replacement.json()).id;
+  sessionCookie=guest;
   assert.equal((await get(org)).status,404);
   assert.equal((await (await invites.GET(req('invitations'))).json())[0].id,second);
   assert.equal((await decide(second,'accept')).status,200);
   assert.equal((await decide(second,'accept')).status,404);
   assert.equal((await (await get(org)).json()).workspace.role,'viewer');
+  assert.equal((await get(otherOrg)).status,404);
+  assert.equal((await (await get()).json()).workspaces.length,1);
   assert.equal((await issue()).status,403);
   assert.equal((await projects.POST(req('projects?workspace='+org,'POST',project))).status,403);
   await signIn('other',person.email);
@@ -384,6 +396,38 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   assert.equal((await logout.POST(req('auth/logout','POST',{}, {Cookie:guest}))).status,303);
   assert.equal((await get()).status,401);
   sessionCookie=owner;
+  const renamed=await signIn('one','new-address@example.com');
+  assert.equal((await (await get(org)).json()).workspace.role,'owner');
+  sessionCookie=owner;
+  assert.equal((await get()).status,401);
+  sessionCookie=renamed;
   database.exec('UPDATE sessions SET expires_at=0');
   assert.equal((await get()).status,401);
+});
+
+test('missing identity settings do not select hosted authentication',async()=>{
+  const {settings}=load('features/auth/session.ts');
+  try {
+    delete env.AUTH_MODE;
+    assert.throws(()=>settings());
+    env.AUTH_MODE='oidc';
+    delete env.OIDC_ISSUER;
+    assert.equal((await load('app/api/auth/login/route.ts').GET(req('auth/login'))).status,503);
+  } finally {env.AUTH_MODE='sites';}
+});
+
+test('identity migration preserves existing organizations, memberships and project baselines',()=>{
+  const prior=new DatabaseSync(':memory:');
+  try {
+    prior.exec(fs.readFileSync('drizzle/0000_secret_marvex.sql','utf8'));
+    prior.exec(`INSERT INTO workspaces(id,name,currency,created_at,owner_id) VALUES('w','Pilot','INR','2026-01-01','owner');
+      INSERT INTO projects(id,workspace_id,name,client,client_email,scope,budget,rate,due_date,created_at)
+      VALUES('p','w','Project','Client','test@example.test','Original terms',150000,2500,'2026-02-01','2026-01-01');
+      INSERT INTO members(id,workspace_id,email,role,created_at) VALUES('m','w','test@example.test','viewer','2026-01-01');`);
+    prior.exec(fs.readFileSync('drizzle/0001_organization_identity.sql','utf8'));
+    assert.equal(prior.prepare("SELECT auth_mode FROM workspaces WHERE id='w'").get().auth_mode,'sites');
+    assert.equal(prior.prepare("SELECT principal FROM members WHERE id='m'").get().principal,null);
+    assert.equal(prior.prepare("SELECT scope FROM projects WHERE workspace_id='w'").get().scope,'Original terms');
+    assert.deepEqual(prior.prepare('PRAGMA foreign_key_check').all(),[]);
+  } finally {prior.close();}
 });
