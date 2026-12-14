@@ -83,3 +83,23 @@ export const baselineVersions = sqliteTable("baseline_versions", {
   uniqueIndex("project_baselines").on(t.workspace,t.project,t.version),
   uniqueIndex("baseline_source").on(t.workspace,t.project,t.source),
 ]);
+
+export const analysisRuns = sqliteTable("analysis_runs", {
+  id:text("id").primaryKey(),
+  workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+  project:text("project_id").notNull().references(()=>projects.id),
+  change:text("change_id").notNull().references(()=>changes.id),
+  baseline:text("baseline_id").references(()=>baselineVersions.id),
+  sequence:integer("sequence").notNull(),
+  result:text("result").notNull(),
+  actor:text("actor").notNull(),
+  created:text("created_at").notNull(),
+},t=>[uniqueIndex("request_analyses").on(t.workspace,t.project,t.change,t.sequence)]);
+
+export const analysisReviews = sqliteTable("analysis_reviews", {
+  id:text("id").primaryKey(),
+  analysis:text("analysis_id").notNull().references(()=>analysisRuns.id),
+  decisions:text("decisions").notNull(),
+  actor:text("actor").notNull(),
+  created:text("created_at").notNull(),
+},t=>[uniqueIndex("reviewed_analysis").on(t.analysis)]);
