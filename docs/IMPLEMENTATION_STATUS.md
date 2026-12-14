@@ -24,3 +24,7 @@ Phase 2 needs an approved issuer, redirect origin, session storage and recovery 
 ## Phase 2 · local implementation
 
 Independent OIDC, organization creation and switching, an in-app invitation inbox, acceptance, decline, owner revocation, role changes and removal are implemented. Existing Sites projects stay in their original organizations. The selected provider, verified staging journeys and any requested cross-provider transfer remain open. See PHASE_2_AUTH.md. Separate client/contact entities and external-client decisions remain future work.
+
+## Phase 3 · local implementation
+
+The evidence vault supports bounded TXT, DOCX and PDF ingestion, classification suggestions, manual review, explicit amendment precedence, published version history, original downloads and request-time baseline links. See EVIDENCE_VAULT.md. No external processing or storage was provisioned. Large documents, production scanning, OCR, deletion, hosted validation and search indexing remain open.

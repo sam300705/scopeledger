@@ -7,6 +7,7 @@ A working B2B pilot for fixed-scope service firms: record the original agreement
 - Company workspaces, with isolation checked on every API read/write.
 - Owner, editor, reviewer and viewer roles; in-app invitations and organization-scoped membership.
 - Project scope, original budget, hourly change rate, and original delivery date.
+- [Evidence vault](docs/EVIDENCE_VAULT.md) with TXT, PDF and DOCX uploads, human review, amendment comparisons and versioned scope references.
 - Extra-work requests with source excerpts, estimated minutes, deadline and schedule impact.
 - Server-calculated prices stored in integer currency minor units.
 - Pending → approved/declined/withdrawn; approved → delivered, with role and version checks.
@@ -22,9 +23,9 @@ This is an internal pilot, not a self-service billing platform or a certified en
 
 Independent deployments support managed OIDC. See [Phase 2 setup](docs/PHASE_2_AUTH.md) for required bindings, invitation behavior and staging checks. The existing private Sites mode uses ChatGPT sign-in and trusted forwarded identity headers. The Cloudflare Worker must stay behind that trusted dispatcher. **Do not deploy this Worker directly on an untrusted public endpoint accepting spoofable identity headers.** Use OIDC mode on independent hosts.
 
-A staff member records a client's existing written approval. This is not a client signature or proof that the client personally used this app. Email sending, reminders, file uploads, AI classification, subscriptions, invoices and payment collection are not implemented. Proposals are copied for manual review/sending. Approved value is not revenue collected. Schedule impact is not automatically summed into delivery dates because requests may overlap.
+A staff member records a client's existing written approval. This is not a client signature or proof that the client personally used this app. Email sending, reminders, AI classification, subscriptions, invoices and payment collection are not implemented. Proposals are copied for manual review/sending. Approved value is not revenue collected. Schedule impact is not automatically summed into delivery dates because requests may overlap.
 
-Baselines and requests are not editable after creation; withdraw pending mistakes with a reason and create a replacement. There is no automated customer data deletion or full backup/restore workflow yet. Record content should be limited to what the workflow needs. The pilot has soft caps of 20 workspaces/account, 200 projects/workspace and 2,000 change requests/workspace. The activity screen pages through history; export includes full activity history.
+Published baselines are read-only. Publish a reviewed amendment to revise scope. Requests are not editable after creation; withdraw pending mistakes with a reason and create a replacement. There is no automated customer data deletion or full backup/restore workflow yet. Record content should be limited to what the workflow needs. The pilot has soft caps of 20 workspaces/account, 200 projects/workspace and 2,000 change requests/workspace. The activity screen pages through history; export includes full activity history.
 
 Local Chromium smoke tests passed. Live multi-account acceptance is pending. The WebMCP filter tool is feature-detected, but supported-browser invocation validation was unavailable. Production deployment success is distinct from verification of real customer sign-in and usage.
 

@@ -125,3 +125,9 @@ Inventory applied versions and verify a restore first. Resolve PR migrations bef
 |organization_invites|id primary key, workspace_id foreign key, email unique per workspace, role, inviter ID, created_at UTC, expires_at epoch milliseconds. Indexed by email and expiry|
 
 Invitations hold pending state. Acceptance, decline and revocation remove the row and write history. Expired rows are ignored and cleaned on subsequent invitation creation for that organization.
+
+## 0002_evidence_vault and 0003_request_baseline
+
+- contract_sources stores opaque id, workspace_id and project_id, original BLOB, filename, kind, SHA-256, optional predecessor ID, revision, processing status, issue, uploaded_by email and created_at UTC. Clauses is an ordered JSON array of source-bound IDs, text, anchors and suggestions. Unique per project hash and per non-null predecessor.
+- baseline_versions stores id, workspace_id, project_id, source_id, preceding parent_id, version, optimistic draft revision, decisions JSON, effective_date, reason, reviewer, reviewed_at and nullable published_by and published_at. Decisions snapshot full retained and new terms with source references, explicit replacements and ignored and retired IDs. Version and source are each unique per project. Application writes restrict mutation to drafts.
+- changes.baseline_id is a nullable foreign key. No historical backfill. Original project fields are unchanged. Tenant and project matching is enforced in the service. These snapshots are separate from future retrieval indexes.

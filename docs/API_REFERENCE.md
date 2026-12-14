@@ -37,3 +37,18 @@ GET /api/auth/login starts a provider redirect. GET /api/auth/callback completes
 POST /api/workspace creates an organization with name, currency and optional demo flag. GET /api/workspace?id=… selects an accessible organization. Both discovery and resource access use the same membership predicate.
 
 GET /api/invitations returns the current recipient's pending inbox. Supply workspace for an owner-only pending list. POST /api/invitations?workspace=… accepts email and role and returns 201 with id. PATCH /api/invitations accepts id and action (accept, decline, revoke). Accept returns workspace. Owners revoke, recipients accept or decline. Consumed invitations are removed, with the event retained. POST /api/members?workspace=… updates email/role for an existing independent membership. DELETE takes email. See PHASE_2_AUTH for compatibility behavior.
+
+## Phase 3
+
+All routes below require workspace and project query parameters. Responses are private and use no-store. See EVIDENCE_VAULT for roles and limits.
+
+|Method and route|Contract|
+|---|---|
+|POST /api/documents|Send application/octet-stream with percent-encoded X-Document-Name header. Supply kind and optional predecessor in query. Returns id, status and issue. Check status even after HTTP 200.|
+|PATCH /api/documents|JSON id resumes an interrupted upload idempotently.|
+|GET /api/documents|Supply id for extracted clauses, or additionally download=1 for the original attachment.|
+|GET /api/baselines|List sources, versions and effective ID. With id, return terms, ignored and retired IDs for that snapshot.|
+|POST /api/baselines|Supply source ID, latest published parent ID or null, next version, revision 0 for creation or current draft ID in draft and matching revision for edits, effective date, reason, decisions and retired IDs. Each decision supplies category or Ignore and optional replaces ID in source order. The server resolves quotations and anchors.|
+|PATCH /api/baselines|Supply id, revision, action publish or discard and confirmed true. A stale or already closed draft returns 409.|
+
+POST /api/changes now resolves baseline_id in the insert statement. A client cannot select a different baseline.

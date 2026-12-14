@@ -23,3 +23,9 @@ No hosted dispatcher, external client, cloud D1, performance SLA, accessibility 
 33/33 integration checks passed. The independent flow uses real oauth4webapi validation against synthetic discovery, token and JWKS responses with an ephemeral RSA signing key. Checks include verified email, PKCE, organization creation and switching, account separation, invite acceptance/decline/revocation/expiry, roles, removal, sign-out, session expiry, verified address changes and configuration failure. A separate SQLite migration test preserves prior project terms and membership. Local Wrangler applied 0001 once and found no remaining migrations.
 
 3/3 Chromium tests passed on the portable Sites fixture including owner sign-in, invitation creation and revocation, and sign-out. Frozen pnpm install, targeted CI ESLint, TypeScript and production build passed. No live OIDC, staging, recovery, transactional email or public deployment was tested.
+
+## Phase 3
+
+34/34 integration checks passed. Tests use synthetic PDF, DOCX and TXT files and cover anchors, digest reuse, download, invalid and oversized files, tracked changes, stale revisions, review completeness, roles, cross-project and organization reads, immutable history, request links and a future amendment. Local Wrangler applied 0002 and 0003 and subsequently found no pending migrations.
+
+4/4 Chromium tests passed with local D1 using the portable identity fixture. The new flow posts DOCX and PDF through the Worker, uploads TXT through the UI, publishes two versions with an explicit replacement, checks the historical request link and verifies a 390px viewport. An initial browser run navigated before hydration. The test now waits for workspace data and the overview heading. Frozen dependency install, CI-targeted ESLint, TypeScript no-emit and production build passed. Vinext retains its route classification advisory. No real customer documents or hosted staging were used.
