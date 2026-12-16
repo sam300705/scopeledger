@@ -15,7 +15,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |10 ADVANCED REQUEST DECOMPOSITION|PARTIALLY IMPLEMENTED|features/analysis/domain.ts|
 |11 IMPROVE REAL CLASSIFICATION PERFORMANCE|PARTIALLY IMPLEMENTED|bench/results|
 |12 FIVE-CLASS SCOPE CLASSIFICATION|PARTIALLY IMPLEMENTED|features/analysis|
-|13 AI RELIABILITY, PRIVACY AND COST MANAGEMENT|NOT STARTED|Pending implementation and acceptance checks|
+|13 AI RELIABILITY, PRIVACY AND COST MANAGEMENT|PARTIALLY IMPLEMENTED|features/analysis/provider.ts and app/api/analyses|
 |14 PHASE 6 — ADVANCED COMMERCIAL IMPACT ENGINE|PARTIALLY IMPLEMENTED|lib/domain.ts|
 |15 PROFESSIONAL PDF PROPOSALS|NOT STARTED|Pending implementation and acceptance checks|
 |16 EXTERNAL CLIENT PORTAL|NOT STARTED|Pending implementation and acceptance checks|
