@@ -19,7 +19,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |14 PHASE 6 — ADVANCED COMMERCIAL IMPACT ENGINE|PARTIALLY IMPLEMENTED|lib/domain.ts|
 |15 PROFESSIONAL PDF PROPOSALS|NOT STARTED|Pending implementation and acceptance checks|
 |16 EXTERNAL CLIENT PORTAL|NOT STARTED|Pending implementation and acceptance checks|
-|17 PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING|NOT STARTED|Pending implementation and acceptance checks|
+|17 PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING|PARTIALLY IMPLEMENTED|Scheduled extraction only. Notification delivery outstanding|
 |18 COMPLETE EVIDENCE LEDGER AND PRIVACY MANAGEMENT|PARTIALLY IMPLEMENTED|app/api/events|
 |19 PHASE 8 — COMPLETE UI/UX REDESIGN AND POLISH|PARTIALLY IMPLEMENTED|app/workspace-app.tsx|
 |20 COMPLETE APPLICATION SCREENS|PARTIALLY IMPLEMENTED|app/workspace-app.tsx|
@@ -74,5 +74,15 @@ Numbers match the master completion goal. Each section status applies to its req
 |Scanner and OCR integrations|PARTIALLY IMPLEMENTED|Fixture-tested private bindings in features/contracts/services.ts. Live processing outstanding|
 |Configurable upload cap|VERIFIED|SQLite upload limit test. Local maximum 512 KiB|
 |Extraction categories|PARTIALLY IMPLEMENTED|English suggestions require review. Warranty and payment fixtures|
-|Private object storage and reconciliation|NOT STARTED|Original files currently in local D1|
-|Background extraction|NOT STARTED|Current processing runs in the request|
+|Private object storage and reconciliation|PARTIALLY IMPLEMENTED|Local R2 emulator, queued cleanup and inventory checks. Live bucket outstanding|
+|Background extraction|VERIFIED|Scheduled Worker executed twice in Miniflare with one extraction and one event|
+
+### Section 8 checks
+
+|Requirement|Status|Evidence|
+|---|---|---|
+|Draft, published and scheduled baselines, historical reconstruction|VERIFIED|SQLite amendment test, contracts-browser.cjs|
+|Replacement lineage, retained and retired terms|VERIFIED|Review route and unchanged historical request pointer|
+|Highlight wording and compare simple quantities|VERIFIED|Chromium checked two to three pages, integration tests covered incompatible units|
+|Conflict detection and commercial impact|PARTIALLY IMPLEMENTED|English pattern overlap and single currency figures. Complex clauses require manual review|
+|Proposal baseline binding|NOT STARTED|Requires versioned proposal implementation|

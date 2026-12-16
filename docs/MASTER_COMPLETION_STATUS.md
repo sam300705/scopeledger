@@ -27,3 +27,11 @@ Migration 0007 applied on local D1. Projects support revision-checked editing, m
 43 integration tests, 6 Chromium tests, 2 retrieval tests, TypeScript, CI lint scope and production build passed. Dev server logged a multiple-renderer warning and Vinext could not statically classify all routes. No hosted scanner or OCR tested.
 
 Resume section 7 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Implement private R2-compatible storage with D1 local fallback, retry-safe background extraction and reconciliation, then section 8 amendment analysis. Remaining goal is much broader. Follow section 48 in order, including research and delivery packages. Check git status and localhost:5173 first. No new remote pushes.
+
+## Storage, scheduled extraction and amendments · 3033f18 and e2a63a0
+
+Applied 0008 on local D1. Private storage stages bytes until digest verification, supports local D1 records, leased background work, retry and cleanup. Owner inventory checks stored object links and malformed extracted records. See DEPLOYMENT_GUIDE.md for private bindings and disposable emulator command. No actual cloud resources provisioned. Amendment review highlights wording, simple amounts and quantities, with potential conflict pairs. Reviewers decide precedence. See EVIDENCE_VAULT.md.
+
+45 integration, 6 Chromium, 2 retrieval and 1 Miniflare D1/R2 scheduled-worker test passed. TypeScript, CI lint and production build passed. The worker default export warning was fixed and its lint, bundle and emulator test rerun. No remote push or deployment this checkpoint.
+
+Continue sections 9–13 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Read the detailed constraints in those sections, especially train/dev/test independence. Hugging Face returned 403, npm accessible via npm --cache=/tmp/scopeledger-npm. Python sklearn and numpy present. Existing MiniLM runs locally. Prioritize atomic request decomposition, structured quantities, commercial guidance, real learned reranking and provider boundaries including atomic usage limits. Follow section 48 for subsequent work. Check localhost:5173 and current Git branch first.
