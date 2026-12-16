@@ -413,7 +413,16 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   assert.equal((await (await get(org)).json()).workspace.role,'owner');
   sessionCookie=owner;
   assert.equal((await get()).status,401);
+  const sessions=load('app/api/auth/sessions/route.ts');
+  const current=await signIn('one','new-address@example.com');
+  assert.equal((await (await sessions.GET()).json()).others,1);
+  assert.equal((await sessions.DELETE(req('auth/sessions','DELETE',undefined,{Origin:'https://elsewhere.test'}))).status,403);
+  assert.equal((await sessions.DELETE(req('auth/sessions','DELETE'))).status,200);
+  assert.equal((await (await sessions.GET()).json()).others,0);
   sessionCookie=renamed;
+  assert.equal((await get()).status,401);
+  sessionCookie=current;
+  assert.equal((await get()).status,200);
   database.exec('UPDATE sessions SET expires_at=0');
   assert.equal((await get()).status,401);
 });

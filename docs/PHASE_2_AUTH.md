@@ -45,3 +45,5 @@ Membership applies to every project in the organization. Roles do not create ext
 - Roll back by returning to the prior private Sites deployment with independent traffic paused. Keep additive tables and columns intact. Never expose the prior email-based handler to independent traffic or mix the two deployments on the same database during rollback.
 
 In Team, the independent owner can confirm a transfer to an accepted member. PATCH /api/members?workspace=… takes the membership id and current verified email. The batch replaces the owner and converts the previous owner to editor, preserving a single owner and writing a transfer event. The receiving account must have capacity under the 20-organization limit. Sites members lack a bound principal and cannot receive transfers.
+
+Independent users can open Account sessions in the sidebar. GET /api/auth/sessions returns the current expiry and count of other active sessions. DELETE revokes other sessions for the same user and audience. The provider may still allow a new login. Sites users manage sessions at their host.
