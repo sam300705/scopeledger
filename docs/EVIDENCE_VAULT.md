@@ -26,3 +26,5 @@ The server checks organization and project, bounds the upload and saves immutabl
 ## Reproducing the checks
 
 Apply migrations 0002_evidence_vault and 0003_request_baseline in order after 0001 using the saved local setup. Run node --test tests/integration.cjs. For browser acceptance, start the portable server, select a fresh fictional owner workspace, then run CHROMIUM_PATH=/usr/bin/chromium node --test --test-concurrency=1 tests/activity-browser.cjs tests/contracts-browser.cjs with Playwright installed. The contract test creates a persistent synthetic project, files, versions and a change request in local D1. Never point the test at live data.
+
+Owners can use Remove unused source to delete a local source and its clauses together. DELETE /api/documents requires the project and workspace query parameters and the current id and sha256 in the JSON body. Draft or published baseline references and later revisions prevent removal. Earlier events, including filenames and hashes, remain in the audit trail. This does not purge database backups.

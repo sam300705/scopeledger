@@ -63,6 +63,17 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
     setReload(n=>n+1);
   }
 
+  async function remove(file:Source){
+    if(!window.confirm("Remove "+file.filename+" and its extracted clauses? This cannot be undone."))return;
+    setBusy(true);setError("");setNotice("");
+    try{
+      await api("documents"+query,write("DELETE",{id:file.id,sha256:file.sha256}));
+      setVault(undefined);
+      refresh("","Unused source removed. The activity history is retained.");
+    }catch(e){setError(message(e));}
+    finally{setBusy(false);}
+  }
+
   async function upload(event:FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form=event.currentTarget;
@@ -128,6 +139,8 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
         </button>)}
       </aside>
       <div className="panel min-w-0 p-5">
+        {role==="owner"&&source&&!used&&!sources.some(s=>s.predecessor===source.id)&&
+          <Button variant="outline" disabled={busy} onClick={()=>void remove(source)}>Remove unused source</Button>}
         {!source?<p>Select an agreement to inspect its extracted text and source references.</p>:
           <Review key={active+":"+reload} {...{query,source,sources,version,previous,refresh}}
             allowSave={review&&!version?.published_at&&(!draft||draft.id===version?.id)&&(!used||!!version)}

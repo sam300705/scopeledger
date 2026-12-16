@@ -38,12 +38,16 @@ async function processSource(scope:Scope,id:string) {
   if(row.status!=="uploaded") return json({id,status:row.status,issue:row.issue});
   const result=await extract(new Uint8Array(row.original),row.filename,id);
   const status=result.clauses?"ready":"quarantined";
-  await db().batch([
+  const [updated]=await db().batch([
     db().prepare(`UPDATE contract_sources SET clauses=?,issue=?,status=?
       WHERE workspace_id=? AND project_id=? AND id=? AND status='uploaded'`)
       .bind(result.clauses?JSON.stringify(result.clauses):null,result.issue,status,...scope.keys,id),
     record(scope.w.id,id,"Document "+status,scope.u.email,row.filename+" · "+(result.issue??"Review required")),
   ]);
+  if(!updated.meta.changes){
+    const latest=await source(scope,id);
+    return json({id,status:latest.status,issue:latest.issue});
+  }
   return json({id,status,issue:result.issue});
 }
 
@@ -88,8 +92,9 @@ export async function POST(request:Request) {
       db().prepare(`INSERT OR IGNORE INTO contract_sources
         (id,workspace_id,project_id,filename,kind,sha256,original,predecessor,revision,status,uploaded_by,created_at)
         SELECT ?,?,?,?,?,?,?,?,?,'uploaded',?,?
-        WHERE (SELECT count(*) FROM contract_sources WHERE workspace_id=? AND project_id=?)<50`)
-        .bind(id,...scope.keys,filename,kind,hash,bytes,predecessor,revision,scope.u.email,new Date().toISOString(),...scope.keys),
+        WHERE (SELECT count(*) FROM contract_sources WHERE workspace_id=? AND project_id=?)<50
+        AND (? IS NULL OR EXISTS (SELECT 1 FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=?))`)
+        .bind(id,...scope.keys,filename,kind,hash,bytes,predecessor,revision,scope.u.email,new Date().toISOString(),...scope.keys,predecessor,...scope.keys,predecessor),
       record(scope.w.id,id,"Document uploaded",scope.u.email,filename+" · SHA-256 "+hash),
     ]);
     if(!results[0].meta.changes) {
@@ -109,4 +114,22 @@ export async function PATCH(request:Request) {
     const {id}=z.object({id:z.string().uuid()}).strict().parse(await body(request));
     return await processSource(scope,id);
   } catch(error) {return failure(error);}
+}
+
+export async function DELETE(request:Request){
+  try{
+    const {w,u,keys}=await context(request);
+    requireRole(w.role,["owner"]);
+    const {id,sha256}=z.object({id:z.string().uuid(),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).strict()
+      .parse(await body(request));
+    const [removed]=await db().batch([
+      db().prepare(`DELETE FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=? AND sha256=?
+        AND NOT EXISTS (SELECT 1 FROM baseline_versions WHERE source_id=contract_sources.id)
+        AND NOT EXISTS (SELECT 1 FROM contract_sources child WHERE child.predecessor=contract_sources.id)`)
+        .bind(...keys,id,sha256),
+      record(w.id,id,"Unused document removed",u.email,"Original and extracted clauses removed"),
+    ]);
+    if(!removed.meta.changes)throw new ApiError(409,"Only unused sources without later revisions can be removed. Refresh the vault.");
+    return json({id});
+  }catch(error){return failure(error);}
 }

@@ -498,8 +498,17 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal(await download.text(),agreement);
   assert.equal((await upload('large.txt',new Uint8Array(524289))).status,413);
   const bad=await (await upload('broken.pdf','not a PDF')).json();
+  const remove=file=>docs.DELETE(req('documents'+query,'DELETE',{id:file.id,sha256:file.sha256}));
   assert.equal(bad.status,'quarantined');
   assert.equal((await docs.GET(req('documents'+query+'&id='+bad.id+'&download=1'))).status,409);
+  const unused=(await list()).sources.find(s=>s.id===bad.id);
+  user={id:'editor',email:'editor@example.com'};
+  assert.equal((await remove(unused)).status,403);
+  user={id:'alice',email:'alice@example.com'};
+  assert.equal((await remove({...unused,sha256:'0'.repeat(64)})).status,409);
+  assert.equal((await remove(unused)).status,200);
+  assert.equal((await remove(unused)).status,409);
+  assert.equal(database.prepare('SELECT count(*) n FROM contract_sources WHERE id=?').get(unused.id).n,0);
   assert.equal((await upload('unsupported.exe','invalid')).status,400);
   const tracked=require('fflate').zipSync({'word/document.xml':Buffer.from('<doc><ins>unresolved</ins></doc>')});
   const held=await (await upload('changes.docx',tracked)).json();
@@ -519,6 +528,7 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await save({...base,decisions:[]})).status,400);
   assert.equal((await save({...base,decisions:[{category:'Other',text:'invented'}]})).status,400);
   assert.equal((await save(base)).status,200);
+  assert.equal((await remove((await list()).sources.find(s=>s.id===first.id))).status,409);
   let draft=(await list()).versions[0];
   assert.equal((await verify(draft.id,[clauses[0].id])).status,404);
   assert.equal((await list()).effective,null);
