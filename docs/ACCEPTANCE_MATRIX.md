@@ -64,4 +64,15 @@ Numbers match the master completion goal. Each section status applies to its req
 |Live MFA, recovery and identity tenant|BLOCKED — EXTERNAL DEPENDENCY|OIDC tenant required|
 |Existing client association and multi-contact directory|VERIFIED|0006 migration test, client API and Chromium fixture|
 |Recipient identity binding|NOT STARTED|Defer activation of approval authority until portal verification|
-|Project management|PARTIALLY IMPLEMENTED|Creation and linked client snapshot, editing and lifecycle outstanding|
+|Project management|VERIFIED|Local project API lifecycle, assignment, pagination and milestone browser tests. Assignments do not grant permissions.|
+
+### Section 7 checks
+
+|Requirement|Status|Evidence|
+|---|---|---|
+|Unused local document removal|VERIFIED|SQLite route test with role, fingerprint, draft and repeat checks|
+|Scanner and OCR integrations|PARTIALLY IMPLEMENTED|Fixture-tested private bindings in features/contracts/services.ts. Live processing outstanding|
+|Configurable upload cap|VERIFIED|SQLite upload limit test. Local maximum 512 KiB|
+|Extraction categories|PARTIALLY IMPLEMENTED|English suggestions require review. Warranty and payment fixtures|
+|Private object storage and reconciliation|NOT STARTED|Original files currently in local D1|
+|Background extraction|NOT STARTED|Current processing runs in the request|
