@@ -9,7 +9,7 @@ export async function GET(request:Request){try{
  const params = new URL(request.url).searchParams;
  const dashboard = params.get("mode") === "dashboard";
  const results = await db().batch([
-   db().prepare("SELECT * FROM projects WHERE workspace_id=? ORDER BY created_at DESC,id DESC").bind(id),
+   db().prepare("SELECT id,workspace_id,name,client,client_email,scope,budget,rate,due_date,created_at,revision,lifecycle,archived_at FROM projects WHERE workspace_id=? ORDER BY created_at DESC,id DESC").bind(id),
    db().prepare(dashboard
      ? "SELECT * FROM changes WHERE workspace_id=? AND status='pending' ORDER BY due_date,created_at DESC,id DESC LIMIT 5"
      : "SELECT * FROM changes WHERE workspace_id=? ORDER BY created_at DESC,id DESC").bind(id),

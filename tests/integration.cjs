@@ -769,3 +769,55 @@ test('client backfill preserves project snapshots and groups only matching tenan
     assert.deepEqual(prior.prepare("PRAGMA foreign_key_check").all(),[]);
   }finally{prior.close();}
 });
+
+test('project lifecycle, stable cursor, assignments and historical pricing',async()=>{
+  const founder={id:'planner',email:'planner@example.com'};
+  user=founder;
+  const org=async name=>(await (await workspace.POST(req('workspace','POST',{name,currency:'GBP'}))).json()).id;
+  const id=await org('Planning');
+  const other=await org('Other planning');
+  const path='projects?workspace='+id;
+  const list=async query=>(await projects.GET(req(path+query))).json();
+  const editor={email:'assistant@example.com',role:'editor'};
+  const member=async key=>{
+    await members.POST(req('members?workspace='+key,'POST',editor));
+    return database.prepare('SELECT id FROM members WHERE workspace_id=?').get(key).id;
+  };
+  const local=await member(id),foreign=await member(other);
+  const create=async name=>(await (await projects.POST(req(path,'POST',{...project,name}))).json()).id;
+  const a=await create('Alpha'),b=await create('Beta');
+  database.prepare("UPDATE projects SET created_at='2026-01-01T00:00:00.000Z' WHERE workspace_id=?").run(id);
+  const page=await list('&limit=1');
+  const more=await list('&limit=1&cursor='+page.next_cursor);
+  assert.equal(more.items[0].id,(await list('&sort=oldest&limit=1')).items[0].id);
+  assert.deepEqual([more.items[0].id,page.items[0].id].sort(),[a,b].sort());
+  assert.equal((await list('&search=alpha')).items.length,1);
+  const submit=()=>changes.POST(req('changes?workspace='+id,'POST',{...change,project_id:a}));
+  const old=(await (await submit()).json()).id;
+  const patch=payload=>projects.PATCH(req(path,'PATCH',{id:a,...payload}));
+  const plan={lead:local,team:['owner'],description:'Phase two',milestones:[{title:'Launch',due:'2027-05-01',done:false}]};
+  const edit={action:'edit',revision:1,lifecycle:'paused',name:'Alpha revised',rate:8800,plan};
+  assert.equal((await patch({...edit,plan:{...plan,lead:foreign}})).status,409);
+  assert.equal((await patch({...edit,budget:0})).status,400);
+  user={id:'assistant',email:editor.email};
+  assert.equal((await patch(edit)).status,200);
+  assert.equal((await patch(edit)).status,409);
+  const updated=(await list('&status=paused')).items[0];
+  assert.deepEqual(updated.plan,plan);
+  assert.equal(updated.scope,project.scope);
+  assert.equal(updated.budget,project.budget);
+  const archive={revision:2,action:'archive'};
+  assert.equal((await patch(archive)).status,403);
+  user=founder;
+  assert.equal((await patch(archive)).status,200);
+  assert.equal((await list('&status=archived')).items[0].id,a);
+  assert.equal((await list('')).items.length,1);
+  assert.equal((await submit()).status,404);
+  assert.equal((await patch({revision:3,action:'restore'})).status,200);
+  assert.equal((await list('&status=paused')).items[0].revision,4);
+  const next=(await (await submit()).json()).id;
+  const rate=key=>database.prepare('SELECT rate FROM changes WHERE id=?').get(key).rate;
+  assert.equal(rate(old),project.rate);
+  assert.equal(rate(next),8800);
+  assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Project updated'").get(a).n,1);
+});

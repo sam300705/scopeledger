@@ -9,6 +9,7 @@ export const members = sqliteTable("members", {
  id:text("id").primaryKey(), workspace_id:text("workspace_id").notNull().references(()=>workspaces.id), email:text("email").notNull(), role:text("role").notNull(), created_at:text("created_at").notNull()
 },t=>[uniqueIndex("membership_principal").on(t.workspace_id,t.principal),uniqueIndex("idx_members_workspace_email").on(t.workspace_id,t.email),index("idx_members_email").on(t.email)]);
 export const projects = sqliteTable("projects", {
+ lifecycle:text("lifecycle").notNull().default("active"), archivedAt:text("archived_at"), revision:integer("revision").notNull().default(1), plan:text("plan").notNull().default("{}"),
  id:text("id").primaryKey(), workspace_id:text("workspace_id").notNull().references(()=>workspaces.id), name:text("name").notNull(), client:text("client").notNull(), client_email:text("client_email").notNull(), scope:text("scope").notNull(), budget:integer("budget").notNull(), rate:integer("rate").notNull(), due_date:text("due_date").notNull(), created_at:text("created_at").notNull()
 },t=>[index("idx_projects_workspace").on(t.workspace_id)]);
 export const changes = sqliteTable("changes", {
