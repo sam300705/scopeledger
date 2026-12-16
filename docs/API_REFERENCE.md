@@ -64,3 +64,5 @@ Use /api/analyses with workspace, project and change query parameters. GET retur
 Organization owners use GET /api/settings for archived organizations and PATCH with id, version and action (edit, archive or restore). Editing requires name, currency, timezone, brand and monogram. Stale revisions and attempts to relabel existing project currencies return 409. Dashboard totals, request filtering and overdue labels use the configured calendar day. Activity timestamps use the same zone.
 
 Independent accounts use GET /api/auth/account for profile and pending deletion status. PATCH accepts name with a display name, request with the verified email or cancel with the pending id, using action as discriminator. Requests await manual review.
+
+See [Client directory](CLIENT_DIRECTORY.md) for client listings, detail, role requirements, optimistic revisions and contact permissions.

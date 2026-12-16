@@ -26,7 +26,7 @@ export async function GET(request:Request){
         WHERE c.workspace_id=? GROUP BY c.id ORDER BY c.company,c.id`).bind(w.id).all();
       return json(rows.results);
     }
-    const [client,contacts,projects]=await db().batch([
+    const [client,contacts,projects]=await db().batch<Record<string,unknown>>([
       db().prepare("SELECT id,company,notes,preferences,version FROM clients WHERE id=? AND workspace_id=?").bind(id,w.id),
       db().prepare(`SELECT t.email,t.name,t.role,t.active,t.billing,t.decision_maker,t.can_approve,t.principal IS NOT NULL AS verified
         FROM client_contacts t JOIN clients c ON c.id=t.client_id WHERE c.id=? AND c.workspace_id=? ORDER BY t.email`).bind(id,w.id),

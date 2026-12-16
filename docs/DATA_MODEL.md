@@ -139,3 +139,7 @@ Migration 0004 adds analysis_runs with request sequence, baseline and structured
 ## 0005 · Organization and account settings
 
 Existing organizations start with UTC, a default brand color, blank initials, revision zero and no archive timestamp. Profile names are optional. An account may have multiple historical deletion requests. A single conditional insert prevents concurrent pending duplicates. Cancellation timestamps preserve prior requests. Archive and restore retain project and membership links.
+
+## 0006 · Project and client links
+
+The clients, client_projects and client_contacts tables preserve existing project snapshots. Client IDs come from the first project selected by minimum ID in each migration group. A unique client and email pair prevents duplicate contacts. See [Client directory](CLIENT_DIRECTORY.md) for grouping rules.

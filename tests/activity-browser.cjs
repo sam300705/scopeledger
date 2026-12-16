@@ -124,3 +124,36 @@ test("local owner signs in, invites and revokes, then signs out",async t=>{
   await page.getByRole("button",{name:"Sign out"}).click();
   await login.waitFor();
 });
+
+test("client directory links a fictional project and retains contact permissions",async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({baseURL:"http://localhost:5173",viewport:{width:1280,height:800}});
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>new URL(r.url()).pathname==="/api/workspace"),
+    page.goto("/signin-with-chatgpt"),
+  ]);
+  const data=await response.json();
+  assert.equal(data.workspace?.demo,1);
+  const open=async()=>{
+    await page.getByRole("button",{name:"Clients",exact:true}).click();
+    await page.getByLabel("Find a company").fill("Orbit Logistics");
+    await page.getByRole("heading",{name:"Orbit Logistics"}).waitFor();
+  };
+  await open();
+  const mailbox="billing@example.test";
+  if(await page.getByText(mailbox,{exact:true}).count()){
+    await page.getByText(mailbox,{exact:true}).locator("../..").getByRole("button",{name:"Edit contact"}).click();
+  }else{
+    await page.getByRole("button",{name:"Add contact"}).click();
+    await page.getByLabel("Contact email",{exact:true}).fill(mailbox);
+  }
+  await page.getByLabel("Full name").fill("Billing fixture");
+  await page.getByLabel("Billing contact").check();
+  await page.getByRole("button",{name:"Save contact"}).click();
+  await page.getByText("Client saved.").waitFor();
+  await page.reload();
+  await open();
+  await page.getByText(mailbox,{exact:true}).waitFor();
+  await page.getByText("Active · Unverified · Billing",{exact:true}).waitFor();
+});

@@ -1,0 +1,7 @@
+# Client directory
+
+Migration 0006 creates clients, client_contacts and client_projects. A company enters the directory when a project is created. Existing rows group by workspace, exact company and trimmed lowercase contact mailbox. Projects keep the original client and email snapshot. An additional project with a matching company and existing contact mailbox links to that company. Distinct mailboxes can produce separate entries when no prior relationship is recorded.
+
+Owners and editors can search companies, read linked project names and edit internal notes and commercial preferences. Only owners assign contact permissions. In Clients, choose the company and add a name, role and email. Assigning a primary decision-maker or billing contact removes that designation from the previous holder. To change an email, deactivate the existing contact and add a new one. Deactivation preserves the row and clears identity binding and permissions.
+
+GET /api/clients?workspace=… lists companies. Add id for details. PATCH uses workspace in the query and requires client id and version. Actions are preferences and contact. Stale writes return 409. The pilot caps contacts at 50 per company. Contact entries have no approval access through the directory. Recipient verification, authenticated account binding and proposal decisions still require portal implementation. Events record changes without copying internal notes.

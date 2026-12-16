@@ -52,3 +52,16 @@ Numbers match the master completion goal. Each section status applies to its req
 |47 PROGRESS REPORTING|IN PROGRESS|MASTER_COMPLETION_STATUS.md|
 |48 FINAL EXECUTION ORDER|IN PROGRESS|Pending implementation and acceptance checks|
 |49 FINAL NON-NEGOTIABLE GOAL|NOT STARTED|Pending implementation and acceptance checks|
+
+### Section 5 and 6 checks
+
+|Requirement|Status|Evidence|
+|---|---|---|
+|Independent profile, session revocation and pending deletion cancellation|VERIFIED|SQLite OIDC fixture, integration.cjs|
+|Ownership exchange and archive restoration|VERIFIED|Local route tests with two identities|
+|Branding and logo|PARTIALLY IMPLEMENTED|Monogram and color only, Chromium settings flow|
+|Currency lock and organization calendar|VERIFIED|integration.cjs, calendarDay boundary|
+|Live MFA, recovery and identity tenant|BLOCKED — EXTERNAL DEPENDENCY|OIDC tenant required|
+|Existing client association and multi-contact directory|VERIFIED|0006 migration test, client API and Chromium fixture|
+|Recipient identity binding|NOT STARTED|Defer activation of approval authority until portal verification|
+|Project management|PARTIALLY IMPLEMENTED|Creation and linked client snapshot, editing and lifecycle outstanding|
