@@ -106,6 +106,21 @@ test("local owner signs in, invites and revokes, then signs out",async t=>{
   ]);
   assert.equal(revoked.status(),200);
   await recipient.waitFor({state:"hidden"});
+  await page.getByText("Organization settings",{exact:true}).click();
+  assert.equal(await page.getByLabel("Currency",{exact:false}).first().isDisabled(),true);
+  const logo=page.getByLabel("Logo initials");
+  const initial=await logo.inputValue();
+  for(const initials of [initial==="QA"?"SL":"QA",initial]){
+    await logo.fill(initials);
+    const [saved]=await Promise.all([
+      page.waitForResponse(r=>r.request().method()==="PATCH" && r.url().includes("/api/settings")),
+      page.getByRole("button",{name:"Save organization settings"}).click(),
+    ]);
+    assert.equal(saved.status(),200);
+    await logo.waitFor({state:"hidden"});
+    await page.getByText("Organization settings",{exact:true}).click();
+    assert.equal(await logo.inputValue(),initials);
+  }
   await page.getByRole("button",{name:"Sign out"}).click();
   await login.waitFor();
 });

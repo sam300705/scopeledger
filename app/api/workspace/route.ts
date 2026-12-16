@@ -17,7 +17,7 @@ export async function GET(request:Request){try{
    dashboard ? dashboardStatement(id) :
      db().prepare("SELECT id,email,role FROM members WHERE workspace_id=? ORDER BY created_at").bind(id),
  ]);
- return json({...empty,workspace:{id:w.id,name:w.name,currency:w.currency,demo:w.demo,role:w.role},
+ return json({...empty,workspace:w,
    projects:results[0].results,changes:results[1].results,events:results[2].results,
    members:dashboard ? [] : results[3].results,metrics:dashboard ? results[3].results : undefined});
 }catch(e){return failure(e);}}

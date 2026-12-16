@@ -20,10 +20,10 @@ export function realm(user:Actor) {
 
 export function organizations(user:Actor, id?:string) {
   const member = user.provider==="oidc" ? "m.principal=?" : "m.principal IS NULL AND m.email=?";
-  return db().prepare(`SELECT w.id,w.name,w.currency,w.demo,
+  return db().prepare(`SELECT w.id,w.name,w.currency,w.demo,w.timezone,w.brand,w.monogram,w.settings_version,
     CASE WHEN w.owner_id=? THEN 'owner' ELSE m.role END AS role
     FROM workspaces w LEFT JOIN members m ON m.workspace_id=w.id AND ${member}
-    WHERE w.auth_mode=? AND (w.owner_id=? OR m.id IS NOT NULL)
+    WHERE w.archived_at IS NULL AND w.auth_mode=? AND (w.owner_id=? OR m.id IS NOT NULL)
     ${id===undefined?"":"AND w.id=?"} ORDER BY w.created_at DESC,w.id DESC`)
     .bind(user.userId,user.provider==="oidc"?user.userId:user.email,realm(user),user.userId,
       ...(id===undefined?[]:[id]));

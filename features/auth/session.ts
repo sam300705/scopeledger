@@ -42,12 +42,12 @@ export async function currentAccount() {
   const token = readCookie((await headers()).get("cookie"),sessionName);
   if (!token) return null;
   if (!env.DB) throw new Error("Database unavailable");
-  const account = await env.DB.prepare(`SELECT u.id,u.email FROM sessions s JOIN users u ON s.user_id=u.id
+  const account = await env.DB.prepare(`SELECT u.id,u.email,u.display_name FROM sessions s JOIN users u ON s.user_id=u.id
     WHERE s.digest=? AND s.expires_at>? AND s.audience=? AND u.issuer=?`)
     .bind(await digest(token),Date.now(),config.audience,config.issuer)
-    .first<{id:string;email:string}>();
+    .first<{id:string;email:string;display_name:string|null}>();
   if (!account) return null;
-  return {userId:account.id,email:account.email,displayName:account.email,provider:"oidc" as const};
+  return {userId:account.id,email:account.email,displayName:account.display_name??account.email,provider:"oidc" as const};
 }
 
 export async function createSession(issuer:string, audience:string, subject:string, email:string, previous?:string) {

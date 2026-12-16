@@ -47,3 +47,9 @@ Membership applies to every project in the organization. Roles do not create ext
 In Team, the independent owner can confirm a transfer to an accepted member. PATCH /api/members?workspace=… takes the membership id and current verified email. The batch replaces the owner and converts the previous owner to editor, preserving a single owner and writing a transfer event. The receiving account must have capacity under the 20-organization limit. Sites members lack a bound principal and cannot receive transfers.
 
 Independent users can open Account sessions in the sidebar. GET /api/auth/sessions returns the current expiry and count of other active sessions. DELETE revokes other sessions for the same user and audience. The provider may still allow a new login. Sites users manage sessions at their host.
+
+## Account and organization preferences
+
+Apply 0005_settings.sql before deployment. Independent users can change their display name and submit or cancel a deletion request in Account settings. GET and PATCH /api/auth/account are scoped to the signed-in principal. Pending requests stay in deletion_requests for operator review. Check active ownership, retention duties and provider policies before fulfillment. No data is automatically erased or sent to a provider.
+
+Owners manage the organization in Team access. PATCH /api/settings uses the organization ID and current settings revision. Currency becomes immutable after the first project. Archiving hides the organization from all active workspaces and cancels pending invites. Only the owner can list archives through GET /api/settings and restore access from the sidebar. Restoration preserves members, projects and events. Logo support uses a colored monogram.

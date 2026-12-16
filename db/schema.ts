@@ -1,5 +1,6 @@
 import { blob, sqliteTable, text, integer, uniqueIndex, index } from "drizzle-orm/sqlite-core";
 export const workspaces = sqliteTable("workspaces", {
+ timezone:text("timezone").notNull().default("UTC"), brand:text("brand").notNull().default("#24564A"), monogram:text("monogram").notNull().default(""), archivedAt:text("archived_at"), settingsVersion:integer("settings_version").notNull().default(0),
  authMode:text("auth_mode").notNull().default("sites"),
  id:text("id").primaryKey(), owner_id:text("owner_id").notNull(), name:text("name").notNull(), currency:text("currency").notNull(), created_at:text("created_at").notNull(), demo:integer("demo").notNull().default(0)
 },t=>[index("idx_workspaces_owner").on(t.owner_id)]);
@@ -19,6 +20,7 @@ export const events = sqliteTable("events", {
 },t=>[index("idx_events_workspace_created").on(t.workspace_id,t.created_at)]);
 
 export const users = sqliteTable("users", {
+ displayName:text("display_name"),
   id: text("id").primaryKey(),
   issuer: text("issuer").notNull(),
   subject: text("subject").notNull(),
@@ -103,3 +105,10 @@ export const analysisReviews = sqliteTable("analysis_reviews", {
   actor:text("actor").notNull(),
   created:text("created_at").notNull(),
 },t=>[uniqueIndex("reviewed_analysis").on(t.analysis)]);
+
+export const deletionRequests=sqliteTable("deletion_requests",{
+ id:text("id").primaryKey(),
+ user:text("user_id").notNull().references(()=>users.id),
+ requested:text("requested_at").notNull(),
+ cancelled:text("cancelled_at"),
+},t=>[index("deletion_user").on(t.user,t.cancelled)]);

@@ -18,7 +18,7 @@ export async function GET(request: Request) {
     const u = await identity();
     const result = await db().prepare(`SELECT i.id,i.role,i.expires_at,w.name,w.demo
       FROM organization_invites i JOIN workspaces w ON w.id=i.workspace_id
-      WHERE w.auth_mode=? AND i.email=? AND i.expires_at>? ORDER BY i.created_at DESC LIMIT 100`)
+      WHERE w.archived_at IS NULL AND w.auth_mode=? AND i.email=? AND i.expires_at>? ORDER BY i.created_at DESC LIMIT 100`)
       .bind(realm(u),u.email,Date.now()).all();
     return json(result.results);
   } catch(error) {return failure(error);}
@@ -58,7 +58,7 @@ export async function PATCH(request:Request) {
     const {id,action} = decision.parse(await body(request));
     const u = await identity();
     const invite = await db().prepare(`SELECT i.* FROM organization_invites i JOIN workspaces w ON w.id=i.workspace_id
-      WHERE i.id=? AND w.auth_mode=? AND i.expires_at>?`).bind(id,realm(u),Date.now())
+      WHERE i.id=? AND w.archived_at IS NULL AND w.auth_mode=? AND i.expires_at>?`).bind(id,realm(u),Date.now())
       .first<{workspace_id:string;email:string;role:string}>();
     if (!invite) throw new ApiError(404,"Invitation unavailable.");
     const workspace = invite.workspace_id;
