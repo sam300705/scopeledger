@@ -157,3 +157,48 @@ test("client directory links a fictional project and retains contact permissions
   await page.getByText(mailbox,{exact:true}).waitFor();
   await page.getByText("Active · Unverified · Billing",{exact:true}).waitFor();
 });
+
+test("owner edits milestones and restores an archived project",async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({baseURL:"http://localhost:5173",viewport:{width:1280,height:800}});
+  const [response]=await Promise.all([
+    page.waitForResponse(r=>new URL(r.url()).pathname==="/api/workspace"),
+    page.goto("/signin-with-chatgpt"),
+  ]);
+  const data=await response.json();
+  assert.equal(data.workspace?.demo,1);
+  const button=name=>page.getByRole("button",{name,exact:true});
+  const name="Plan "+crypto.randomUUID().slice(0,8);
+  const created=await page.request.post("/api/projects?workspace="+data.workspace.id,{
+    headers:{Origin:"http://localhost:5173"},
+    data:{name,client:"Plan test",client_email:"plan@example.test",scope:"Two review rounds.",budget:120000,rate:1000,due_date:"2028-05-01"}
+  });
+  assert.equal(created.status(),201);
+  await button("Projects & scope").click();
+  const open=async status=>{
+    await page.getByLabel("Project status").selectOption(status);
+    await page.getByLabel("Search projects").fill(name);
+    await page.getByRole("article").filter({hasText:name}).getByRole("button",{name:"Project details"}).click();
+  };
+  const save=async label=>{
+    const [response]=await Promise.all([
+      page.waitForResponse(r=>r.request().method()==="PATCH"&&r.url().includes("/api/projects")),
+      button(label).click(),
+    ]);
+    assert.equal(response.status(),200);
+    await page.getByRole("dialog").waitFor({state:"hidden"});
+  };
+  await open("current");
+  await button("Add milestone").click();
+  await page.getByLabel("Milestone 1",{exact:true}).fill("Hand over documentation");
+  await save("Save project");
+  await open("current");
+  page.once("dialog",dialog=>dialog.accept());
+  await save("Archive project");
+  await open("archived");
+  assert.equal(await page.getByLabel("Milestone 1",{exact:true}).isDisabled(),true);
+  await save("Restore project");
+  await open("current");
+  assert.equal(await page.getByLabel("Milestone 1",{exact:true}).inputValue(),"Hand over documentation");
+});

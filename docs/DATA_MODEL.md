@@ -143,3 +143,7 @@ Existing organizations start with UTC, a default brand color, blank initials, re
 ## 0006 · Project and client links
 
 The clients, client_projects and client_contacts tables preserve existing project snapshots. Client IDs come from the first project selected by minimum ID in each migration group. A unique client and email pair prevents duplicate contacts. See [Client directory](CLIENT_DIRECTORY.md) for grouping rules.
+
+## 0007 · Project lifecycle
+
+Existing projects start active at revision 1. An empty plan defaults to organization leadership. The latest plan is stored as JSON. Events record revision changes without full prior plan contents. Original contract budget, schedule, scope and currency remain fixed. Rate updates affect new requests only. Archival blocks new request intake and hides projects from the default register. Existing decisions, evidence, totals and history remain available. Restoration retains the prior lifecycle.

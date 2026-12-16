@@ -66,3 +66,7 @@ Organization owners use GET /api/settings for archived organizations and PATCH w
 Independent accounts use GET /api/auth/account for profile and pending deletion status. PATCH accepts name with a display name, request with the verified email or cancel with the pending id, using action as discriminator. Requests await manual review.
 
 See [Client directory](CLIENT_DIRECTORY.md) for client listings, detail, role requirements, optimistic revisions and contact permissions.
+
+## Project lifecycle
+
+GET /api/projects accepts workspace, search (client or project), status (current, all, archived, active, paused or completed), sort (newest or oldest), limit and cursor. PATCH accepts id, revision and action. Owners and editors can edit name, future rate in minor units, lifecycle and plan. The plan has description, lead, team member IDs and up to 30 milestones with title, due date and done flag. The special owner value follows the organization owner. Assignments do not grant access. Owners alone archive and restore. Missing members and stale revisions return 409.
