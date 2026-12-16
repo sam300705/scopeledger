@@ -12,7 +12,7 @@ export async function identity(){
 }
 
 type Actor = Awaited<ReturnType<typeof identity>>;
-type Organization = {id:string;name:string;currency:string;demo:number;role:Role};
+type Organization = {timezone:string;id:string;name:string;currency:string;demo:number;role:Role};
 
 export function realm(user:Actor) {
   return user.provider==="oidc" ? "oidc" : "sites";

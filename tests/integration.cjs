@@ -707,3 +707,10 @@ test('organization settings protect currency, invitation history and archive own
   assert.equal(result.projects.length,1);
   assert.equal(result.events.filter(row=>row.action==='Organization archived').length,1);
 });
+
+test('organization calendar dates can differ at the same instant',()=>{
+  const {calendarDay}=load('lib/calendar.ts');
+  const instant=new Date('2026-01-01T01:00:00Z');
+  assert.equal(calendarDay('America/Los_Angeles',instant),'2025-12-31');
+  assert.equal(calendarDay('Asia/Kolkata',instant),'2026-01-01');
+});

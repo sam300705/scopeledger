@@ -5,9 +5,9 @@ import { History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AuditEvent } from "@/lib/domain";
 
-type Props = { workspace: string; entity?: string };
+type Props = { timezone:string; workspace: string; entity?: string };
 
-export function ActivityLog({ workspace, entity }: Props) {
+export function ActivityLog({ workspace, entity, timezone }: Props) {
   const params = new URLSearchParams({ workspace });
   if (entity) params.set("entity", entity);
   const { status, stack: pages, page, failed, navigate } =
@@ -27,7 +27,7 @@ export function ActivityLog({ workspace, entity }: Props) {
           <p>{event.detail}</p>
           <small>{event.actor}</small>
         </div>
-        <time dateTime={event.created_at}>{new Date(event.created_at).toLocaleString()}</time>
+        <time dateTime={event.created_at}>{new Date(event.created_at).toLocaleString(undefined,{timeZone:timezone})}</time>
       </div>
     ))}
     {(pages.length > 1 || page?.next_cursor) &&

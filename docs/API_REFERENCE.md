@@ -60,3 +60,7 @@ POST /api/retrieval?workspace=…&project=… verifies an ordered selection of p
 ## Phase 5 · Scope analysis
 
 Use /api/analyses with workspace, project and change query parameters. GET returns up to 50 history entries and the selected run (optional run parameter, latest by default). POST accepts mode (local, manual or provider), items, sequence and optional semantic rankings per item. PATCH records id, action (confirm, correct, clarify or manual), labels and note. Refresh after a 409. A 503 requires an explicit retry or alternate mode.
+
+Organization owners use GET /api/settings for archived organizations and PATCH with id, version and action (edit, archive or restore). Editing requires name, currency, timezone, brand and monogram. Stale revisions and attempts to relabel existing project currencies return 409. Dashboard totals, request filtering and overdue labels use the configured calendar day. Activity timestamps use the same zone.
+
+Independent accounts use GET /api/auth/account for profile and pending deletion status. PATCH accepts name with a display name, request with the verified email or cancel with the pending id, using action as discriminator. Requests await manual review.

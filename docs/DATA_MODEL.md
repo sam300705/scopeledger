@@ -135,3 +135,7 @@ Invitations hold pending state. Acceptance, decline and revocation remove the ro
 ## Phase 5 · Scope analysis
 
 Migration 0004 adds analysis_runs with request sequence, baseline and structured output, plus analysis_reviews with a separate decision, actor and timestamp. Reanalysis creates another run.
+
+## 0005 · Organization and account settings
+
+Existing organizations start with UTC, a default brand color, blank initials, revision zero and no archive timestamp. Profile names are optional. An account may have multiple historical deletion requests. A single conditional insert prevents concurrent pending duplicates. Cancellation timestamps preserve prior requests. Archive and restore retain project and membership links.

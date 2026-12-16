@@ -14,7 +14,7 @@ export async function GET(request:Request){try{
      : "SELECT * FROM changes WHERE workspace_id=? ORDER BY created_at DESC,id DESC").bind(id),
    db().prepare("SELECT * FROM events WHERE workspace_id=? ORDER BY created_at DESC,id DESC LIMIT ?")
      .bind(id,dashboard || params.get("history")==="summary" ? 4 : 500),
-   dashboard ? dashboardStatement(id) :
+   dashboard ? dashboardStatement(id,w.timezone) :
      db().prepare("SELECT id,email,role FROM members WHERE workspace_id=? ORDER BY created_at").bind(id),
  ]);
  return json({...empty,workspace:w,

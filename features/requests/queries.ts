@@ -1,3 +1,4 @@
+import {calendarDay} from "@/lib/calendar";
 import { ApiError, authorize, db } from "@/lib/server";
 import { boundary, pageLimit, pageResult } from "@/lib/pagination";
 import type { Change } from "@/lib/domain";
@@ -11,7 +12,7 @@ const filterSchema = z.object({
 
 export async function listChanges(params: URLSearchParams) {
   const workspace = params.get("workspace") ?? "";
-  await authorize(workspace);
+  const {w}=await authorize(workspace);
   const limit = pageLimit(params);
   const { status, project, search } = filterSchema.parse(Object.fromEntries(params));
   const filters = ["c.workspace_id = ?"];
@@ -22,7 +23,7 @@ export async function listChanges(params: URLSearchParams) {
   }
   if (status === "overdue") {
     filters.push("c.status = 'pending' AND c.due_date < ?");
-    values.push(new Date().toISOString().slice(0, 10));
+    values.push(calendarDay(w.timezone));
   } else if (status !== "all") {
     filters.push("c.status = ?");
     values.push(status);
@@ -46,9 +47,9 @@ export async function listChanges(params: URLSearchParams) {
 }
 
 // Include this query in the same D1 batch as the five upcoming decisions.
-export function dashboardStatement(workspace: string) {
+export function dashboardStatement(workspace: string,timezone="UTC") {
   if (!workspace) throw new ApiError(400, "Workspace is required.");
-  const today = new Date().toISOString().slice(0, 10);
+  const today = calendarDay(timezone);
   return db().prepare(`SELECT project_id, count(*) AS count,
     count(*) FILTER (WHERE status='pending') AS pendingCount,
     coalesce(sum(amount) FILTER (WHERE status='pending'),0) AS pendingAmount,
