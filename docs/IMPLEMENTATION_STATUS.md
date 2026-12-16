@@ -36,3 +36,5 @@ Browser BM25, local MiniLM embedding, exact cosine ranking, reciprocal rank fusi
 ## Phase 5 · Scope analysis
 
 The local workflow supports editable items, five outcomes, pinned citations, manual review and separate corrections. See [scope analysis](SCOPE_ANALYSIS.md). Hosted inference and staging remain unverified.
+
+Current recovery and subsequent work are tracked in MASTER_COMPLETION_STATUS.md.

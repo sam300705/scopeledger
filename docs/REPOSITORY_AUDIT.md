@@ -17,3 +17,9 @@ WorkspaceApp combines request coordination, navigation, modal forms and renderin
 README, BUILD_PROMPT, SALES_PLAYBOOK and RESEARCH describe a private pilot for small service firms. The September desk memo supports investigating unpaid additions. It supplies neither adoption evidence nor a classification benchmark. The December brief extends that hypothesis to evidence quality and decision time. The separate comprehensive report named there was unavailable for comparison.
 
 package.json pins pnpm 11.25.0, lock format 9, workspace policy enforces release age and selected builds. vite.config.ts configures local D1 and portable mock login. Preserve .openai/hosting.json. A public Worker accepting hosted identity headers directly is unsafe. See TEST_REPORT for baseline evidence.
+
+## Recovery at 867f7d7
+
+Local and remote feature tips matched with a clean tree. Main was 6ab8cda. Open PR 1 (9a7caef) and draft PR 2 (c8f978f) use different migrations beginning at 0001. Preserve both branches and evaluate individual changes. The feature branch contains analysis, reviewed baselines and organization identity through migration 0004. The PR migration sequence would conflict.
+
+No local backups, published releases, tags or unreachable commits were found. GitHub and local history lacked fad1e94, 213d667, 138ca20, 6b3f784, 455f8f8, 391734e, ed4b0b6 and f4bf9d7. Missing backups include ScopeLedger-vault.bundle, ScopeLedger-source.bundle, ScopeLedger-academic.zip, ScopeLedger-research.zip and ScopeLedger-reviewer.zip. Continue from the feature branch. Historical claims of 300 requests and 49 integration tests cannot be reproduced here.
