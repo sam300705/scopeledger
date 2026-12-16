@@ -30,3 +30,9 @@ Apply migrations 0002_evidence_vault and 0003_request_baseline in order after 00
 Owners can use Remove unused source to delete a local source and its clauses together. DELETE /api/documents requires the project and workspace query parameters and the current id and sha256 in the JSON body. Draft or published baseline references and later revisions prevent removal. Earlier events, including filenames and hashes, remain in the audit trail. This does not purge database backups.
 
 Additional kinds include software requirements and checked OCR text. Suggestions use English patterns for payment terms, warranties, maintenance, integrations, technical constraints, functional requirements, platforms and client obligations. These can overlap. Review the suggested category of each passage. OCR page confidence is supplied by the service and does not estimate contract coverage. No live OCR or scanner was used for local verification.
+
+## Reviewing amendment impact
+
+The version comparison follows explicit replacements and retirements. Highlighted spans run from the first changed word to the last. A changed category can have identical wording. Comparable simple limits show previous and replacement quantities. An explicit USD, GBP, EUR or INR figure may show a difference when each statement has one simple number and the currency matches. Check the billing unit, payment period and tax treatment manually. Changes never alter pricing automatically.
+
+Up to ten possible conflicts appear above the comparison. The English heuristic flags overlapping deliverables and exclusions or differing limits with similar wording. It can miss paraphrases and flag unrelated terms. Verify dates, source links and priority before publishing. No automatic resolution is applied.

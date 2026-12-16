@@ -1,4 +1,5 @@
 "use client";
+import {changedSpan,impact,conflicts} from "./impact";
 import {ClauseSearch} from "@/features/retrieval/search";
 
 import {useEffect,useState,type FormEvent} from "react";
@@ -280,21 +281,32 @@ function Review({query,source,sources,version,previous,allowSave,canRetry,blocke
 }
 
 function Comparison({prior,terms,sources,query}:{prior:Term[];terms:Term[];sources:Source[];query:string}) {
-  function evidence(term:Term) {
+  const pairs=conflicts(terms);
+  function evidence(term:Term,other?:Term) {
+    const [prefix,change,suffix]=other?changedSpan(term.text,other.text):[term.text,"",""];
     const source=sources.find(s=>s.id===term.source);
-    return <div><small>{term.category}</small><p>{term.text}</p>
+    return <div><small>{term.category}</small><p>{prefix}{change&&<mark>{change}</mark>}{suffix}</p>
       <a href={"/api/documents"+query+"&id="+term.source+"&download=1"}>
         {source?.filename} · r{source?.revision} · {term.anchor}</a></div>;
   }
   const priorIds=new Set(prior.map(t=>t.id));
   return <div className="mt-4">
+    {pairs.length>0&&<section className="my-4 rounded-md border border-amber-300 bg-amber-50 p-4">
+      <h3>Check precedence before relying on these terms</h3>
+      <p>These are possible conflicts. Up to ten pairs are shown.</p>
+      {pairs.map(({first,second,reason})=><details key={first.id+second.id}>
+        <summary className="cursor-pointer">{reason} · {first.anchor} / {second.anchor}</summary>
+        <div className="vault-fields">{evidence(first)}{evidence(second)}</div>
+      </details>)}
+    </section>}
     {prior.map(old=>{
       const next=terms.find(t=>t.id===old.id||t.replaces===old.id);
       return <div key={old.id} className="vault-clause">
         <strong>{!next?"Removed":old.id===next.id?"Retained":"Modified"}</strong>
         {next&&old.id!==next.id?<div className="vault-fields">
-          <div><strong>Previous</strong>{evidence(old)}</div>
-          <div><strong>Replacement</strong>{evidence(next)}</div>
+          <div><strong>Previous</strong>{evidence(old,next)}</div>
+          <div><strong>Replacement</strong>{evidence(next,old)}</div>
+          <p className="col-span-full">{impact(old,next)}</p>
         </div>:evidence(old)}
       </div>;
     })}

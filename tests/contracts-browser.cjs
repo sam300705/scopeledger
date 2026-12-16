@@ -77,6 +77,8 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await button('Search clauses').press('Enter');
   await retrieval.getByText('Up to three pages.',{exact:true}).waitFor();
   await page.getByText('Modified',{exact:true}).waitFor();
+  await page.getByText(/Quantity · 2 → 3/).waitFor();
+  assert.deepEqual(await page.locator(".vault-clause mark").allTextContents(),["two","three"]);
   await page.getByText('Retained',{exact:true}).waitFor();
   await button('Version 1 · Historical').press('Enter');
   await page.getByRole('heading',{name:'Version 1 · Published'}).waitFor();

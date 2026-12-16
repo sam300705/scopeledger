@@ -940,3 +940,19 @@ test('private object staging, concurrent extraction, inventory and durable clean
   assert.equal(objects.has(key),false);
   assert.equal(objects.has(key+'-extra'),true);
 });
+
+test('amendment differences preserve exact text, compare compatible units and flag possible conflicts',()=>{
+  const {conflicts,impact,changedSpan}=load('features/contracts/impact.ts');
+  const before={id:'a',category:'Quantity limit',text:'Up to two pages.'};
+  const after={id:'b',category:'Quantity limit',text:'Up to three pages.'};
+  assert.deepEqual(changedSpan(before.text,after.text),['Up to ','two',' pages.']);
+  assert.equal(changedSpan('A  B\nC','A C').join(''),'A  B\nC');
+  assert.match(impact(before,after),/2 → 3/);
+  assert.doesNotMatch(impact(before,{...after,text:'Up to three images.'}),/→/);
+  const fee=text=>({category:'Commercial term',text});
+  assert.match(impact(fee('Fee USD 120.25'),fee('Fee USD 150.00')),/\+29.75 USD/);
+  assert.doesNotMatch(impact(fee('USD 120'),fee('EUR 150')),/changed by/);
+  assert.equal(conflicts([before,after]).length,1);
+  assert.equal(conflicts([before,{...after,text:'Up to three images.'}]).length,0);
+  assert.equal(conflicts([{category:'Deliverable',text:'Includes hosting.'},{category:'Exclusion',text:'Excludes hosting.'}]).length,1);
+});
