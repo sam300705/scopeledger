@@ -873,3 +873,70 @@ test('document service fixtures gate extraction and preserve page-specific OCR p
   assert.equal(clause.suggestion,'Payment term');
   assert.match(clause.anchor,/OCR page 1 · line 1 · confidence 78%/);
 });
+
+test('private object staging, concurrent extraction, inventory and durable cleanup',async t=>{
+  const before=user;
+  user={id:'alice',email:'alice@example.com'};
+  const docs=load('app/api/documents/route.ts');
+  const jobs=load('features/contracts/jobs.ts');
+  const objects=new Map();
+  let puts=0,offline=true,failDelete=true;
+  env.DOCUMENT_STORAGE='r2';
+  env.DOCUMENT_BACKGROUND='true';
+  t.after(()=>{
+    user=before;
+    for(const key of ['PRIVATE_DOCUMENTS','DOCUMENT_STORAGE','DOCUMENT_BACKGROUND'])delete env[key];
+  });
+  const path='documents?workspace='+wid+'&project='+pid;
+  const send=()=>docs.POST(new Request('https://scopeledger.test/api/'+path+'&kind=Agreement',{
+    method:'POST',headers:{'Content-Type':'application/octet-stream','X-Document-Name':'private.txt',Origin:'https://scopeledger.test'},body:'Deliver two portals.'
+  }));
+  assert.equal((await send()).status,503);
+  env.PRIVATE_DOCUMENTS={
+    async put(key,data){if(offline)throw Error('fixture outage');puts++;objects.set(key,data.slice(0));return {key};},
+    async get(key){const value=objects.get(key);return value?{size:value.byteLength,arrayBuffer:async()=>value.slice(0)}:null;},
+    async list({prefix}){return {truncated:false,objects:[...objects.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))};},
+    async delete(key){if(failDelete)throw Error('fixture outage');objects.delete(key);}
+  };
+  const uploaded=await send();
+  assert.equal(uploaded.status,202);
+  const {id}=await uploaded.json();
+  assert.equal((await (await send()).json()).id,id);
+  const row=()=>database.prepare('SELECT status,object_key,sha256,length(original) bytes,attempts FROM contract_sources WHERE id=?').get(id);
+  assert.equal((await jobs.drain()).failed,1);
+  assert.equal(row().attempts,1);
+  assert.ok(row().bytes>0);
+  assert.equal((await jobs.drain()).selected,0);
+  offline=false;
+  database.prepare('UPDATE contract_sources SET available_at=0 WHERE id=?').run(id);
+  await Promise.all([jobs.drain(),jobs.drain()]);
+  assert.equal(puts,1);
+  assert.equal(row().bytes,0);
+  assert.equal(row().status,'ready');
+  assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Document ready'").get(id).n,1);
+  const download=()=>docs.GET(req(path+'&download=1&id='+id));
+  assert.equal(await (await download()).text(),'Deliver two portals.');
+  const key=row().object_key,bytes=objects.get(key);
+  assert.equal(key,'sources/'+wid+'/'+pid+'/'+id);
+  objects.set(key,new Uint8Array([1,2,3]).buffer);
+  assert.equal((await download()).status,503);
+  objects.delete(key);
+  objects.set(key+'-extra',bytes);
+  objects.set('sources/elsewhere/elsewhere/extra',bytes);
+  const inventory=async()=>(await docs.GET(req(path+'&inventory=1'))).json();
+  assert.deepEqual((await inventory()).missing,[id]);
+  assert.equal((await inventory()).orphaned,1);
+  objects.set(key,bytes);
+  user={id:'editor',email:'editor@example.com'};
+  assert.equal((await docs.GET(req(path+'&inventory=1'))).status,403);
+  user={id:'alice',email:'alice@example.com'};
+  const removed=await docs.DELETE(req(path,'DELETE',{id,sha256:row().sha256}));
+  assert.equal(removed.status,202);
+  assert.equal((await inventory()).pending,1);
+  assert.equal((await download()).status,404);
+  failDelete=false;
+  assert.equal((await jobs.drain()).cleanup,1);
+  assert.equal((await inventory()).pending,0);
+  assert.equal(objects.has(key),false);
+  assert.equal(objects.has(key+'-extra'),true);
+});

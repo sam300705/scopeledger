@@ -1,11 +1,13 @@
 import {z} from "zod";
 import {ApiError, body, checkOrigin, db, failure, json, requireRole} from "@/lib/server";
 import {context,record} from "@/features/contracts/access";
-import {processDocument,uploadLimit} from "@/features/contracts/services";
+import {processSource} from "@/features/contracts/jobs";
+import {bindings,destination,original,cleanup,reconcile,type Location} from "@/features/contracts/storage";
+import {uploadLimit} from "@/features/contracts/services";
 import {kinds,type Source} from "@/features/contracts/model";
 
 type Scope = Awaited<ReturnType<typeof context>>;
-type Stored = Source & {original:ArrayBuffer; clauses:string|null};
+type Stored = Source & Location & {original:ArrayBuffer; clauses:string|null};
 
 async function readUpload(request:Request) {
   const reader=request.body?.getReader();
@@ -34,31 +36,25 @@ async function source(scope:Scope,id:string) {
   return row;
 }
 
-async function processSource(scope:Scope,id:string) {
-  const row=await source(scope,id);
-  if(row.status!=="uploaded") return json({id,status:row.status,issue:row.issue});
-  const result=await processDocument(row);
-  const status=result.clauses?"ready":"quarantined";
-  const [updated]=await db().batch([
-    db().prepare(`UPDATE contract_sources SET clauses=?,issue=?,status=?
-      WHERE workspace_id=? AND project_id=? AND id=? AND status='uploaded'`)
-      .bind(result.clauses?JSON.stringify(result.clauses):null,result.issue,status,...scope.keys,id),
-    record(scope.w.id,id,"Document "+status,scope.u.email,row.filename+" · "+(result.issue??"Review required")),
-  ]);
-  if(!updated.meta.changes){
-    const latest=await source(scope,id);
-    return json({id,status:latest.status,issue:latest.issue});
+async function dispatch(scope:Scope,id:string){
+  if(bindings.DOCUMENT_BACKGROUND==="true"){
+    const row=await source(scope,id);
+    return json({id,status:row.status,issue:row.issue},row.status==="uploaded"?202:200);
   }
-  return json({id,status,issue:result.issue});
+  return json(await processSource(scope.keys,id,scope.u.email,true));
 }
 
 export async function GET(request:Request) {
   try {
     const scope=await context(request);
+    if(scope.params.get("inventory")==="1"){
+      requireRole(scope.w.role,["owner"]);
+      return json(await reconcile(...scope.keys));
+    }
     const row=await source(scope,scope.params.get("id")??"");
     if(row.status!=="ready") throw new ApiError(409,"This file is not available for review.");
     if(scope.params.get("download")==="1") {
-      return new Response(new Uint8Array(row.original),{headers:{
+      return new Response(new Uint8Array(await original(row)),{headers:{
         "Content-Type":"application/octet-stream","X-Content-Type-Options":"nosniff",
         "Cache-Control":"private, no-store","Content-Security-Policy":"sandbox",
         "Content-Disposition":"attachment; filename*=UTF-8''"+encodeURIComponent(row.filename).replaceAll("'","%27"),
@@ -91,20 +87,20 @@ export async function POST(request:Request) {
     const id=crypto.randomUUID();
     const results=await db().batch([
       db().prepare(`INSERT OR IGNORE INTO contract_sources
-        (id,workspace_id,project_id,filename,kind,sha256,original,predecessor,revision,status,uploaded_by,created_at)
-        SELECT ?,?,?,?,?,?,?,?,?,'uploaded',?,?
+        (id,workspace_id,project_id,filename,kind,sha256,original,predecessor,revision,status,uploaded_by,created_at,object_key)
+        SELECT ?,?,?,?,?,?,?,?,?,'uploaded',?,?,?
         WHERE (SELECT count(*) FROM contract_sources WHERE workspace_id=? AND project_id=?)<50
         AND (? IS NULL OR EXISTS (SELECT 1 FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=?))`)
-        .bind(id,...scope.keys,filename,kind,hash,bytes,predecessor,revision,scope.u.email,new Date().toISOString(),...scope.keys,predecessor,...scope.keys,predecessor),
+        .bind(id,...scope.keys,filename,kind,hash,bytes,predecessor,revision,scope.u.email,new Date().toISOString(),destination(...scope.keys,id),...scope.keys,predecessor,...scope.keys,predecessor),
       record(scope.w.id,id,"Document uploaded",scope.u.email,filename+" · SHA-256 "+hash),
     ]);
     if(!results[0].meta.changes) {
-      const existing=await db().prepare("SELECT id FROM contract_sources WHERE workspace_id=? AND project_id=? AND sha256=?")
+      const existing=await db().prepare("SELECT id FROM contract_sources WHERE workspace_id=? AND project_id=? AND sha256=? AND (lease IS NULL OR available_at<=?)")
         .bind(...scope.keys,hash).first<{id:string}>();
-      if(existing) return await processSource(scope,existing.id);
+      if(existing) return await dispatch(scope,existing.id);
       throw new ApiError(409,"Choose the latest document revision or check the 50-file project limit.");
     }
-    return await processSource(scope,id);
+    return await dispatch(scope,id);
   } catch(error) {return failure(error);}
 }
 
@@ -113,24 +109,34 @@ export async function PATCH(request:Request) {
     const scope=await context(request);
     requireRole(scope.w.role,["owner","editor"]);
     const {id}=z.object({id:z.string().uuid()}).strict().parse(await body(request));
-    return await processSource(scope,id);
+    return json(await processSource(scope.keys,id,scope.u.email,true));
   } catch(error) {return failure(error);}
 }
 
 export async function DELETE(request:Request){
   try{
-    const {w,u,keys}=await context(request);
+    const scope=await context(request);
+    const {w,u,keys}=scope;
     requireRole(w.role,["owner"]);
     const {id,sha256}=z.object({id:z.string().uuid(),sha256:z.string().regex(/^[a-f0-9]{64}$/)}).strict()
       .parse(await body(request));
+    const row=await db().prepare("SELECT object_key FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=?")
+      .bind(...keys,id).first<{object_key:string|null}>();
+    const key=row?.object_key;
     const [removed]=await db().batch([
-      db().prepare(`DELETE FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=? AND sha256=?
+      db().prepare(`DELETE FROM contract_sources WHERE workspace_id=? AND project_id=? AND id=? AND sha256=? AND (lease IS NULL OR available_at<=?)
         AND NOT EXISTS (SELECT 1 FROM baseline_versions WHERE source_id=contract_sources.id)
         AND NOT EXISTS (SELECT 1 FROM contract_sources child WHERE child.predecessor=contract_sources.id)`)
-        .bind(...keys,id,sha256),
-      record(w.id,id,"Unused document removed",u.email,"Original and extracted clauses removed"),
+        .bind(...keys,id,sha256,Date.now()),
+      record(w.id,id,"Unused document removed",u.email,"Source and clauses removed from the vault"),
+      ...(key?[db().prepare("INSERT INTO object_cleanup(object_key,workspace_id,project_id,created_at) SELECT ?,?,?,? WHERE changes()=1")
+        .bind(key,...keys,Date.now())]:[]),
     ]);
     if(!removed.meta.changes)throw new ApiError(409,"Only unused sources without later revisions can be removed. Refresh the vault.");
-    return json({id});
+    if(key){
+      try{await cleanup(key);}
+      catch{return json({id,pending:true},202);}
+    }
+    return json({id,pending:false});
   }catch(error){return failure(error);}
 }

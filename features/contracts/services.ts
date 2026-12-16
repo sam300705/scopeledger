@@ -1,6 +1,6 @@
 import {env} from "cloudflare:workers";
 import {z} from "zod";
-import {ApiError} from "@/lib/server";
+import {ApiError} from "@/lib/database";
 import {extract,suggest} from "./extract";
 import {maxBytes,type Clause} from "./model";
 

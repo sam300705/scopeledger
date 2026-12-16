@@ -70,3 +70,5 @@ See [Client directory](CLIENT_DIRECTORY.md) for client listings, detail, role re
 ## Project lifecycle
 
 GET /api/projects accepts workspace, search (client or project), status (current, all, archived, active, paused or completed), sort (newest or oldest), limit and cursor. PATCH accepts id, revision and action. Owners and editors can edit name, future rate in minor units, lifecycle and plan. The plan has description, lead, team member IDs and up to 30 milestones with title, due date and done flag. The special owner value follows the organization owner. Assignments do not grant access. Owners alone archive and restore. Missing members and stale revisions return 409.
+
+Document POST returns 202 with status uploaded when queued. Refresh the vault or PATCH with the source id to retry. Owner GET /api/documents with workspace, project and inventory=1 returns missing and invalid source IDs, unlinked object count, pending deletions and outstanding uploads. DELETE returns 202 if storage cleanup remains queued.

@@ -63,13 +63,22 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
     setReload(n=>n+1);
   }
 
+  async function inventory(){
+    setBusy(true);setError("");setNotice("");
+    try{
+      const report=await api<{missing:string[];invalid:string[];orphaned:number;pending:number;uploaded:number}>("documents"+query+"&inventory=1");
+      const names=(ids:string[])=>ids.map(id=>vault?.sources.find(s=>s.id===id)?.filename??id).join(", ")||"none";
+      setNotice(`Missing objects · ${names(report.missing)}. Invalid clauses · ${names(report.invalid)}. Unlinked objects · ${report.orphaned}. Pending deletions · ${report.pending}. Awaiting processing · ${report.uploaded}.`);
+    }catch(e){setError(message(e));}finally{setBusy(false);}
+  }
+
   async function remove(file:Source){
     if(!window.confirm("Remove "+file.filename+" and its extracted clauses? This cannot be undone."))return;
     setBusy(true);setError("");setNotice("");
     try{
-      await api("documents"+query,write("DELETE",{id:file.id,sha256:file.sha256}));
+      const result=await api<{pending:boolean}>("documents"+query,write("DELETE",{id:file.id,sha256:file.sha256}));
       setVault(undefined);
-      refresh("","Unused source removed. The activity history is retained.");
+      refresh("",result.pending?"Removed from vault. Storage cleanup pending.":"Unused source removed. The activity history is retained.");
     }catch(e){setError(message(e));}
     finally{setBusy(false);}
   }
@@ -89,7 +98,7 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
         method:"POST",headers:{"Content-Type":"application/octet-stream","X-Document-Name":encodeURIComponent(file.name)},body:file,
       });
       form.reset();
-      refresh(result.id,result.status==="ready"?"Source available for review. Identical files reuse the original record.":"File quarantined. Check the reason below.");
+      refresh(result.id,result.status==="uploaded"?"Queued for extraction. Refresh the vault to see progress.":result.status==="ready"?"Source available for review. Identical files reuse the original record.":"File quarantined. Check the reason below.");
     } catch(e) {setError(message(e));}
     finally {setBusy(false);}
   }
@@ -109,6 +118,7 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
     <div className="panel p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div><small>Current baseline</small><h2>{current?`Version ${current.version} · effective ${current.effective_date}`:"No effective baseline"}</h2></div>
+        {role==="owner"&&<Button variant="outline" disabled={busy} onClick={()=>void inventory()}>Check storage</Button>}
         {current&&<Button variant="outline" onClick={()=>select(current.id)}>View current</Button>}
       </div>
       {edit&&<form className="vault-upload" onSubmit={upload}>
@@ -123,6 +133,7 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
         <small className="col-span-full">Text PDF, DOCX or UTF-8 TXT · {(vault?.uploadLimit??maxBytes).toLocaleString()} bytes maximum. Check the original for tables, images and omissions. Scans require a checked OCR copy.</small>
       </form>}
     </div>
+    {sources.some(s=>s.status==="uploaded")&&<Button variant="outline" onClick={()=>refresh(selected,"")}>Refresh processing status</Button>}
     {notice&&<p role="status">{notice}</p>}
     {error&&<p role="alert">{error} <Button variant="outline" onClick={()=>refresh(selected,"")}>Refresh vault</Button></p>}
     {!vault&&!error&&<p role="status">Loading evidence…</p>}
@@ -213,7 +224,7 @@ function Review({query,source,sources,version,previous,allowSave,canRetry,blocke
     {source.status==="ready"&&<a href={"/api/"+path+"&download=1"}>Download original</a>}
     {source.issue&&<p role="alert">{source.issue}</p>}
     {source.status==="uploaded"&&canRetry&&<Button disabled={busy} onClick={()=>run(async()=>{
-      await api("documents"+query,write("PATCH",{id:source.id}));refresh(source.id,"Extraction finished.");
+      await api("documents"+query,write("PATCH",{id:source.id}));refresh(source.id,"Processing status refreshed.");
     })}>Retry extraction</Button>}
     {blocked&&<p>Finish or discard the open draft before starting another review.</p>}
     {source.status==="ready"&&!loaded&&!error&&<p role="status">Loading clauses…</p>}

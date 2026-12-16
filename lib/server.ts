@@ -1,10 +1,9 @@
 import { currentAccount, settings } from "@/features/auth/session";
-import { env } from "cloudflare:workers";
 import { chatGPTSitesIdentityProvider } from "./identity";
 import { ZodError } from "zod";
 import type { Role } from "./domain";
-export class ApiError extends Error {constructor(public status:number,message:string){super(message);}}
-export function db(){if(!env.DB)throw new ApiError(503,"Records are temporarily unavailable. Please try again.");return env.DB;}
+import {ApiError,db} from "./database";
+export {ApiError,db};
 export async function identity(){
   const user = settings().mode === "sites" ? await chatGPTSitesIdentityProvider.getUser() : await currentAccount();
   if (!user) throw new ApiError(401,"Sign in to access your organizations.");

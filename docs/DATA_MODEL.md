@@ -147,3 +147,7 @@ The clients, client_projects and client_contacts tables preserve existing projec
 ## 0007 · Project lifecycle
 
 Existing projects start active at revision 1. An empty plan defaults to organization leadership. The latest plan is stored as JSON. Events record revision changes without full prior plan contents. Original contract budget, schedule, scope and currency remain fixed. Rate updates affect new requests only. Archival blocks new request intake and hides projects from the default register. Existing decisions, evidence, totals and history remain available. Restoration retains the prior lifecycle.
+
+## 0008 · Document jobs
+
+contract_sources stores a nullable object_key and an extraction lease, attempts and available_at in epoch milliseconds. The source row doubles as the durable job. object_cleanup stores outstanding object deletions in the transaction removing the source. Existing uploads default to D1. No prior original is moved by migration.

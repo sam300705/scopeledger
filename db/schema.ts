@@ -47,6 +47,7 @@ export const organizationInvites = sqliteTable("organization_invites", {
 }, t => [uniqueIndex("invite_recipient").on(t.workspace,t.email),index("invite_email").on(t.email,t.expires)]);
 
 export const contractSources = sqliteTable("contract_sources", {
+ objectKey:text("object_key"),lease:text("lease"),available:integer("available_at").notNull().default(0),attempts:integer("attempts").notNull().default(0),
   id:text("id").primaryKey(),
   workspace:text("workspace_id").notNull().references(()=>workspaces.id),
   project:text("project_id").notNull().references(()=>projects.id),
@@ -62,6 +63,7 @@ export const contractSources = sqliteTable("contract_sources", {
   uploadedBy:text("uploaded_by").notNull(),
   created:text("created_at").notNull(),
 },t=>[
+  index("pending_documents").on(t.status,t.available),
   uniqueIndex("source_hash").on(t.workspace,t.project,t.sha256),
   uniqueIndex("source_successor").on(t.workspace,t.project,t.predecessor),
   index("project_sources").on(t.workspace,t.project,t.created),
@@ -142,3 +144,10 @@ export const clientProjects=sqliteTable("client_projects",{
  project:text("project_id").primaryKey().references(()=>projects.id),
  client:text("client_id").notNull().references(()=>clients.id),
 },t=>[index("linked_projects").on(t.client)]);
+
+export const objectCleanup=sqliteTable("object_cleanup",{
+ key:text("object_key").primaryKey(),
+ workspace:text("workspace_id").notNull(),
+ project:text("project_id").notNull(),
+ created:integer("created_at").notNull(),
+});
