@@ -43,6 +43,13 @@
       "when": 1797414861832,
       "tag": "0005_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797415202436,
+      "tag": "0006_client_directory",
+      "breakpoints": true
     }
   ]
 }

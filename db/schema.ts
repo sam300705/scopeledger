@@ -112,3 +112,32 @@ export const deletionRequests=sqliteTable("deletion_requests",{
  requested:text("requested_at").notNull(),
  cancelled:text("cancelled_at"),
 },t=>[index("deletion_user").on(t.user,t.cancelled)]);
+
+export const clients=sqliteTable("clients",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ company:text("company").notNull(),
+ notes:text("notes").notNull().default(""),
+ preferences:text("preferences").notNull().default(""),
+ version:integer("version").notNull().default(1),
+ created:text("created_at").notNull(),
+},t=>[index("clients_workspace").on(t.workspace,t.company)]);
+
+export const contacts=sqliteTable("client_contacts",{
+ id:text("id").primaryKey(),
+ client:text("client_id").notNull().references(()=>clients.id),
+ email:text("email").notNull(),
+ name:text("name").notNull().default(""),
+ role:text("role").notNull().default("Contact"),
+ active:integer("active").notNull().default(1),
+ decision:integer("decision_maker").notNull().default(0),
+ billing:integer("billing").notNull().default(0),
+ approval:integer("can_approve").notNull().default(0),
+ principal:text("principal").references(()=>users.id),
+ created:text("created_at").notNull(),
+},t=>[uniqueIndex("client_email").on(t.client,t.email)]);
+
+export const clientProjects=sqliteTable("client_projects",{
+ project:text("project_id").primaryKey().references(()=>projects.id),
+ client:text("client_id").notNull().references(()=>clients.id),
+},t=>[index("linked_projects").on(t.client)]);

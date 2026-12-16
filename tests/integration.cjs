@@ -714,3 +714,58 @@ test('organization calendar dates can differ at the same instant',()=>{
   assert.equal(calendarDay('America/Los_Angeles',instant),'2025-12-31');
   assert.equal(calendarDay('Asia/Kolkata',instant),'2026-01-01');
 });
+
+test('client directory separates organizations and retains contacts across role changes',async()=>{
+  const clients=load('app/api/clients/route.ts');
+  user={id:'client-manager',email:'manager@example.com'};
+  const create=async name=>(await (await workspace.POST(req('workspace','POST',{name,currency:'USD'}))).json()).id;
+  const first=await create('One'),second=await create('Two');
+  for(const id of [first,first,second]){
+    assert.equal((await projects.POST(req('projects?workspace='+id,'POST',project))).status,201);
+  }
+  const path='clients?workspace='+first;
+  const rows=await (await clients.GET(req(path))).json();
+  assert.equal(rows.length,1);
+  const [{id,projects:count}]=rows;
+  assert.equal(count,2);
+  const read=async()=> (await clients.GET(req(path+'&id='+id))).json();
+  const edit=(payload,target=path)=>clients.PATCH(req(target,'PATCH',{id,...payload}));
+  assert.equal((await clients.GET(req('clients?workspace='+second+'&id='+id))).status,404);
+  assert.equal((await read()).contacts[0].can_approve,0);
+  const person={action:'contact',email:'CEO@example.com',name:'Morgan',role:'CEO',active:true,decision:true,billing:true,approval:true,version:1};
+  assert.equal((await edit(person,'clients?workspace='+second)).status,409);
+  assert.equal((await edit(person)).status,200);
+  assert.equal((await edit(person)).status,409);
+  assert.equal((await edit({...person,version:2,email:'second@example.com'})).status,200);
+  const result=await read();
+  assert.equal(result.contacts.length,3);
+  assert.equal(result.contacts.filter(c=>c.billing).length,1);
+  assert.equal(result.contacts.filter(c=>c.decision_maker).length,1);
+  assert.equal(result.contacts.find(c=>c.email==='ceo@example.com').verified,0);
+  assert.equal((await edit({...person,version:3,active:false})).status,200);
+  assert.equal((await read()).contacts.find(c=>c.email==='ceo@example.com').can_approve,0);
+  await members.POST(req('members?workspace='+first,'POST',{email:'writer@example.com',role:'editor'}));
+  user={id:'writer',email:'writer@example.com'};
+  assert.equal((await edit({...person,version:4})).status,403);
+  assert.equal((await edit({action:'preferences',version:4,notes:'Internal',preferences:'Monthly'})).status,200);
+  assert.equal((await read()).notes,'Internal');
+});
+
+test('client backfill preserves project snapshots and groups only matching tenant records',()=>{
+  const prior=new DatabaseSync(':memory:');
+  try{
+    for(const file of fs.readdirSync('drizzle').filter(n=>n.endsWith('.sql')&&n<'0006').sort()){
+      prior.exec(fs.readFileSync('drizzle/'+file,'utf8'));
+    }
+    for(const w of ['one','two']){
+      prior.prepare("INSERT INTO workspaces(id,owner_id,name,currency,created_at) VALUES(?,'o','Demo','USD','2026')").run(w);
+      for(const suffix of ['a','b'])prior.prepare(`INSERT INTO projects(id,workspace_id,name,client,client_email,scope,budget,rate,due_date,created_at)
+        VALUES(?,?,'Test','Sample','Team@example.test','Original',100,50,'2027-01-01','2026')`).run(w+suffix,w);
+    }
+    prior.exec(fs.readFileSync('drizzle/0006_client_directory.sql','utf8'));
+    assert.equal(prior.prepare('SELECT count(*) n FROM clients').get().n,2);
+    assert.equal(prior.prepare('SELECT count(*) n FROM client_projects').get().n,4);
+    assert.equal(prior.prepare("SELECT count(*) n FROM projects WHERE client_email='Team@example.test'").get().n,4);
+    assert.deepEqual(prior.prepare("PRAGMA foreign_key_check").all(),[]);
+  }finally{prior.close();}
+});
