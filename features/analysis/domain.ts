@@ -8,11 +8,37 @@ export const names:Record<Label,string>={
   in_scope:"In scope",out_of_scope:"Out of scope",partially_in_scope:"Partially in scope",
   ambiguous:"Ambiguous",insufficient_evidence:"Insufficient evidence",
 };
-export function decompose(text:string){
-  return text.split(/(?:[;\n]+|[.!?]\s+|\s+(?:and|plus)\s+(?=(?:add|enable|provide|include|create|build|send|support|allow|integrate)\b))/i)
-    .map(s=>s.replace(/^\s*[-•]\s+/,"").trim()).filter(Boolean);
+export function languageHint(text:string){
+  if(/[\u0900-\u097F]/.test(text))return /[a-z]/i.test(text)?"Mixed Devanagari and Latin":"Devanagari";
+  if(/\b(karo|karna|chahiye|jodo|bhi|kar do)\b/i.test(text))return "Possible Hinglish";
+  if(/\b(add|include|provide|please|can|build|the|create|implement|enable)\b/i.test(text))return "Likely English";
+  return "Undetermined";
 }
 
+export function decompose(text:string){
+  const clauses=text.normalize("NFKC").replace(/\r\n?/g,"\n")
+    .split(/(?:[;\n]+|[.!?]\s+)/).map(s=>s.trim().replace(/^[-•]\s*/,"")).filter(Boolean);
+  return clauses.flatMap(clause=>{
+    // Keep qualifying phrases with the work they govern, including negated lists.
+    if(/\b(if|unless|except|without|not|never|excluding|assuming|when|subject to|provided that|don['’]t)\b/i.test(clause))return [clause];
+    const actions=clause.split(/(?:,?\s+(?:and|plus)\s+|,\s+)(?=(?:add|enable|provide|include|create|build|send|support|allow|integrate|finish|complete|deliver|remove)\b)/i);
+    return actions.flatMap(action=>{
+      if(!/^(?:(?:can|could|would) you )?(?:please )?(?:add|enable|provide|include|create|build|support)\b/i.test(action))return [action];
+      const parts=action.split(/,\s+(?:and\s+)?|\s+(?:and|plus)\s+/i);
+      if(parts.length<2||(!action.includes(",")&&!parts.slice(1).every(s=>/\s/.test(s))))return [action];
+      if(parts.some(s=>s.length<2||/^(?:by|with|for|on|under|within|before|after|using)\b/i.test(s)))return [action];
+      return parts;
+    });
+  });
+}
+
+export const guidance:Record<Label,string>={
+  in_scope:"Check remaining allowances before scheduling the work.",
+  out_of_scope:"Review a separate estimate before committing to delivery.",
+  partially_in_scope:"Separate covered work from potential additions before estimating.",
+  ambiguous:"Resolve conditions and precedence before quoting.",
+  insufficient_evidence:"Obtain the missing agreement or clarification before quoting.",
+};
 export function overall(values:Label[]):Label{
   if(values.includes("ambiguous"))return "ambiguous";
   if(!values.length||values.includes("insufficient_evidence"))return "insufficient_evidence";
@@ -57,11 +83,18 @@ export type Finding={
   applicable_constraints:string[];concise_evidence_based_rationale:string;
   unresolved_questions:string[];missing_information:string[];
   retrieval_candidates:string[];semantic_candidates:Score[];quantity:ReturnType<typeof amount>;
+  contractual_limits?:{id:string;value:number;unit:string}[];
+  additional_quantity?:number|null;
+  dependencies?:string[];
   deadlines:string[];integrations:string[];assumptions:string[];
 };
 export type Evidence=Awaited<ReturnType<typeof verifyEvidence>>[number];
 export type Analysis={
   usage_id?:string;provider_usage?:import("./usage").Usage;
+  original_request?:string;language_hint?:string;
+  supporting_evidence?:string[];conflicting_evidence?:string[];applicable_constraints?:string[];
+  unresolved_questions?:string[];missing_information?:string[];retrieval_candidates?:string[];
+  concise_evidence_based_rationale?:string;
   analysis_id:string;baseline_version_id:string|null;request_summary:string;request_items:string[];
   overall_classification:Label;per_item_classification:Finding[];evidence:Evidence[];
   confidence_score:null;confidence_status:"uncalibrated"|"unavailable";requires_human_review:true;
@@ -78,6 +111,8 @@ export function classify(item:string,candidates:Term[],semantic:Score[]=[]):Find
   const quantity=amount(item);
   const yes:string[]=[],no:string[]=[],limits:string[]=[],unclear:string[]=[];
   const explanations:string[]=[];
+  const contractual:{id:string;value:number;unit:string}[]=[];
+  const incremental=/\b(extra|more|additional|another|increase by)\b/i.test(item);
   for(const c of candidates){
     const subject=new Set(topics(c.text));
     const common=[...query].filter(t=>subject.has(t));
@@ -93,7 +128,8 @@ export function classify(item:string,candidates:Term[],semantic:Score[]=[]):Find
     if(constrained){
       limits.push(c.id);
       const cap=amount(c.text);
-      if(!quantity||!cap||quantity.unit!==cap.unit||/\b(extra|more|additional|another|increase by)\b/i.test(item)
+      if(cap)contractual.push({id:c.id,...cap});
+      if(!quantity||!cap||quantity.unit!==cap.unit||incremental
         ||/\b(minimum|at least|from)\b/i.test(c.text)){
         unclear.push(c.id);continue;
       }
@@ -114,14 +150,16 @@ export function classify(item:string,candidates:Term[],semantic:Score[]=[]):Find
     }
   }
   const conflict=!!yes.length&&!!no.length;
-  const ambiguous=conflict||!!unclear.length||(/\b(without|not|remove|instead of)\b/i.test(item)&&!!(yes.length||no.length));
+  const ambiguous=conflict||!!unclear.length||(/\b(without|not|remove|instead of|unless|assuming|subject to|provided that|if|never|don['’]t)\b/i.test(item)&&!!(yes.length||no.length));
   const classification:Label=ambiguous?"ambiguous":no.length?"out_of_scope":yes.length?"in_scope":"insufficient_evidence";
   const missing=classification==="insufficient_evidence";
   return {
-    item,quantity,classification,retrieval_candidates:candidates.map(c=>c.id),
+    item,quantity,contractual_limits:contractual,additional_quantity:incremental&&quantity?quantity.value:null,
+    dependencies:candidates.filter(c=>c.category==="Dependency"&&limits.includes(c.id)).map(c=>c.id),
+    classification,retrieval_candidates:candidates.map(c=>c.id),
     semantic_candidates:semantic.filter(s=>candidates.some(c=>c.id===s.id)),
     deadlines:item.match(/\b(?:by|before|within|due)\s+(?:\d{4}-\d{2}-\d{2}|\d+\s+(?:days?|weeks?|months?)|(?:mon|tues|wednes|thurs|fri|satur|sun)day)\b/gi)??[],
-    integrations:item.match(/\b(?:integrate with|sync with|connect to|import from|export to)\s+[\w.-]+/gi)??[],
+    integrations:item.match(/\b(?:(?:integrate with|sync with|connect to|import from|export to)\s+[\w.-]+|(?:Google|Apple|Microsoft|Facebook) (?:login|sign-in)|WhatsApp notifications?)/gi)??[],
     assumptions:item.match(/\b(?:assuming|if|provided that|subject to)\s+[^.;]+/gi)??[],
     supporting_evidence:[...yes,...(conflict?[]:no),...unclear],conflicting_evidence:conflict?no:[],
     applicable_constraints:limits,

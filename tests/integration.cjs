@@ -995,3 +995,20 @@ test('atomic classifier reservations limit duplicate work, cost, users and servi
   env.CLASSIFIER_OFFLINE='true';
   await assert.rejects(claim('offline'),e=>e.status===503);
 });
+
+test('atomic suggestions preserve qualifiers, identify integrations and avoid assuming consumed units',()=>{
+  const {decompose,classify,languageHint}=load('features/analysis/domain.ts');
+  const request='Can you add Google login, two additional dashboard pages, WhatsApp notifications and complete everything by Friday?';
+  const parts=decompose(request);
+  assert.deepEqual(parts,['Can you add Google login','two additional dashboard pages','WhatsApp notifications','complete everything by Friday?']);
+  assert.deepEqual(classify(parts[0],[]).integrations,['Google login']);
+  assert.deepEqual(classify(parts[3],[]).deadlines,['by Friday']);
+  assert.equal(languageHint(request),'Likely English');
+  const condition='If approved, add login and enable email';
+  assert.deepEqual(decompose(condition),[condition]);
+  assert.deepEqual(decompose('Do not add login and enable email'),['Do not add login and enable email']);
+  const result=classify('Two additional pages',[{id:'cap',text:'Up to five pages',category:'Quantity limit'}]);
+  assert.equal(result.additional_quantity,2);
+  assert.equal(result.contractual_limits[0].value,5);
+  assert.equal(result.classification,'ambiguous');
+});

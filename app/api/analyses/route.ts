@@ -3,7 +3,7 @@ import {context,record} from "@/features/contracts/access";
 import type {Snapshot} from "@/features/contracts/model";
 import {bm25,fuse,algorithm} from "@/features/retrieval/rank";
 import {verifyEvidence} from "@/features/retrieval/verify";
-import {classify,labels,overall,type Analysis,type Review} from "@/features/analysis/domain";
+import {languageHint,classify,labels,overall,type Analysis,type Review} from "@/features/analysis/domain";
 import {reserve,settle,type Usage} from "@/features/analysis/usage";
 import {classifyWithModel,provider} from "@/features/analysis/provider";
 import {ApiError,body,db,failure,json,requireRole} from "@/lib/server";
@@ -23,8 +23,8 @@ const decision=z.object({
 async function scope(request:Request) {
   const ctx=await context(request);
   const id=ctx.params.get("change")??"";
-  const row=await db().prepare(`SELECT title,baseline_id FROM changes WHERE workspace_id=? AND project_id=? AND id=?`)
-    .bind(...ctx.keys,id).first<{title:string;baseline_id:string|null}>();
+  const row=await db().prepare(`SELECT title,description,baseline_id FROM changes WHERE workspace_id=? AND project_id=? AND id=?`)
+    .bind(...ctx.keys,id).first<{title:string;description:string;baseline_id:string|null}>();
   if(!row)throw new ApiError(404,"Request unavailable.");
   return {...ctx,id,row,filter:[...ctx.keys,id] as const};
 }
@@ -97,7 +97,14 @@ export async function POST(request:Request){
         throw new ApiError(503,"Model unavailable or output invalid. Choose local or manual review.");
       }
     }
+    const unique=(key:"supporting_evidence"|"conflicting_evidence"|"applicable_constraints"|"retrieval_candidates"|"unresolved_questions"|"missing_information")=>
+      [...new Set(findings.flatMap(item=>item[key]))];
     const result:Analysis={
+      original_request:row.description,language_hint:languageHint(row.description),
+      supporting_evidence:unique("supporting_evidence"),conflicting_evidence:unique("conflicting_evidence"),
+      applicable_constraints:unique("applicable_constraints"),retrieval_candidates:unique("retrieval_candidates"),
+      unresolved_questions:unique("unresolved_questions"),missing_information:unique("missing_information"),
+      concise_evidence_based_rationale:[...new Set(findings.map(f=>f.concise_evidence_based_rationale))].join(" "),
       analysis_id:analysisId,usage_id:billingId,provider_usage:usage,baseline_version_id:row.baseline_id,request_summary:row.title,
       mode:input.mode,request_items:input.items,overall_classification:overall(findings.map(f=>f.classification)),
       per_item_classification:findings,evidence,confidence_score:null,

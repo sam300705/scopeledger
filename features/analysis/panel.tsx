@@ -6,7 +6,7 @@ import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle,DialogTr
 import type {Change,Role} from "@/lib/domain";
 import type {Snapshot} from "@/features/contracts/model";
 import {infer} from "@/features/retrieval/infer";
-import {decompose,labels,names,type Analysis,type Entry,type Label} from "./domain";
+import {guidance,languageHint,decompose,labels,names,type Analysis,type Entry,type Label} from "./domain";
 
 type Props={change:Change;workspace:string;role:Role};
 type Data={history:{id:string;sequence:number;created_at:string}[];entry:Entry|null;provider:boolean};
@@ -119,12 +119,13 @@ function Workbench({workspace,change,role}:Props){
       <section>
         <h2>Client request</h2>
         <p>{change.description}</p>
+        <small>{languageHint(change.description)} · English rules. Verify the interpretation before review.</small>
         <details><summary>Original source</summary><p>{change.source}</p></details>
         {role!=="viewer"&&<>
           <label>Request items · one per line
             <textarea rows={6} value={items} disabled={busy} onChange={e=>setItems(e.target.value)}/>
           </label>
-          <small>Check the suggested split before running. Edits apply to a new analysis only.</small>
+          <small>Split or merge lines, edit quantities or remove an item. Running the analysis confirms these lines for a new record.</small>
           {change.baseline_id?<div className="grid gap-2">
             <Button disabled={busy} onClick={()=>analyze("local")}>Analyze items</Button>
             <small>Local MiniLM retrieval and evidence rules. Scores are uncalibrated.</small>
@@ -147,9 +148,12 @@ function Workbench({workspace,change,role}:Props){
             {run.request_items.map((text,i)=><option key={i} value={i}>{i+1}. {text.slice(0,60)}</option>)}
           </select></label>
           <p>{item.item}</p>
+          {item.quantity&&<p>{item.additional_quantity!=null?"Requested addition":"Requested quantity"} · {item.quantity.value} {item.quantity.unit}</p>}
+          {item.contractual_limits?.map(cap=><p key={cap.id}>Reviewed limit · {cap.value} {cap.unit}</p>)}
           {[...item.deadlines,...item.integrations,...item.assumptions].map((s,i)=><small key={i}>Request detail · {s}</small>)}
           {run.mode!=="manual"&&<>
             <strong>{names[item.classification]}</strong><p>{item.concise_evidence_based_rationale}</p>
+            <p>{guidance[item.classification]}</p>
             {[...item.unresolved_questions,...item.missing_information].map((q,i)=><p key={i}>{q}</p>)}
             {!item.retrieval_candidates.length&&<small>No matching evidence.</small>}
             {item.retrieval_candidates.map(id=>{
