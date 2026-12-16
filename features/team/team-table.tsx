@@ -11,6 +11,7 @@ type Props = {
   ownerEmail?: string;
   onRole: (email: string, role: string) => void;
   busy: boolean;
+  onTransfer?: (id:string,email:string)=>void;
   onRemove: (email: string) => void;
 };
 
@@ -21,7 +22,7 @@ const permissions = {
   viewer: "Read and export records",
 };
 
-export function TeamTable({workspace, ownerEmail, onRemove, onRole, busy}: Props) {
+export function TeamTable({workspace, ownerEmail, onTransfer, onRemove, onRole, busy}: Props) {
   const {status, stack, page, failed, navigate} = useCursorPage<Member>(
     "/api/members", new URLSearchParams({workspace}).toString()
   );
@@ -51,7 +52,12 @@ export function TeamTable({workspace, ownerEmail, onRemove, onRole, busy}: Props
               <option value="viewer">Viewer</option>
             </select> : member.role}</TableCell>
           <TableCell>{permissions[member.role]}</TableCell>
-          <TableCell>{ownerEmail && <Button variant="ghost" size="icon"
+          <TableCell>{onTransfer && <Button disabled={busy} variant="outline" onClick={()=>{
+            if(window.confirm(`Transfer ownership to ${member.email}? You will become an editor and lose team administration rights.`)){
+              onTransfer(member.id,member.email);
+            }
+          }}>Transfer ownership</Button>}
+          {ownerEmail && <Button disabled={busy} variant="ghost" size="icon"
             aria-label={`Remove ${member.email}`} onClick={() => onRemove(member.email)}>
             <Trash2 size={16}/>
           </Button>}</TableCell>

@@ -380,6 +380,19 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   assert.equal((await (await get()).json()).workspaces.length,1);
   assert.equal((await issue()).status,403);
   assert.equal((await projects.POST(req('projects?workspace='+org,'POST',project))).status,403);
+  const transfer=async email=>{
+    const row=database.prepare('SELECT id FROM members WHERE workspace_id=? AND email=?').get(org,email);
+    return members.PATCH(req(memberPath,'PATCH',{id:row.id,email}));
+  };
+  assert.equal((await transfer(person.email)).status,403);
+  sessionCookie=owner;
+  assert.equal((await transfer(person.email)).status,200);
+  assert.equal((await (await get(org)).json()).workspace.role,'editor');
+  assert.equal((await issue()).status,403);
+  sessionCookie=guest;
+  assert.equal((await (await get(org)).json()).workspace.role,'owner');
+  assert.equal((await transfer('alice@example.com')).status,200);
+  assert.equal(database.prepare("SELECT count(*) n FROM events WHERE workspace_id=? AND action='Ownership transferred'").get(org).n,2);
   await signIn('other',person.email);
   assert.equal((await get(org)).status,404);
   sessionCookie=owner;
