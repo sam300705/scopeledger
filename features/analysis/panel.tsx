@@ -113,6 +113,7 @@ function Workbench({workspace,change,role}:Props){
   return <div className="vault">
     {error&&<div role="alert">{error} <Button variant="outline" disabled={busy} onClick={()=>{setError("");setRevision(n=>n+1);}}>Refresh history</Button></div>}
     {notice&&<p role="status">{notice}</p>}
+    {busy&&<Button variant="outline" onClick={()=>{ongoing.current?.abort();setNotice("Stopped waiting. Refresh history to check any saved result.");}}>Cancel operation</Button>}
     {!data&&!error&&<p role="status">Loading analysis history…</p>}
     {data&&<div className="analysis-grid">
       <section>

@@ -956,3 +956,42 @@ test('amendment differences preserve exact text, compare compatible units and fl
   assert.equal(conflicts([before,{...after,text:'Up to three images.'}]).length,0);
   assert.equal(conflicts([{category:'Deliverable',text:'Includes hosting.'},{category:'Exclusion',text:'Excludes hosting.'}]).length,1);
 });
+
+test('atomic classifier reservations limit duplicate work, cost, users and service failures',async t=>{
+  const {reserve,settle,policy}=load('features/analysis/usage.ts');
+  const before=user;
+  user={id:'quota',email:'quota@example.com'};
+  t.after(()=>{
+    user=before;
+    for(const key of Object.keys(env))if(key.startsWith('CLASSIFIER_'))delete env[key];
+  });
+  const workspaceId=(await (await workspace.POST(req('workspace','POST',{name:'Metering',currency:'USD'}))).json()).id;
+  const claim=(id,actor='user')=>reserve(workspaceId,actor,id,1);
+  const denied=promise=>assert.rejects(promise,e=>e.status===429);
+  assert.equal(policy().CLASSIFIER_HOURLY_LIMIT,30);
+  env.CLASSIFIER_BUDGET_MICROS='150';
+  assert.equal(policy(),null);
+  env.CLASSIFIER_CALL_MICROS='100';
+  const pair=await Promise.allSettled([claim('race'),claim('race')]);
+  assert.equal(pair.filter(r=>r.status==='fulfilled').length,1);
+  const first=pair.find(r=>r.status==='fulfilled').value;
+  await denied(claim('other'));
+  await env.DB.batch([settle(first.id,'completed','fixture',{cost_micros:50,input_tokens:20,output_tokens:6})]);
+
+  const row=database.prepare('SELECT * FROM inference_usage WHERE id=?').get(first.id);
+  assert.equal(row.input_tokens,20);
+  assert.equal(row.actual_micros,50);
+  env.CLASSIFIER_USER_LIMIT='1';
+  await denied(claim('next'));
+  await claim('next','second');
+  env.CLASSIFIER_BUDGET_MICROS='10000';
+  env.CLASSIFIER_HOURLY_LIMIT='2';
+  await denied(claim('third','third'));
+  database.prepare('UPDATE inference_usage SET started=0 WHERE workspace_id=?').run(workspaceId);
+  env.CLASSIFIER_HOURLY_LIMIT='30';
+  env.CLASSIFIER_USER_LIMIT='15';
+  for(let i=0;i<3;i++)await env.DB.batch([settle((await claim('fail-'+i)).id,'failed')]);
+  await denied(claim('paused'));
+  env.CLASSIFIER_OFFLINE='true';
+  await assert.rejects(claim('offline'),e=>e.status===503);
+});

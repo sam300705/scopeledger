@@ -4,6 +4,7 @@ import type {Snapshot} from "@/features/contracts/model";
 import {bm25,fuse,algorithm} from "@/features/retrieval/rank";
 import {verifyEvidence} from "@/features/retrieval/verify";
 import {classify,labels,overall,type Analysis,type Review} from "@/features/analysis/domain";
+import {reserve,settle,type Usage} from "@/features/analysis/usage";
 import {classifyWithModel,provider} from "@/features/analysis/provider";
 import {ApiError,body,db,failure,json,requireRole} from "@/lib/server";
 
@@ -78,19 +79,26 @@ export async function POST(request:Request){
     const evidence=ids.length?await verifyEvidence(keys,row.baseline_id!,ids):[];
     let findings=input.items.map((item,i)=>classify(item,ranks[i].map(c=>evidence.find(e=>e.id===c.id)!),input.semantic?.[i]));
     let model=manual?"none":"reviewed-term-rules-v2";
+    let usage:Usage|undefined;
+    const analysisId=crypto.randomUUID();
+    let billingId:string|undefined;
     if(input.mode==="provider"){
       const binding=provider();
       if(!binding)throw new ApiError(503,"Model service unavailable. Choose local or manual review.");
-      const usage=await db().prepare("SELECT count(*) AS n FROM analysis_runs WHERE workspace_id=? AND json_extract(result,'$.mode')='provider' AND created_at>=?")
-        .bind(w.id,new Date(Date.now()-3600000).toISOString()).first<{n:number}>();
-      if((usage?.n??0)>=30)throw new ApiError(429,"Organization model limit reached. Use manual review.");
+      const reservation=await reserve(w.id,u.userId,id,input.sequence+1);
+      billingId=reservation.id;
       try {
-        const prediction=await classifyWithModel(binding,findings,evidence);
-        findings=prediction.findings;model=prediction.model;
-      } catch {throw new ApiError(503,"Model unavailable or citations invalid. Choose local or manual review.");}
+        const prediction=await classifyWithModel(binding,findings,evidence,request.signal,reservation);
+        findings=prediction.findings;model=prediction.model;usage=prediction.usage;
+        request.signal.throwIfAborted();
+        if((usage?.cost_micros??0)>reservation.cost)throw Error("Provider exceeded configured ceiling");
+      } catch {
+        await db().batch([settle(billingId,request.signal.aborted?"cancelled":"failed",undefined,usage)]);
+        throw new ApiError(503,"Model unavailable or output invalid. Choose local or manual review.");
+      }
     }
     const result:Analysis={
-      analysis_id:crypto.randomUUID(),baseline_version_id:row.baseline_id,request_summary:row.title,
+      analysis_id:analysisId,usage_id:billingId,provider_usage:usage,baseline_version_id:row.baseline_id,request_summary:row.title,
       mode:input.mode,request_items:input.items,overall_classification:overall(findings.map(f=>f.classification)),
       per_item_classification:findings,evidence,confidence_score:null,
       confidence_status:manual?"unavailable":"uncalibrated",requires_human_review:true,
@@ -105,6 +113,7 @@ export async function POST(request:Request){
           JSON.stringify(result),u.email,new Date().toISOString()),
       record(w.id,id,manual?"Manual scope review started":"Scope analysis recorded",u.email,
         "Run "+result.analysis_id+" · "+model+" · "+(row.baseline_id??"no linked baseline")),
+      ...(billingId?[settle(billingId,"completed",model,usage)]:[]),
     ]);
     if(!saved[0].meta.changes)throw new ApiError(409,"Another analysis was saved. Refresh first.");
     return json(result,201);

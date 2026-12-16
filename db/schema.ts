@@ -151,3 +151,18 @@ export const objectCleanup=sqliteTable("object_cleanup",{
  project:text("project_id").notNull(),
  created:integer("created_at").notNull(),
 });
+
+export const inferenceUsage=sqliteTable("inference_usage",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ actor:text("actor").notNull(),
+ change:text("change_id").notNull(),
+ sequence:integer("sequence").notNull(),
+ started:integer("started").notNull(),
+ status:text("status").notNull(),
+ reserved:integer("reserved_micros").notNull(),
+ actual:integer("actual_micros"),
+ input:integer("input_tokens"),
+ output:integer("output_tokens"),
+ model:text("model"),
+},t=>[index("usage_window").on(t.workspace,t.started),index("usage_change").on(t.change,t.sequence)]);

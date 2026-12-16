@@ -61,6 +61,7 @@ export type Finding={
 };
 export type Evidence=Awaited<ReturnType<typeof verifyEvidence>>[number];
 export type Analysis={
+  usage_id?:string;provider_usage?:import("./usage").Usage;
   analysis_id:string;baseline_version_id:string|null;request_summary:string;request_items:string[];
   overall_classification:Label;per_item_classification:Finding[];evidence:Evidence[];
   confidence_score:null;confidence_status:"uncalibrated"|"unavailable";requires_human_review:true;

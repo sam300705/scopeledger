@@ -1,3 +1,4 @@
+import {policy} from "./usage";
 import {env} from "cloudflare:workers";
 import {z} from "zod";
 import {labels,type Finding,type Evidence} from "./domain";
@@ -6,6 +7,10 @@ import {labels,type Finding,type Evidence} from "./domain";
 type Binding={fetch:(request:Request)=>Promise<Response>};
 const ids=z.array(z.string().max(44)).max(6);
 const response=z.object({
+  usage:z.object({
+    input_tokens:z.number().int().nonnegative(),output_tokens:z.number().int().nonnegative(),
+    cost_micros:z.number().int().nonnegative().optional(),
+  }).strict().optional(),
   model:z.string().min(1).max(100),
   results:z.array(z.object({
     classification:z.enum(labels),support:ids,conflict:ids,
@@ -14,13 +19,16 @@ const response=z.object({
 }).strict();
 
 export function provider(){
-  return (env as {SCOPE_CLASSIFIER?:Binding}).SCOPE_CLASSIFIER;
+  const limits=policy();
+  const service=(env as {SCOPE_CLASSIFIER?:Binding}).SCOPE_CLASSIFIER;
+  return limits?.CLASSIFIER_OFFLINE==="false"&&typeof service?.fetch==="function"?service:undefined;
 }
-export async function classifyWithModel(binding:Binding,items:Finding[],evidence:Evidence[]){
+export async function classifyWithModel(binding:Binding,items:Finding[],evidence:Evidence[],signal:AbortSignal,reservation:{id:string;cost:number}){
   const input=items.map(f=>({item:f.item,clauses:evidence.filter(c=>f.retrieval_candidates.includes(c.id))
     .map(({id,category,text})=>({id,category,text}))}));
+  signal.throwIfAborted();
   const raw=await binding.fetch(new Request("https://classifier.internal/classify",{
-    method:"POST",signal:AbortSignal.timeout(12000),headers:{"Content-Type":"application/json"},
+    method:"POST",signal:AbortSignal.any([signal,AbortSignal.timeout(12000)]),headers:{"Content-Type":"application/json","Idempotency-Key":reservation.id,"X-Max-Cost-Micros":String(reservation.cost)},
     body:JSON.stringify({version:"scope-v1",input}),
   }));
   if(!raw.ok)throw Error("Provider unavailable");
@@ -51,5 +59,5 @@ export async function classifyWithModel(binding:Binding,items:Finding[],evidence
       concise_evidence_based_rationale:reasons[classification],
       unresolved_questions:question?[question]:[],missing_information:missing?[missing]:[]};
   });
-  return {findings,model:data.model};
+  return {findings,model:data.model,usage:data.usage};
 }
