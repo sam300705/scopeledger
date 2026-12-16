@@ -831,3 +831,45 @@ test('project lifecycle, stable cursor, assignments and historical pricing',asyn
   assert.equal(rate(next),8800);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Project updated'").get(a).n,1);
 });
+
+test('document service fixtures gate extraction and preserve page-specific OCR provenance',async t=>{
+  const original=user;
+  user={id:'alice',email:'alice@example.com'};
+  t.after(()=>{
+    user=original;
+    for(const key of ['DOCUMENT_LIMIT_BYTES','DOCUMENT_SCAN_REQUIRED','DOCUMENT_SCANNER','DOCUMENT_OCR'])delete env[key];
+  });
+  const docs=load('app/api/documents/route.ts');
+  const path='documents?workspace='+wid+'&project='+pid;
+  const send=(filename,content)=>docs.POST(new Request('https://scopeledger.test/api/'+path+'&kind=Agreement',{
+    method:'POST',headers:{'Content-Type':'application/octet-stream','X-Document-Name':filename,Origin:'https://scopeledger.test'},body:content
+  }));
+  env.DOCUMENT_LIMIT_BYTES='8';
+  assert.equal((await send('test.txt','Beyond eight bytes.')).status,413);
+  delete env.DOCUMENT_LIMIT_BYTES;
+  env.DOCUMENT_SCAN_REQUIRED='true';
+  assert.equal((await send('retry.txt','Warranty period is six months.')).status,503);
+  const id=database.prepare("SELECT id FROM contract_sources WHERE filename='retry.txt'").get().id;
+  const retry=()=>docs.PATCH(req(path,'PATCH',{id}));
+  env.DOCUMENT_SCANNER={fetch:async()=>Response.json({clean:true,sha256:'wrong'})};
+  assert.equal((await retry()).status,503);
+  const service=fields=>({fetch:async request=>Response.json({...fields,sha256:request.headers.get('X-Content-SHA256')})});
+  env.DOCUMENT_SCANNER=service({clean:true});
+  assert.equal((await (await retry()).json()).status,'ready');
+  const read=async key=>(await (await docs.GET(req(path+'&id='+key))).json()).clauses;
+  assert.equal((await read(id))[0].suggestion,'Warranty');
+  env.DOCUMENT_SCANNER=service({clean:false});
+  assert.equal((await (await send('held.txt','Held by scanner fixture')).json()).status,'quarantined');
+  env.DOCUMENT_SCANNER=service({clean:true});
+  const pdf=require('./contract-fixtures.cjs').pdf();
+  const label='Includes five dashboards.';
+  pdf.fill(32,pdf.indexOf(label),pdf.indexOf(label)+label.length);
+  env.DOCUMENT_OCR=service({pages:[{text:'First',confidence:1},{text:'Extra',confidence:1}]});
+  assert.equal((await send('scan.pdf',pdf)).status,503);
+  env.DOCUMENT_OCR=service({pages:[{text:'Payment due in 15 days.',confidence:0.78}]});
+  const scan=await (await send('scan.pdf',pdf)).json();
+  assert.equal(scan.status,'ready');
+  const [clause]=await read(scan.id);
+  assert.equal(clause.suggestion,'Payment term');
+  assert.match(clause.anchor,/OCR page 1 · line 1 · confidence 78%/);
+});

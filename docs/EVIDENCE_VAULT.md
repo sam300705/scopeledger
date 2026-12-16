@@ -21,10 +21,12 @@ The server checks organization and project, bounds the upload and saves immutabl
 - Up to 50 PDF pages, 150 extracted passages and 60,000 characters per source. The same term and character limits apply to a baseline. Textless PDF pages require a checked OCR copy. Scanned regions on mixed pages can be missed. PDF coordinates, visual layout, images and table reconstruction are unavailable.
 - DOCX reads word/document.xml only, up to 2 MB expanded and 500 archive entries. It rejects detected tracked edits and selected embedded content. Footnotes, headers, comments and other parts may be absent.
 - Use trusted synthetic or approved test documents. Format checks and quarantine do not provide malware scanning. Production requires resource-isolated parsing, scanning, retention and deletion controls, storage quotas, backups and staging tests. Do not open an untrusted original just because text extraction succeeded.
-- No automatic OCR or background extraction queue. Published versions support [local hybrid search](RETRIEVAL.md).
+- Optional private OCR is described in DEPLOYMENT_GUIDE.md. There is no background extraction queue yet. Published versions support [local hybrid search](RETRIEVAL.md).
 
 ## Reproducing the checks
 
 Apply migrations 0002_evidence_vault and 0003_request_baseline in order after 0001 using the saved local setup. Run node --test tests/integration.cjs. For browser acceptance, start the portable server, select a fresh fictional owner workspace, then run CHROMIUM_PATH=/usr/bin/chromium node --test --test-concurrency=1 tests/activity-browser.cjs tests/contracts-browser.cjs with Playwright installed. The contract test creates a persistent synthetic project, files, versions and a change request in local D1. Never point the test at live data.
 
 Owners can use Remove unused source to delete a local source and its clauses together. DELETE /api/documents requires the project and workspace query parameters and the current id and sha256 in the JSON body. Draft or published baseline references and later revisions prevent removal. Earlier events, including filenames and hashes, remain in the audit trail. This does not purge database backups.
+
+Additional kinds include software requirements and checked OCR text. Suggestions use English patterns for payment terms, warranties, maintenance, integrations, technical constraints, functional requirements, platforms and client obligations. These can overlap. Review the suggested category of each passage. OCR page confidence is supplied by the service and does not estimate contract coverage. No live OCR or scanner was used for local verification.

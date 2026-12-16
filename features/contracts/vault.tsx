@@ -79,7 +79,7 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
     const form=event.currentTarget;
     const fields=new FormData(form);
     const file=fields.get("file") as File;
-    if(!file.size||file.size>maxBytes){setError("Choose a nonempty file up to 512 KiB.");return;}
+    if(!file.size||file.size>(vault?.uploadLimit??maxBytes)){setError("Choose a nonempty file within the displayed limit.");return;}
     const params=new URLSearchParams({kind:String(fields.get("kind"))});
     const previous=fields.get("previous");
     if(previous) params.set("predecessor",String(previous));
@@ -120,7 +120,7 @@ function ProjectVault({query,role,linked}:{query:string;role:Role;linked?:string
             <option key={s.id} value={s.id}>Revision of {s.filename} · r{s.revision}</option>)}
         </select></label>
         <Button disabled={busy||!vault}><Upload size={16}/>{busy?"Extracting…":"Upload & extract"}</Button>
-        <small className="col-span-full">Text PDF, DOCX or UTF-8 TXT · 512 KiB maximum. Check the original for tables, images and omissions. Scans require a checked OCR copy.</small>
+        <small className="col-span-full">Text PDF, DOCX or UTF-8 TXT · {(vault?.uploadLimit??maxBytes).toLocaleString()} bytes maximum. Check the original for tables, images and omissions. Scans require a checked OCR copy.</small>
       </form>}
     </div>
     {notice&&<p role="status">{notice}</p>}

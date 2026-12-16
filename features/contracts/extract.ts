@@ -7,11 +7,19 @@ const utf8 = new TextDecoder("utf-8",{fatal:true});
 class InvalidDocument extends Error {}
 function reject(message:string):never {throw new InvalidDocument(message);}
 
-function suggest(text:string): Category {
+export function suggest(text:string): Category {
   const patterns: [RegExp,Category][] = [
     [/\b(excludes?|excluded|exclusions?|out of scope|not included)\b/i,"Exclusion"],
     [/\b(revisions?|iterations?|rounds?)\b/i,"Revision limit"],
     [/\b(assumptions?|assumes?)\b/i,"Assumption"],
+    [/\b(warrant(?:y|ies)|defect liability)\b/i,"Warranty"],
+    [/\b(maintenance|support period|service level)\b/i,"Maintenance"],
+    [/\b(payments?|invoic\w*|payable|deposit|instalments?)\b/i,"Payment term"],
+    [/\b(client|customer) (shall|must|will|provides|is responsible)\b/i,"Client responsibility"],
+    [/\b(integrat\w*|webhooks?|third.party api)\b/i,"Integration"],
+    [/\b(supported platforms?|android|ios|windows|macos|browsers?)\b/i,"Supported platform"],
+    [/\b(latency|response time|uptime|throughput|concurrent users|encryption)\b/i,"Technical constraint"],
+    [/\b(system|application|user|software) (must|shall|can)\b/i,"Functional requirement"],
     [/\b(depends?|dependencies|provided by|requires?)\b/i,"Dependency"],
     [/\b(acceptance|accepted|sign.off)\b/i,"Acceptance criteria"],
     [/(price|hourly|payment|fees?|budget|USD|INR|[$₹€£])/i,"Commercial term"],
@@ -77,6 +85,8 @@ export async function extract(bytes:Uint8Array, filename:string, source:string) 
   }
   try {
     if (/\.txt$/i.test(filename)) {
+      if((bytes[0]===80&&bytes[1]===75&&bytes[2]===3)||String.fromCharCode(...bytes.subarray(0,5))==="%PDF-")
+        reject("File contents do not match the selected document format.");
       utf8.decode(bytes).split(/\r\n?|\n/).forEach((line,i)=>emit(line,"Line "+(i+1)));
     } else if (/\.docx$/i.test(filename) && bytes[0]===80 && bytes[1]===75) {
       docx(bytes,emit);
@@ -93,7 +103,7 @@ export async function extract(bytes:Uint8Array, filename:string, source:string) 
             if(item.hasEOL){emit(line,`Page ${page} · line ${++n}`);line="";}
           }
           emit(line,`Page ${page} · line ${++n}`);
-          if(clauses.length===before) reject("A PDF page has no readable text. Provide a checked OCR copy.");
+          if(clauses.length===before)return {clauses:null,issue:"A PDF page has no readable text. Provide a checked OCR copy.",pageCount:pdf.numPages};
         }
       } finally {await pdf.loadingTask.destroy();}
     } else reject("File contents do not match the selected document format.");

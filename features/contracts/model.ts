@@ -1,6 +1,7 @@
-export const kinds = ["Agreement","Statement of work","Proposal","Amendment","Approved change order"] as const;
+export const kinds = ["Agreement","Statement of work","Proposal","Amendment","Approved change order","Software requirements","Checked OCR text"] as const;
 export const categories = ["Deliverable","Exclusion","Assumption","Dependency","Acceptance criteria",
-  "Quantity limit","Revision limit","Commercial term","Schedule","Other"] as const;
+  "Quantity limit","Revision limit","Commercial term","Schedule","Payment term","Maintenance","Warranty",
+  "Supported platform","Integration","Client responsibility","Technical constraint","Functional requirement","Other"] as const;
 export type Category = typeof categories[number];
 export type Clause = {id:string; source:string; anchor:string; text:string; suggestion:Category};
 export type Term = Clause & {category:Category; replaces?:string};
@@ -13,5 +14,5 @@ export type Version = {
   reason:string; reviewer:string; reviewed_at:string; published_by:string|null; published_at:string|null;
 };
 export type Snapshot = {terms:Term[]; ignored:string[]; retired:string[]};
-export type Vault = {sources:Source[]; versions:Version[]; effective:string|null};
+export type Vault = {uploadLimit:number;sources:Source[]; versions:Version[]; effective:string|null};
 export const maxBytes = 512*1024;

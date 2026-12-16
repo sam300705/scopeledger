@@ -1,3 +1,4 @@
+import {uploadLimit} from "@/features/contracts/services";
 import {z} from "zod";
 import {ApiError,body,db,failure,json,requireRole} from "@/lib/server";
 import {context,record} from "@/features/contracts/access";
@@ -25,7 +26,7 @@ export async function GET(request:Request) {
     const versions=result[1].results as Version[];
     const today=new Date().toISOString().slice(0,10);
     const effective=versions.find(v=>v.published_at && String(v.effective_date)<=today)?.id??null;
-    return json({sources:result[0].results,versions,effective});
+    return json({uploadLimit:uploadLimit(),sources:result[0].results,versions,effective});
   } catch(error) {return failure(error);}
 }
 

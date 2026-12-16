@@ -1,8 +1,8 @@
 import {z} from "zod";
 import {ApiError, body, checkOrigin, db, failure, json, requireRole} from "@/lib/server";
 import {context,record} from "@/features/contracts/access";
-import {extract} from "@/features/contracts/extract";
-import {kinds,maxBytes,type Source} from "@/features/contracts/model";
+import {processDocument,uploadLimit} from "@/features/contracts/services";
+import {kinds,type Source} from "@/features/contracts/model";
 
 type Scope = Awaited<ReturnType<typeof context>>;
 type Stored = Source & {original:ArrayBuffer; clauses:string|null};
@@ -10,6 +10,7 @@ type Stored = Source & {original:ArrayBuffer; clauses:string|null};
 async function readUpload(request:Request) {
   const reader=request.body?.getReader();
   if(!reader) throw new ApiError(400,"Choose a document.");
+  const maxBytes=uploadLimit();
   const data=new Uint8Array(maxBytes);
   let size=0;
   while(true){
@@ -17,7 +18,7 @@ async function readUpload(request:Request) {
     if(done) break;
     if(size+value.length>maxBytes) {
       await reader.cancel();
-      throw new ApiError(413,"File exceeds 512 KiB.");
+      throw new ApiError(413,"File exceeds the configured document limit.");
     }
     data.set(value,size);
     size+=value.length;
@@ -36,7 +37,7 @@ async function source(scope:Scope,id:string) {
 async function processSource(scope:Scope,id:string) {
   const row=await source(scope,id);
   if(row.status!=="uploaded") return json({id,status:row.status,issue:row.issue});
-  const result=await extract(new Uint8Array(row.original),row.filename,id);
+  const result=await processDocument(row);
   const status=result.clauses?"ready":"quarantined";
   const [updated]=await db().batch([
     db().prepare(`UPDATE contract_sources SET clauses=?,issue=?,status=?
