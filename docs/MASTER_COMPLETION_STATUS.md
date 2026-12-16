@@ -13,3 +13,9 @@ Resume on feature/scopeledger-ai-foundation. The master goal is the attachment b
 ## Settings checkpoint · 2b30702 and a673f89
 
 Migration 0005 applied on local D1. Profile display name, pending deletion and cancellation passed SQLite route checks with fixture identity. Organization settings, locked currency, owner-only archive and restore, invitation cancellation and calendar boundary passed. Chromium exercised the monogram and locked currency. 39 integration tests, 2 retrieval tests, 4 browser tests, TypeScript, CI lint scope and production build passed. No hosted account deletion, image logo uploads or live OIDC verification. See PHASE_2_AUTH.md, API_REFERENCE.md and DATA_MODEL.md.
+
+## Client directory · 38aa82e and 54f4b7e
+
+Applied additive migration 0006 on local D1. API, project linkage and contact permissions in app/api/clients and features/clients passed local checks. Migration fixture preserved snapshots across tenants. Client screen persisted a fictional billing contact through reload. See CLIENT_DIRECTORY.md for association rules, legacy snapshots and limits. 41 integration and 5 browser tests passed, 2 retrieval tests passed at the preceding calendar checkpoint. TypeScript, CI lint scope and production build passed. No live external identity or portal verification.
+
+Next continue section 6 project editing, milestones, assignments, search, pagination, archival and restoration. Preserve historical financial amounts and evidence. The new master goal is in /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Section 5 and 6 gaps are listed in ACCEPTANCE_MATRIX.md. Keep advancing through the remaining sections per section 48. Local dev server used pnpm run dev --host 127.0.0.1 and CHROMIUM_PATH=/usr/bin/chromium. Check whether it is still running before restarting.
