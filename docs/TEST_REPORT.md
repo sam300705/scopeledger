@@ -79,3 +79,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Source retention and archive closure
 
 59 integration tests passed. Tests included retention conflicts, ineligible closure, read-after-delete storage verification and audit preservation. The local Chromium owner test saved and restored retention settings. The restore and worker emulator tests, targeted lint, TypeScript and production build passed with the existing route advisory.
+
+## Commercial report analytics · 4285c13
+
+60 integration tests passed. Local fixtures checked latest-issue replacement, revocation, zero prices, time-zone expiry, archived projects, correction month boundaries, approval turnaround presence, invoice aging, access restrictions and currency rejection. The 390 px contracts workflow checked the fictional label, client and project selection, monthly activity and historical balance. After adding ledger details, tests/portfolio-browser.cjs checked the 320 px report against the local demo API, expanded the activity and invoice summaries and verified an empty historical period. No production data or live provider was used. Period comparisons depend on available history and have not been visually verified against multiple completed months.

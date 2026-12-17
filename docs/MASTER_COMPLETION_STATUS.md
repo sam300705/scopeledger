@@ -112,3 +112,11 @@ Continue section 20 of the master request with the human review queue, usage con
 All 59 integration checks passed including queue transitions, owner access and accounting. The initial local browser run timed out during workspace startup. The isolated retry and subsequent two-test Chromium run passed (request pagination and filters, owner usage and team workflow). TypeScript, targeted ESLint and the production build passed. See API_REFERENCE.md for scope.
 
 Continue with section 21 executive analytics and track remaining section 20 onboarding and help gaps. Keep unreviewed analyses separate from requests with no analysis, and exclude superseded and revoked offers from pending approvals.
+
+## Section 21 · executive commercial report
+
+4285c13 extends app/api/portfolio and features/commercial/{portfolio,report,executive} with client and project filters, current review and proposal drill-downs, invoice reconciliation, overdue details, recent postings, portal approval elapsed time and monthly trends. Open Commercial report on the owner overview. The previous pending total could not distinguish issued quotes from estimates. The new pipeline uses only the latest active issue and keeps zero quotes distinct. Historical dates apply to ledger activity only. No migration or production change.
+
+See API_REFERENCE.md and TEST_REPORT.md for metric definitions and verification. 60 integration tests, two local browser workflows, TypeScript, targeted lint and production build passed. Remaining gaps include multi-month visual verification and historical pipeline snapshots.
+
+Continue section 22 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with the three-pane evidence and human review workspace in features/analysis/panel.tsx. Preserve the existing manual path and pinned evidence. Keep onboarding and help gaps tracked.
