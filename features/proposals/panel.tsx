@@ -113,7 +113,7 @@ function Editor({query}:{query:string}){
     {canIssue&&d&&!issue&&history[0]?.id===d.id&&<details key={d.id} className="rounded-lg border p-4">
       <summary>Issue saved version {d.version}</summary>
       <form className="mt-3 grid gap-3" onSubmit={e=>{e.preventDefault();const form=e.currentTarget;void run(()=>publish(d.id,form));}}>
-        <p>Verify the recipient’s account ID through a trusted channel. Issuing replaces the previous issue and locks manual decisions. No email is sent.</p>
+        <p>Verify the recipient’s account ID through a trusted channel. Issuing replaces the previous issue and locks manual decisions. Email depends on workspace delivery settings.</p>
         <label>Authorized contact email<Input name="email" type="email" required/></label>
         <label>Recipient account ID<Input name="account" required/></label>
         <label><input type="checkbox" required/> I checked the saved terms, price, references and recipient.</label>

@@ -188,5 +188,18 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await report.getByRole('heading',{name:/Ledger through 2018/}).waitFor();
   assert.match(await report.locator('dd').nth(3).innerText(),/0[.]00/);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  await page.keyboard.press('Escape');
+  await report.waitFor({state:'hidden'});
+  await button('Notifications').click();
+  const notices=page.getByRole('dialog',{name:'Notification center'});
+  await notices.getByText(/Email delivery is unavailable/).waitFor();
+  const latest=notices.getByRole('listitem').first();
+  await latest.getByRole('button',{name:'Mark read'}).click();
+  await latest.getByRole('button',{name:'Mark unread'}).waitFor();
+  await latest.getByText('Email preview').click();
+  await latest.getByText(/ScopeLedger · /).waitFor();
+  await latest.getByRole('button',{name:'Mark unread'}).click();
+  await latest.getByRole('button',{name:'Mark read'}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
   assert.deepEqual(errors,[]);
 });
