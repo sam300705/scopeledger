@@ -75,3 +75,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Account privacy
 
 58 integration tests passed with simulated independent sessions. The closure test covered matching-mailbox isolation, ownership, stale sessions, typed confirmation, revocation and a new principal after signing in again. A separate Chromium UI fixture intercepted account calls and verified the confirmation form. The offline restore fixture checked stale records and byte-identical input files. The worker emulator, TypeScript, targeted auth lint and production build passed with the existing Vinext advisory.
+
+## Source retention and archive closure
+
+59 integration tests passed. Tests included retention conflicts, ineligible closure, read-after-delete storage verification and audit preservation. The local Chromium owner test saved and restored retention settings. The restore and worker emulator tests, targeted lint, TypeScript and production build passed with the existing route advisory.

@@ -167,3 +167,5 @@ Migration 0015 adds notifications, notification_reads and notification_preferenc
 Migration 0016 captures removal metadata after source deletion. Migration 0017 adds project_holds with optimistic revision checks and preservation triggers for source deletion, baseline deletion and review decision replacement. Preserve these custom triggers when rebuilding tables.
 
 Migration 0018 adds account_events and closed_accounts. Session triggers log creation and removal without session identifiers. An eligible closure creates a receipt, removes sessions and notification read markers, and disconnects the issuer and subject while preserving historical foreign keys.
+
+Migration 0019 adds source_retention and closed_organizations. Database triggers enforce minimum source age, detach closed organization ownership and prevent restoration or project insertion after closure.
