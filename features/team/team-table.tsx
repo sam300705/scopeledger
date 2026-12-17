@@ -32,7 +32,7 @@ export function TeamTable({workspace, ownerEmail, onTransfer, onRemove, onRole, 
         page.items.length ? `Team access · Page ${stack.length}` : "No additional teammates."}
     </p>
     {failed && <Button onClick={() => navigate(stack)}>Retry</Button>}
-    <Table>
+    <Table className="member-table">
       <TableHeader><TableRow>
         <TableHead>Teammate</TableHead><TableHead>Role</TableHead><TableHead>Access</TableHead>
         <TableHead><span className="sr-only">Actions</span></TableHead>
