@@ -63,3 +63,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Section 16 portal
 
 55 integration tests passed including simulated OIDC proposal return, inactive contacts, same-mailbox account mismatch, expiry, revocation, stale versions, concurrent duplicate decisions, comment history and exact approved ledger balance. The contract Chromium workflow passed. A separate 390px Chromium test with intercepted portal responses verified sign-in link, comparison, approval confirmation and PDF text including ID, fee and message. TypeScript, targeted lint and production build passed with the existing Vinext route advisory. Browser authentication against a real issuer remains unverified.
+
+## Section 17 notifications
+
+56 integration tests passed with local SQLite and a simulated delivery binding. Verified deduplication, concurrent claims, backoff, terminal failure, owner authorization and read markers. A disposable D1/R2 worker test processed one document alert across two ticks with transport disabled. The Chromium contract flow verified read and unread controls plus preview at 390px. TypeScript, targeted lint, worker dry run and production build passed with the existing Vinext advisory. Live email remains unverified.

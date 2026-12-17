@@ -161,3 +161,5 @@ Migration 0012 stores proposal drafts with a unique version per change, source e
 Migration 0013 adds proposal_issues. One record per issued proposal freezes recipient principal, contact, mailbox, issuer, issue instant, expiry day and time zone. The highest issued sequence controls supersession even when revoked. First issuance binds the matching contact principal in the same batch as the issue and audit event.
 
 Migration 0014 stores ordered proposal_responses with recipient principal, action, message and timestamp. The response, final change transition when applicable and audit event share a transaction. The approved amount is the frozen proposal total. The original request rate stays on the change for reference.
+
+Migration 0015 adds notifications, notification_reads and notification_preferences. Custom event and proposal issue triggers write the outbox atomically. Preserve those triggers when rebuilding related tables. Job IDs double as idempotency keys. Delivery leases, attempts and failure timestamps are separate from read markers.

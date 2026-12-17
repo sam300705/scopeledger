@@ -34,7 +34,7 @@ Drafts may include unresolved classifications. They are clearly marked as drafts
 
 Select a saved version and use Compare with to see the earlier selection alongside the current terms. The before column follows the comparison selector. A draft can be revised independently of an issued version.
 
-Independent-account owners can issue the newest draft when it uses the latest estimate and all reviewed classifications are resolved. Confirm the contact has approval rights for the project client. Obtain their proposal account ID from their own account profile through a trusted channel and verify their email independently. Check the saved text, price and references before issuing. Issuance binds the contact and issue to that account. It sends no email.
+Independent-account owners can issue the newest draft when it uses the latest estimate and all reviewed classifications are resolved. Confirm the contact has approval rights for the project client. Obtain their proposal account ID from their own account profile through a trusted channel and verify their email independently. Check the saved text, price and references before issuing. Issuance binds the contact and issue to that account. Email is disabled by default. See [Notifications](NOTIFICATIONS.md).
 
 A later issue supersedes earlier issues. A new draft alone leaves the active issue unchanged. Expiry is inclusive in the time zone frozen at issuance. Revoke the latest issue before making a manual decision, including after expiry. Revocation never reactivates an earlier version. Reopen the panel to refresh status before downloading. Downloaded copies cannot reflect later revocations.
 
@@ -44,4 +44,4 @@ After issuance, copy the recipient portal link from the proposal panel. Share it
 
 The portal lists only non-revoked versions of this change issued to that same account and active contact. Select another version to compare terms. Only the latest unexpired issue on a pending request accepts responses. Comments, clarification and revision requests leave the proposal open. Approval and decline require confirmation and close the request to further client responses. An approval uses the issued total including tax, effort and delay for the change. It records no cash receipt.
 
-Download the proposal and responses for a dated decision record. This PDF is a record of in-app actions without electronic signature certification. The agency can review responses on the corresponding proposal version. Reopen the panel for the latest status. No messages are sent automatically.
+Download the proposal and responses for a dated decision record. This PDF is a record of in-app actions without electronic signature certification. The agency can review responses on the corresponding proposal version. Reopen the panel for the latest status. Email notifications require an explicitly configured provider and workspace opt-in.

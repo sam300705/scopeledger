@@ -92,3 +92,7 @@ PATCH /api/proposals?workspace=W&project=P&change=C is restricted to independent
 ## Client portal
 
 GET /api/portal?id=PROPOSAL_UUID requires an independent recipient session. It returns the issue, accessible versions of this change and ordered responses for the selected issue. POST accepts sequence (current response count), action (comment, clarification, revision, approved or rejected), message (up to 1,500 characters) and confirmed (boolean). Nonfinal messages require text and decisions require confirmation. A 409 response requires refreshing the proposal. Revoked or inaccessible issues return 404. Login accepts a proposal UUID bound to OAuth state and constructs a fixed local return path.
+
+## Owner notifications
+
+GET /api/notifications?workspace=W&offset=0 returns up to 20 inbox entries with previews, aggregate job counts and preferences. PATCH action read takes id and boolean read. PATCH action preferences takes email and reminders booleans. See [Notifications](NOTIFICATIONS.md).

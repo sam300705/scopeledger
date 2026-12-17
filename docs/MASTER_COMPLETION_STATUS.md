@@ -76,3 +76,9 @@ Next implement section 16 external portal. Enforce the frozen proposal_issues re
 Applied 0014 locally. 8044450 added OIDC return binding, recipient history and atomic decisions. The portal supports version comparisons, responses, feedback and downloadable records. Agency users see feedback from the corresponding issue. See COMMERCIAL.md and TEST_REPORT.md. No live OIDC deployment, automated delivery or signature certification.
 
 Continue section 17 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Inspect the scheduled document worker before adding notification processing and durable retry handling. Preserve recipient isolation and audit consistency. Follow subsequent sections in order and keep the acceptance matrix current.
+
+## Section 17 · notification outbox and monitoring
+
+Applied 0015 locally. 703c2a3 added outbox triggers, queue leases, reminders and a private transport adapter. The owner dashboard includes notification controls and monitoring. See NOTIFICATIONS.md for limits. Live mode is disabled by default. No real messages sent or service provisioned.
+
+Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Inspect activity history and existing exports, identify missing evidence categories, then implement privacy controls and evidence reconstruction. Continue subsequent sections in order.
