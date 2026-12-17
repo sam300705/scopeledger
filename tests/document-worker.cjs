@@ -36,6 +36,8 @@ test("scheduled extraction moves a verified original from D1 staging to private 
   assert.equal(row.attempts,1);
   assert.equal(row.bytes,0);
   assert.equal(JSON.parse(row.clauses)[0].text,"Includes two dashboards.");
+  const notices=await db.prepare("SELECT topic,state,attempts FROM notifications").all();
+  assert.deepEqual(notices.results,[{topic:"Document ready",state:"disabled",attempts:1}]);
   const bucket=await mf.getR2Bucket("PRIVATE_DOCUMENTS");
   assert.equal(await (await bucket.get(key)).text(),"Includes two dashboards.");
   assert.equal((await db.prepare("SELECT count(*) AS n FROM events").first()).n,1);

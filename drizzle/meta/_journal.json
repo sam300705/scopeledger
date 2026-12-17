@@ -106,6 +106,13 @@
       "when": 1797483725553,
       "tag": "0014_proposal_responses",
       "breakpoints": true
+    },
+    {
+      "idx": 15,
+      "version": "6",
+      "when": 1797484026789,
+      "tag": "0015_notifications",
+      "breakpoints": true
     }
   ]
 }

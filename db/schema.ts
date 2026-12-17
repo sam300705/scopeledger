@@ -229,3 +229,27 @@ export const responses=sqliteTable("proposal_responses",{
  message:text("message").notNull(),
  created:text("created_at").notNull(),
 },t=>[uniqueIndex("proposal_response_sequence").on(t.proposal,t.sequence)]);
+
+export const notices=sqliteTable("notifications",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ entity:text("entity_id").notNull(),
+ topic:text("topic").notNull(),
+ created:text("created_at").notNull(),
+ state:text("state").notNull().default("queued"),
+ attempts:integer("attempts").notNull().default(0),
+ available:integer("available_at").notNull().default(0),
+ lease:text("lease"),
+ failures:text("failures").notNull().default("[]"),
+},t=>[index("notice_jobs").on(t.state,t.available),index("notice_workspace").on(t.workspace,t.created,t.id)]);
+
+export const noticeReads=sqliteTable("notification_reads",{
+ notice:text("notice_id").notNull().references(()=>notices.id),
+ reader:text("reader").notNull(),
+},t=>[uniqueIndex("notice_read").on(t.notice,t.reader)]);
+
+export const noticePreferences=sqliteTable("notification_preferences",{
+ workspace:text("workspace_id").primaryKey().references(()=>workspaces.id),
+ email:integer("email").notNull().default(0),
+ reminders:integer("reminders").notNull().default(1),
+});
