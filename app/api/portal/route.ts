@@ -30,7 +30,10 @@ export async function GET(request:Request){
       db().prepare(`SELECT i.proposal_id,i.issued_at,i.expires,i.zone,i.email,d.snapshot,i.sequence,c.status,
         (SELECT max(sequence) FROM proposal_issues WHERE change_id=c.id) latest ${access}
         AND i.change_id=(SELECT change_id FROM proposal_issues WHERE proposal_id=?) ORDER BY i.sequence DESC`).bind(...args,id),
-      db().prepare(`SELECT sequence,action,message,created_at FROM proposal_responses WHERE proposal_id=? AND recipient=? ORDER BY sequence`).bind(id,args[0])
+      db().prepare(`SELECT sequence,action,message,created_at FROM proposal_responses WHERE proposal_id=? AND recipient=? ORDER BY sequence`).bind(id,args[0]),
+      db().prepare(`INSERT INTO events(id,workspace_id,entity_id,action,actor,detail,created_at)
+        SELECT ?,d.workspace_id,i.change_id,'Client viewed proposal',i.email,i.proposal_id,?
+        ${access} AND i.proposal_id=?`).bind(crypto.randomUUID(),new Date().toISOString(),...args,id)
     ]);
     const rows=versions.results as unknown as Row[];
     const row=rows.find(r=>r.proposal_id===id);

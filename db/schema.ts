@@ -253,3 +253,11 @@ export const noticePreferences=sqliteTable("notification_preferences",{
  email:integer("email").notNull().default(0),
  reminders:integer("reminders").notNull().default(1),
 });
+
+export const retiredSources=sqliteTable("retired_sources",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull(),
+ project:text("project_id").notNull(),
+ digest:text("sha256").notNull(),
+ removed:text("removed_at").notNull(),
+},t=>[index("retired_by_project").on(t.workspace,t.project)]);

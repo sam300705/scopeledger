@@ -1332,3 +1332,37 @@ test('notification scheduling, inbox isolation, safe previews and retry leases',
   assert.equal(state('dead').state,'failed');
   assert.equal(state('dead').attempts,5);
 });
+
+test('evidence filters, paged exports and owner project snapshots stay scoped',async t=>{
+  const before=user;
+  t.after(()=>{user=before;});
+  user={id:'alice',email:'alice@example.com'};
+  const api=load('app/api/evidence/route.ts');
+  const events=load('app/api/events/route.ts');
+  const get=(format,query='')=>api.GET(req('evidence?workspace='+wid+'&format='+format+query));
+  const read=query=>events.GET(req('events?workspace='+wid+query));
+  const query='&project='+pid+'&category=projects&search=created&actor=alice%40example.com';
+  const filtered=(await (await read(query)).json()).items;
+  assert.equal(filtered.length,1);
+  assert.equal(filtered[0].entity_id,pid);
+  assert.deepEqual(await (await get('json',query)).json(),filtered);
+  assert.equal((await (await get('summary',query)).json()).actions[0].total,1);
+  assert.match(await (await get('csv',query)).text(),/Project created/);
+  assert.equal((await read('&category=constructor')).status,400);
+  assert.equal((await read('&from=2028-01-01&to=2027-01-01')).status,400);
+  assert.equal((await (await read(query+'&to=2000-01-01')).json()).items.length,0);
+  const history=await (await get('json','&entity=fixture')).json();
+  assert.ok(history.length>=505);
+  assert.equal(new Set(history.map(r=>r.id)).size,history.length);
+  const bundle=await (await get('bundle','&project='+pid)).json();
+  assert.equal(bundle.project[0].id,pid);
+  assert.ok(bundle.requests.some(r=>r.id===cid));
+  assert.ok(bundle.estimates.length&&bundle.ledger.length&&bundle.proposals.length);
+  assert.ok(bundle.sources.every(r=>!('original' in r)&&!('object_key' in r)));
+  assert.equal((await get('bundle','&project=missing')).status,404);
+  assert.equal((await get('bundle',query)).status,400);
+  user={id:'editor',email:'editor@example.com'};
+  assert.equal((await get('bundle','&project='+pid)).status,403);
+  user={id:'bob',email:'bob@example.com'};
+  assert.equal((await get('json')).status,404);
+});

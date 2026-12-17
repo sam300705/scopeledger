@@ -1,5 +1,6 @@
+import {eventFilters} from "./query";
 import { boundary, pageLimit, pageResult } from "@/lib/pagination";
-import { ApiError, authorize, db } from "@/lib/server";
+import { authorize, db } from "@/lib/server";
 import type { AuditEvent } from "@/lib/domain";
 
 export type HistoryPage = {
@@ -12,14 +13,7 @@ export async function readHistory(params: URLSearchParams): Promise<HistoryPage>
   const workspace = params.get("workspace") ?? "";
   await authorize(workspace);
   const limit = pageLimit(params);
-  const filters = ["workspace_id = ?"];
-  const values = [workspace];
-  const entity = params.get("entity");
-  if (entity !== null) {
-    if (!entity || entity.length > 200) throw new ApiError(400, "Invalid entity.");
-    filters.push("entity_id = ?");
-    values.push(entity);
-  }
+  const {filters,values}=eventFilters(params,workspace);
   const cursor = params.get("cursor");
   if (cursor !== null) {
     filters.push("(created_at, id) < (?, ?)");
