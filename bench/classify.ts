@@ -1,40 +1,19 @@
-import {createHash} from "node:crypto";
-import {readFileSync,mkdirSync,writeFileSync} from "node:fs";
+import {category,fixture} from "./fixture";
+import {mkdirSync,writeFileSync} from "node:fs";
 import {bm25,fuse,algorithm} from "../features/retrieval/rank";
-import {miniLM,modelVersion} from "../features/retrieval/model";
+import {modelVersion} from "../features/retrieval/model";
 import {classify,labels,overall,type Label} from "../features/analysis/domain";
-import type {Category,Term} from "../features/contracts/model";
-import {dataset} from "./metrics";
+import type {Term} from "../features/contracts/model";
+
 
 type Result={id:string;expected:Label;predicted:Label;gold:string[];cited:string[]};
-const digest=(b:Uint8Array)=>createHash("sha256").update(b).digest("hex");
 const ratio=(n:number,d:number)=>d?n/d:0;
-
-// Simulate human baseline tagging using clause text only. Never read case labels here.
-function category(text:string):Category{
-  if(/\b(excluded|excludes|out of scope)\b/i.test(text))return "Exclusion";
-  if(/\b(up to|limited to|at most|maximum|rounds of)\b/i.test(text))return "Quantity limit";
-  if(/\b(appendix|schedule|annex|policy|restricts|prohibits)\b/i.test(text))return "Other";
-  return "Deliverable";
-}
 
 async function run(){
   const split=process.argv[2]??"dev";
-  const raw=readFileSync("bench/scopechangebench.json");
-  const hash=digest(raw);
-  if(hash!==readFileSync("bench/dataset.sha256","utf8").trim())throw Error("Dataset hash mismatch");
-  const contracts=dataset.parse(JSON.parse(raw.toString())).contracts.filter(c=>c.split===split);
-  if(!contracts.length)throw Error("Unknown split");
-  const dir="node_modules/@ryanstark24/sfgraph-models/data/";
-  const manifest=JSON.parse(readFileSync(dir+"CHECKSUM.json","utf8"));
-  const read=(name:string)=>{
-    const file=manifest.model_id+"/"+name;
-    const bytes=readFileSync(dir+file);
-    if(digest(bytes)!==manifest.files[file])throw Error("Invalid model asset");
-    return bytes;
-  };
-  const model=await miniLM(read("onnx/model_quantized.onnx"),JSON.parse(read("tokenizer.json").toString()),
-    JSON.parse(read("tokenizer_config.json").toString()));
+  const {contracts:all,hash,model}=await fixture();
+  const contracts=all.filter(row=>row.split===split);
+  if(!contracts.length){await model.release();throw Error("Unknown split");}
   const results:Result[]=[];
   try{
     for(const contract of contracts){

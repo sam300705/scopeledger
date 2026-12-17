@@ -1,0 +1,2350 @@
+{
+  "split": "test",
+  "hash": "53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30",
+  "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+  "training": [
+    "store",
+    "dispatch",
+    "learning"
+  ],
+  "examples": 37,
+  "weights": [
+    -1.3137918290498207,
+    1.4506147143671189,
+    0.46727020048078205,
+    1.5401806766378316,
+    0.23493192257643516
+  ],
+  "summary": {
+    "M0": {
+      "macroF1": 0.21333333333333332,
+      "inScopeRecall": 0,
+      "accuracy": 0.3,
+      "citationPrecision": 1,
+      "citationRecall": 0.25,
+      "recall3": null
+    },
+    "M1": {
+      "macroF1": 0.15619047619047619,
+      "inScopeRecall": 0,
+      "accuracy": 0.25,
+      "citationPrecision": 1,
+      "citationRecall": 0.20833333333333334,
+      "recall3": 0.625
+    },
+    "M2": {
+      "macroF1": 0.5346031746031745,
+      "inScopeRecall": 0.25,
+      "accuracy": 0.55,
+      "citationPrecision": 0.8235294117647058,
+      "citationRecall": 0.5833333333333334,
+      "recall3": 0.9375
+    },
+    "M3": {
+      "macroF1": 0.5346031746031745,
+      "inScopeRecall": 0.25,
+      "accuracy": 0.55,
+      "citationPrecision": 0.875,
+      "citationRecall": 0.5833333333333334,
+      "recall3": 1
+    },
+    "M4": {
+      "macroF1": 0.5346031746031745,
+      "inScopeRecall": 0.25,
+      "accuracy": 0.55,
+      "citationPrecision": 0.875,
+      "citationRecall": 0.5833333333333334,
+      "recall3": 1
+    }
+  },
+  "predictions": [
+    {
+      "id": "identity-1",
+      "method": "M0",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-1",
+      "method": "M1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1"
+      ]
+    },
+    {
+      "id": "identity-1",
+      "method": "M2",
+      "expected": "in_scope",
+      "predicted": "in_scope",
+      "gold": [
+        "C1"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C6",
+        "C2"
+      ]
+    },
+    {
+      "id": "identity-1",
+      "method": "M3",
+      "expected": "in_scope",
+      "predicted": "in_scope",
+      "gold": [
+        "C1"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C6",
+        "C2"
+      ]
+    },
+    {
+      "id": "identity-1",
+      "method": "M4",
+      "expected": "in_scope",
+      "predicted": "in_scope",
+      "gold": [
+        "C1"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C6",
+        "C2"
+      ]
+    },
+    {
+      "id": "identity-2",
+      "method": "M0",
+      "expected": "out_of_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C3"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-2",
+      "method": "M1",
+      "expected": "out_of_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C3"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C3"
+      ]
+    },
+    {
+      "id": "identity-2",
+      "method": "M2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C3",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "identity-2",
+      "method": "M3",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C3",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "identity-2",
+      "method": "M4",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C3",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C5"
+      ]
+    },
+    {
+      "id": "identity-3",
+      "method": "M0",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-3",
+      "method": "M1",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C4",
+          "C5"
+        ],
+        [
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C4"
+      ]
+    },
+    {
+      "id": "identity-3",
+      "method": "M2",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C5",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C5",
+          "C6"
+        ],
+        [
+          "C3",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-3",
+      "method": "M3",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C5",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C5",
+          "C4"
+        ],
+        [
+          "C5",
+          "C3",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C3",
+        "C4",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-3",
+      "method": "M4",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C5",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C5",
+          "C4"
+        ],
+        [
+          "C5",
+          "C3",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C5",
+        "C3",
+        "C6",
+        "C4"
+      ]
+    },
+    {
+      "id": "identity-4",
+      "method": "M0",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-4",
+      "method": "M1",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C5",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "identity-4",
+      "method": "M2",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [
+        "C1",
+        "C5"
+      ],
+      "ranked": [
+        [
+          "C5",
+          "C1",
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C1",
+        "C3",
+        "C6",
+        "C4"
+      ]
+    },
+    {
+      "id": "identity-4",
+      "method": "M3",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [
+        "C1",
+        "C5"
+      ],
+      "ranked": [
+        [
+          "C5",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C1",
+        "C4",
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-4",
+      "method": "M4",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [
+        "C1",
+        "C5"
+      ],
+      "ranked": [
+        [
+          "C5",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C1",
+        "C4",
+        "C3",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-5",
+      "method": "M0",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "identity-5",
+      "method": "M1",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "identity-5",
+      "method": "M2",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "identity-5",
+      "method": "M3",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "identity-5",
+      "method": "M4",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "property-1",
+      "method": "M0",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "property-1",
+      "method": "M1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "property-1",
+      "method": "M2",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "property-1",
+      "method": "M3",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "property-1",
+      "method": "M4",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C1",
+        "C4"
+      ]
+    },
+    {
+      "id": "property-2",
+      "method": "M0",
+      "expected": "out_of_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "property-2",
+      "method": "M1",
+      "expected": "out_of_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C4",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "property-2",
+      "method": "M2",
+      "expected": "out_of_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2",
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C2",
+          "C1",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C1",
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "property-2",
+      "method": "M3",
+      "expected": "out_of_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C2",
+          "C4",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C4",
+        "C5",
+        "C1"
+      ]
+    },
+    {
+      "id": "property-2",
+      "method": "M4",
+      "expected": "out_of_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C2",
+          "C4",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C4",
+        "C5",
+        "C1"
+      ]
+    },
+    {
+      "id": "property-3",
+      "method": "M0",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "property-3",
+      "method": "M1",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C1"
+      ]
+    },
+    {
+      "id": "property-3",
+      "method": "M2",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C3",
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2"
+      ]
+    },
+    {
+      "id": "property-3",
+      "method": "M3",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C3",
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3",
+        "C2"
+      ]
+    },
+    {
+      "id": "property-3",
+      "method": "M4",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2"
+        ],
+        [
+          "C3",
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3",
+        "C2"
+      ]
+    },
+    {
+      "id": "property-4",
+      "method": "M0",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "property-4",
+      "method": "M1",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C4"
+      ]
+    },
+    {
+      "id": "property-4",
+      "method": "M2",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C5",
+          "C4",
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C4",
+        "C2"
+      ]
+    },
+    {
+      "id": "property-4",
+      "method": "M3",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C4",
+          "C5",
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C4",
+        "C5",
+        "C2"
+      ]
+    },
+    {
+      "id": "property-4",
+      "method": "M4",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C4",
+          "C5",
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C4",
+        "C5",
+        "C2"
+      ]
+    },
+    {
+      "id": "property-5",
+      "method": "M0",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "property-5",
+      "method": "M1",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "property-5",
+      "method": "M2",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "property-5",
+      "method": "M3",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "property-5",
+      "method": "M4",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "inventory-1",
+      "method": "M0",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "inventory-1",
+      "method": "M1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C2"
+      ]
+    },
+    {
+      "id": "inventory-1",
+      "method": "M2",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C3",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "inventory-1",
+      "method": "M3",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C3",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "inventory-1",
+      "method": "M4",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C2"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C2",
+          "C3",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C2",
+        "C3",
+        "C4"
+      ]
+    },
+    {
+      "id": "inventory-2",
+      "method": "M0",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "inventory-2",
+      "method": "M1",
+      "expected": "out_of_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C3"
+      ],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "inventory-2",
+      "method": "M2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C3",
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-2",
+      "method": "M3",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C3",
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-2",
+      "method": "M4",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C3",
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-3",
+      "method": "M0",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "inventory-3",
+      "method": "M1",
+      "expected": "partially_in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C3"
+      ],
+      "ranked": [
+        [],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C3"
+      ]
+    },
+    {
+      "id": "inventory-3",
+      "method": "M2",
+      "expected": "partially_in_scope",
+      "predicted": "partially_in_scope",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "inventory-3",
+      "method": "M3",
+      "expected": "partially_in_scope",
+      "predicted": "partially_in_scope",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-3",
+      "method": "M4",
+      "expected": "partially_in_scope",
+      "predicted": "partially_in_scope",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C3",
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-4",
+      "method": "M0",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "inventory-4",
+      "method": "M1",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C4"
+      ]
+    },
+    {
+      "id": "inventory-4",
+      "method": "M2",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [
+        "C4"
+      ],
+      "ranked": [
+        [
+          "C4",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "inventory-4",
+      "method": "M3",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [
+        "C4"
+      ],
+      "ranked": [
+        [
+          "C4",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "inventory-4",
+      "method": "M4",
+      "expected": "ambiguous",
+      "predicted": "ambiguous",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [
+        "C4"
+      ],
+      "ranked": [
+        [
+          "C4",
+          "C5"
+        ]
+      ],
+      "retrieved": [
+        "C4",
+        "C5"
+      ]
+    },
+    {
+      "id": "inventory-5",
+      "method": "M0",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "inventory-5",
+      "method": "M1",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "inventory-5",
+      "method": "M2",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-5",
+      "method": "M3",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1"
+      ]
+    },
+    {
+      "id": "inventory-5",
+      "method": "M4",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1"
+        ]
+      ],
+      "retrieved": [
+        "C1"
+      ]
+    },
+    {
+      "id": "publishing-1",
+      "method": "M0",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-1",
+      "method": "M1",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "publishing-1",
+      "method": "M2",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-1",
+      "method": "M3",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-1",
+      "method": "M4",
+      "expected": "in_scope",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C1"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-2",
+      "method": "M0",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-2",
+      "method": "M1",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C2"
+      ]
+    },
+    {
+      "id": "publishing-2",
+      "method": "M2",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C2"
+      ]
+    },
+    {
+      "id": "publishing-2",
+      "method": "M3",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C2"
+      ]
+    },
+    {
+      "id": "publishing-2",
+      "method": "M4",
+      "expected": "out_of_scope",
+      "predicted": "out_of_scope",
+      "gold": [
+        "C2"
+      ],
+      "cited": [
+        "C2"
+      ],
+      "ranked": [
+        [
+          "C2"
+        ]
+      ],
+      "retrieved": [
+        "C2"
+      ]
+    },
+    {
+      "id": "publishing-3",
+      "method": "M0",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ],
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-3",
+      "method": "M1",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1"
+      ],
+      "ranked": [
+        [
+          "C1"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "publishing-3",
+      "method": "M2",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "publishing-3",
+      "method": "M3",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "publishing-3",
+      "method": "M4",
+      "expected": "partially_in_scope",
+      "predicted": "ambiguous",
+      "gold": [
+        "C1",
+        "C3"
+      ],
+      "cited": [
+        "C1",
+        "C3"
+      ],
+      "ranked": [
+        [
+          "C1",
+          "C6"
+        ],
+        [
+          "C3"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C3"
+      ]
+    },
+    {
+      "id": "publishing-4",
+      "method": "M0",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-4",
+      "method": "M1",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "publishing-4",
+      "method": "M2",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C5",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C4"
+      ]
+    },
+    {
+      "id": "publishing-4",
+      "method": "M3",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C5",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C4"
+      ]
+    },
+    {
+      "id": "publishing-4",
+      "method": "M4",
+      "expected": "ambiguous",
+      "predicted": "insufficient_evidence",
+      "gold": [
+        "C4",
+        "C5"
+      ],
+      "cited": [],
+      "ranked": [
+        [
+          "C5",
+          "C4"
+        ]
+      ],
+      "retrieved": [
+        "C5",
+        "C4"
+      ]
+    },
+    {
+      "id": "publishing-5",
+      "method": "M0",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5",
+          "C6"
+        ]
+      ],
+      "retrieved": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6"
+      ]
+    },
+    {
+      "id": "publishing-5",
+      "method": "M1",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "publishing-5",
+      "method": "M2",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "publishing-5",
+      "method": "M3",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    },
+    {
+      "id": "publishing-5",
+      "method": "M4",
+      "expected": "insufficient_evidence",
+      "predicted": "insufficient_evidence",
+      "gold": [],
+      "cited": [],
+      "ranked": [
+        []
+      ],
+      "retrieved": []
+    }
+  ]
+}

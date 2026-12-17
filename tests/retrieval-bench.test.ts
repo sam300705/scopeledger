@@ -32,3 +32,20 @@ test("retrieval metrics distinguish partial recall from first relevant rank and 
   assert.equal(summary.emptyOnMissing,1);
   assert.equal(summary.recall3,0);
 });
+
+test("reranking uses identical training families and preserves candidate membership",()=>{
+  const data=dataset.parse(JSON.parse(readFileSync("bench/scopechangebench.json","utf8")));
+  const train=data.contracts.filter(c=>c.split==="train").map(c=>c.family);
+  for(const split of ["dev","test"]){
+    const report=JSON.parse(readFileSync("bench/results/comparison-"+split+".json","utf8"));
+    assert.deepEqual(report.training,train);
+    assert.equal(report.hash,readFileSync("bench/dataset.sha256","utf8").trim());
+    const cases=data.contracts.filter(c=>c.split===split).flatMap(c=>c.cases);
+    assert.equal(report.predictions.length,cases.length*5);
+    for(const row of cases){
+      const predictions=report.predictions.filter((p:{id:string})=>p.id===row.id);
+      assert.deepEqual(predictions.map((p:{method:string})=>p.method),["M0","M1","M2","M3","M4"]);
+      assert.deepEqual([...predictions[3].retrieved].sort(),[...predictions[4].retrieved].sort());
+    }
+  }
+});

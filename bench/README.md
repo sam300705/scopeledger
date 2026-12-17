@@ -35,3 +35,9 @@ Only four test families and six clauses per family make this an engineering smok
 ## Scope classification
 
 Run `pnpm run bench:classify dev` or `pnpm run bench:classify test`. Reports under outputs/scopechangebench include per-case predictions, cited IDs, five-class macro-F1 and pooled citation precision and recall. Reference runs are in results/classification-*.json. Input uses supplied item splits and heuristic clause categories. This evaluates local rules and retrieval together, excluding decomposition, human review and hosted inference.
+
+## Controlled retrieval and classification comparison
+
+Run `pnpm run bench:compare dev` or `pnpm run bench:compare test`. The fixed training families supplied 37 candidate examples. M0 uses every term and deterministic rules. M1 uses BM25, M2 uses MiniLM, M3 uses reciprocal rank fusion and M4 reranks the same fused pool with logistic regression. The features are an intercept, reciprocal keyword and semantic ranks, cosine score and presence in both rankings. Training uses 800 full-batch steps, learning rate 0.4 and L2 coefficient 0.01 excluding the intercept. This is relevance scoring. Natural-language inference and generative model comparisons remain open.
+
+Recall@3 uses the original request and excludes cases without gold evidence. Classification uses supplied atomic items with up to three candidates per item in M1–M4. M0 and M1 omit cosine signals in the reasoning rules. Categories are approximate. The app can inspect six candidates per item. M3 and M4 both achieved 0.600 development and 0.535 test macro-F1. Both retrieved all gold references within three ranks on the 20-case test split while recognizing only one of four in-scope requests. The split has been examined previously and is exploratory. Reranking remains experimental.
