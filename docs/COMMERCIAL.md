@@ -28,4 +28,12 @@ Project budget, pending amounts, approvals, delivered amounts and individual sch
 
 Owners and editors open **Proposal drafts** on a change. Select a saved estimate linked to the latest human review. Enter only client-facing terms and contract references. Review the original request, deliverable descriptions, pricing and terms for confidential material before sharing. The preview and PDF always represent the saved version. Select an older draft to reuse its terms, then choose an estimate and save a new version.
 
-Drafts may include unresolved classifications. They are clearly marked as drafts on each page and do not authorize work. The PDF includes the workspace monogram and accent color. The standard Helvetica font supports WinAnsi characters. Other scripts may prevent export. An uploaded logo, issuance, recipient access, decision summaries and supersession controls remain pending.
+Drafts may include unresolved classifications. They are clearly marked as drafts on each page and do not authorize work. The PDF includes the workspace monogram and accent color. The standard Helvetica font supports WinAnsi characters. Other scripts may prevent export. Uploaded logos, recipient access and decision summaries remain pending.
+
+## Compare, issue and revoke
+
+Select a saved version and use Compare with to see the earlier selection alongside the current terms. The before column follows the comparison selector. A draft can be revised independently of an issued version.
+
+Independent-account owners can issue the newest draft when it uses the latest estimate and all reviewed classifications are resolved. Confirm the contact has approval rights for the project client. Obtain their proposal account ID from their own account profile through a trusted channel and verify their email independently. Check the saved text, price and references before issuing. Issuance binds the contact and issue to that account. It sends no email.
+
+A later issue supersedes earlier issues. A new draft alone leaves the active issue unchanged. Expiry is inclusive in the time zone frozen at issuance. Revoke the latest issue before making a manual decision, including after expiry. Revocation never reactivates an earlier version. Reopen the panel to refresh status before downloading. Downloaded copies cannot reflect later revocations.

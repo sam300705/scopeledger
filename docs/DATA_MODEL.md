@@ -157,3 +157,5 @@ Migration 0009 tracks provider usage attempts. Migration 0010 stores immutable e
 Migration 0011 adds ledger rows with a unique change and sequence pair. Each posting stores the original approved fee, currency, transaction, actor and timestamp. Replay a sequence prefix with reconcile in features/commercial/ledger.ts and the historical organization date to obtain balances at that point. The API appends corrections and never updates prior rows.
 
 Migration 0012 stores proposal drafts with a unique version per change, source estimate ID, author and timestamp. Each version freezes a client-facing projection separately from the internal estimate. Download uses the selected saved projection.
+
+Migration 0013 adds proposal_issues. One record per issued proposal freezes recipient principal, contact, mailbox, issuer, issue instant, expiry day and time zone. The highest issued sequence controls supersession even when revoked. First issuance binds the matching contact principal in the same batch as the issue and audit event.

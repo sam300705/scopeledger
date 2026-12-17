@@ -55,3 +55,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Proposal drafts · 2c0e27a
 
 52 integration tests passed, including draft revision conflicts, review freshness, role checks and exclusion of internal fields. Chromium downloaded and parsed a multipage PDF with a 1,500-character continuous field, 52.25 total and final instructions. A first-use Vite reload interrupted the initial run. Pre-optimizing pdf-lib and waiting for server startup resolved it. The full contract flow passed after restart. Inspected a rendered sample and tightened spacing. TypeScript, proposal ESLint and production build passed with the existing Vinext route advisory.
+
+## Issuance and comparison · 7d87d45
+
+53 local integration tests passed. Simulated independent sessions covered missing contact rights, a second account with the same mailbox, duplicate issuance, supersession, revocation, audit counts and the manual-decision lock. Chromium exercised version comparison and draft PDF download in Sites mode. Issuance controls were unavailable in that mode as intended. TypeScript, targeted ESLint and production build passed with the existing Vinext advisory. Live identity and issued PDF rendering remain unverified.

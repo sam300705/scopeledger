@@ -86,3 +86,5 @@ GET /api/portfolio?workspace=W&through=YYYY-MM-DD is owner-only. Omit through fo
 ## Proposal drafts
 
 Owners and editors use GET /api/proposals?workspace=W&project=P&change=C for version identifiers and the latest draft. Append &id=D for a historical draft. POST sequence (latest number, initially zero), estimate (saved ID) and details (features/proposals/domain.ts). The server requires a future expiry and the latest human review on a pending change in an active project. Internal rates, costs, margins, analysis and review notes are excluded from the projection.
+
+PATCH /api/proposals?workspace=W&project=P&change=C is restricted to independent-account owners. Send action issue with proposal id, email, account (recipient UUID) and confirmed true, or action revoke with id. GET returns issue history and status. A matching active project contact with approval rights is required. The recipient UUID is available from their authenticated GET /api/auth/account response.

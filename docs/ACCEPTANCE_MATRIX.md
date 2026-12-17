@@ -17,7 +17,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |12 FIVE-CLASS SCOPE CLASSIFICATION|PARTIALLY IMPLEMENTED|features/analysis|
 |13 AI RELIABILITY, PRIVACY AND COST MANAGEMENT|PARTIALLY IMPLEMENTED|features/analysis/usage.ts and app/api/analyses|
 |14 PHASE 6 — ADVANCED COMMERCIAL IMPACT ENGINE|PARTIALLY IMPLEMENTED|COMMERCIAL.md, app/api/estimates and app/api/ledger. Owner report in app/api/portfolio. Historical project settings pending|
-|15 PROFESSIONAL PDF PROPOSALS|PARTIALLY IMPLEMENTED|features/proposals. Draft PDF only, issuance pending|
+|15 PROFESSIONAL PDF PROPOSALS|PARTIALLY IMPLEMENTED|features/proposals. Versioned PDF, issue, revoke and compare. Decision record pending|
 |16 EXTERNAL CLIENT PORTAL|NOT STARTED|Pending implementation and acceptance checks|
 |17 PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING|PARTIALLY IMPLEMENTED|Scheduled extraction only. Notification delivery outstanding|
 |18 COMPLETE EVIDENCE LEDGER AND PRIVACY MANAGEMENT|PARTIALLY IMPLEMENTED|app/api/events|
