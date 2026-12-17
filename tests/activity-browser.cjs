@@ -36,6 +36,12 @@ test("sample history supports keyboard navigation and a narrow viewport", async 
   await page.getByRole("button", { name: "Newer events" }).press("Enter");
   await page.getByText("Page 1 · 2 events").waitFor();
   assert.deepEqual(await rows.allTextContents(), first);
+  await page.getByLabel('Search evidence').fill('Project created');
+  await page.getByRole('button',{name:'Apply filters'}).click();
+  await rows.first().getByText('Project created',{exact:true}).waitFor({timeout:10000});
+  const [download]=await Promise.all([page.waitForEvent('download'),page.getByText('Filtered JSON').click()]);
+  const records=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
+  assert.ok(records.length&&records.every(r=>r.action==='Project created'));
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.deepEqual(errors, []);
 });

@@ -5,10 +5,11 @@ import { History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { AuditEvent } from "@/lib/domain";
 
-type Props = { timezone:string; workspace: string; entity?: string };
+type Props = { timezone:string; workspace: string; entity?: string; query?:string };
 
-export function ActivityLog({ workspace, entity, timezone }: Props) {
-  const params = new URLSearchParams({ workspace });
+export function ActivityLog({ workspace, entity, timezone, query }: Props) {
+  const params = new URLSearchParams(query);
+  params.set("workspace",workspace);
   if (entity) params.set("entity", entity);
   const { status, stack: pages, page, failed, navigate } =
     useCursorPage<AuditEvent>("/api/events", params.toString());

@@ -1,5 +1,6 @@
 "use client";
 import { AnalysisPanel } from "@/features/analysis/panel";
+import { Timeline } from "@/features/activity/timeline";
 import { NotificationCenter } from "@/features/notifications/center";
 import { ProposalPanel } from "@/features/proposals/panel";
 import { PortfolioDialog } from "@/features/commercial/report";
@@ -78,7 +79,7 @@ export default function WorkspaceApp(){
  {view==="vault"&&<EvidenceVault key={w.id} workspace={w.id} projects={projects} role={role} initial={projectFilter} baseline={baselineLink}/>}
  {view==="clients"&&canEdit&&<ClientDirectory key={w.id+":"+revision} workspace={w.id} owner={role==="owner"}/> }
  {view==="projects"&&(projects.length?<ProjectRegister key={w.id+":"+revision} workspace={w} metrics={byProject} money={money} view={setScopeProject} reload={()=>void load(w.id)}/>:<section className="panel"><Empty title="Start with the agreement" action={canEdit?<Button onClick={()=>open("project")}><Plus size={16}/> Add first project</Button>:undefined}>Record a project’s baseline scope. Future changes will stay linked to it.</Empty></section>)}
- {view==="audit"&&<ActivityLog timezone={w.timezone} key={w.id+":"+data?.events[0]?.id} workspace={w.id}/>}
+ {view==="audit"&&<Timeline owner={role==="owner"} projects={projects} timezone={w.timezone} key={w.id+":"+data?.events[0]?.id} workspace={w.id}/>}
  {view==="team"&&<><div className="notice"><ShieldCheck size={20}/><p>Invite teammates by their sign-in email. Invitations appear in their account for seven days. Share the app address directly. Email depends on workspace delivery settings.</p></div>
  {role==="owner"&&<OrganizationSettings key={revision} workspace={w} locked={!!data?.projects.length} onChange={id=>{if(!id){navigate("overview");setScopeProject(null);}void load(id);}}/>}
  {role==="owner"&&<Invitations key={"pending:"+revision} workspace={w.id} onChange={()=>void load(w.id)}/>}
