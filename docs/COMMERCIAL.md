@@ -15,3 +15,11 @@ Open an approved or delivered change and choose **Invoice ledger**. Record an ex
 Enter received payments and refunds separately. Credits reduce the amount billed. Outstanding equals invoice value less credits and net receipts. The app flags positive outstanding amounts after the due date in the organization's time zone. A refund alone reopens the corresponding balance. Apply a credit if the client no longer owes it.
 
 To correct a receipt, reverse its original entry and post the correct amount. Reverse dependent entries first if a correction would push the balance outside the invoice amount. Cancellation requires zero net receipts. Reissue creates a new invoice entry and keeps previous transactions visible. Numbers are local to each change. Use the reference field for your accounting system's identifier. Keep bank and card details out of this field.
+
+## Commercial report
+
+Owners can open **Commercial report** from Overview. Choose all projects or one project. The ledger date includes postings through that local calendar day in the organization's current time zone. Archived work is included. Only the workspace currency is supported. A conflicting posting stops the report.
+
+Invoiced equals credits plus net receipts plus outstanding. Overdue is the unpaid portion past its due date. Canceled invoices leave the active totals. The report uses the recording date, which may differ from a bank settlement date.
+
+Project budget, pending amounts, approvals, delivered amounts and individual schedule impacts always describe the current workspace. Delivered value is included in approved value. Uninvoiced value appears only for today's ledger. Pending and approved delays may overlap, so the report shows them separately and leaves project dates unchanged.

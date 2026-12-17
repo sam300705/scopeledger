@@ -16,7 +16,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |11 IMPROVE REAL CLASSIFICATION PERFORMANCE|PARTIALLY IMPLEMENTED|bench/results|
 |12 FIVE-CLASS SCOPE CLASSIFICATION|PARTIALLY IMPLEMENTED|features/analysis|
 |13 AI RELIABILITY, PRIVACY AND COST MANAGEMENT|PARTIALLY IMPLEMENTED|features/analysis/usage.ts and app/api/analyses|
-|14 PHASE 6 — ADVANCED COMMERCIAL IMPACT ENGINE|PARTIALLY IMPLEMENTED|COMMERCIAL.md, app/api/estimates and app/api/ledger. Portfolio reconciliation pending|
+|14 PHASE 6 — ADVANCED COMMERCIAL IMPACT ENGINE|PARTIALLY IMPLEMENTED|COMMERCIAL.md, app/api/estimates and app/api/ledger. Owner report in app/api/portfolio. Historical project settings pending|
 |15 PROFESSIONAL PDF PROPOSALS|NOT STARTED|Pending implementation and acceptance checks|
 |16 EXTERNAL CLIENT PORTAL|NOT STARTED|Pending implementation and acceptance checks|
 |17 PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING|PARTIALLY IMPLEMENTED|Scheduled extraction only. Notification delivery outstanding|

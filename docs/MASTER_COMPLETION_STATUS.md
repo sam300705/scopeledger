@@ -52,3 +52,9 @@ Continue ScopeLedger on sam300705/scopeledger branch feature/scopeledger-ai-foun
 Migration 0011 applied locally. Owners can record an invoice for an approved or delivered request, partial payments, refunds, credits, linked reversals and cancellation. Each write checks the prior sequence and records an event atomically. The contract browser flow verifies overdue state and a 5.00 remaining balance after receiving 2.50 against 7.50.
 
 This supersedes the ledger task in the earlier handoff. Continue section 14 with project and organization reconciliation grouped by currency, historical reporting and schedule analysis. Then proceed to sections 15 and 16. The request fee remains the authority for manual approvals. Keep internal estimates separate until an issued proposal can bind an exact client decision. See COMMERCIAL.md for operator instructions.
+
+## Phase 6 · portfolio reconciliation · 12b87f7 and c096ce4
+
+Owner Overview now includes Commercial report. Current budget, requests and separate schedule estimates accompany a date-filtered transaction ledger. One currency per organization. Conflicting currencies stop reconciliation. See COMMERCIAL.md for historical limits.
+
+Continue section 15 of the master attachment with client-safe proposal snapshots, draft revision history, human confirmation and downloadable PDFs, then section 16 recipient access. Inspect analysis_reviews.decisions, client contact bindings and the existing manual change decision endpoint. Preserve exact accepted amounts for ledger reconciliation.

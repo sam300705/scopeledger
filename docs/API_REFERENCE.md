@@ -80,3 +80,5 @@ Owners and editors use GET /api/estimates?workspace=W&project=P&change=C for the
 ## Invoice ledger
 
 GET /api/ledger?workspace=W&project=P&change=C returns ordered rows and a reconciled summary for owners. POST uses the same scope with the latest sequence and an entry. Every entry requires a reason. The issue kind requires due (YYYY-MM-DD), payment, refund and credit require amount in minor units, reverse requires target sequence, and cancel takes no additional fields. Conflicts return 409. Reload after interrupted requests before posting again. See [commercial estimates](COMMERCIAL.md).
+
+GET /api/portfolio?workspace=W&through=YYYY-MM-DD is owner-only. Omit through for today. The response includes currency, ledger date, today, workspace totals and per-project totals and current schedule impacts. Historical queries return null for uninvoiced. Transaction notes and actors are excluded.

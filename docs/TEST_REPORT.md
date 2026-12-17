@@ -47,3 +47,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Invoice ledger · 5653992
 
 50 integration tests passed including concurrent submissions, role and tenant isolation, cancellation, partial receipts, reversals, refunds, credit notes and currency mismatch. The modified Chromium contract test passed after reopening the request following approval. TypeScript, commercial and ledger ESLint checks and production build passed with the existing Vinext classification advisory. Only the modified browser flow was rerun for this checkpoint.
+
+## Portfolio reconciliation · c096ce4
+
+51 integration tests passed including local midnight, currency conflict, separate overlapping delays, partial receipts, credit and historical balance checks. The Chromium contract flow selected a single project at 390px, confirmed the remaining 5.00 and checked zero before issuance. TypeScript, targeted commercial and portfolio ESLint and production build passed with the existing route advisory.
