@@ -1,5 +1,6 @@
 "use client";
 
+import {Retention} from "./retention";
 import {useState} from "react";
 import {Button} from "@/components/ui/button";
 import type {Workspace} from "@/lib/domain";
@@ -45,6 +46,7 @@ export function OrganizationSettings({workspace:w,locked,onChange}:Props&{worksp
       </select>{locked&&<small className="block">Locked after the first project.</small>}</label>
       <Button disabled={busy}>Save organization settings</Button>
     </form>
+    <Retention key={w.id} workspace={w.id}/>
     <Button variant="outline" disabled={busy} onClick={()=>{
       if(window.confirm("Archive "+w.name+"? Members will lose access until restored. Pending invitations will be cancelled."))void update(w,"archive");
     }}>Archive organization</Button>
@@ -56,6 +58,20 @@ export function Archives({onChange}:Props){
   const {busy,error,update}=useSettings(onChange);
   const [rows,setRows]=useState<Summary[]>();
   const [failed,setFailed]=useState(false);
+  const [message,setMessage]=useState("");
+  const [closing,setClosing]=useState(false);
+  async function close(row:Summary,form:HTMLFormElement){
+    if(closing||busy)return;
+    setClosing(true);setMessage("");
+    try{
+      const response=await fetch("/api/settings",{method:"DELETE",headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({id:row.id,version:row.settings_version,...Object.fromEntries(new FormData(form))})});
+      if(!response.ok)throw Error((await response.json() as {error:string}).error);
+      setMessage("Organization closed. Audit records retained.");
+      await load();
+    }catch(e){setMessage(e instanceof Error?e.message:"Refresh the archive and try again.");}
+    finally{setClosing(false);}
+  }
   async function load(){
     setFailed(false);
     setRows(undefined);
@@ -69,8 +85,18 @@ export function Archives({onChange}:Props){
     <summary className="cursor-pointer">Archived organizations</summary>
     {failed?"Could not load archives.":!rows?"Loading…":!rows.length?"No archived organizations.":rows.map(row=>
       <div key={row.id} className="my-2 break-words">{row.name}
-        <Button size="sm" variant="outline" disabled={busy} onClick={()=>void update(row,"restore")}>Restore</Button>
+        <Button size="sm" variant="outline" disabled={busy||closing} onClick={()=>void update(row,"restore")}>Restore</Button>
+        <details className="my-2">
+          <summary>Close empty organization</summary>
+          <p>This is permanent. Only archived organizations without projects, clients or members can close. Audit records remain.</p>
+          <form className="grid gap-2" onSubmit={event=>{event.preventDefault();void close(row,event.currentTarget);}}>
+            <label>Organization name<input required className="w-full rounded border p-1" name="name"/></label>
+            <label>Type DELETE<input required className="w-full rounded border p-1" name="confirm" pattern="DELETE"/></label>
+            <Button size="sm" variant="destructive" disabled={busy||closing}>Close permanently</Button>
+          </form>
+        </details>
       </div>)}
+    {message&&<p role="status">{message}</p>}
     {error&&<p role="alert">{error}</p>}
   </details>;
 }

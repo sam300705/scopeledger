@@ -135,6 +135,19 @@ test("local owner signs in, invites and revokes, then signs out",async t=>{
   await recipient.waitFor({state:"hidden"});
   await page.getByText("Organization settings",{exact:true}).click();
   assert.equal(await page.getByLabel("Currency",{exact:false}).first().isDisabled(),true);
+  await page.getByText('Document retention',{exact:true}).click();
+  const days=page.getByLabel('Minimum retention in days');
+  const previous=await days.inputValue();
+  for(const value of [previous==='1'?'2':'1',previous]){
+    if(Number(value)<Number(await days.inputValue()))page.once('dialog',d=>d.accept());
+    await days.fill(value);
+    const [saved]=await Promise.all([
+      page.waitForResponse(r=>r.request().method()==='PATCH'&&r.url().includes('/api/retention')),
+      page.getByRole('button',{name:'Save retention'}).click(),
+    ]);
+    assert.equal(saved.status(),200);
+    await page.getByText('Retention saved.').waitFor();
+  }
   const logo=page.getByLabel("Logo initials");
   const initial=await logo.inputValue();
   for(const initials of [initial==="QA"?"SL":"QA",initial]){
