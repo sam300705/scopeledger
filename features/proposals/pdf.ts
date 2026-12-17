@@ -1,7 +1,7 @@
 import {PDFDocument,StandardFonts,rgb,type PDFPage} from "pdf-lib";
-import {labels,type Issue,type Proposal} from "./domain";
+import {labels,type Issue,type Feedback,type Proposal} from "./domain";
 
-export async function proposalPdf(d:Proposal,issue?:Issue){
+export async function proposalPdf(d:Proposal,issue?:Issue,responses:Feedback[]=[]){
   const pdf=await PDFDocument.create();
   const regular=await pdf.embedFont(StandardFonts.Helvetica);
   const bold=await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -84,6 +84,15 @@ export async function proposalPdf(d:Proposal,issue?:Issue){
     heading(labels[key]);
     if(key==="schedule")write("Estimated impact: "+d.delay+" days");
     write(d.details[key]);
+  }
+  if(issue&&responses.length){
+    heading("Client response history");
+    write("Proposal "+d.id);
+    for(const r of responses){
+      room(52);
+      write(r.action.toUpperCase()+"   /   "+r.created_at,11,true);
+      if(r.message)write(r.message);
+    }
   }
   pdf.getPages().forEach((p,i)=>p.drawText((i+1)+" / "+pdf.getPageCount(),{x:497,y:32,font:bold,size:9,color:ink}));
   return pdf.save();

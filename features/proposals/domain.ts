@@ -21,7 +21,7 @@ export type Proposal=ReturnType<typeof draft>;
 export const labels={references:"Contract references",exclusions:"Exclusions",assumptions:"Assumptions",
   schedule:"Schedule impact",payment:"Payment terms",instructions:"Approval instructions"};
 
-export type Issue={proposal_id:string;email:string;issued_at:string;zone:string;status:"issued"|"superseded"|"expired"|"revoked"};
+export type Issue={proposal_id:string;email:string;issued_at:string;zone:string;status:"issued"|"superseded"|"expired"|"revoked"|"approved"|"rejected"|"closed"};
 
 export function differences(before:Proposal,after:Proposal){
   const fields=(p:Proposal)=>({
@@ -35,3 +35,5 @@ export function differences(before:Proposal,after:Proposal){
   const a:Record<string,string>=fields(before),b:Record<string,string>=fields(after);
   return Object.keys(a).filter(k=>a[k]!==b[k]).map(k=>({label:k,before:a[k],after:b[k]}));
 }
+
+export type Feedback={sequence:number;action:string;message:string;created_at:string};

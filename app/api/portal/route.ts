@@ -26,7 +26,7 @@ type Row={proposal_id:string;issued_at:string;expires:string;zone:string;email:s
 export async function GET(request:Request){
   try{
     const {id,args}=await recipient(request);
-    const [versions,feedback]=await db().batch([
+    const [versions,feedback]=await db().batch<{action?:string}>([
       db().prepare(`SELECT i.proposal_id,i.issued_at,i.expires,i.zone,i.email,d.snapshot,i.sequence,c.status,
         (SELECT max(sequence) FROM proposal_issues WHERE change_id=c.id) latest ${access}
         AND i.change_id=(SELECT change_id FROM proposal_issues WHERE proposal_id=?) ORDER BY i.sequence DESC`).bind(...args,id),

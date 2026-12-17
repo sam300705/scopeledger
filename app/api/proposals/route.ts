@@ -16,19 +16,23 @@ export async function GET(request:Request){
   try{
     const {filter,params,w,u}=await scope(request);
     const id=params.get("id");
-    const [history,selected,issues]=await db().batch<{id:string;sequence:number;snapshot:string}>([
+    const [history,selected,issues,feedback]=await db().batch<{id:string;sequence:number;snapshot:string}>([
       db().prepare(`SELECT id,sequence FROM proposals WHERE workspace_id=? AND project_id=? AND change_id=?
         ORDER BY sequence DESC`).bind(...filter),
       db().prepare(`SELECT snapshot FROM proposals WHERE workspace_id=? AND project_id=? AND change_id=?
         ${id?"AND id=?":""} ORDER BY sequence DESC LIMIT 1`).bind(...filter,...(id?[id]:[])),
-      db().prepare(`SELECT i.proposal_id,i.issued_at,i.expires,i.zone,i.email,i.revoked_at FROM proposal_issues i
+      db().prepare(`SELECT i.proposal_id,i.issued_at,i.expires,i.zone,i.email,i.revoked_at,
+        (SELECT action FROM proposal_responses WHERE proposal_id=i.proposal_id AND action IN ('approved','rejected')) decision FROM proposal_issues i
         JOIN proposals d ON d.id=i.proposal_id WHERE d.workspace_id=? AND d.project_id=? AND d.change_id=?
-        ORDER BY i.sequence DESC`).bind(...filter)
+        ORDER BY i.sequence DESC`).bind(...filter),
+      db().prepare(`SELECT r.sequence,r.action,r.message,r.created_at FROM proposal_responses r WHERE proposal_id=(
+        SELECT id FROM proposals WHERE workspace_id=? AND project_id=? AND change_id=? ${id?"AND id=?":""}
+        ORDER BY sequence DESC LIMIT 1) ORDER BY r.sequence`).bind(...filter,...(id?[id]:[]))
     ]);
     if(id&&!selected.results.length)throw new ApiError(404,"Draft unavailable.");
-    const records=issues.results as unknown as {proposal_id:string;expires:string;zone:string;revoked_at:string|null}[];
-    return json({canIssue:w.role==="owner"&&u.provider==="oidc",
-      issues:records.map((r,index)=>({...r,status:r.revoked_at?"revoked":index?"superseded":calendarDay(r.zone)>r.expires?"expired":"issued"})),
+    const records=issues.results as unknown as {proposal_id:string;decision:string|null;expires:string;zone:string;revoked_at:string|null}[];
+    return json({responses:feedback.results,canIssue:w.role==="owner"&&u.provider==="oidc",
+      issues:records.map((r,index)=>({...r,status:r.decision?r.decision:r.revoked_at?"revoked":index?"superseded":calendarDay(r.zone)>r.expires?"expired":"issued"})),
       history:history.results,entry:selected.results.length?JSON.parse(selected.results[0].snapshot):null});
   }catch(error){return failure(error);}
 }

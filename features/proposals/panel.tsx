@@ -5,9 +5,9 @@ import {Input} from "@/components/ui/input";
 import {Textarea} from "@/components/ui/textarea";
 import {Dialog,DialogContent,DialogHeader,DialogTitle,DialogDescription,DialogTrigger} from "@/components/ui/dialog";
 import type {Change} from "@/lib/domain";
-import {differences,labels,type Issue,type Proposal} from "./domain";
+import {differences,labels,type Issue,type Feedback,type Proposal} from "./domain";
 
-type Drafts={canIssue:boolean;issues:Issue[];entry:Proposal|null;history:{id:string;sequence:number}[]};
+type Drafts={responses:Feedback[];canIssue:boolean;issues:Issue[];entry:Proposal|null;history:{id:string;sequence:number}[]};
 type Estimates={editable:boolean;currency:string;history:{id:string;sequence:number;total:number;scenario:string}[]};
 
 export function ProposalPanel({workspace,change}:{workspace:string;change:Change}){
@@ -59,7 +59,7 @@ function Editor({query}:{query:string}){
       body:JSON.stringify({sequence:history[0]?.sequence??0,estimate,details})});
     if(!res.ok)throw Error((await res.json() as {error:string}).error);
     const entry=await res.json() as Proposal;
-    setComparison(undefined);setDrafts({...metadata,entry,history:[{id:entry.id,sequence:entry.version},...history]});
+    setComparison(undefined);setDrafts({...metadata,responses:[],entry,history:[{id:entry.id,sequence:entry.version},...history]});
   }
   async function select(id:string,compare=false){
     const res=await fetch(path+"&id="+encodeURIComponent(id));
@@ -76,7 +76,7 @@ function Editor({query}:{query:string}){
   }
   async function download(entry:Proposal){
     const {proposalPdf}=await import("./pdf");
-    const bytes=await proposalPdf(entry,issue);
+    const bytes=await proposalPdf(entry,issue,metadata.responses);
     const link=document.createElement("a");
     link.href=URL.createObjectURL(new Blob([Uint8Array.from(bytes)],{type:"application/pdf"}));
     link.download=(issue?.status??"Draft")+"-"+entry.id.slice(0,8)+"-v"+entry.version+".pdf";
@@ -106,6 +106,8 @@ function Editor({query}:{query:string}){
       </div>)}
     </section>}
     {issue&&<p role="status">Version {d?.version} · {issue.status} · {issue.email} · {issue.issued_at.slice(0,10)}</p>}
+    {issue&&issue.status!=="revoked"&&<a className="block underline" href={"/portal?id="+issue.proposal_id} target="_blank" rel="noreferrer">Recipient portal link</a>}
+    {drafts.responses.map(r=><p key={r.sequence} className="break-words"><strong>{r.action} · {r.created_at}</strong> {r.message}</p>)}
     {canIssue&&d&&issue&&["issued","expired"].includes(issue.status)&&
       <Button variant="outline" disabled={busy} onClick={()=>{if(window.confirm("Revoke this issued version?"))void run(()=>publish(d.id));}}>Revoke proposal</Button>}
     {canIssue&&d&&!issue&&history[0]?.id===d.id&&<details key={d.id} className="rounded-lg border p-4">
