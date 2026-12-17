@@ -20,7 +20,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |15 PROFESSIONAL PDF PROPOSALS|PARTIALLY IMPLEMENTED|features/proposals. Versioned PDF, issue, revoke and compare. Decision record PDF. Uploaded logo pending|
 |16 EXTERNAL CLIENT PORTAL|PARTIALLY IMPLEMENTED|app/api/portal and tests/portal-browser.cjs. Hosted OIDC verification pending|
 |17 PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING|PARTIALLY IMPLEMENTED|NOTIFICATIONS.md · owner inbox, scheduled reminders and outbox. Live transport unverified|
-|18 COMPLETE EVIDENCE LEDGER AND PRIVACY MANAGEMENT|PARTIALLY IMPLEMENTED|app/api/events|
+|18 COMPLETE EVIDENCE LEDGER AND PRIVACY MANAGEMENT|PARTIALLY IMPLEMENTED|EVIDENCE_HISTORY.md. Retention and privacy fulfillment pending|
 |19 PHASE 8 — COMPLETE UI/UX REDESIGN AND POLISH|PARTIALLY IMPLEMENTED|app/workspace-app.tsx|
 |20 COMPLETE APPLICATION SCREENS|PARTIALLY IMPLEMENTED|app/workspace-app.tsx|
 |21 ADVANCED DASHBOARD AND ANALYTICS|PARTIALLY IMPLEMENTED|features/requests|

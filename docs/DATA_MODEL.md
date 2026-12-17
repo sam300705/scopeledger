@@ -163,3 +163,5 @@ Migration 0013 adds proposal_issues. One record per issued proposal freezes reci
 Migration 0014 stores ordered proposal_responses with recipient principal, action, message and timestamp. The response, final change transition when applicable and audit event share a transaction. The approved amount is the frozen proposal total. The original request rate stays on the change for reference.
 
 Migration 0015 adds notifications, notification_reads and notification_preferences. Custom event and proposal issue triggers write the outbox atomically. Preserve those triggers when rebuilding related tables. Job IDs double as idempotency keys. Delivery leases, attempts and failure timestamps are separate from read markers.
+
+Migration 0016 captures removal metadata after source deletion. Migration 0017 adds project_holds with optimistic revision checks and preservation triggers for source deletion, baseline deletion and review decision replacement. Preserve these custom triggers when rebuilding tables.

@@ -82,3 +82,9 @@ Continue section 17 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc3
 Applied 0015 locally. 703c2a3 added outbox triggers, queue leases, reminders and a private transport adapter. The owner dashboard includes notification controls and monitoring. See NOTIFICATIONS.md for limits. Live mode is disabled by default. No real messages sent or service provisioned.
 
 Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Inspect activity history and existing exports, identify missing evidence categories, then implement privacy controls and evidence reconstruction. Continue subsequent sections in order.
+
+## Section 18 · filtered timeline, exports and preservation
+
+Applied 0016 and 0017 locally. e98773a and 8710392 add event filters, owner project bundles, removed-source identifiers, authenticated proposal access logging and filtered exports. Project document holds protect source and draft removal and saved review decisions. See EVIDENCE_HISTORY.md for limits.
+
+Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with privacy access and deletion case management, retention, authentication administration history and backup reconciliation. Preserve historical agreements and commercial decisions. Follow subsequent sections in order.

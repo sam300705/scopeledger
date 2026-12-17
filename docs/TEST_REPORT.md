@@ -67,3 +67,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Section 17 notifications
 
 56 integration tests passed with local SQLite and a simulated delivery binding. Verified deduplication, concurrent claims, backoff, terminal failure, owner authorization and read markers. A disposable D1/R2 worker test processed one document alert across two ticks with transport disabled. The Chromium contract flow verified read and unread controls plus preview at 390px. TypeScript, targeted lint, worker dry run and production build passed with the existing Vinext advisory. Live email remains unverified.
+
+## Section 18 evidence and holds
+
+57 integration tests passed including tied-event JSON pagination, filter validation, restricted project bundles, removal digest and hold enforcement. Five activity browser tests passed after filtering changes. The extended mobile history test passed after waiting for dashboard readiness before reopening Activity. It confirmed filtered JSON download and hold application and release on a fictional project. Worker emulator, TypeScript, targeted ESLint and production build passed with the existing route advisory.
