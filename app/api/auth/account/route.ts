@@ -36,7 +36,7 @@ export async function PATCH(request:Request){
           .bind(crypto.randomUUID(),u.userId,now,u.userId):
         db().prepare("UPDATE deletion_requests SET cancelled_at=? WHERE id=? AND user_id=? AND cancelled_at IS NULL")
           .bind(now,v.id,u.userId);
-    const [result]=await db().batch([statement]);
+    const [result]=await db().batch([statement,db().prepare("INSERT INTO account_events(id,user_id,action,created_at) SELECT ?,?,?,? WHERE changes()=1").bind(crypto.randomUUID(),u.userId,{name:"Profile updated",request:"Deletion requested",cancel:"Deletion cancelled"}[v.action],now)]);
     if(!result.meta.changes)throw new ApiError(409,"Request status changed. Refresh your account.");
     return GET();
   }catch(e){return failure(e);}

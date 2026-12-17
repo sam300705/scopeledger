@@ -1377,3 +1377,50 @@ test('evidence filters, paged exports and owner project snapshots stay scoped',a
   user={id:'bob',email:'bob@example.com'};
   assert.equal((await get('json')).status,404);
 });
+
+test('personal data stays account-scoped and confirmed closure severs sessions and login identity',async t=>{
+  const issuer='https://privacy.test',audience='privacy';
+  Object.assign(env,{AUTH_MODE:'oidc',OIDC_ISSUER:issuer,OIDC_CLIENT_ID:audience,APP_ORIGIN:'https://scopeledger.test'});
+  t.after(()=>{env.AUTH_MODE='sites';sessionCookie='';});
+  const {createSession}=load('features/auth/session.ts');
+  const account=load('app/api/auth/account/route.ts');
+  const privacy=load('app/api/auth/privacy/route.ts');
+  const email='person@example.test';
+  async function login(subject){
+    sessionCookie=(await createSession(issuer,audience,subject,email)).split(';')[0];
+    return (await (await account.GET()).json()).accountId;
+  }
+  const patch=data=>account.PATCH(req('auth/account','PATCH',data));
+  const close=(requestId,confirm='DELETE')=>privacy.DELETE(req('auth/privacy','DELETE',{requestId,confirm,email}));
+  const id=await login('personal');
+  const original=sessionCookie;
+  await patch({action:'name',name:'Private Person'});
+  const {pending}=await (await patch({action:'request',email})).json();
+  const download=await privacy.GET(req('auth/privacy?download=1'));
+  assert.match(download.headers.get('content-disposition'),/personal.json/);
+  const data=await download.json();
+  assert.equal(data.profile.id,id);
+  assert.equal(data.profile.display_name,'Private Person');
+  assert.ok(data.history.some(row=>row.action==='Profile updated'));
+  assert.doesNotMatch(JSON.stringify(data),/digest|issuer|subject|__Host-|audience/);
+  await login('other');
+  assert.equal((await close(pending.id)).status,409);
+  assert.equal((await (await privacy.GET(req('auth/privacy'))).json()).deletionRequests.length,0);
+  const {pending:blocked}=await (await patch({action:'request',email})).json();
+  await workspace.POST(req('workspace','POST',{name:'Retained agency',currency:'USD'}));
+  assert.equal((await close(blocked.id)).status,409);
+  sessionCookie=original;
+  assert.equal((await close(pending.id,'NO')).status,400);
+  database.prepare('UPDATE sessions SET expires_at=? WHERE user_id=?').run(Date.now()+3600000,id);
+  assert.equal((await close(pending.id)).status,409);
+  await login('personal');
+  const result=await close(pending.id);
+  assert.equal(result.status,200);
+  assert.equal((await result.json()).verified,true);
+  assert.equal((await account.GET()).status,401);
+  sessionCookie=original;
+  assert.equal((await account.GET()).status,401);
+  assert.equal(database.prepare('SELECT count(*) n FROM sessions WHERE user_id=?').get(id).n,0);
+  assert.notEqual(await login('personal'),id);
+  assert.doesNotMatch(JSON.stringify(await (await privacy.GET(req('auth/privacy'))).json()),/Private Person/);
+});

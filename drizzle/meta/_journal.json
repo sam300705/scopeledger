@@ -127,6 +127,13 @@
       "when": 1797484450016,
       "tag": "0017_project_holds",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "6",
+      "when": 1797484643252,
+      "tag": "0018_account_privacy",
+      "breakpoints": true
     }
   ]
 }

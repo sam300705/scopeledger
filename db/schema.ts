@@ -271,3 +271,16 @@ export const holds=sqliteTable("project_holds",{
  actor:text("actor").notNull(),
  updated:text("updated_at").notNull(),
 });
+
+export const accountEvents=sqliteTable("account_events",{
+ id:text("id").primaryKey(),
+ user:text("user_id").notNull().references(()=>users.id),
+ action:text("action").notNull(),
+ created:text("created_at").notNull(),
+},t=>[index("account_history").on(t.user,t.created)]);
+
+export const closedAccounts=sqliteTable("closed_accounts",{
+ user:text("user_id").primaryKey().references(()=>users.id),
+ request:text("request_id").notNull().references(()=>deletionRequests.id),
+ closed:text("closed_at").notNull(),
+});
