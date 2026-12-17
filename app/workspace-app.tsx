@@ -1,4 +1,5 @@
 "use client";
+import {UsagePanel} from "@/features/analysis/usage-panel";
 import { AnalysisPanel } from "@/features/analysis/panel";
 import { Landing } from "@/features/public/landing";
 import { Timeline } from "@/features/activity/timeline";
@@ -83,6 +84,7 @@ export default function WorkspaceApp(){
  {view==="projects"&&(projects.length?<ProjectRegister key={w.id+":"+revision} workspace={w} metrics={byProject} money={money} view={setScopeProject} reload={()=>void load(w.id)}/>:<section className="panel"><Empty title="Start with the agreement" action={canEdit?<Button onClick={()=>open("project")}><Plus size={16}/> Add first project</Button>:undefined}>Record a project’s baseline scope. Future changes will stay linked to it.</Empty></section>)}
  {view==="audit"&&<Timeline owner={role==="owner"} projects={projects} timezone={w.timezone} key={w.id+":"+data?.events[0]?.id} workspace={w.id}/>}
  {view==="team"&&<><div className="notice"><ShieldCheck size={20}/><p>Invite teammates by their sign-in email. Invitations appear in their account for seven days. Share the app address directly. Email depends on workspace delivery settings.</p></div>
+ {role==="owner"&&<UsagePanel key={w.id} workspace={w.id}/>}
  {role==="owner"&&<OrganizationSettings key={revision} workspace={w} locked={!!data?.projects.length} onChange={id=>{if(!id){navigate("overview");setScopeProject(null);}void load(id);}}/>}
  {role==="owner"&&<Invitations key={"pending:"+revision} workspace={w.id} onChange={()=>void load(w.id)}/>}
  <TeamTable onTransfer={role==="owner"&&data?.user.mode==="oidc"?(id,email)=>void mutate("/api/members",{id,email},"PATCH"):undefined} busy={busy} onRole={(email,role)=>void mutate("/api/members",{email,role})} key={w.id+":"+revision} workspace={w.id} ownerEmail={role==="owner"?data?.user.email:undefined} onRemove={setRemoveEmail}/><div className="notice subtle"><Users size={20}/><p>The owner can change roles or remove access here. Editors cannot approve their own requests unless they also own the workspace.</p></div></>}

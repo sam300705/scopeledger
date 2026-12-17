@@ -129,6 +129,9 @@ test("local owner signs in, invites and revokes, then signs out",async t=>{
   assert.equal(data.workspace?.demo,1);
   assert.equal(data.workspace.role,"owner");
   await page.getByRole("button",{name:"Team access"}).click();
+  await page.getByText("AI usage and configuration",{exact:true}).click();
+  await page.getByText(/Hourly limits/).waitFor();
+  await page.getByRole("button",{name:"Refresh usage"}).click();
   await page.getByRole("button",{name:"Invite teammate"}).click();
   const email="fixture-"+crypto.randomUUID()+"@example.test";
   await page.locator('input[name="email"]').fill(email);

@@ -680,6 +680,7 @@ test('analysis uses pinned evidence, preserves human correction and never approv
   user={id:'editor',email:'editor@example.com'};
   assert.equal((await patch(review)).status,403);
   user={id:'reviewer',email:'reviewer@example.com'};
+  assert.equal((await load('app/api/usage/route.ts').GET(req('usage?workspace='+wid))).status,403);
   assert.equal((await patch({...review,action:'confirm'})).status,400);
   assert.equal((await patch(review)).status,201);
   assert.equal((await patch(review)).status,409);
@@ -1006,6 +1007,10 @@ test('atomic classifier reservations limit duplicate work, cost, users and servi
     for(const key of Object.keys(env))if(key.startsWith('CLASSIFIER_'))delete env[key];
   });
   const workspaceId=(await (await workspace.POST(req('workspace','POST',{name:'Metering',currency:'USD'}))).json()).id;
+  const usage=load('app/api/usage/route.ts');
+  const report=async()=> (await usage.GET(req('usage?workspace='+workspaceId))).json();
+  assert.equal((await report()).usage.attempts,0);
+  assert.equal((await usage.GET(req('usage?workspace='+wid))).status,404);
   const claim=(id,actor='user')=>reserve(workspaceId,actor,id,1);
   const denied=promise=>assert.rejects(promise,e=>e.status===429);
   assert.equal(policy().CLASSIFIER_HOURLY_LIMIT,30);
@@ -1016,11 +1021,19 @@ test('atomic classifier reservations limit duplicate work, cost, users and servi
   assert.equal(pair.filter(r=>r.status==='fulfilled').length,1);
   const first=pair.find(r=>r.status==='fulfilled').value;
   await denied(claim('other'));
+  assert.equal((await report()).usage.allowance,100);
   await env.DB.batch([settle(first.id,'completed','fixture',{cost_micros:50,input_tokens:20,output_tokens:6})]);
 
   const row=database.prepare('SELECT * FROM inference_usage WHERE id=?').get(first.id);
   assert.equal(row.input_tokens,20);
   assert.equal(row.actual_micros,50);
+  const summary=await report();
+  assert.equal(summary.usage.reported,50);
+  assert.equal(summary.usage.allowance,0);
+  assert.equal(summary.usage.inputs,20);
+  assert.equal(summary.usage.completed,1);
+  assert.equal(summary.limits.CLASSIFIER_BUDGET_MICROS,150);
+  assert.doesNotMatch(JSON.stringify(summary),/fixture|quota@example|race/);
   env.CLASSIFIER_USER_LIMIT='1';
   await denied(claim('next'));
   await claim('next','second');

@@ -104,3 +104,9 @@ GET /api/events supports search, actor, category, project, entity, from and to a
 GET /api/auth/privacy gives the independent account its own records. Add download=1 for a JSON attachment with full account event history. DELETE accepts requestId, email and confirm set to DELETE. It requires an open deletion request, recent session and no blocking relationships. See [Privacy model](PRIVACY_MODEL.md).
 
 GET /api/retention?workspace=W returns the source minimum age, revision, active holds and removal and cleanup counts. Owner PATCH accepts days and revision. DELETE /api/settings requires archived organization id, settings version, exact name and confirm set to DELETE. See PRIVACY_MODEL.md.
+
+## Review queues and classifier limits
+
+GET /api/changes accepts status=review or status=clarification alongside the usual project, cursor and search options. Both select pending requests on active projects. Review requires an existing latest analysis without a saved decision. Clarification requires an explicit clarify decision on the latest analysis. Requests awaiting their first analysis remain under Awaiting approval. A new analysis replaces the previous queue state without changing commercial status.
+
+GET /api/usage?workspace=WORKSPACE_ID requires the owner role. It aggregates the last rolling hour of classifier attempts, statuses, reported tokens, reported costs and allowances for unpriced attempts. Amounts use the deployment's classifier micros units. Missing token counts are excluded from totals. Limits are read-only deployment settings. A configured binding does not establish provider health. Local and manual analysis do not reserve provider capacity.
