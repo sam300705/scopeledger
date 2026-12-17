@@ -29,3 +29,9 @@ Under Team access → Organization settings → Document retention, owners set a
 An unused source has no baseline, so it is outside the published-clause search index. Its extracted clauses are stored with the source row and removed in the same transaction. MiniLM indexes are per-version worker memory and terminate on unmount. There is no separate persisted embedding store in this implementation. R2 cleanup checks that the key is absent before clearing the retry record. This says nothing about backup copies.
 
 Owners can close an empty archived organization from Archived organizations by entering the exact name and DELETE. Existing projects, clients, members, invitations, holds and pending object cleanup prevent closure. The operation clears branding, detaches ownership and disables restoration. Organization identifiers and activity records remain for audit purposes. Populated organizations stay archived pending retention review.
+
+## Browser and operational data
+
+The workspace and portal use a no-referrer header to limit disclosure of navigation URLs. Proposal identifiers and route parameters can still occur in browser history, server request logs and downloaded documents. Restrict operational logs, avoid recording query strings and set retention at the host. Redacted application error references do not control third-party logging.
+
+Owner onboarding progress is computed from existing workspace records each time the guide opens. The response contains milestone flags and portal availability. Restarting a fictional walkthrough creates an additional organization and leaves previous demo data in place. Use fictional material only.

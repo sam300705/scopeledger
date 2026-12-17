@@ -136,3 +136,9 @@ cae316e replaces the static How it works cards with role-aware guidance, saved o
 61 integration tests passed, including owner permissions, demo isolation and independent portal milestones with simulated identity. Local Chromium checked the guide, agreement download, cancelled restart, navigation and progress on return, including 320 px layout. Targeted ESLint, TypeScript and build passed. The ten-minute script has not been timed end to end. Portal decisions require independent test identities and the dashboard shows organization-wide activity rather than a single request timeline.
 
 Continue with defensive engineering and documentation in section 24 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Record verified coverage and external limitations. Preserve local-only test boundaries.
+
+## Section 24 · defensive engineering
+
+8a8bba8 bounds JSON stream decoding in lib/server.ts and adds explicit HTML response policies in next.config.ts. tests/local-headers.cjs checks the built Worker after a wildcard rule missed the root page. See SECURITY_AUDIT.md, SECURITY_TEST_RESULTS.md, THREAT_MODEL.md, PRIVACY_MODEL.md and INCIDENT_RESPONSE.md. 64 integration and restore tests and two local HTTP checks passed. TypeScript, targeted ESLint and production build passed. No migration or deployment. Live provider, infrastructure and backup controls require separate evidence.
+
+Continue section 25 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Prepare environment separation and deployment readiness without provisioning services, changing production, publishing a site or incurring costs.
