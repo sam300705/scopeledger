@@ -1,0 +1,34 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {chromium}=require('playwright');
+const fs=require('node:fs/promises');
+
+test('fictional guide resumes from records and downloads the agreement without resetting on cancel',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({baseURL:'http://localhost:5173'});
+  const [response]=await Promise.all([page.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'),page.goto('/signin-with-chatgpt')]);
+  const {workspace}=await response.json();
+  assert.equal(workspace.demo,1);
+  const writes=[];
+  page.on('request',r=>{if(r.method()!=='GET')writes.push(r.url());});
+  const guide=()=>page.getByRole('button',{name:'How it works'}).click();
+  await guide();
+  const bar=page.getByRole('progressbar',{name:'Recorded milestones'});
+  await bar.waitFor();
+  const count=await bar.getAttribute('value');
+  assert.ok(Number(count)>=4);
+  await page.setViewportSize({width:320,height:800});
+  const [file]=await Promise.all([page.waitForEvent('download'),page.getByText('Download sample agreement').click()]);
+  assert.match(await fs.readFile(await file.path(),'utf8'),/Excludes ERP integration/);
+  await page.getByRole('button',{name:'Restart walkthrough'}).click();
+  await page.getByRole('button',{name:'Create separate demo'}).waitFor();
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),320);
+  await page.getByRole('button',{name:'Cancel',exact:true}).click();
+  await page.getByRole('button',{name:'Inspect evidence history',exact:true}).click();
+  await page.getByRole('heading',{name:'Activity log',exact:true}).waitFor();
+  await page.setViewportSize({width:1280,height:900});
+  await guide();
+  assert.equal(await bar.getAttribute('value'),count);
+  assert.deepEqual(writes,[]);
+});

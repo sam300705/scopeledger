@@ -120,3 +120,9 @@ The current pipeline includes pending requests on active projects. Only the late
 Ambiguity uses the latest human classification when present and the latest analysis otherwise. Clarification requires an explicit human action. Group counts can overlap. Monthly counts use local creation dates for requests and review dates for decisions, including superseded reviews. Only explicit corrections count toward corrections. Turnaround averages elapsed time from issuance to portal approval, excluding approvals recorded manually. No approval observations yields an unavailable mean.
 
 Recent activity shows up to eight ledger entries through the selected date. The chart splits invoiced value into net received, credits and outstanding balances. Overdue balances are a subset of outstanding. Monthly comparisons use the two most recent completed organization-calendar months only if both have activity. Correction rate comparisons require reviews in both periods.
+
+## Guided onboarding
+
+GET /api/onboarding?workspace=WORKSPACE_ID returns owner-only organization milestone flags and whether independent portal authentication is available. Flags indicate the presence of saved records across all projects, including seeded and historical activity. An issued proposal, a recipient opening it and a final portal response are separate observations. Staff-entered approval evidence does not satisfy the portal milestones. Historical invoice and payment flags do not indicate an outstanding or settled balance. The final evidence inspection is a navigation action and is never inferred from the existence of events.
+
+Restarting a demo uses the existing workspace creation endpoint with demo enabled. No existing records are cleared. See UNIVERSITY_DEMO.md.

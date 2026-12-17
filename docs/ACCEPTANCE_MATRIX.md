@@ -25,7 +25,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |20 COMPLETE APPLICATION SCREENS|PARTIALLY IMPLEMENTED|features/public, app/workspace-app.tsx and features/proposals|
 |21 ADVANCED DASHBOARD AND ANALYTICS|PARTIALLY IMPLEMENTED|features/commercial/executive.tsx, report.tsx and app/api/portfolio|
 |22 ADVANCED THREE-PANE SCOPE INTELLIGENCE WORKSPACE|PARTIALLY IMPLEMENTED|features/analysis/panel.tsx and evidence.tsx, tests/contracts-browser.cjs|
-|23 GUIDED ONBOARDING AND DEMONSTRATION|PARTIALLY IMPLEMENTED|app/api/workspace|
+|23 GUIDED ONBOARDING AND DEMONSTRATION|PARTIALLY IMPLEMENTED|features/onboarding, app/api/onboarding and docs/UNIVERSITY_DEMO.md|
 |24 SECURITY ENGINEERING AND PRIVACY|PARTIALLY IMPLEMENTED|SECURITY_MODEL.md|
 |25 CLOUD INFRASTRUCTURE AND DEPLOYMENT READINESS|PARTIALLY IMPLEMENTED|DEPLOYMENT_GUIDE.md|
 |26 CI/CD AND RELIABILITY|NOT STARTED|Pending implementation and acceptance checks|

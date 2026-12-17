@@ -1339,6 +1339,9 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   await login('owner','owner@proposal.test');
   assert.deepEqual((await pipeline()).pipeline,[]);
   assert.equal((await pipeline()).turnaround.length,outcome==='approved'?1:0);
+  const guide=await (await load('app/api/onboarding/route.ts').GET(req('onboarding'+base))).json();
+  assert.equal(guide.portal,true);
+  for(const key of ['review','estimate','proposal','issued','opened','decision'])assert.equal(guide.steps[key],1,key);
   if(outcome==='approved'){
     const ledger=await load('app/api/ledger/route.ts').GET(req('ledger'+query));
     assert.equal((await ledger.json()).summary.approved,10030);
@@ -1544,4 +1547,39 @@ test('pipeline respects issue calendar, zero quotes, reviews and archived projec
   assert.deepEqual(run().trends['2026-01'],{reviews:1,requests:0,corrections:1});
   assert.equal(run().trends['2026-02'].requests,1);
   assert.throws(()=>run({quoteCurrency:'EUR'}));
+});
+
+test('owner guide resumes persisted milestones and fresh demos leave prior work intact',async t=>{
+  const previous=user;
+  t.after(()=>{user=previous;});
+  user={id:'guide-owner',email:'guide@example.test'};
+  const guide=load('app/api/onboarding/route.ts');
+  const read=id=>guide.GET(req('onboarding?workspace='+id));
+  const create=async demo=>(await (await workspace.POST(req('workspace','POST',{name:demo?'Fictional':'New agency',currency:'INR',demo}))).json()).id;
+  const live=await create(false);
+  const initial=await (await read(live)).json();
+  assert.equal(initial.portal,false);
+  assert.deepEqual(Object.keys(initial.steps).filter(k=>initial.steps[k]),['organization']);
+  const one=await create(true);
+  const sample=await (await read(one)).json();
+  assert.deepEqual(Object.keys(sample.steps).filter(k=>sample.steps[k]),['organization','client','project','delivery']);
+  assert.equal(sample.steps.decision,0);
+  const before=await (await workspace.GET(req('workspace?id='+one))).json();
+  const two=await create(true);
+  const after=await (await workspace.GET(req('workspace?id='+two))).json();
+  assert.equal(after.workspace.demo,1);
+  assert.equal(after.projects.length,3);
+  assert.equal(after.changes.length,5);
+  assert.equal(after.projects.some(p=>before.projects.some(old=>old.id===p.id)),false);
+  const retained=await (await workspace.GET(req('workspace?id='+one))).json();
+  assert.equal(retained.workspaces.length,before.workspaces.length+1);
+  assert.deepEqual(retained,{...before,workspaces:retained.workspaces});
+  assert.deepEqual(await (await read(live)).json(),initial);
+  assert.equal((await projects.POST(req('projects?workspace='+live,'POST',project))).status,201);
+  assert.equal((await (await read(live)).json()).steps.client,1);
+  user={id:'editor',email:'editor@example.com'};
+  assert.equal((await read(wid)).status,403);
+  assert.equal((await read(one)).status,404);
+  user=null;
+  assert.equal((await read(two)).status,401);
 });
