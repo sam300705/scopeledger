@@ -23,3 +23,9 @@ Owners can open **Commercial report** from Overview. Choose all projects or one 
 Invoiced equals credits plus net receipts plus outstanding. Overdue is the unpaid portion past its due date. Canceled invoices leave the active totals. The report uses the recording date, which may differ from a bank settlement date.
 
 Project budget, pending amounts, approvals, delivered amounts and individual schedule impacts always describe the current workspace. Delivered value is included in approved value. Uninvoiced value appears only for today's ledger. Pending and approved delays may overlap, so the report shows them separately and leaves project dates unchanged.
+
+## Proposal drafts
+
+Owners and editors open **Proposal drafts** on a change. Select a saved estimate linked to the latest human review. Enter only client-facing terms and contract references. Review the original request, deliverable descriptions, pricing and terms for confidential material before sharing. The preview and PDF always represent the saved version. Select an older draft to reuse its terms, then choose an estimate and save a new version.
+
+Drafts may include unresolved classifications. They are clearly marked as drafts on each page and do not authorize work. The PDF includes the workspace monogram and accent color. The standard Helvetica font supports WinAnsi characters. Other scripts may prevent export. An uploaded logo, issuance, recipient access, decision summaries and supersession controls remain pending.

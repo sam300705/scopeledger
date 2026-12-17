@@ -58,3 +58,9 @@ This supersedes the ledger task in the earlier handoff. Continue section 14 with
 Owner Overview now includes Commercial report. Current budget, requests and separate schedule estimates accompany a date-filtered transaction ledger. One currency per organization. Conflicting currencies stop reconciliation. See COMMERCIAL.md for historical limits.
 
 Continue section 15 of the master attachment with client-safe proposal snapshots, draft revision history, human confirmation and downloadable PDFs, then section 16 recipient access. Inspect analysis_reviews.decisions, client contact bindings and the existing manual change decision endpoint. Preserve exact accepted amounts for ledger reconciliation.
+
+## Section 15 · draft proposals · a8d2b44 and 2c0e27a
+
+Migration 0012 applied locally. Owner and editor drafts preserve a versioned public projection of a reviewed estimate. Saved versions support preview, reuse of terms and branded PDF export. See COMMERCIAL.md for limitations. No external delivery.
+
+Continue section 15 with version comparisons and owner issuance. Require explicit verification of all client-facing text, resolved review labels, a current estimate and a project-linked recipient authorized to decide. Protect issuance, withdrawal, expiration and supersession against races with manual decisions. Then implement section 16 account binding and approval. Preserve the exact issued amount, currency and history through invoicing.

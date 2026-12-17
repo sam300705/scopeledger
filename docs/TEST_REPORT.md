@@ -51,3 +51,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Portfolio reconciliation · c096ce4
 
 51 integration tests passed including local midnight, currency conflict, separate overlapping delays, partial receipts, credit and historical balance checks. The Chromium contract flow selected a single project at 390px, confirmed the remaining 5.00 and checked zero before issuance. TypeScript, targeted commercial and portfolio ESLint and production build passed with the existing route advisory.
+
+## Proposal drafts · 2c0e27a
+
+52 integration tests passed, including draft revision conflicts, review freshness, role checks and exclusion of internal fields. Chromium downloaded and parsed a multipage PDF with a 1,500-character continuous field, 52.25 total and final instructions. A first-use Vite reload interrupted the initial run. Pre-optimizing pdf-lib and waiting for server startup resolved it. The full contract flow passed after restart. Inspected a rendered sample and tightened spacing. TypeScript, proposal ESLint and production build passed with the existing Vinext route advisory.

@@ -155,3 +155,5 @@ contract_sources stores a nullable object_key and an extraction lease, attempts 
 Migration 0009 tracks provider usage attempts. Migration 0010 stores immutable estimate versions scoped to workspace, project and change, with actor, currency, baseline, optional review and a JSON snapshot of inputs and computed values. Restrict snapshots to internal commercial roles.
 
 Migration 0011 adds ledger rows with a unique change and sequence pair. Each posting stores the original approved fee, currency, transaction, actor and timestamp. Replay a sequence prefix with reconcile in features/commercial/ledger.ts and the historical organization date to obtain balances at that point. The API appends corrections and never updates prior rows.
+
+Migration 0012 stores proposal drafts with a unique version per change, source estimate ID, author and timestamp. Each version freezes a client-facing projection separately from the internal estimate. Download uses the selected saved projection.
