@@ -88,3 +88,9 @@ Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc3
 Applied 0016 and 0017 locally. e98773a and 8710392 add event filters, owner project bundles, removed-source identifiers, authenticated proposal access logging and filtered exports. Project document holds protect source and draft removal and saved review decisions. See EVIDENCE_HISTORY.md for limits.
 
 Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with privacy access and deletion case management, retention, authentication administration history and backup reconciliation. Preserve historical agreements and commercial decisions. Follow subsequent sections in order.
+
+## Section 18 · account privacy and restoration checks
+
+Applied 0018 locally. 29cea15 added account-scoped activity and personal exports plus verified local closure for eligible OIDC principals. d1c40eb added read-only SQLite restoration comparisons. See PRIVACY_MODEL.md for preserved references, external identity and backup limitations.
+
+Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with organization deletion safeguards, retention and verification of derived data cleanup. Protect published and commercial records. Follow sections 19 onward for product polish and subsequent requirements. No production changes.

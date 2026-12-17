@@ -71,3 +71,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Section 18 evidence and holds
 
 57 integration tests passed including tied-event JSON pagination, filter validation, restricted project bundles, removal digest and hold enforcement. Five activity browser tests passed after filtering changes. The extended mobile history test passed after waiting for dashboard readiness before reopening Activity. It confirmed filtered JSON download and hold application and release on a fictional project. Worker emulator, TypeScript, targeted ESLint and production build passed with the existing route advisory.
+
+## Account privacy
+
+58 integration tests passed with simulated independent sessions. The closure test covered matching-mailbox isolation, ownership, stale sessions, typed confirmation, revocation and a new principal after signing in again. A separate Chromium UI fixture intercepted account calls and verified the confirmation form. The offline restore fixture checked stale records and byte-identical input files. The worker emulator, TypeScript, targeted auth lint and production build passed with the existing Vinext advisory.

@@ -98,3 +98,5 @@ GET /api/portal?id=PROPOSAL_UUID requires an independent recipient session. It r
 GET /api/notifications?workspace=W&offset=0 returns up to 20 inbox entries with previews, aggregate job counts and preferences. PATCH action read takes id and boolean read. PATCH action preferences takes email and reminders booleans. See [Notifications](NOTIFICATIONS.md).
 
 GET /api/events supports search, actor, category, project, entity, from and to alongside limit and cursor. GET /api/evidence uses the same filters for format csv, json or summary. For format bundle send only workspace and project with the format. GET /api/holds requires workspace and project. Owner PATCH accepts active, revision and reason. See [Evidence history](EVIDENCE_HISTORY.md).
+
+GET /api/auth/privacy gives the independent account its own records. Add download=1 for a JSON attachment with full account event history. DELETE accepts requestId, email and confirm set to DELETE. It requires an open deletion request, recent session and no blocking relationships. See [Privacy model](PRIVACY_MODEL.md).

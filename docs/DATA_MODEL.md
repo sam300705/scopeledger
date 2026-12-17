@@ -165,3 +165,5 @@ Migration 0014 stores ordered proposal_responses with recipient principal, actio
 Migration 0015 adds notifications, notification_reads and notification_preferences. Custom event and proposal issue triggers write the outbox atomically. Preserve those triggers when rebuilding related tables. Job IDs double as idempotency keys. Delivery leases, attempts and failure timestamps are separate from read markers.
 
 Migration 0016 captures removal metadata after source deletion. Migration 0017 adds project_holds with optimistic revision checks and preservation triggers for source deletion, baseline deletion and review decision replacement. Preserve these custom triggers when rebuilding tables.
+
+Migration 0018 adds account_events and closed_accounts. Session triggers log creation and removal without session identifiers. An eligible closure creates a receipt, removes sessions and notification read markers, and disconnects the issuer and subject while preserving historical foreign keys.
