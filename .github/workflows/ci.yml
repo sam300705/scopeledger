@@ -16,6 +16,7 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: node --test tests/integration.cjs
+      - run: node --test tests/restore.cjs
       - run: pnpm exec wrangler deploy --dry-run --config workers/wrangler.documents.jsonc --outdir "$PWD/outputs/docworker"
       - run: node --test tests/document-worker.cjs
       - run: pnpm exec tsx --test tests/retrieval-bench.test.ts
