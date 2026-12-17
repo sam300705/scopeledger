@@ -321,9 +321,9 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
       default: throw new Error('Unexpected OIDC request');
     }
   });
-  async function signIn(sub,email,verified=true) {
+  async function signIn(sub,email,verified=true,proposal="") {
     claims={sub,email,email_verified:verified};
-    const start=await login.GET(req('auth/login'));
+    const start=await login.GET(req('auth/login?proposal='+encodeURIComponent(proposal)));
     assert.equal(start.status,303);
     authorization=new URL(start.headers.get('location')).searchParams;
     assert.equal(authorization.get('code_challenge_method'),'S256');
@@ -333,7 +333,7 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
       assert.equal(result.headers.get('location'),'/?signin=failed');
       return;
     }
-    assert.equal(result.headers.get('location'),'/');
+    assert.equal(result.headers.get('location'),proposal?'/portal?id='+proposal:'/');
     const issued=result.headers.getSetCookie().find(c=>c.startsWith('__Host-scopeledger='));
     assert.match(issued,/HttpOnly; Secure; SameSite=Lax/);
     sessionCookie=issued.split(';')[0];
@@ -343,7 +343,7 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   assert.equal((await get()).status,401);
   await signIn('one','alice@example.com',false);
   assert.equal((await get()).status,401);
-  const owner=await signIn('one','alice@example.com');
+  const owner=await signIn('one','alice@example.com',true,crypto.randomUUID());
   assert.equal((await workspace.POST(req('workspace','POST',{name:'Wrong origin',currency:'USD'},{Origin:'https://elsewhere.test'}))).status,403);
   assert.equal((await get(wid)).status,404);
   const org=(await (await workspace.POST(req('workspace','POST',{name:'Independent',currency:'USD'}))).json()).id;
@@ -1184,7 +1184,7 @@ test('draft revisions require current human review and exclude private pricing a
   assert.equal((await proposals.GET(req(url))).status,404);
 });
 
-test('independent proposal issues bind recipient IDs and serialize revisions with manual decisions',async t=>{
+for(const outcome of ['manual','approved','rejected'])test('independent proposal issues and recipient isolation · '+outcome,async t=>{
   const issuer='https://proposal.test',audience='proposal-test';
   Object.assign(env,{AUTH_MODE:'oidc',OIDC_ISSUER:issuer,OIDC_CLIENT_ID:audience,APP_ORIGIN:'https://scopeledger.test'});
   t.after(()=>{env.AUTH_MODE='sites';sessionCookie='';});
@@ -1228,6 +1228,45 @@ test('independent proposal issues bind recipient IDs and serialize revisions wit
   assert.equal((await patch({action:'revoke',id:first})).status,409);
   assert.equal((await patch({action:'revoke',id:second})).status,200);
   assert.deepEqual(await read(),['revoked','superseded']);
-  assert.equal((await manual()).status,200);
+  if(outcome==='manual')assert.equal((await manual()).status,200);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Proposal issued'").get(c).n,2);
+
+  if(outcome==='manual')return;
+  const third=await draft(2);
+  assert.equal((await patch({...issue,id:third})).status,200);
+  const portal=load('app/api/portal/route.ts');
+  const get=id=>portal.GET(req('portal?id='+id));
+  const send=(id,action,sequence=0,confirmed=true)=>portal.POST(req('portal?id='+id,'POST',{action,sequence,confirmed,message:'Please confirm dates.'}));
+  await login('second',email);
+  assert.equal((await get(third)).status,404);
+  assert.equal((await send(third,outcome)).status,404);
+  await login('client',email);
+  assert.equal((await get(second)).status,404);
+  assert.equal((await get(first)).status,200);
+  assert.equal((await send(first,outcome)).status,409);
+  const visible=await (await get(third)).json();
+  assert.deepEqual(visible.versions.map(d=>d.version),[3,1]);
+  assert.doesNotMatch(JSON.stringify(visible),/costRate|labor|profit|margin|Verified against|owner@proposal/);
+  database.prepare("UPDATE proposal_issues SET expires='2001-01-01' WHERE proposal_id=?").run(third);
+  assert.equal((await send(third,outcome)).status,409);
+  database.prepare("UPDATE proposal_issues SET expires='2099-01-01' WHERE proposal_id=?").run(third);
+  assert.equal((await send(third,outcome,0,false)).status,400);
+  assert.equal((await send(third,'revision')).status,201);
+  assert.equal((await send(third,'clarification',1)).status,201);
+  assert.equal((await send(third,'comment',2)).status,201);
+  const race=await Promise.all([send(third,outcome,3),send(third,outcome,3)]);
+  assert.deepEqual(race.map(r=>r.status).sort(),[201,409]);
+  assert.equal((await send(third,outcome,4)).status,409);
+  const result=await (await get(third)).json();
+  assert.equal(result.issue.status,outcome);
+  assert.equal(result.responses.length,4);
+  assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action=?").get(c,'Client '+outcome).n,1);
+  await login('owner','owner@proposal.test');
+  if(outcome==='approved'){
+    const ledger=await load('app/api/ledger/route.ts').GET(req('ledger'+query));
+    assert.equal((await ledger.json()).summary.approved,10030);
+  }
+  database.prepare('UPDATE client_contacts SET active=0 WHERE client_id=?').run(p);
+  await login('client',email);
+  assert.equal((await get(third)).status,404);
 });

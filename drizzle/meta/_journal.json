@@ -99,6 +99,13 @@
       "when": 1797483527726,
       "tag": "0013_proposal_issues",
       "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "6",
+      "when": 1797483725553,
+      "tag": "0014_proposal_responses",
+      "breakpoints": true
     }
   ]
 }

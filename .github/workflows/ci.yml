@@ -22,6 +22,6 @@ jobs:
       - run: pnpm run bench dev
       - run: pnpm run bench:classify dev
       - run: pnpm run bench:compare dev
-      - run: pnpm exec eslint workers features lib/database.ts app/api/proposals app/api/portfolio app/api/ledger app/api/estimates app/api/projects app/api/clients app/api/settings app/api/members lib/calendar.ts app/api/analyses bench/classify.ts bench/compare.ts bench/fixture.ts bench/metrics.ts bench/run.ts tests/retrieval-bench.test.ts app/api/retrieval app/api/baselines app/api/documents app/api/auth app/api/invitations app/api/events app/api/export hooks/use-cursor-page.ts lib/pagination.ts
+      - run: pnpm exec eslint workers features lib/database.ts app/api/portal app/api/proposals app/api/portfolio app/api/ledger app/api/estimates app/api/projects app/api/clients app/api/settings app/api/members lib/calendar.ts app/api/analyses bench/classify.ts bench/compare.ts bench/fixture.ts bench/metrics.ts bench/run.ts tests/retrieval-bench.test.ts app/api/retrieval app/api/baselines app/api/documents app/api/auth app/api/invitations app/api/events app/api/export hooks/use-cursor-page.ts lib/pagination.ts
       - run: node node_modules/typescript/bin/tsc --noEmit
       - run: pnpm run build

@@ -21,14 +21,18 @@ export async function authenticate(request: Request, callback:boolean) {
     if (config.mode==="sites") return redirect(callback?"/":"/signin-with-chatgpt?return_to=%2F");
     const url = new URL(request.url);
     if (url.origin!==config.origin) return new Response(null,{status:403});
-    const verifier = callback ? readCookie(request.headers.get("cookie"),flowName) : oauth.generateRandomCodeVerifier();
-    if (!verifier) return redirect("/?signin=failed");
+    const flow = callback ? readCookie(request.headers.get("cookie"),flowName) : oauth.generateRandomCodeVerifier();
+    const [verifier,targetId]=flow?.split("~")??[];
+    const candidate=callback?targetId:url.searchParams.get("proposal");
+    const proposal=candidate&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(candidate)?candidate:"";
+    const binding=proposal?verifier+"~"+proposal:verifier;
+    if (!verifier||!binding) return redirect("/?signin=failed");
     const issuer = new URL(config.issuer);
     const timeout = {signal:()=>AbortSignal.timeout(10000)};
     const metadata = await oauth.processDiscoveryResponse(issuer, await oauth.discoveryRequest(issuer,timeout));
     const client = {client_id:config.audience};
     const redirectUri = config.origin+"/api/auth/callback";
-    const state = await digest("state:"+verifier);
+    const state = await digest("state:"+binding);
     const nonce = await digest("nonce:"+verifier);
     if (!callback) {
       const target = new URL(metadata.authorization_endpoint!);
@@ -37,7 +41,7 @@ export async function authenticate(request: Request, callback:boolean) {
         scope:"openid email",state,nonce,code_challenge_method:"S256",
         code_challenge:await oauth.calculatePKCECodeChallenge(verifier)};
       for (const [key,value] of Object.entries(params)) target.searchParams.set(key,value);
-      return redirect(target.href,cookie(flowName,verifier,600));
+      return redirect(target.href,cookie(flowName,binding,600));
     }
     const params = oauth.validateAuthResponse(metadata,client,url,state);
     const auth = config.secret ? oauth.ClientSecretBasic(config.secret) : oauth.None();
@@ -52,7 +56,7 @@ export async function authenticate(request: Request, callback:boolean) {
     const email = z.string().email().max(254).parse(claims.email).toLowerCase();
     const session = await createSession(config.issuer,config.audience,claims.sub,email,
       readCookie(request.headers.get("cookie"),sessionName));
-    return redirect("/",cookie(flowName,"",0),session);
+    return redirect(proposal?"/portal?id="+proposal:"/",cookie(flowName,"",0),session);
   } catch {
     return callback ? redirect("/?signin=failed",cookie(flowName,"",0)) : unavailable();
   }

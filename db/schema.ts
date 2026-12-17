@@ -219,3 +219,13 @@ export const issues=sqliteTable("proposal_issues",{
  revoked:text("revoked_at"),
  revokedBy:text("revoked_by").references(()=>users.id),
 },t=>[uniqueIndex("issued_version").on(t.change,t.sequence)]);
+
+export const responses=sqliteTable("proposal_responses",{
+ id:text("id").primaryKey(),
+ proposal:text("proposal_id").notNull().references(()=>issues.proposal),
+ sequence:integer("sequence").notNull(),
+ recipient:text("recipient").notNull().references(()=>users.id),
+ action:text("action").notNull(),
+ message:text("message").notNull(),
+ created:text("created_at").notNull(),
+},t=>[uniqueIndex("proposal_response_sequence").on(t.proposal,t.sequence)]);
