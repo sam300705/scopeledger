@@ -506,7 +506,18 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await remove(unused)).status,403);
   user={id:'alice',email:'alice@example.com'};
   assert.equal((await remove({...unused,sha256:'0'.repeat(64)})).status,409);
+  const holds=load('app/api/holds/route.ts');
+  const hold=(revision,active)=>holds.PATCH(req('holds'+query,'PATCH',{revision,active,reason:'Fixture case number 42'}));
+  assert.equal((await hold(0,true)).status,200);
+  assert.equal((await hold(0,true)).status,409);
+  assert.equal((await remove(unused)).status,409);
+  assert.equal((await (await holds.GET(req('holds'+query))).json()).active,1);
+  user={id:'editor',email:'editor@example.com'};
+  assert.equal((await hold(1,false)).status,403);
+  user={id:'alice',email:'alice@example.com'};
+  assert.equal((await hold(1,false)).status,200);
   assert.equal((await remove(unused)).status,200);
+  assert.equal(database.prepare("SELECT sha256 FROM retired_sources WHERE id=?").get(unused.id).sha256,unused.sha256);
   assert.equal((await remove(unused)).status,409);
   assert.equal(database.prepare('SELECT count(*) n FROM contract_sources WHERE id=?').get(unused.id).n,0);
   assert.equal((await upload('unsupported.exe','invalid')).status,400);

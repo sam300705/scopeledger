@@ -26,7 +26,7 @@ export function eventFilters(params:URLSearchParams,workspace:string){
     values.push(...prefixes.map(s=>s+"%"));
   }
   if(project){
-    filters.push(`((action LIKE 'Project %' AND entity_id=?) OR entity_id IN (
+    filters.push(`(((action LIKE 'Project %' OR action LIKE 'Legal hold%' OR action='Evidence export') AND entity_id=?) OR entity_id IN (
       SELECT id FROM changes WHERE workspace_id=? AND project_id=?
       UNION ALL SELECT id FROM contract_sources WHERE workspace_id=? AND project_id=?
       UNION ALL SELECT id FROM retired_sources WHERE workspace_id=? AND project_id=?

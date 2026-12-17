@@ -57,7 +57,7 @@ export async function POST(request:Request) {
         .bind(...values,...keys,input.source,input.version,input.draft??null,input.revision);
     const result=await db().batch([save,record(w.id,input.source,"Baseline reviewed",u.email,
       `v${input.version} · revision ${input.revision+1} · ${input.reason}`)]);
-    if(!result[0].meta.changes) throw new ApiError(409,"Draft changed or this document was already used. Refresh the vault.");
+    if(!result[0].meta.changes) throw new ApiError(409,"Check for a legal hold, a newer draft or a document already in use. Refresh the vault.");
     return json({id:input.draft??id,version:input.version,revision:input.revision+1});
   } catch(error) {return failure(error);}
 }
@@ -76,7 +76,7 @@ export async function PATCH(request:Request) {
       db().prepare("DELETE FROM baseline_versions "+where).bind(...keys,input.id,input.revision);
     const result=await db().batch([update,record(w.id,input.id,publish?"Baseline published":"Draft discarded",u.email,
       "Baseline "+input.id+" · reviewed revision "+input.revision)]);
-    if(!result[0].meta.changes) throw new ApiError(409,"This draft is no longer current.");
+    if(!result[0].meta.changes) throw new ApiError(409,"Check for a newer draft or an active legal hold.");
     return json({id:input.id});
   } catch(error) {return failure(error);}
 }

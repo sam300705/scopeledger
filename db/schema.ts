@@ -261,3 +261,13 @@ export const retiredSources=sqliteTable("retired_sources",{
  digest:text("sha256").notNull(),
  removed:text("removed_at").notNull(),
 },t=>[index("retired_by_project").on(t.workspace,t.project)]);
+
+export const holds=sqliteTable("project_holds",{
+ project:text("project_id").primaryKey().references(()=>projects.id),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ active:integer("active").notNull(),
+ revision:integer("revision").notNull(),
+ reason:text("reason").notNull(),
+ actor:text("actor").notNull(),
+ updated:text("updated_at").notNull(),
+});

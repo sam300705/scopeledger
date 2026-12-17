@@ -1,4 +1,5 @@
 "use client";
+import {ProjectHold} from "./hold";
 import {useState} from "react";
 import {Button} from "@/components/ui/button";
 import {Input} from "@/components/ui/input";
@@ -8,6 +9,7 @@ import {ActivityLog} from "./activity-log";
 
 export function Timeline({workspace,timezone,projects,owner}:{workspace:string;timezone:string;projects:Project[];owner:boolean}){
   const [query,setQuery]=useState("");
+  const [revision,setRevision]=useState(0);
   const [error,setError]=useState("");
   const params=new URLSearchParams(query);
   const project=params.get("project");
@@ -39,7 +41,8 @@ export function Timeline({workspace,timezone,projects,owner}:{workspace:string;t
       </div>
       {owner&&project&&<p className="mt-4">Includes internal prices and review notes for the entire selected project, regardless of timeline filters.{" "}
         <a className="underline" download href={path+"&format=bundle&project="+encodeURIComponent(project)}>Download private project bundle</a></p>}
+      {owner&&project&&<ProjectHold key={project} project={project} workspace={workspace} name={projects.find(p=>p.id===project)?.name??project} changed={()=>setRevision(r=>r+1)}/>}
     </section>
-    <ActivityLog key={query} workspace={workspace} timezone={timezone} query={query}/>
+    <ActivityLog key={query+":"+revision} workspace={workspace} timezone={timezone} query={query}/>
   </div>;
 }

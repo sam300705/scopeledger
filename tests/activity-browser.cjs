@@ -42,6 +42,27 @@ test("sample history supports keyboard navigation and a narrow viewport", async 
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByText('Filtered JSON').click()]);
   const records=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
   assert.ok(records.length&&records.every(r=>r.action==='Project created'));
+  const name='Hold fixture '+crypto.randomUUID().slice(0,8);
+  const created=await page.request.post('/api/projects?workspace='+snapshot.workspace.id,{
+    headers:{Origin:'http://localhost:5173'},
+    data:{name,client:'Synthetic',client_email:'test@example.test',scope:'Two original pages.',budget:20000,rate:1000,due_date:'2027-02-01'},
+  });
+  assert.equal(created.status(),201);
+  const {id}=await created.json();
+  await page.setViewportSize({width:1280,height:800});
+  await page.reload();
+  await page.getByRole("heading",{name:"Your scope, under control."}).waitFor();
+  await page.getByRole('button',{name:'Activity log'}).press('Enter');
+  await page.getByLabel('Project filter').selectOption(id);
+  await page.setViewportSize({width:390,height:844});
+  await page.getByRole('button',{name:'Apply filters'}).click();
+  await page.getByLabel('Reason or case reference').fill('Synthetic test hold');
+  await page.getByRole('button',{name:'Apply legal hold'}).click();
+  await page.getByText(name+' · Document hold active').waitFor();
+  await page.getByLabel('Reason or case reference').fill('Synthetic test complete');
+  page.once('dialog',dialog=>dialog.accept());
+  await page.getByRole('button',{name:'Release hold'}).click();
+  await page.getByText(name+' · Document hold inactive').waitFor();
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), 390);
   assert.deepEqual(errors, []);
 });
