@@ -1,5 +1,6 @@
 "use client";
 
+import {Privacy} from "./privacy";
 import {useState} from "react";
 import {Button} from "@/components/ui/button";
 
@@ -36,7 +37,7 @@ export function ProfileSettings({onChange}:{onChange:()=>void}){
         <label>Display name<input className="my-2 w-full rounded border p-2" name="name" required maxLength={100} defaultValue={profile.name}/></label>
         <Button size="sm" disabled={busy}>Save name</Button>
       </form>
-      <p className="my-3">Deletion requests require manual review of ownership and retention. Your account stays active while pending.</p>
+      <div className="my-3"><Privacy pending={profile.pending?.id}/></div><p className="my-3">Your account stays active while deletion is pending. Confirm closure in Data and privacy.</p>
       {profile.pending?<><p>Requested {new Date(profile.pending.requested_at).toLocaleDateString()}</p>
         <Button disabled={busy} variant="outline" size="sm" onClick={()=>void send({action:"cancel",id:profile.pending!.id})}>Cancel deletion request</Button></>:
         <Button disabled={busy} variant="outline" size="sm" onClick={()=>{
