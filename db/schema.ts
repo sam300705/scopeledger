@@ -180,3 +180,15 @@ export const estimates=sqliteTable("estimates",{
  actor:text("actor").notNull(),
  created:text("created_at").notNull(),
 },t=>[uniqueIndex("estimate_sequence").on(t.change,t.sequence)]);
+
+export const ledger=sqliteTable("ledger",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ project:text("project_id").notNull().references(()=>projects.id),
+ change:text("change_id").notNull().references(()=>changes.id),
+ sequence:integer("sequence").notNull(),
+ currency:text("currency").notNull(),
+ entry:text("entry").notNull(),
+ actor:text("actor").notNull(),
+ created:text("created_at").notNull(),
+},t=>[uniqueIndex("ledger_sequence").on(t.change,t.sequence)]);
