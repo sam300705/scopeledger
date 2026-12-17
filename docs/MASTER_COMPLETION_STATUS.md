@@ -128,3 +128,11 @@ Continue section 22 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc3
 60 integration tests and the Chromium contract workflow passed. TypeScript, targeted ESLint and the production build passed. No migration, deployment or paid service use. See TEST_REPORT.md.
 
 Continue section 23 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with guided onboarding and a resumable fictional demonstration. The current How it works view in app/workspace-app.tsx is static. Keep customer data separate and avoid destructive resets.
+
+## Section 23 · guided onboarding
+
+cae316e replaces the static How it works cards with role-aware guidance, saved organization milestones and routes into the existing workflows. See features/onboarding/guide.tsx, app/api/onboarding/route.ts and UNIVERSITY_DEMO.md. Pre-existing fictional requests have no published baseline, so the walkthrough supplies an agreement and explains how to submit a linked request. Restart creates an isolated demo using an organization slot and retains previous records. No migration or deployment.
+
+61 integration tests passed, including owner permissions, demo isolation and independent portal milestones with simulated identity. Local Chromium checked the guide, agreement download, cancelled restart, navigation and progress on return, including 320 px layout. Targeted ESLint, TypeScript and build passed. The ten-minute script has not been timed end to end. Portal decisions require independent test identities and the dashboard shows organization-wide activity rather than a single request timeline.
+
+Continue with defensive engineering and documentation in section 24 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Record verified coverage and external limitations. Preserve local-only test boundaries.
