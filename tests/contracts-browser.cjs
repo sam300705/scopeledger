@@ -117,6 +117,27 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   assert.equal(await estimate.getByLabel('Scenario').inputValue(),'Standard');
   await page.keyboard.press('Escape');
   await estimate.waitFor({state:'hidden'});
+  await button('Proposal drafts').click();
+  const drafts=page.getByRole('dialog',{name:'Proposal drafts'});
+  await drafts.getByLabel('Reviewed estimate').selectOption({index:2});
+  await drafts.getByLabel('Agency contact').fill('agency@example.test');
+  await drafts.getByLabel('Proposed expiry').fill('2099-01-01');
+  for(const label of ['Contract references','Exclusions','Assumptions','Schedule impact','Payment terms','Approval instructions']){
+    await drafts.getByLabel(label).fill(label==='Assumptions'?'X'.repeat(1500):'Example '+label);
+  }
+  await button('Save proposal version').click();
+  await drafts.getByText('Saved draft · Version 1').waitFor();
+  const [file]=await Promise.all([page.waitForEvent('download'),button('Download draft PDF').click()]);
+  const {extractText}=await import('unpdf');
+  const fs=require('node:fs');
+  const pdfData=await extractText(new Uint8Array(fs.readFileSync(await file.path())),{mergePages:true});
+  assert.ok(pdfData.totalPages>=2);
+  assert.match(pdfData.text,/52\.25/);
+  assert.match(pdfData.text,/Example Approval instructions/);
+  assert.doesNotMatch(pdfData.text,/Clarify the requested|costRate|margin|Internal labor/);
+  assert.ok((pdfData.text.match(/X/g)||[]).length>=1500);
+  await page.keyboard.press('Escape');
+  await drafts.waitFor({state:'hidden'});
   await button('Record client approval').click();
   await page.locator('textarea[name=evidence]').fill('Fictional client authorized the original 7.50 fee on 1 January.');
   await button('Save decision').click();

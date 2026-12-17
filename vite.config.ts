@@ -51,6 +51,7 @@ export default defineConfig(async ({command}) => {
   const { cloudflare } = await import("@cloudflare/vite-plugin");
 
   return {
+    environments: { client: { optimizeDeps: { include: ["pdf-lib"] } } },
     server: {
       ...(managedLinux ? { host: "0.0.0.0", allowedHosts: ["terminal.local"] } : {}),
       ...(isCodexSeatbeltSandbox ? { watch: { useFsEvents: false, usePolling: true } } : {}),
