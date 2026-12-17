@@ -11,3 +11,7 @@ Record preprocessing, seed, thresholds, versions and raw predictions. Report per
 ## Phase 5 · Scope analysis
 
 The synthetic pilot uses provided item boundaries and approximated clause categories. Rules were adjusted on development data. The test families were used previously for retrieval evaluation. Treat results as exploratory. See bench/README.md for reproduction.
+
+## Exploratory comparison
+
+See bench/compare.ts and bench/results/comparison-{dev,test}.json. A logistic reranker fitted on training candidates tied hybrid fusion at macro-F1 0.600 on development and 0.535 on the previously inspected 20-case synthetic test split. Both achieved Recall@3 of 1.0 for cases with gold evidence on that split, yet in-scope recall was only 25%. The comparison uses three candidates per pre-split item. Treat these as pilot results. Fresh independent annotations and unseen families are needed before drawing generalization claims. The reranker remains experimental.

@@ -35,3 +35,14 @@ Applied 0008 on local D1. Private storage stages bytes until digest verification
 45 integration, 6 Chromium, 2 retrieval and 1 Miniflare D1/R2 scheduled-worker test passed. TypeScript, CI lint and production build passed. The worker default export warning was fixed and its lint, bundle and emulator test rerun. No remote push or deployment this checkpoint.
 
 Continue sections 9–13 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Read the detailed constraints in those sections, especially train/dev/test independence. Hugging Face returned 403, npm accessible via npm --cache=/tmp/scopeledger-npm. Python sklearn and numpy present. Existing MiniLM runs locally. Prioritize atomic request decomposition, structured quantities, commercial guidance, real learned reranking and provider boundaries including atomic usage limits. Follow section 48 for subsequent work. Check localhost:5173 and current Git branch first.
+
+## Analysis and commercial estimates · Phase 6 in progress
+
+- 99d191e adds atomic provider reservations, limits, cancellation and cost records. Hosted inference remains unverified.
+- feb5b6b adds list decomposition, quantity extraction and review guidance. Complex language and units still require human checks.
+- 37708a5 compares five retrieval methods. See RESEARCH_METHODOLOGY.md for the pilot limitations.
+- 44a8e86 and a1101f3 implement versioned internal estimates and the scenario editor. See COMMERCIAL.md. Migrations 0009 and 0010 were applied locally only.
+
+### Prompt for the next account
+
+Continue ScopeLedger on sam300705/scopeledger branch feature/scopeledger-ai-foundation. Read docs/MASTER_COMPLETION_STATUS.md, docs/ACCEPTANCE_MATRIX.md and docs/COMMERCIAL.md. Check git status, migrations and tests before editing. Resume Phase 6 at section 14. Add a currency-safe ledger for invoices, partial receipts, credit notes, cancellations, refunds, corrections and reversals. Reconcile balances, overdue status and historical totals. Keep approved value separate from cash received. Preserve integer minor units and server authority. Then implement section 15 versioned proposals with client-safe PDFs and section 16 verified recipient access and decisions. Test tenant boundaries, stale revisions, redaction and arithmetic. Record evidence and limitations in the tracker. Use local fixtures and avoid production changes. The original master prompt is a separate attachment and may need to be attached again.

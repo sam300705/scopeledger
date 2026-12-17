@@ -38,3 +38,7 @@ Browser BM25, local MiniLM embedding, exact cosine ranking, reciprocal rank fusi
 The local workflow supports editable items, five outcomes, pinned citations, manual review and separate corrections. See [scope analysis](SCOPE_ANALYSIS.md). Hosted inference and staging remain unverified.
 
 Current recovery and subsequent work are tracked in MASTER_COMPLETION_STATUS.md.
+
+## Current handoff
+
+The earlier phase notes are historical. Follow [the completion tracker](MASTER_COMPLETION_STATUS.md) and [acceptance matrix](ACCEPTANCE_MATRIX.md) for the current phase numbering. Phase 6 now includes [versioned estimates](COMMERCIAL.md).

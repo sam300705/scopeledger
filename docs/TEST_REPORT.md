@@ -39,3 +39,7 @@ The 20-case synthetic test split produced 80 rankings across E0–E3. An indepen
 ## Phase 5 · Scope analysis
 
 Local verification passed 37 integration, 2 benchmark and 4 Chromium tests, frozen install, targeted ESLint, TypeScript and production build. Development macro-F1 was 0.600 (15 cases). Test macro-F1 was 0.535 (20 cases), citation precision 82.4% and recall 58.3%. Ten test predictions were insufficient evidence against four gold examples. Provider tests used a fixture. Live inference and staging were skipped because no service was configured.
+
+## Phase 6 estimate editor · a1101f3
+
+Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emulator test and 6 Chromium tests. The contract flow saved an itemized estimate, checked a 52.25 total and revisited a prior version. TypeScript, the CI ESLint selection, worker dry run, all three dev benchmark commands and production build passed. Vinext still warns about route classification. Hosted services and production migrations were outside these checks.

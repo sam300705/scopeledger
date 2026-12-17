@@ -151,3 +151,5 @@ Existing projects start active at revision 1. An empty plan defaults to organiza
 ## 0008 · Document jobs
 
 contract_sources stores a nullable object_key and an extraction lease, attempts and available_at in epoch milliseconds. The source row doubles as the durable job. object_cleanup stores outstanding object deletions in the transaction removing the source. Existing uploads default to D1. No prior original is moved by migration.
+
+Migration 0009 tracks provider usage attempts. Migration 0010 stores immutable estimate versions scoped to workspace, project and change, with actor, currency, baseline, optional review and a JSON snapshot of inputs and computed values. Restrict snapshots to internal commercial roles.
