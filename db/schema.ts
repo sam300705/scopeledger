@@ -192,3 +192,15 @@ export const ledger=sqliteTable("ledger",{
  actor:text("actor").notNull(),
  created:text("created_at").notNull(),
 },t=>[uniqueIndex("ledger_sequence").on(t.change,t.sequence)]);
+
+export const proposals=sqliteTable("proposals",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ project:text("project_id").notNull().references(()=>projects.id),
+ change:text("change_id").notNull().references(()=>changes.id),
+ estimate:text("estimate_id").notNull().references(()=>estimates.id),
+ sequence:integer("sequence").notNull(),
+ snapshot:text("snapshot").notNull(),
+ actor:text("actor").notNull(),
+ created:text("created_at").notNull(),
+},t=>[uniqueIndex("proposal_sequence").on(t.change,t.sequence)]);

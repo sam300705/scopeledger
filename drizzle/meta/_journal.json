@@ -85,6 +85,13 @@
       "when": 1797482769809,
       "tag": "0011_ledger",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1797483202941,
+      "tag": "0012_proposals",
+      "breakpoints": true
     }
   ]
 }

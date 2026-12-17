@@ -1150,3 +1150,36 @@ test('portfolio separates schedule estimates and reconciles local-day cash witho
   assert.equal(report('2025-12-31').totals.uninvoiced,null);
   assert.throws(()=>report('2026-01-01','EUR'));
 });
+
+test('draft revisions require current human review and exclude private pricing and notes',async t=>{
+  const before=user;
+  t.after(()=>{user=before});
+  user={id:'alice',email:'alice@example.com'};
+  const {id}=await (await changes.POST(req('changes?workspace='+wid,'POST',{...change,project_id:pid}))).json();
+  const query='?workspace='+wid+'&project='+pid+'&change='+id;
+  const proposals=load('app/api/proposals/route.ts'),api=load('app/api/analyses/route.ts');
+  const estimate=async sequence=>(await (await load('app/api/estimates/route.ts').POST(req('estimates'+query,'POST',{sequence,input:estimateFixture}))).json()).id;
+  const details={contact:'agency@example.org',expires:'2099-01-01',references:'Contract 1',exclusions:'Hosting',assumptions:'Access',payment:'Net 30',schedule:'After kickoff',instructions:'Reply to agency'};
+  const post=(sequence,estimate,fields=details)=>proposals.POST(req('proposals'+query,'POST',{sequence,estimate,details:fields}));
+  assert.equal((await post(0,await estimate(0))).status,409);
+  const analyze=async sequence=>(await (await api.POST(req('analyses'+query,'POST',{sequence,items:['Add SMS tracking'],mode:'manual'}))).json()).analysis_id;
+  assert.equal((await api.PATCH(req('analyses'+query,'PATCH',{id:await analyze(0),action:'manual',labels:['out_of_scope'],note:'This must stay confidential.'}))).status,201);
+  const saved=await estimate(1);
+  assert.equal((await post(0,saved,{...details,total:0})).status,400);
+  const result=await post(0,saved);
+  assert.equal(result.status,201);
+  const draft=await result.json();
+  assert.equal(draft.total,10030);
+  assert.equal(draft.classification,'out_of_scope');
+  assert.doesNotMatch(JSON.stringify(draft),/costRate|expenses|profit|margin|labor|confidential|alice@example|budget/);
+  assert.equal((await post(0,saved)).status,409);
+  assert.equal((await post(1,saved,{...details,payment:'Net 60'})).status,201);
+  const url='proposals'+query+'&id='+draft.id;
+  assert.deepEqual((await (await proposals.GET(req(url))).json()).entry,draft);
+  assert.ok(await analyze(1));
+  assert.equal((await post(2,saved)).status,409);
+  user={id:'reviewer',email:'reviewer@example.com'};
+  assert.equal((await proposals.GET(req(url))).status,403);
+  user={id:'bob',email:'bob@example.com'};
+  assert.equal((await proposals.GET(req(url))).status,404);
+});
