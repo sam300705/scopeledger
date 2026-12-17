@@ -102,3 +102,13 @@ Migration 0019 was applied locally. c95c240 and 69317a0 implement minimum docume
 6de2423 and 1a33adc cover mobile navigation, table layout and the public interactive example. See RESPONSIVE_AUDIT.md. Pilot pricing remains hypothetical. The client inbox at /portal uses the existing independent recipient permissions across agencies. Integration checks use local SQLite and simulated OIDC. Browser checks use fictional data.
 
 Continue section 20 of the master request with the human review queue, usage controls and remaining screen gaps before advanced analytics in section 21. No production migrations or deployment.
+
+## Section 20 · review queues and usage visibility
+
+3b181e0 adds Human review and Clarification filters to Change requests via features/requests/queries.ts and app/workspace-app.tsx. features/analysis/panel.tsx refreshes the register on save. The latest run determines queue membership, so a prior correction cannot hide a newer unreviewed analysis. Requests without a run remain in the pending register.
+
+77b004a adds app/api/usage and features/analysis/usage-panel.tsx under Team access. Owners can inspect deployment limits and rolling classifier consumption without viewing individual records. Unpriced reservations are separated from reported costs. Configuration changes still require the deployment administrator. No migration or live provider call.
+
+All 59 integration checks passed including queue transitions, owner access and accounting. The initial local browser run timed out during workspace startup. The isolated retry and subsequent two-test Chromium run passed (request pagination and filters, owner usage and team workflow). TypeScript, targeted ESLint and the production build passed. See API_REFERENCE.md for scope.
+
+Continue with section 21 executive analytics and track remaining section 20 onboarding and help gaps. Keep unreviewed analyses separate from requests with no analysis, and exclude superseded and revoked offers from pending approvals.
