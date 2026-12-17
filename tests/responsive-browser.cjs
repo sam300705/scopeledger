@@ -35,3 +35,28 @@ test('agency screens fit eight widths and mobile navigation closes on selection'
   await page.getByRole('heading',{name:'Your scope, under control.'}).waitFor();
   assert.deepEqual(problems,[]);
 });
+
+test('signed-out visitors explore fictional changes without saving data',async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const page=await browser.newPage({baseURL:'http://localhost:5173'});
+  const writes=[];
+  page.on('request',r=>{if(r.method()!=='GET')writes.push(r.url());});
+  await page.goto('/');
+  await page.getByText('$340.00',{exact:true}).waitFor();
+  assert.equal(await page.getByRole('link',{name:/Sign in or create/}).getAttribute('href'),'/api/auth/login');
+  for(const width of [1920,1440,1366,1024,768,390,375,320]){
+    await page.setViewportSize({width,height:900});
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
+    if(process.env.SCREENSHOT_DIR)await page.screenshot({path:join(process.env.SCREENSHOT_DIR,'landing-'+width+'.png')});
+  }
+  await page.getByRole('slider').press('ArrowRight');
+  await page.getByText('$425.00',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Copy edit'}).click();
+  await page.getByText('$0 extra',{exact:true}).waitFor();
+  await page.getByRole('button',{name:'Translation'}).click();
+  await page.getByText('Price pending',{exact:true}).waitFor();
+  await page.getByText('Pricing hypothesis',{exact:true}).click();
+  await page.getByText(/No price has been set/).waitFor();
+  assert.deepEqual(writes,[]);
+});
