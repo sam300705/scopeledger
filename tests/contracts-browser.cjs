@@ -149,5 +149,15 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await page.setViewportSize({width:390,height:844});
   await page.getByText('Excludes hosting.',{exact:true}).first().waitFor();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+  await page.reload();
+  await button('Commercial report').click();
+  const report=page.getByRole('dialog',{name:'Commercial report'});
+  await report.getByLabel('Report project').selectOption(id);
+  assert.match(await report.locator('dd').nth(3).innerText(),/5[.]00/);
+  await report.getByLabel('Ledger through').fill('2018-01-01');
+  await button('Apply').click();
+  await report.getByRole('heading',{name:/Ledger through 2018/}).waitFor();
+  assert.match(await report.locator('dd').nth(3).innerText(),/0[.]00/);
+  assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
   assert.deepEqual(errors,[]);
 });
