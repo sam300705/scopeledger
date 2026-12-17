@@ -11,7 +11,7 @@ export const movement=z.discriminatedUnion("kind",[
 type Movement=z.infer<typeof movement>;
 export type Posting={approved:number;currency:string;entry:Movement;sequence:number;created_at:string;actor:string};
 
-export function reconcile(rows:Posting[],approved:number,currency:string,today:string){
+export function reconcile(rows:Pick<Posting,"sequence"|"approved"|"currency"|"entry">[],approved:number,currency:string,today:string){
   let invoiced=0,received=0,credited=0,due="",invoice=0;
   const reversible=new Map<number,{cash:number;credit:number}>();
   for(const [index,row] of rows.entries()){

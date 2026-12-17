@@ -1114,9 +1114,39 @@ test('ledger separates cash from approvals and preserves reversible invoice hist
   assert.equal((await post(7,'issue',issue)).status,201);
   assert.equal((await post(8,'reverse',{target:6})).status,409);
   assert.equal((await read()).summary.outstanding,approved);
+  const report=load("app/api/portfolio/route.ts");
+  const url="portfolio?workspace="+wid;
+  const current=await (await report.GET(req(url))).json();
+  assert.equal(current.totals.invoiced,approved);
+  assert.equal(current.totals.overdue,approved);
+  assert.equal(current.totals.received,0);
+  assert.equal(current.projects.find(p=>p.id===pid).totals.outstanding,approved);
+  assert.equal(JSON.stringify(current).includes("Receipt reference"),false);
+  const past=await (await report.GET(req(url+"&through=2019-01-01"))).json();
+  assert.equal(past.totals.invoiced,0);
+  assert.equal((await report.GET(req(url+"&through=2999-01-01"))).status,400);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Ledger entry'").get(id).n,8);
   user={id:'editor',email:'editor@example.com'};
+  assert.equal((await report.GET(req(url))).status,403);
   assert.equal((await api.GET(req(path))).status,403);
   user={id:'bob',email:'bob@example.com'};
+  assert.equal((await report.GET(req(url))).status,404);
   assert.equal((await api.GET(req(path))).status,404);
+});
+
+test('portfolio separates schedule estimates and reconciles local-day cash without mixing currencies',()=>{
+  const {portfolio}=load('features/commercial/portfolio.ts');
+  const projects=[{id:'p',name:'Example',budget:100,due_date:'2027-01-01'}];
+  const changes=['approved','pending','delivered'].map((status,i)=>({id:String(i),project_id:'p',title:status,status,amount:500,delay_days:3}));
+  const rows=[{kind:'issue',due:'2025-12-30'},{kind:'payment',amount:300},{kind:'credit',amount:100}].map((entry,i)=>({
+    change_id:'0',project_id:'p',currency:'USD',sequence:i+1,created_at:i===2?'2026-01-01T09:00:00Z':'2026-01-01T01:00:00Z',
+    entry:JSON.stringify({approved:500,entry:{...entry,reason:'example'}})
+  }));
+  const report=(date,currency='USD')=>portfolio(projects,changes,rows,currency,'America/Los_Angeles',date,'2026-01-01');
+  const current=report('2026-01-01');
+  assert.deepEqual(current.projects[0].impacts.map(c=>c.delay_days),[3,3]);
+  assert.deepEqual(current.totals,{budget:100,pending:500,approved:1000,delivered:500,uninvoiced:500,invoiced:500,received:300,credited:100,outstanding:100,overdue:100});
+  assert.equal(report('2025-12-31').totals.outstanding,200);
+  assert.equal(report('2025-12-31').totals.uninvoiced,null);
+  assert.throws(()=>report('2026-01-01','EUR'));
 });
