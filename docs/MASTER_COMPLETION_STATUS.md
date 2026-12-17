@@ -94,3 +94,11 @@ Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc3
 Applied 0018 locally. 29cea15 added account-scoped activity and personal exports plus verified local closure for eligible OIDC principals. d1c40eb added read-only SQLite restoration comparisons. See PRIVACY_MODEL.md for preserved references, external identity and backup limitations.
 
 Continue section 18 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with organization deletion safeguards, retention and verification of derived data cleanup. Protect published and commercial records. Follow sections 19 onward for product polish and subsequent requirements. No production changes.
+
+## Sections 18–20 · retention, responsive layouts and client access
+
+Migration 0019 was applied locally. c95c240 and 69317a0 implement minimum document age, storage deletion checks and owner closure of empty archived organizations. Audit references survive closure. See PRIVACY_MODEL.md.
+
+6de2423 and 1a33adc cover mobile navigation, table layout and the public interactive example. See RESPONSIVE_AUDIT.md. Pilot pricing remains hypothetical. The client inbox at /portal uses the existing independent recipient permissions across agencies. Integration checks use local SQLite and simulated OIDC. Browser checks use fictional data.
+
+Continue section 20 of the master request with the human review queue, usage controls and remaining screen gaps before advanced analytics in section 21. No production migrations or deployment.

@@ -91,6 +91,8 @@ PATCH /api/proposals?workspace=W&project=P&change=C is restricted to independent
 
 ## Client portal
 
+GET /api/portal without an id lists assigned versions across agencies for the current independent account. It checks recipient identity, email, active contact approval rights, project linkage, revocation and archive state. Each item includes agency, project, request, version, proposal ID, status and expiry with time zone. A blank id is invalid. Login also accepts proposal=inbox for a fixed return to /portal.
+
 GET /api/portal?id=PROPOSAL_UUID requires an independent recipient session. It returns the issue, accessible versions of this change and ordered responses for the selected issue. POST accepts sequence (current response count), action (comment, clarification, revision, approved or rejected), message (up to 1,500 characters) and confirmed (boolean). Nonfinal messages require text and decisions require confirmation. A 409 response requires refreshing the proposal. Revoked or inaccessible issues return 404. Login accepts a proposal UUID bound to OAuth state and constructs a fixed local return path.
 
 ## Owner notifications

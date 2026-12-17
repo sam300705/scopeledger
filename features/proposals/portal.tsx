@@ -62,6 +62,7 @@ export default function Portal({id}:{id:string}){
     finally{setBusy(false);}
   }
   return <main className="mx-auto max-w-3xl space-y-6 p-5 [overflow-wrap:anywhere] sm:p-10">
+    <a className="underline" href="/portal">Assigned proposals</a>
     <header className="space-y-2 border-t-4 pt-5" style={{borderColor:d.brand}}>
       <p>{d.agency} · {d.details.contact}</p>
       <h1 className="text-3xl font-semibold">{d.project}</h1>

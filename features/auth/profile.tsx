@@ -29,6 +29,7 @@ export function ProfileSettings({onChange}:{onChange:()=>void}){
     <summary className="cursor-pointer">Account settings</summary>
     {profile&&<>
       <p className="my-2">{profile.email}</p>
+      <a href="/portal" className="underline">Assigned proposals</a>
       <p className="my-2 break-all">Proposal account ID <code>{profile.accountId}</code></p>
       <form onSubmit={e=>{
         e.preventDefault();

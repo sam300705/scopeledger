@@ -24,7 +24,7 @@ export async function authenticate(request: Request, callback:boolean) {
     const flow = callback ? readCookie(request.headers.get("cookie"),flowName) : oauth.generateRandomCodeVerifier();
     const [verifier,targetId]=flow?.split("~")??[];
     const candidate=callback?targetId:url.searchParams.get("proposal");
-    const proposal=candidate&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(candidate)?candidate:"";
+    const proposal=candidate==="inbox"||candidate&&/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(candidate)?candidate:"";
     const binding=proposal?verifier+"~"+proposal:verifier;
     if (!verifier||!binding) return redirect("/?signin=failed");
     const issuer = new URL(config.issuer);
@@ -56,7 +56,7 @@ export async function authenticate(request: Request, callback:boolean) {
     const email = z.string().email().max(254).parse(claims.email).toLowerCase();
     const session = await createSession(config.issuer,config.audience,claims.sub,email,
       readCookie(request.headers.get("cookie"),sessionName));
-    return redirect(proposal?"/portal?id="+proposal:"/",cookie(flowName,"",0),session);
+    return redirect(proposal==="inbox"?"/portal":proposal?"/portal?id="+proposal:"/",cookie(flowName,"",0),session);
   } catch {
     return callback ? redirect("/?signin=failed",cookie(flowName,"",0)) : unavailable();
   }

@@ -333,7 +333,7 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
       assert.equal(result.headers.get('location'),'/?signin=failed');
       return;
     }
-    assert.equal(result.headers.get('location'),proposal?'/portal?id='+proposal:'/');
+    assert.equal(result.headers.get('location'),proposal==='inbox'?'/portal':proposal?'/portal?id='+proposal:'/');
     const issued=result.headers.getSetCookie().find(c=>c.startsWith('__Host-scopeledger='));
     assert.match(issued,/HttpOnly; Secure; SameSite=Lax/);
     sessionCookie=issued.split(';')[0];
@@ -364,7 +364,7 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   assert.equal((await decide(id,'revoke')).status,200);
   assert.equal((await decide(id,'accept')).status,404);
   let second=(await (await issue()).json()).id;
-  const guest=await signIn('two',person.email);
+  const guest=await signIn('two',person.email,true,'inbox');
   assert.equal((await decide(second,'decline')).status,200);
   sessionCookie=owner;
   const replacement=await issue();
@@ -1261,15 +1261,19 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   const third=await draft(2);
   assert.equal((await patch({...issue,id:third})).status,200);
   const portal=load('app/api/portal/route.ts');
+  const inbox=async()=> (await (await portal.GET(req('portal'))).json()).issues.filter(i=>[first,second,third].includes(i.id));
   const get=id=>portal.GET(req('portal?id='+id));
   const send=(id,action,sequence=0,confirmed=true)=>portal.POST(req('portal?id='+id,'POST',{action,sequence,confirmed,message:'Please confirm dates.'}));
   await login('second',email);
+  assert.deepEqual(await inbox(),[]);
   assert.equal((await get(third)).status,404);
   assert.equal((await send(third,outcome)).status,404);
   await login('client',email);
   assert.equal((await get(second)).status,404);
   assert.equal((await get(first)).status,200);
   assert.equal((await send(first,outcome)).status,409);
+  assert.deepEqual((await inbox()).map(i=>[i.id,i.status]),[[third,'issued'],[first,'superseded']]);
+  assert.equal((await get('')).status,400);
   const visible=await (await get(third)).json();
   assert.deepEqual(visible.versions.map(d=>d.version),[3,1]);
   assert.doesNotMatch(JSON.stringify(visible),/costRate|labor|profit|margin|Verified against|owner@proposal/);
@@ -1285,6 +1289,7 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   assert.equal((await send(third,outcome,4)).status,409);
   const result=await (await get(third)).json();
   assert.equal(result.issue.status,outcome);
+  assert.equal((await inbox())[0].status,outcome);
   assert.equal(result.responses.length,4);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action=?").get(c,'Client '+outcome).n,1);
   await login('owner','owner@proposal.test');
@@ -1294,6 +1299,7 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   }
   database.prepare('UPDATE client_contacts SET active=0 WHERE client_id=?').run(p);
   await login('client',email);
+  assert.deepEqual(await inbox(),[]);
   assert.equal((await get(third)).status,404);
 });
 

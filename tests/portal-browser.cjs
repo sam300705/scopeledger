@@ -33,7 +33,9 @@ test('mobile recipient compares versions and downloads the confirmed decision',a
   await page.goto('/portal?id='+id);
   assert.equal(await page.getByRole('link',{name:/Sign in/}).getAttribute('href'),'/api/auth/login?proposal='+id);
   signed=true;
-  await page.reload();
+  await page.route('**/api/portal',route=>route.fulfill({json:{issues:[{...current,status:'issued',expires:details.expires,zone:'UTC'}]}}));
+  await page.goto('/portal');
+  await page.getByRole('link',{name:/Awaiting decision/}).click();
   await page.getByLabel('Compare with').selectOption(first);
   await page.getByText(/Net 15 → Net 30/).waitFor();
   await page.getByRole('combobox',{name:'Response'}).selectOption('approved');

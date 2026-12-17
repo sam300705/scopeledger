@@ -21,8 +21,8 @@ Numbers match the master completion goal. Each section status applies to its req
 |16 EXTERNAL CLIENT PORTAL|PARTIALLY IMPLEMENTED|app/api/portal and tests/portal-browser.cjs. Hosted OIDC verification pending|
 |17 PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING|PARTIALLY IMPLEMENTED|NOTIFICATIONS.md · owner inbox, scheduled reminders and outbox. Live transport unverified|
 |18 COMPLETE EVIDENCE LEDGER AND PRIVACY MANAGEMENT|PARTIALLY IMPLEMENTED|EVIDENCE_HISTORY.md and PRIVACY_MODEL.md. Empty organization closure and minimum source retention. External backup erasure unverified|
-|19 PHASE 8 — COMPLETE UI/UX REDESIGN AND POLISH|PARTIALLY IMPLEMENTED|app/workspace-app.tsx|
-|20 COMPLETE APPLICATION SCREENS|PARTIALLY IMPLEMENTED|app/workspace-app.tsx|
+|19 PHASE 8 — COMPLETE UI/UX REDESIGN AND POLISH|PARTIALLY IMPLEMENTED|docs/RESPONSIVE_AUDIT.md|
+|20 COMPLETE APPLICATION SCREENS|PARTIALLY IMPLEMENTED|features/public, app/workspace-app.tsx and features/proposals|
 |21 ADVANCED DASHBOARD AND ANALYTICS|PARTIALLY IMPLEMENTED|features/requests|
 |22 ADVANCED THREE-PANE SCOPE INTELLIGENCE WORKSPACE|PARTIALLY IMPLEMENTED|features/analysis/panel.tsx|
 |23 GUIDED ONBOARDING AND DEMONSTRATION|PARTIALLY IMPLEMENTED|app/api/workspace|
