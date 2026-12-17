@@ -1172,11 +1172,14 @@ test('ledger separates cash from approvals and preserves reversible invoice hist
   const current=await (await report.GET(req(url))).json();
   assert.equal(current.totals.invoiced,approved);
   assert.equal(current.totals.overdue,approved);
+  assert.equal(current.projects.find(p=>p.id===pid).overdueInvoices[0].outstanding,approved);
+  assert.equal(current.projects.find(p=>p.id===pid).activity.length,8);
   assert.equal(current.totals.received,0);
   assert.equal(current.projects.find(p=>p.id===pid).totals.outstanding,approved);
   assert.equal(JSON.stringify(current).includes("Receipt reference"),false);
   const past=await (await report.GET(req(url+"&through=2019-01-01"))).json();
   assert.equal(past.totals.invoiced,0);
+  assert.deepEqual(past.projects.find(p=>p.id===pid).activity,[]);
   assert.equal((await report.GET(req(url+"&through=2999-01-01"))).status,400);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Ledger entry'").get(id).n,8);
   user={id:'editor',email:'editor@example.com'};
@@ -1265,6 +1268,12 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   const api=load('app/api/proposals/route.ts');
   const patch=data=>api.PATCH(req('proposals'+query,'PATCH',data));
   const first=await draft(0);
+  const pipeline=async()=>{
+    const report=await load('app/api/portfolio/route.ts').GET(req('portfolio'+base));
+    assert.equal(report.status,200);
+    return (await report.json()).projects.find(project=>project.id===p);
+  };
+  assert.equal((await pipeline()).pipeline[0].quote,null);
   const issue={action:'issue',id:first,confirmed:true,email,account};
   assert.equal((await patch(issue)).status,409);
   database.prepare('UPDATE client_contacts SET can_approve=1 WHERE client_id=?').run(p);
@@ -1278,9 +1287,11 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   assert.equal((await patch({...issue,id:second})).status,200);
   const read=async()=> (await (await api.GET(req('proposals'+query))).json()).issues.map(i=>i.status);
   assert.deepEqual(await read(),['issued','superseded']);
+  assert.deepEqual((await pipeline()).pipeline.map(item=>item.quote),[10030]);
   assert.equal((await patch({action:'revoke',id:first})).status,409);
   assert.equal((await patch({action:'revoke',id:second})).status,200);
   assert.deepEqual(await read(),['revoked','superseded']);
+  assert.equal((await pipeline()).pipeline[0].quote,null);
   if(outcome==='manual')assert.equal((await manual()).status,200);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Proposal issued'").get(c).n,2);
 
@@ -1320,6 +1331,8 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   assert.equal(result.responses.length,4);
   assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action=?").get(c,'Client '+outcome).n,1);
   await login('owner','owner@proposal.test');
+  assert.deepEqual((await pipeline()).pipeline,[]);
+  assert.equal((await pipeline()).turnaround.length,outcome==='approved'?1:0);
   if(outcome==='approved'){
     const ledger=await load('app/api/ledger/route.ts').GET(req('ledger'+query));
     assert.equal((await ledger.json()).summary.approved,10030);
@@ -1501,4 +1514,28 @@ test('organization closure requires ownership, archive, exact confirmation and n
   assert.equal((await change(populated,'archive',0)).status,200);
   assert.equal((await close({id:populated})).status,409);
   assert.equal((await change(populated,'restore',1)).status,200);
+});
+
+
+test('pipeline respects issue calendar, zero quotes, reviews and archived projects',()=>{
+  const {portfolio}=load('features/commercial/portfolio.ts');
+  const p={id:'p',name:'Pilot',budget:0};
+  const run=(extras={},project=p)=>portfolio([project],[{id:'r',project_id:'p',status:'pending',amount:750,
+    analysis:'a',decision:'clarify',classification:'ambiguous',created_at:'2026-02-01T03:00:00Z',
+    issued_at:'2026-01-31T00:00:00Z',expires:'2026-01-31',zone:'America/Los_Angeles',quoteCurrency:'USD',quote:0,...extras}],
+    [],'USD','UTC','2026-01-01','2026-02-01',[{project_id:'p',action:'correct',created_at:'2026-01-30T01:00:00Z'}],
+    new Date('2026-02-01T04:00:00Z')).projects[0];
+  const row=run().pipeline[0];
+  assert.equal(row.quote,0);
+  assert.equal(row.expiring,true);
+  assert.equal(row.clarify,true);
+  assert.equal(row.review,false);
+  assert.equal(row.ambiguous,true);
+  assert.equal(run({decision:null}).pipeline[0].review,true);
+  assert.equal(run({zone:'UTC'}).pipeline[0].quote,null);
+  assert.equal(run({expires:'2026-02-07'}).pipeline[0].expiring,false);
+  assert.deepEqual(run({}, {...p,archived_at:'2026-02-01'}).pipeline,[]);
+  assert.deepEqual(run().trends['2026-01'],{reviews:1,requests:0,corrections:1});
+  assert.equal(run().trends['2026-02'].requests,1);
+  assert.throws(()=>run({quoteCurrency:'EUR'}));
 });

@@ -181,7 +181,12 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await page.reload();
   await button('Commercial report').click();
   const report=page.getByRole('dialog',{name:'Commercial report'});
+  await report.getByText(/Fictional sample workspace/).waitFor();
+  await report.getByLabel('Report client').selectOption({label:'Synthetic'});
   await report.getByLabel('Report project').selectOption(id);
+  await report.getByText('Current pipeline · 1 active project',{exact:true}).waitFor();
+  await report.getByText('Monthly requests and human corrections').click();
+  await report.getByText(/corrections in/).first().waitFor();
   assert.match(await report.locator('dd').nth(3).innerText(),/5[.]00/);
   await report.getByLabel('Ledger through').fill('2018-01-01');
   await button('Apply').click();
