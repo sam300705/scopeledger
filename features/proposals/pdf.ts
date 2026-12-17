@@ -1,7 +1,7 @@
 import {PDFDocument,StandardFonts,rgb,type PDFPage} from "pdf-lib";
-import {labels,type Proposal} from "./domain";
+import {labels,type Issue,type Proposal} from "./domain";
 
-export async function proposalPdf(d:Proposal){
+export async function proposalPdf(d:Proposal,issue?:Issue){
   const pdf=await PDFDocument.create();
   const regular=await pdf.embedFont(StandardFonts.Helvetica);
   const bold=await pdf.embedFont(StandardFonts.HelveticaBold);
@@ -10,14 +10,15 @@ export async function proposalPdf(d:Proposal){
   const accent=rgb((color>>16&255)/255,(color>>8&255)/255,(color&255)/255);
   const money=(v:number)=>d.currency+" "+(v/100).toFixed(2);
   const ref="SL-"+d.id.slice(0,8).toUpperCase()+" / V"+d.version;
-  pdf.setTitle("Draft change proposal "+ref);
+  const status=issue?.status.toUpperCase()??"DRAFT";
+  pdf.setTitle(status+" change proposal "+ref);
   let page:PDFPage,y=0;
   function start(){
     page=pdf.addPage([595,842]);
     page.drawRectangle({x:44,y:792,width:507,height:5,color:accent});
-    page.drawText("CHANGE PROPOSAL     /     DRAFT",{x:44,y:764,font:bold,size:11,color:ink});
+    page.drawText("CHANGE PROPOSAL     /     "+status,{x:44,y:764,font:bold,size:11,color:ink});
     page.drawText(ref,{x:416,y:764,font:bold,size:10,color:ink});
-    page.drawText("Draft only   /   Not issued for acceptance",{x:44,y:32,font:regular,size:9,color:muted});
+    page.drawText(issue?"Verify current status with the agency before acceptance":"Draft only   /   Not issued for acceptance",{x:44,y:32,font:regular,size:9,color:muted});
     y=732;
   }
   function room(height:number){if(y-height<54)start();}
@@ -59,7 +60,10 @@ export async function proposalPdf(d:Proposal){
   write(d.details.contact);
   heading(d.project);
   write("Prepared for "+d.client);
-  write("Drafted "+d.created.slice(0,10)+"    /    Proposed expiry "+d.details.expires);
+  if(issue){
+    write("Issued "+issue.issued_at.slice(0,10)+" to "+issue.email);
+    write("Expires "+d.details.expires+" ("+issue.zone+")");
+  }else write("Drafted "+d.created.slice(0,10)+"    /    Proposed expiry "+d.details.expires);
   heading("Original request");
   write(d.request);
   write("Reviewed scope: "+d.classification.replaceAll("_"," "),11,true);

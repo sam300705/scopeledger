@@ -20,3 +20,18 @@ export function draft(source:Source,details:Terms,estimate:Estimate["snapshot"],
 export type Proposal=ReturnType<typeof draft>;
 export const labels={references:"Contract references",exclusions:"Exclusions",assumptions:"Assumptions",
   schedule:"Schedule impact",payment:"Payment terms",instructions:"Approval instructions"};
+
+export type Issue={proposal_id:string;email:string;issued_at:string;zone:string;status:"issued"|"superseded"|"expired"|"revoked"};
+
+export function differences(before:Proposal,after:Proposal){
+  const fields=(p:Proposal)=>({
+    Agency:p.agency,Client:p.client,Project:p.project,Request:p.request,Classification:p.classification,
+    Contact:p.details.contact,Expiry:p.details.expires,
+    ...Object.fromEntries(Object.entries(labels).map(([k,label])=>[label,p.details[k as keyof typeof labels]])),
+    Deliverables:p.lines.map(l=>l.description+" · "+l.minutes+" min · "+p.currency+" "+(l.price/100).toFixed(2)+" "+l.pricing).join("\n"),
+    Delay:p.delay+" days",Discount:(p.discount/100).toFixed(2),Absorbed:(p.absorbed/100).toFixed(2),
+    Tax:(p.tax/100).toFixed(2),Total:p.currency+" "+(p.total/100).toFixed(2),
+  });
+  const a:Record<string,string>=fields(before),b:Record<string,string>=fields(after);
+  return Object.keys(a).filter(k=>a[k]!==b[k]).map(k=>({label:k,before:a[k],after:b[k]}));
+}

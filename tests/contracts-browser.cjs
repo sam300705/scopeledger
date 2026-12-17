@@ -136,6 +136,14 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   assert.match(pdfData.text,/Example Approval instructions/);
   assert.doesNotMatch(pdfData.text,/Clarify the requested|costRate|margin|Internal labor/);
   assert.ok((pdfData.text.match(/X/g)||[]).length>=1500);
+  await drafts.getByLabel('Reviewed estimate').selectOption({index:1});
+  await drafts.getByLabel('Payment terms').fill('Payment on delivery');
+  await button('Save proposal version').click();
+  await drafts.getByText('Saved draft · Version 2').waitFor();
+  await drafts.getByLabel('Compare with').selectOption({index:1});
+  await drafts.getByText('Before · Example Payment terms').waitFor();
+  await drafts.getByText('After · Payment on delivery').waitFor();
+  assert.equal(await drafts.getByText(/Issue saved version/).count(),0);
   await page.keyboard.press('Escape');
   await drafts.waitFor({state:'hidden'});
   await button('Record client approval').click();
