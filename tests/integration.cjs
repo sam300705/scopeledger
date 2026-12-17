@@ -1583,3 +1583,38 @@ test('owner guide resumes persisted milestones and fresh demos leave prior work 
   user=null;
   assert.equal((await read(two)).status,401);
 });
+
+test('bounded JSON accepts split Unicode and stops reading at the character limit',async()=>{
+  const {body}=load('lib/server.ts');
+  const encode=text=>new TextEncoder().encode(text);
+  const input=(stream,headers={})=>new Request('https://scopeledger.test/api/fixture',{
+    method:'POST',body:stream,duplex:'half',headers:{Origin:'https://scopeledger.test','Content-Type':'application/json; charset=utf-8',...headers}
+  });
+  const text='界'.repeat(29998);
+  const bytes=encode(JSON.stringify(text));
+  const split=new ReadableStream({start(c){c.enqueue(bytes.slice(0,2));c.enqueue(bytes.slice(2));c.close();}});
+  assert.equal(await body(input(split)),text);
+  let stopped=false;
+  const large=new ReadableStream({pull(c){c.enqueue(encode('x'.repeat(8192)));},cancel(){stopped=true;}});
+  await assert.rejects(body(input(large)),e=>e.status===413);
+  assert.equal(stopped,true);
+  await assert.rejects(body(input('{}',{'Content-Length':'90001'})),e=>e.status===413);
+  await assert.rejects(body(input(Uint8Array.of(34,255,34))),e=>e.status===400);
+  await assert.rejects(body(input('{}',{'Content-Type':'text/plain'})),e=>e.status===415);
+});
+
+test('application header policy and private JSON defaults',async()=>{
+  const config=load('next.config.ts').default;
+  const [rule,portal,api]=await config.headers();
+  assert.equal(rule.source,"/");
+  assert.equal(portal.source,"/portal");
+  assert.deepEqual(portal.headers,rule.headers);
+  assert.equal(api.headers.some(h=>h.key==="Content-Security-Policy"),false);
+  const headers=new Headers(rule.headers.map(({key,value})=>[key,value]));
+  assert.equal(headers.get('Referrer-Policy'),'no-referrer');
+  assert.equal(headers.get('X-Content-Type-Options'),'nosniff');
+  assert.match(headers.get('Permissions-Policy'),/camera=\(\)/);
+  assert.match(headers.get('Content-Security-Policy'),/object-src 'none'/);
+  const {json}=load('lib/server.ts');
+  assert.equal(json({}).headers.get('Cache-Control'),'no-store');
+});

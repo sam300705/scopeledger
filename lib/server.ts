@@ -40,7 +40,39 @@ export function checkOrigin(request:Request){const origin=request.headers.get("o
  if(config.mode==="oidc" && (origin!==config.origin || new URL(request.url).origin!==config.origin))
    throw new ApiError(403,"Use the organization application origin.");
  if(origin&&origin!==new URL(request.url).origin)throw new ApiError(403,"Cross-origin changes are not allowed.");if(request.headers.get("sec-fetch-site")==="cross-site")throw new ApiError(403,"Cross-site changes are not allowed.");}
-export async function body(request:Request){checkOrigin(request);if(!request.headers.get("content-type")?.includes("application/json"))throw new ApiError(415,"Use JSON for this request.");const raw=await request.text();if(raw.length>30000)throw new ApiError(413,"This request is too large.");try{return JSON.parse(raw);}catch{throw new ApiError(400,"Invalid JSON.");}}
+// One UTF-16 code unit takes at most three UTF-8 bytes. Preserve the existing
+// character limit for multilingual text while bounding the stream before parsing.
+const jsonUnits=30_000;
+export async function body(request:Request){
+  checkOrigin(request);
+  const media=request.headers.get("content-type")?.split(";",1)[0].trim().toLowerCase();
+  if(media!=="application/json")throw new ApiError(415,"Use JSON for this request.");
+  const oversized=()=>new ApiError(413,"This request is too large.");
+  if(Number(request.headers.get("content-length"))>jsonUnits*3)throw oversized();
+  const reader=request.body?.getReader();
+  if(!reader)throw new ApiError(400,"Invalid JSON.");
+  const decoder=new TextDecoder("utf-8",{fatal:true});
+  let raw="",bytes=0;
+  try{
+    for(;;){
+      const {done,value}=await reader.read();
+      if(done)break;
+      bytes+=value.byteLength;
+      if(bytes>jsonUnits*3)throw oversized();
+      raw+=decoder.decode(value,{stream:true});
+      if(raw.length>jsonUnits)throw oversized();
+    }
+    raw+=decoder.decode();
+    if(raw.length>jsonUnits)throw oversized();
+    return JSON.parse(raw);
+  }catch(error){
+    void reader.cancel().catch(()=>{});
+    if(error instanceof ApiError)throw error;
+    throw new ApiError(400,"Invalid JSON.");
+  }finally{
+    reader.releaseLock();
+  }
+}
 export function audit(workspace:string,entity:string,action:string,actor:string,detail:string){return db().prepare("INSERT INTO events(id,workspace_id,entity_id,action,actor,detail,created_at) VALUES(?,?,?,?,?,?,?)").bind(crypto.randomUUID(),workspace,entity,action,actor,detail,new Date().toISOString());}
 export function json(data:unknown,status=200){return Response.json(data,{status,headers:{"Cache-Control":"no-store","X-Content-Type-Options":"nosniff"}});}
 export function failure(error:unknown){if(error instanceof ZodError)return json({error:error.issues.map(x=>`${x.path.join('.')}: ${x.message}`).join("; ")},400);if(error instanceof ApiError)return json({error:error.message},error.status);const reference = crypto.randomUUID();
