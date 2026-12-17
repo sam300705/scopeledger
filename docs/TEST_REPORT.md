@@ -43,3 +43,7 @@ Local verification passed 37 integration, 2 benchmark and 4 Chromium tests, froz
 ## Phase 6 estimate editor · a1101f3
 
 Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emulator test and 6 Chromium tests. The contract flow saved an itemized estimate, checked a 52.25 total and revisited a prior version. TypeScript, the CI ESLint selection, worker dry run, all three dev benchmark commands and production build passed. Vinext still warns about route classification. Hosted services and production migrations were outside these checks.
+
+## Invoice ledger · 5653992
+
+50 integration tests passed including concurrent submissions, role and tenant isolation, cancellation, partial receipts, reversals, refunds, credit notes and currency mismatch. The modified Chromium contract test passed after reopening the request following approval. TypeScript, commercial and ledger ESLint checks and production build passed with the existing Vinext classification advisory. Only the modified browser flow was rerun for this checkpoint.

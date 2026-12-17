@@ -76,3 +76,7 @@ Document POST returns 202 with status uploaded when queued. Refresh the vault or
 ## Internal estimates
 
 Owners and editors use GET /api/estimates?workspace=W&project=P&change=C for the newest estimate and up to 100 recent versions. Add &id=E for a specific version. POST to the same change with JSON containing sequence (latest version number, initially zero) and input matching features/commercial/pricing.ts. Money uses integer minor units and percentages use basis points. The server calculates totals. Only pending changes on active projects accept versions. See [commercial estimates](COMMERCIAL.md).
+
+## Invoice ledger
+
+GET /api/ledger?workspace=W&project=P&change=C returns ordered rows and a reconciled summary for owners. POST uses the same scope with the latest sequence and an entry. Every entry requires a reason. The issue kind requires due (YYYY-MM-DD), payment, refund and credit require amount in minor units, reverse requires target sequence, and cancel takes no additional fields. Conflicts return 409. Reload after interrupted requests before posting again. See [commercial estimates](COMMERCIAL.md).

@@ -46,3 +46,9 @@ Continue sections 9–13 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a
 ### Prompt for the next account
 
 Continue ScopeLedger on sam300705/scopeledger branch feature/scopeledger-ai-foundation. Read docs/MASTER_COMPLETION_STATUS.md, docs/ACCEPTANCE_MATRIX.md and docs/COMMERCIAL.md. Check git status, migrations and tests before editing. Resume Phase 6 at section 14. Add a currency-safe ledger for invoices, partial receipts, credit notes, cancellations, refunds, corrections and reversals. Reconcile balances, overdue status and historical totals. Keep approved value separate from cash received. Preserve integer minor units and server authority. Then implement section 15 versioned proposals with client-safe PDFs and section 16 verified recipient access and decisions. Test tenant boundaries, stale revisions, redaction and arithmetic. Record evidence and limitations in the tracker. Use local fixtures and avoid production changes. The original master prompt is a separate attachment and may need to be attached again.
+
+## Phase 6 · transaction history · b52549a and 5653992
+
+Migration 0011 applied locally. Owners can record an invoice for an approved or delivered request, partial payments, refunds, credits, linked reversals and cancellation. Each write checks the prior sequence and records an event atomically. The contract browser flow verifies overdue state and a 5.00 remaining balance after receiving 2.50 against 7.50.
+
+This supersedes the ledger task in the earlier handoff. Continue section 14 with project and organization reconciliation grouped by currency, historical reporting and schedule analysis. Then proceed to sections 15 and 16. The request fee remains the authority for manual approvals. Keep internal estimates separate until an issued proposal can bind an exact client decision. See COMMERCIAL.md for operator instructions.
