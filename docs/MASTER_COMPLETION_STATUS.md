@@ -120,3 +120,11 @@ Continue with section 21 executive analytics and track remaining section 20 onbo
 See API_REFERENCE.md and TEST_REPORT.md for metric definitions and verification. 60 integration tests, two local browser workflows, TypeScript, targeted lint and production build passed. Remaining gaps include multi-month visual verification and historical pipeline snapshots.
 
 Continue section 22 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with the three-pane evidence and human review workspace in features/analysis/panel.tsx. Preserve the existing manual path and pinned evidence. Keep onboarding and help gaps tracked.
+
+## Section 22 · scope intelligence workspace
+
+91e30fb updates features/analysis/panel.tsx and evidence.tsx, app/globals.css and the baseline context API. Reviewers can search the pinned version even when a newer amendment exists, inspect verified extracted text with its neighbors, navigate three panes by keyboard on mobile, and open an estimate after saving the latest review when their role allows. Estimates remain available from request details. Search is literal. Original documents download separately and visual PDF highlighting remains open.
+
+60 integration tests and the Chromium contract workflow passed. TypeScript, targeted ESLint and the production build passed. No migration, deployment or paid service use. See TEST_REPORT.md.
+
+Continue section 23 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt with guided onboarding and a resumable fictional demonstration. The current How it works view in app/workspace-app.tsx is static. Keep customer data separate and avoid destructive resets.
