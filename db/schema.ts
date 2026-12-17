@@ -166,3 +166,17 @@ export const inferenceUsage=sqliteTable("inference_usage",{
  output:integer("output_tokens"),
  model:text("model"),
 },t=>[index("usage_window").on(t.workspace,t.started),index("usage_change").on(t.change,t.sequence)]);
+
+export const estimates=sqliteTable("estimates",{
+ id:text("id").primaryKey(),
+ workspace:text("workspace_id").notNull().references(()=>workspaces.id),
+ project:text("project_id").notNull().references(()=>projects.id),
+ change:text("change_id").notNull().references(()=>changes.id),
+ review:text("review_id").references(()=>analysisReviews.id),
+ baseline:text("baseline_id").references(()=>baselineVersions.id),
+ sequence:integer("sequence").notNull(),
+ currency:text("currency").notNull(),
+ snapshot:text("snapshot").notNull(),
+ actor:text("actor").notNull(),
+ created:text("created_at").notNull(),
+},t=>[uniqueIndex("estimate_sequence").on(t.change,t.sequence)]);

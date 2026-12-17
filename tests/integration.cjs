@@ -1012,3 +1012,65 @@ test('atomic suggestions preserve qualifiers, identify integrations and avoid as
   assert.equal(result.contractual_limits[0].value,5);
   assert.equal(result.classification,'ambiguous');
 });
+
+const estimateFixture={
+  scenario:'Partially absorbed',discountBps:1000,taxBps:1800,absorbed:500,delayDays:2,schedule:'After signoff',
+  lines:[
+    {description:'Engineering',pricing:'hourly',minutes:30,price:10001,costRate:3001,expenses:100},
+    {description:'Testing',pricing:'fixed',minutes:45,price:4999,costRate:2000,expenses:400},
+  ],
+};
+
+test('estimate arithmetic rounds half up per line, excludes tax from margin and bounds concessions',()=>{
+  const {calculate,parseMoney}=load('features/commercial/pricing.ts');
+  const totals=calculate(estimateFixture,30000);
+  assert.equal(totals.gross,10000);
+  assert.equal(totals.labor,3001);
+  assert.equal(totals.expenses,500);
+  assert.equal(totals.net,8500);
+  assert.equal(totals.unquoted,1500);
+  assert.equal(totals.tax,1530);
+  assert.equal(totals.total,10030);
+  assert.equal(totals.profit,4999);
+  assert.equal(totals.marginBps,5881);
+  assert.equal(totals.revised,38500);
+  const free=calculate({...estimateFixture,scenario:'Goodwill'},0);
+  assert.equal(free.marginBps,null);
+  assert.equal(free.total,0);
+  assert.equal(free.profit,-3501);
+  assert.equal(parseMoney('1.05'),105);
+  assert.throws(()=>parseMoney('1.005'));
+  assert.throws(()=>calculate({...estimateFixture,absorbed:9001},0));
+  assert.throws(()=>calculate({...estimateFixture,taxBps:10001},0));
+  assert.throws(()=>calculate({...estimateFixture,lines:[]},0));
+});
+
+test('estimate snapshots enforce pending state, tenant, pricing authority, role and version',async t=>{
+  const before=user;
+  t.after(()=>{user=before;});
+  user={id:'alice',email:'alice@example.com'};
+  const api=load('app/api/estimates/route.ts');
+  const create=await changes.POST(req('changes?workspace='+wid,'POST',{...change,project_id:pid}));
+  const id=(await create.json()).id;
+  const path='estimates?workspace='+wid+'&project='+pid+'&change='+id;
+  const post=(body,target=path)=>api.POST(req(target,'POST',body));
+  const payload={sequence:0,input:estimateFixture};
+  assert.equal((await post({...payload,total:1})).status,400);
+  assert.equal((await post(payload,path.replace('change='+id,'change='+cid))).status,409);
+  const first=await post(payload);
+  assert.equal(first.status,201);
+  const saved=await first.json();
+  assert.equal(saved.snapshot.totals.total,10030);
+  assert.equal(saved.snapshot.totals.budget,project.budget);
+  assert.equal((await post(payload)).status,409);
+  assert.equal((await post({sequence:1,input:{...estimateFixture,scenario:'Goodwill'}})).status,201);
+  const previous=await (await api.GET(req(path+'&id='+saved.id))).json();
+  assert.deepEqual(previous.entry.snapshot,saved.snapshot);
+  assert.equal(previous.history.length,2);
+  assert.equal(previous.history[0].total,0);
+  assert.equal(database.prepare("SELECT count(*) n FROM events WHERE entity_id=? AND action='Estimate saved'").get(id).n,2);
+  user={id:'reviewer',email:'reviewer@example.com'};
+  assert.equal((await api.GET(req(path))).status,403);
+  user={id:'bob',email:'bob@example.com'};
+  assert.equal((await api.GET(req(path))).status,404);
+});
