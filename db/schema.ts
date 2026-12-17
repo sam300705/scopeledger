@@ -204,3 +204,18 @@ export const proposals=sqliteTable("proposals",{
  actor:text("actor").notNull(),
  created:text("created_at").notNull(),
 },t=>[uniqueIndex("proposal_sequence").on(t.change,t.sequence)]);
+
+export const issues=sqliteTable("proposal_issues",{
+ proposal:text("proposal_id").primaryKey().references(()=>proposals.id),
+ change:text("change_id").notNull().references(()=>changes.id),
+ sequence:integer("sequence").notNull(),
+ contact:text("contact_id").notNull().references(()=>contacts.id),
+ recipient:text("recipient").notNull().references(()=>users.id),
+ email:text("email").notNull(),
+ issuer:text("issuer").notNull().references(()=>users.id),
+ issued:text("issued_at").notNull(),
+ expires:text("expires").notNull(),
+ zone:text("zone").notNull(),
+ revoked:text("revoked_at"),
+ revokedBy:text("revoked_by").references(()=>users.id),
+},t=>[uniqueIndex("issued_version").on(t.change,t.sequence)]);

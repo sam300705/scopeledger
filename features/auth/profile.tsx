@@ -3,7 +3,7 @@
 import {useState} from "react";
 import {Button} from "@/components/ui/button";
 
-type Profile={name:string;email:string;pending:{id:string;requested_at:string}|null};
+type Profile={accountId:string;name:string;email:string;pending:{id:string;requested_at:string}|null};
 
 export function ProfileSettings({onChange}:{onChange:()=>void}){
   const [profile,setProfile]=useState<Profile>();
@@ -28,6 +28,7 @@ export function ProfileSettings({onChange}:{onChange:()=>void}){
     <summary className="cursor-pointer">Account settings</summary>
     {profile&&<>
       <p className="my-2">{profile.email}</p>
+      <p className="my-2 break-all">Proposal account ID <code>{profile.accountId}</code></p>
       <form onSubmit={e=>{
         e.preventDefault();
         void send({action:"name",name:String(new FormData(e.currentTarget).get("name"))});

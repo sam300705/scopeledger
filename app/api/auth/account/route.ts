@@ -12,7 +12,7 @@ export async function GET(){
     const u=await account();
     const pending=await db().prepare("SELECT id,requested_at FROM deletion_requests WHERE user_id=? AND cancelled_at IS NULL")
       .bind(u.userId).first();
-    return json({name:u.displayName,email:u.email,pending});
+    return json({accountId:u.userId,name:u.displayName,email:u.email,pending});
   }catch(e){return failure(e);}
 }
 
