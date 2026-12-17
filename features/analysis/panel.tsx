@@ -1,6 +1,8 @@
 "use client";
 
 import {useEffect,useRef,useState,type FormEvent} from "react";
+import {PinnedEvidence} from "./evidence";
+import {EstimatePanel} from "@/features/commercial/editor";
 import {Button} from "@/components/ui/button";
 import {Dialog,DialogContent,DialogDescription,DialogHeader,DialogTitle,DialogTrigger} from "@/components/ui/dialog";
 import type {Change,Role} from "@/lib/domain";
@@ -111,16 +113,24 @@ function Workbench({workspace,change,role,onSaved}:Props){
       setNotice("Human review saved to the request history.");
     });
   }
+  const panes=useRef<(HTMLElement|null)[]>([]);
   const item=run?.per_item_classification[selected];
   return <div className="vault">
     {error&&<div role="alert">{error} <Button variant="outline" disabled={busy} onClick={()=>{setError("");setRevision(n=>n+1);}}>Refresh history</Button></div>}
     {notice&&<p role="status">{notice}</p>}
     {busy&&<Button variant="outline" onClick={()=>{ongoing.current?.abort();setNotice("Stopped waiting. Refresh history to check any saved result.");}}>Cancel operation</Button>}
     {!data&&!error&&<p role="status">Loading analysis history…</p>}
+    {data&&<nav aria-label="Scope review sections" className="scope-jump">
+      {["Request","Evidence","Review"].map((label,i)=><Button key={label} variant="outline" onClick={()=>{
+        const pane=panes.current[i];
+        pane?.focus({preventScroll:true});pane?.scrollIntoView({block:"start"});
+      }}>{label}</Button>)}
+    </nav>}
     {data&&<div className="analysis-grid">
-      <section>
+      <section tabIndex={-1} aria-label="Client request" ref={el=>{panes.current[0]=el;}}>
         <h2>Client request</h2>
-        <p>{change.description}</p>
+        <small>Recorded <time dateTime={change.created_at}>{new Date(change.created_at).toLocaleString()}</time></small>
+        <p className="whitespace-pre-wrap">{change.description}</p>
         <small>{languageHint(change.description)} · English rules. Verify the interpretation before review.</small>
         <details><summary>Original source</summary><p>{change.source}</p></details>
         {role!=="viewer"&&<>
@@ -142,7 +152,7 @@ function Workbench({workspace,change,role,onSaved}:Props){
           }}>{data.history.map(h=><option key={h.id} value={h.id}>Run {h.sequence} · {h.created_at.slice(0,10)}</option>)}</select>
         </label>}
       </section>
-      <section>
+      <section tabIndex={-1} aria-label="Contract evidence" ref={el=>{panes.current[1]=el;}}>
         <h2>Contract evidence</h2>
         {!run&&<p>Run an analysis to see the passages behind each recommendation.</p>}
         {run&&item&&<>
@@ -154,20 +164,7 @@ function Workbench({workspace,change,role,onSaved}:Props){
           {item.contractual_limits?.map(cap=><p key={cap.id}>Reviewed limit · {cap.value} {cap.unit}</p>)}
           {[...item.deadlines,...item.integrations,...item.assumptions].map((s,i)=><small key={i}>Request detail · {s}</small>)}
           {run.mode!=="manual"&&<>
-            <strong>{names[item.classification]}</strong><p>{item.concise_evidence_based_rationale}</p>
-            <p>{guidance[item.classification]}</p>
-            {[...item.unresolved_questions,...item.missing_information].map((q,i)=><p key={i}>{q}</p>)}
             {!item.retrieval_candidates.length&&<small>No matching evidence.</small>}
-            {item.retrieval_candidates.map(id=>{
-              const term=run.evidence.find(c=>c.id===id);
-              if(!term)return null;
-              return <div key={id} className="vault-clause">
-                <strong>{item.conflicting_evidence.includes(id)?"Conflicting":item.supporting_evidence.includes(id)?"Cited":"Candidate"} · {term.category}</strong>
-                <p>{term.text}</p>
-                <a href={"/api/documents"+query+"&id="+term.source+"&download=1"}>{term.file.filename} · r{term.file.revision} · {term.anchor}</a>
-                <small>Clause {term.id}</small>
-              </div>;
-            })}
           </>}
           <details><summary>Analysis details</summary>
             <p>{run.model_identifier} · {run.retrieval_version}</p>
@@ -175,15 +172,27 @@ function Workbench({workspace,change,role,onSaved}:Props){
             <small>Baseline {run.baseline_version_id??"unlinked"}</small>
           </details>
         </>}
+        {change.baseline_id?<PinnedEvidence query={query} id={change.baseline_id} item={item} evidence={run?.evidence??[]}/>
+          :<p>No pinned agreement. Verify the source manually before deciding.</p>}
       </section>
-      <section>
+      <section tabIndex={-1} aria-label="Human review" ref={el=>{panes.current[2]=el;}}>
         <h2>Human review</h2>
         {run&&run.mode!=="manual"&&<p>Recommendation · <strong>{names[run.overall_classification]}</strong></p>}
+        {item&&run&&run.mode!=="manual"&&<div className="space-y-2 rounded-lg bg-muted p-3">
+          <strong>Item {selected+1} · {names[item.classification]}</strong>
+          <p>{item.concise_evidence_based_rationale}</p>
+          <p>{guidance[item.classification]}</p>
+          <small>Confidence · {run.confidence_status}. Check the cited evidence before deciding.</small>
+          {item.missing_information.map((q,i)=><p key={i}>Missing · {q}</p>)}
+          {item.unresolved_questions.map((q,i)=><p key={i}>Clarify · {q}</p>)}
+        </div>}
         {decision?<div role="status">
           <strong>{names[decision.overall]} · {decision.action}</strong>
           {decision.labels.map((label,i)=><p key={i}>{i+1}. {names[label]}</p>)}
           <p>{decision.note}</p>
           <small>{data.entry?.reviewed_by} · {data.entry?.reviewed_at}</small>
+          {latest?.id===run?.analysis_id&&change.status==="pending"&&(role==="owner"||role==="editor")&&
+            <div className="mt-3"><EstimatePanel workspace={workspace} change={change}/></div>}
         </div>:run&&canReview&&latest?.id===run.analysis_id?
           <form className="grid gap-3" key={run.analysis_id} onSubmit={review}>
             {run.per_item_classification.map((finding,i)=><label key={i}>Decision {i+1} · {finding.item}

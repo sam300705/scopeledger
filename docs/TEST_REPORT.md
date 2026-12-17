@@ -83,3 +83,9 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Commercial report analytics · 4285c13
 
 60 integration tests passed. Local fixtures checked latest-issue replacement, revocation, zero prices, time-zone expiry, archived projects, correction month boundaries, approval turnaround presence, invoice aging, access restrictions and currency rejection. The 390 px contracts workflow checked the fictional label, client and project selection, monthly activity and historical balance. After adding ledger details, tests/portfolio-browser.cjs checked the 320 px report against the local demo API, expanded the activity and invoice summaries and verified an empty historical period. No production data or live provider was used. Period comparisons depend on available history and have not been visually verified against multiple completed months.
+
+## Scope review workspace
+
+Local SQLite integration checks (60 passed) include refusing draft context and retaining version 1 terms after a later publication. The Chromium contract workflow used two fictional versions, inspected the pinned version and amendment count, moved focus by keyboard at 320 px, searched for hosting and expanded adjacent source text. The source download URL was checked. Saving a correction enabled opening the existing estimate editor inside the review. The test returned to request details and continued through the commercial workflow.
+
+Search uses case-insensitive substring matching in reviewed terms. The browser submits up to five matching IDs per page for server verification. Highlighted words are reading aids. Context comes from the stored extraction and checks source, clause ID, anchor and exact text before displaying neighboring passages. Adjacent passages may be outside the published scope. This test does not establish OCR fidelity or verify visual placement in a PDF.

@@ -171,3 +171,13 @@ body{font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI"
   [data-slot=sidebar-trigger] {width:36px;height:36px}
   .nav-item {min-height:44px}
 }
+
+.scope-jump {display:none}
+.analysis-grid section {overflow-wrap:anywhere;scroll-margin-top:64px}
+.analysis-grid mark {background:#ffecad;color:#352704}
+.analysis-grid summary {cursor:pointer}
+@media(max-width:959px){
+  .scope-jump {position:sticky;top:0;z-index:2;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--card);padding:6px 0}
+  .scope-jump button {font-size:13px;padding:4px;min-height:42px}
+  .analysis-dialog:has(.scope-jump) {padding:14px;grid-template-columns:minmax(0,1fr)}
+}

@@ -47,7 +47,7 @@ All routes below require workspace and project query parameters. Responses are p
 |POST /api/documents|Send application/octet-stream with percent-encoded X-Document-Name header. Supply kind and optional predecessor in query. Returns id, status and issue. Check status even after HTTP 200.|
 |PATCH /api/documents|JSON id resumes an interrupted upload idempotently.|
 |GET /api/documents|Supply id for extracted clauses, or additionally download=1 for the original attachment.|
-|GET /api/baselines|List sources, versions and effective ID. With id, return terms, ignored and retired IDs for that snapshot.|
+|GET /api/baselines|List sources, versions and effective ID. With id, return terms, ignored and retired IDs for that snapshot. With id and context=1, return published terms, version, effective date, precedence reason, source filename and revision, and later published version count. Drafts return 404 in this mode.|
 |POST /api/baselines|Supply source ID, latest published parent ID or null, next version, revision 0 for creation or current draft ID in draft and matching revision for edits, effective date, reason, decisions and retired IDs. Each decision supplies category or Ignore and optional replaces ID in source order. The server resolves quotations and anchors.|
 |PATCH /api/baselines|Supply id, revision, action publish or discard and confirmed true. A stale or already closed draft returns 409.|
 

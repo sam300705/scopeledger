@@ -11,6 +11,18 @@ export async function GET(request:Request) {
   try {
     const {params,keys}=await context(request);
     const id=params.get("id");
+    if(id!==null&&params.get("context")==="1"){
+      const row=await db().prepare(`SELECT b.version,b.effective_date,b.reason,b.decisions,s.filename,s.revision,
+        (SELECT count(*) FROM baseline_versions v WHERE v.workspace_id=b.workspace_id AND v.project_id=b.project_id
+          AND v.published_at IS NOT NULL AND v.version>b.version) later
+        FROM baseline_versions b JOIN contract_sources s ON s.id=b.source_id AND s.workspace_id=b.workspace_id
+          AND s.project_id=b.project_id AND s.status='ready'
+        WHERE b.workspace_id=? AND b.project_id=? AND b.id=? AND b.published_at IS NOT NULL`)
+        .bind(...keys,id).first<Pick<Stored,"decisions"|"version"|"effective_date"|"reason"|"revision"> & {filename:string;later:number}>();
+      if(!row)throw new ApiError(404,"Published baseline unavailable.");
+      const {decisions,...metadata}=row;
+      return json({...metadata,terms:(JSON.parse(decisions) as Snapshot).terms});
+    }
     if(id!==null) {
       const row=await db().prepare("SELECT decisions FROM baseline_versions WHERE workspace_id=? AND project_id=? AND id=?")
         .bind(...keys,id).first<Stored>();

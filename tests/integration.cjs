@@ -550,6 +550,8 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await save(base)).status,200);
   assert.equal((await remove((await list()).sources.find(s=>s.id===first.id))).status,409);
   let draft=(await list()).versions[0];
+  const pinned=id=>baselines.GET(req('baselines'+query+'&context=1&id='+id));
+  assert.equal((await pinned(draft.id)).status,404);
   assert.equal((await verify(draft.id,[clauses[0].id])).status,404);
   assert.equal((await list()).effective,null);
   assert.equal((await save({...base,draft:draft.id,revision:1})).status,200);
@@ -578,6 +580,10 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await decide(next.id)).status,200);
   assert.equal((await list()).effective,draft.id);
   assert.deepEqual(await snapshot(draft.id),original);
+  const context=await (await pinned(draft.id)).json();
+  assert.equal(context.version,1);
+  assert.equal(context.later,1);
+  assert.deepEqual(context.terms,original.terms);
   assert.equal(linked(),draft.id);
   assert.equal(database.prepare("SELECT baseline_id FROM changes WHERE id=?").get(cid).baseline_id,null);
   const terms=(await snapshot(next.id)).terms;
