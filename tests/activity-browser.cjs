@@ -90,6 +90,14 @@ test("request pages, client search and details use the same sample workspace", a
   });
   await page.getByRole("button",{name:/^Change requests/}).press("Enter");
   await page.getByText(/Page 1 · Showing 2/).waitFor();
+  for(const [name,status] of [["Human review","review"],["Clarification","clarification"],["All requests","all"]]){
+    const [result]=await Promise.all([
+      page.waitForResponse(r=>r.url().includes("/api/changes?")&&new URL(r.url()).searchParams.get("status")===status),
+      page.getByRole("tab",{name,exact:true}).press("Enter"),
+    ]);
+    assert.equal(result.status(),200);
+  }
+  await page.getByText(/Page 1 · Showing 2/).waitFor();
   const titles = page.locator(".request-title");
   const first = await titles.allTextContents();
   await page.getByRole("button",{name:"Older requests"}).press("Enter");

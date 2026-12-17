@@ -8,7 +8,7 @@ import type {Snapshot} from "@/features/contracts/model";
 import {infer} from "@/features/retrieval/infer";
 import {guidance,languageHint,decompose,labels,names,type Analysis,type Entry,type Label} from "./domain";
 
-type Props={change:Change;workspace:string;role:Role};
+type Props={onSaved:()=>void;change:Change;workspace:string;role:Role};
 type Data={history:{id:string;sequence:number;created_at:string}[];entry:Entry|null;provider:boolean};
 
 async function call<T>(url:string,method="GET",data?:unknown,signal?:AbortSignal){
@@ -32,7 +32,7 @@ export function AnalysisPanel(props:Props){
   </Dialog>;
 }
 
-function Workbench({workspace,change,role}:Props){
+function Workbench({workspace,change,role,onSaved}:Props){
   const query="?"+new URLSearchParams({workspace,project:change.project_id});
   const url="/api/analyses"+query+"&change="+change.id;
   const [items,setItems]=useState(()=>decompose(change.description).join("\n"));
@@ -92,6 +92,7 @@ function Workbench({workspace,change,role}:Props){
       }
       setNotice("Saving review material…");
       await call(url,"POST",{items:lines,mode,semantic,sequence:latest?.sequence??0},signal);
+      onSaved();
       await load(signal);
       setNotice(mode==="manual"?"Manual review started.":semantic?"Evidence checked. Human review required.":"Semantic retrieval unavailable. Used keywords only.");
     });
@@ -105,6 +106,7 @@ function Workbench({workspace,change,role}:Props){
     const action=run.mode==="manual"?"manual":form.has("clarify")?"clarify":changed?"correct":"confirm";
     void perform(async signal=>{
       await call(url,"PATCH",{id:run.analysis_id,labels:choices,action,note:form.get("note")},signal);
+      onSaved();
       await load(signal);
       setNotice("Human review saved to the request history.");
     });

@@ -5,7 +5,7 @@ import type { Change } from "@/lib/domain";
 import { z } from "zod";
 
 const filterSchema = z.object({
-  status: z.enum(["all", "pending", "approved", "delivered", "withdrawn", "rejected", "overdue"]).default("all"),
+  status: z.enum(["all", "pending", "approved", "delivered", "withdrawn", "rejected", "overdue", "review", "clarification"]).default("all"),
   project: z.string().min(1).max(160).optional(),
   search: z.string().max(160).default(""),
 });
@@ -21,7 +21,14 @@ export async function listChanges(params: URLSearchParams) {
     filters.push("c.project_id = ?");
     values.push(project);
   }
-  if (status === "overdue") {
+  if (status === "review" || status === "clarification") {
+    const decision = status === "review" ? "r.id IS NULL" : "json_extract(r.decisions,'$.action')='clarify'";
+    filters.push(`c.status='pending' AND p.archived_at IS NULL AND EXISTS (
+      SELECT 1 FROM analysis_runs a LEFT JOIN analysis_reviews r ON r.analysis_id=a.id
+      WHERE a.id=(SELECT latest.id FROM analysis_runs latest
+        WHERE latest.workspace_id=c.workspace_id AND latest.project_id=c.project_id AND latest.change_id=c.id
+        ORDER BY latest.sequence DESC LIMIT 1) AND ${decision})`);
+  } else if (status === "overdue") {
     filters.push("c.status = 'pending' AND c.due_date < ?");
     values.push(calendarDay(w.timezone));
   } else if (status !== "all") {

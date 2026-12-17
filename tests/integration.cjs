@@ -653,6 +653,12 @@ test('analysis uses pinned evidence, preserves human correction and never approv
   const linked=database.prepare('SELECT * FROM changes WHERE workspace_id=? AND baseline_id IS NOT NULL').get(wid);
   const path='analyses?workspace='+wid+'&project='+pid+'&change=';
   const url=path+linked.id;
+  async function queued(status){
+    const res=await changes.GET(req('changes?workspace='+wid+'&project='+pid+'&status='+status));
+    assert.equal(res.status,200);
+    return (await res.json()).items.some(row=>row.id===linked.id);
+  }
+  assert.equal(await queued('review'),false);
   const post=(payload,target=url)=>api.POST(req(target,'POST',payload));
   const patch=payload=>api.PATCH(req(url,'PATCH',payload));
   const read=async()=> (await api.GET(req(url))).json();
@@ -667,6 +673,7 @@ test('analysis uses pinned evidence, preserves human correction and never approv
   assert.equal(run.overall_classification,'partially_in_scope');
   assert.equal(run.confidence_score,null);
   assert.equal(run.requires_human_review,true);
+  assert.equal(await queued('review'),true);
   assert.equal(run.evidence[0].file.filename,'scope.txt');
   assert.equal((await post(payload)).status,409);
   const review={id:run.analysis_id,action:'correct',labels:['in_scope','ambiguous'],note:'Clarify mobile browser support.'};
@@ -678,6 +685,8 @@ test('analysis uses pinned evidence, preserves human correction and never approv
   assert.equal((await patch(review)).status,409);
   const {entry}=await read();
   assert.equal(entry.review.overall,'ambiguous');
+  assert.equal(await queued('review'),false);
+  assert.equal(await queued('clarification'),false);
   assert.deepEqual(entry.result,run);
   assert.deepEqual(database.prepare('SELECT * FROM changes WHERE id=?').get(linked.id),linked);
   assert.ok(database.prepare("SELECT 1 FROM events WHERE entity_id=? AND action='Scope review recorded'").get(linked.id));
@@ -692,6 +701,11 @@ test('analysis uses pinned evidence, preserves human correction and never approv
   }};
   assert.equal((await post(providerInput)).status,201);
   assert.equal((await read()).entry.result.model_identifier,'fixture');
+  assert.equal(await queued('review'),true);
+  const latest=(await read()).entry.result;
+  assert.equal((await patch({...review,id:latest.analysis_id,action:'clarify',labels:['ambiguous']})).status,201);
+  assert.equal(await queued('review'),false);
+  assert.equal(await queued('clarification'),true);
   assert.equal((await patch(review)).status,409);
   const manual=await (await post({...payload,mode:'manual'},path+cid)).json();
   assert.equal((await api.PATCH(req(path+cid,'PATCH',{...review,id:manual.analysis_id,action:'manual'}))).status,201);
