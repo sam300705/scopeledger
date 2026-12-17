@@ -132,7 +132,7 @@ export async function DELETE(request:Request){
       ...(key?[db().prepare("INSERT INTO object_cleanup(object_key,workspace_id,project_id,created_at) SELECT ?,?,?,? WHERE changes()=1")
         .bind(key,...keys,Date.now())]:[]),
     ]);
-    if(!removed.meta.changes)throw new ApiError(409,"Only unused sources without later revisions or legal holds can be removed. Refresh the vault.");
+    if(!removed.meta.changes)throw new ApiError(409,"Only unused sources without later revisions, retention restrictions or legal holds can be removed. Refresh the vault.");
     if(key){
       try{await cleanup(key);}
       catch{return json({id,pending:true},202);}

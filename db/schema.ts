@@ -284,3 +284,15 @@ export const closedAccounts=sqliteTable("closed_accounts",{
  request:text("request_id").notNull().references(()=>deletionRequests.id),
  closed:text("closed_at").notNull(),
 });
+
+export const sourceRetention=sqliteTable("source_retention",{
+ workspace:text("workspace_id").primaryKey().references(()=>workspaces.id),
+ days:integer("days").notNull(),
+ revision:integer("revision").notNull(),
+ updated:text("updated_at").notNull(),
+});
+
+export const closedOrganizations=sqliteTable("closed_organizations",{
+ workspace:text("workspace_id").primaryKey().references(()=>workspaces.id),
+ closed:text("closed_at").notNull(),
+});

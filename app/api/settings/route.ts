@@ -53,3 +53,29 @@ export async function PATCH(request:Request){
     return json({id:v.id});
   }catch(e){return failure(e);}
 }
+
+const closure=key.extend({name:z.string().min(1),confirm:z.literal("DELETE")}).strict();
+export async function DELETE(request:Request){
+  try{
+    const u=await identity();
+    const v=closure.parse(await body(request));
+    const now=new Date().toISOString();
+    const [closed]=await db().batch([
+      db().prepare(`INSERT OR IGNORE INTO closed_organizations(workspace_id,closed_at)
+        SELECT w.id,? FROM workspaces w WHERE w.id=? AND w.owner_id=? AND w.auth_mode=?
+        AND w.archived_at IS NOT NULL AND w.settings_version=? AND w.name=?
+        AND NOT EXISTS(SELECT 1 FROM projects WHERE workspace_id=w.id)
+        AND NOT EXISTS(SELECT 1 FROM members WHERE workspace_id=w.id)
+        AND NOT EXISTS(SELECT 1 FROM clients WHERE workspace_id=w.id)
+        AND NOT EXISTS(SELECT 1 FROM organization_invites WHERE workspace_id=w.id)
+        AND NOT EXISTS(SELECT 1 FROM object_cleanup WHERE workspace_id=w.id)
+        AND NOT EXISTS(SELECT 1 FROM project_holds WHERE workspace_id=w.id AND active=1)`)
+        .bind(now,v.id,u.userId,realm(u),v.version,v.name),
+      db().prepare(`INSERT INTO events(id,workspace_id,entity_id,action,actor,detail,created_at)
+        SELECT ?,?,?,'Privacy organization closed',?,'Archived organization closed',? WHERE changes()=1`)
+        .bind(crypto.randomUUID(),v.id,v.id,u.email,now)
+    ]);
+    if(!closed.meta.changes)throw new ApiError(409,"Only an empty archived organization with no members, projects, clients, holds or pending cleanup can close. Check the name and refresh.");
+    return json({id:v.id,closedAt:now});
+  }catch(error){return failure(error);}
+}

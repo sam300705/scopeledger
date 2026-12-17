@@ -516,6 +516,15 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await hold(1,false)).status,403);
   user={id:'alice',email:'alice@example.com'};
   assert.equal((await hold(1,false)).status,200);
+  const retention=load('app/api/retention/route.ts');
+  const retain=(days,revision)=>retention.PATCH(req('retention'+query,'PATCH',{days,revision}));
+  assert.equal((await retain(30,0)).status,200);
+  assert.equal((await remove(unused)).status,409);
+  assert.equal((await retain(0,0)).status,409);
+  user={id:'editor',email:'editor@example.com'};
+  assert.equal((await retain(0,1)).status,403);
+  user={id:'alice',email:'alice@example.com'};
+  assert.equal((await retain(0,1)).status,200);
   assert.equal((await remove(unused)).status,200);
   assert.equal(database.prepare("SELECT sha256 FROM retired_sources WHERE id=?").get(unused.id).sha256,unused.sha256);
   assert.equal((await remove(unused)).status,409);
@@ -905,6 +914,7 @@ test('private object staging, concurrent extraction, inventory and durable clean
   assert.equal((await send()).status,503);
   env.PRIVATE_DOCUMENTS={
     async put(key,data){if(offline)throw Error('fixture outage');puts++;objects.set(key,data.slice(0));return {key};},
+    async head(key){return objects.has(key)?{key}:null;},
     async get(key){const value=objects.get(key);return value?{size:value.byteLength,arrayBuffer:async()=>value.slice(0)}:null;},
     async list({prefix}){return {truncated:false,objects:[...objects.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key}))};},
     async delete(key){if(failDelete)throw Error('fixture outage');objects.delete(key);}
@@ -946,6 +956,11 @@ test('private object staging, concurrent extraction, inventory and durable clean
   assert.equal((await inventory()).pending,1);
   assert.equal((await download()).status,404);
   failDelete=false;
+  const actualDelete=env.PRIVATE_DOCUMENTS.delete;
+  env.PRIVATE_DOCUMENTS.delete=async()=>{};
+  await jobs.drain();
+  assert.equal((await inventory()).pending,1);
+  env.PRIVATE_DOCUMENTS.delete=actualDelete;
   assert.equal((await jobs.drain()).cleanup,1);
   assert.equal((await inventory()).pending,0);
   assert.equal(objects.has(key),false);
@@ -1423,4 +1438,34 @@ test('personal data stays account-scoped and confirmed closure severs sessions a
   assert.equal(database.prepare('SELECT count(*) n FROM sessions WHERE user_id=?').get(id).n,0);
   assert.notEqual(await login('personal'),id);
   assert.doesNotMatch(JSON.stringify(await (await privacy.GET(req('auth/privacy'))).json()),/Private Person/);
+});
+
+test('organization closure requires ownership, archive, exact confirmation and no dependent records',async t=>{
+  const before=user;
+  t.after(()=>{user=before;});
+  const owner={id:'archive-owner',email:'closure@example.test'};
+  user=owner;
+  const settings=load('app/api/settings/route.ts');
+  const name='Empty agency';
+  const create=async()=> (await (await workspace.POST(req('workspace','POST',{name,currency:'USD'}))).json()).id;
+  const id=await create();
+  const change=(id,action,version)=>settings.PATCH(req('settings','PATCH',{action,id,version}));
+  const close=(overrides={})=>settings.DELETE(req('settings','DELETE',{id,name,version:1,confirm:'DELETE',...overrides}));
+  assert.equal((await close({version:0})).status,409);
+  assert.equal((await change(id,'archive',0)).status,200);
+  assert.equal((await close({name:'Different'})).status,409);
+  assert.equal((await close({confirm:'no'})).status,400);
+  user={id:'other',email:'other@example.test'};
+  assert.equal((await close()).status,409);
+  user=owner;
+  assert.equal((await close()).status,200);
+  assert.equal((await close()).status,409);
+  assert.equal((await change(id,'restore',2)).status,409);
+  assert.equal((await (await settings.GET()).json()).length,0);
+  assert.equal(database.prepare("SELECT count(*) n FROM events WHERE workspace_id=? AND action='Privacy organization closed'").get(id).n,1);
+  const populated=await create();
+  assert.equal((await projects.POST(req('projects?workspace='+populated,'POST',project))).status,201);
+  assert.equal((await change(populated,'archive',0)).status,200);
+  assert.equal((await close({id:populated})).status,409);
+  assert.equal((await change(populated,'restore',1)).status,200);
 });

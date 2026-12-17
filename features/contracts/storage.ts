@@ -58,6 +58,7 @@ export async function stage(row:Location){
 
 export async function cleanup(objectKey:string){
   await bucket().delete(objectKey);
+  if(await bucket().head(objectKey))throw new ApiError(503,"Object removal is still pending.");
   await db().batch([db().prepare("DELETE FROM object_cleanup WHERE object_key=?").bind(objectKey)]);
 }
 
