@@ -17,3 +17,7 @@ Independent mode reads only the application session. Authorization code uses PKC
 ## Phase 5 · Scope analysis
 
 Treat browser scores and model output as untrusted. Check citations against the authorized pinned baseline. Only owners and reviewers can record decisions. Approve data processing terms before enabling the optional service, which receives request items and candidate clauses.
+
+## Issued proposals
+
+External access requires the independent account ID frozen on issuance and its verified email, plus a currently active, authorized contact bound to that principal on the linked project. The server checks these conditions on read and repeats them in conditional writes. A portal URL does not grant access. History excludes revoked versions and versions for other recipients. A disabled contact cannot access historical documents. Already downloaded copies remain outside server control. Staff should verify the recipient ID independently before issuance. Free text in requests and deliverables still requires human privacy review.

@@ -159,3 +159,5 @@ Migration 0011 adds ledger rows with a unique change and sequence pair. Each pos
 Migration 0012 stores proposal drafts with a unique version per change, source estimate ID, author and timestamp. Each version freezes a client-facing projection separately from the internal estimate. Download uses the selected saved projection.
 
 Migration 0013 adds proposal_issues. One record per issued proposal freezes recipient principal, contact, mailbox, issuer, issue instant, expiry day and time zone. The highest issued sequence controls supersession even when revoked. First issuance binds the matching contact principal in the same batch as the issue and audit event.
+
+Migration 0014 stores ordered proposal_responses with recipient principal, action, message and timestamp. The response, final change transition when applicable and audit event share a transaction. The approved amount is the frozen proposal total. The original request rate stays on the change for reference.

@@ -70,3 +70,9 @@ Continue section 15 with version comparisons and owner issuance. Require explici
 Applied 0013 locally. Owner issuance matches a verified OIDC account ID and authorized contact email. Latest issued sequence determines supersession. Manual decisions require revocation of the latest issue. Staff can compare versions and download status-aware copies. See COMMERCIAL.md for limits.
 
 Next implement section 16 external portal. Enforce the frozen proposal_issues recipient ID and active contact rights on every read and write. Preserve the exact proposal route through OIDC login. Support decisions, comments, atomic audit and exact approved total for the ledger. Reuse the independent proposal integration fixture. No live OIDC provider or deployment verified.
+
+## Section 16 · recipient portal
+
+Applied 0014 locally. 8044450 added OIDC return binding, recipient history and atomic decisions. The portal supports version comparisons, responses, feedback and downloadable records. Agency users see feedback from the corresponding issue. See COMMERCIAL.md and TEST_REPORT.md. No live OIDC deployment, automated delivery or signature certification.
+
+Continue section 17 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Inspect the scheduled document worker before adding notification processing and durable retry handling. Preserve recipient isolation and audit consistency. Follow subsequent sections in order and keep the acceptance matrix current.

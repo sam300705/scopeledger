@@ -88,3 +88,7 @@ GET /api/portfolio?workspace=W&through=YYYY-MM-DD is owner-only. Omit through fo
 Owners and editors use GET /api/proposals?workspace=W&project=P&change=C for version identifiers and the latest draft. Append &id=D for a historical draft. POST sequence (latest number, initially zero), estimate (saved ID) and details (features/proposals/domain.ts). The server requires a future expiry and the latest human review on a pending change in an active project. Internal rates, costs, margins, analysis and review notes are excluded from the projection.
 
 PATCH /api/proposals?workspace=W&project=P&change=C is restricted to independent-account owners. Send action issue with proposal id, email, account (recipient UUID) and confirmed true, or action revoke with id. GET returns issue history and status. A matching active project contact with approval rights is required. The recipient UUID is available from their authenticated GET /api/auth/account response.
+
+## Client portal
+
+GET /api/portal?id=PROPOSAL_UUID requires an independent recipient session. It returns the issue, accessible versions of this change and ordered responses for the selected issue. POST accepts sequence (current response count), action (comment, clarification, revision, approved or rejected), message (up to 1,500 characters) and confirmed (boolean). Nonfinal messages require text and decisions require confirmation. A 409 response requires refreshing the proposal. Revoked or inaccessible issues return 404. Login accepts a proposal UUID bound to OAuth state and constructs a fixed local return path.

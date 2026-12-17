@@ -59,3 +59,7 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 ## Issuance and comparison · 7d87d45
 
 53 local integration tests passed. Simulated independent sessions covered missing contact rights, a second account with the same mailbox, duplicate issuance, supersession, revocation, audit counts and the manual-decision lock. Chromium exercised version comparison and draft PDF download in Sites mode. Issuance controls were unavailable in that mode as intended. TypeScript, targeted ESLint and production build passed with the existing Vinext advisory. Live identity and issued PDF rendering remain unverified.
+
+## Section 16 portal
+
+55 integration tests passed including simulated OIDC proposal return, inactive contacts, same-mailbox account mismatch, expiry, revocation, stale versions, concurrent duplicate decisions, comment history and exact approved ledger balance. The contract Chromium workflow passed. A separate 390px Chromium test with intercepted portal responses verified sign-in link, comparison, approval confirmation and PDF text including ID, fee and message. TypeScript, targeted lint and production build passed with the existing Vinext route advisory. Browser authentication against a real issuer remains unverified.
