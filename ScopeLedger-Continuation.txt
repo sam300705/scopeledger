@@ -1,0 +1,2747 @@
+Resume ScopeLedger AI at Section 25, Cloud Infrastructure and Deployment Readiness. The full original 49-section master brief follows this handoff. Treat its recovery steps as already started. Use this newer checkpoint for progress and the original brief for requirements. Start implementing immediately.
+
+GitHub https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Verified checkpoint fb2fc9865549a4d203fb2a6b9634b11a9400f185
+
+Fetch the feature branch, preserve local edits, check its history and confirm that the checkpoint is present. Use the latest compatible descendant. Never reset or force-push. If you only have main, fetch the feature branch first. Read repository instructions, README, docs/MASTER_COMPLETION_STATUS.md (latest entries first), docs/MASTER_COMPLETION_PLAN.md, docs/ACCEPTANCE_MATRIX.md, docs/TEST_REPORT.md, docs/SECURITY_AUDIT.md and docs/DEPLOYMENT_GUIDE.md. Old attachment paths are from a different account. This file supplies the master request. Earlier sections have significant implementation and remaining gaps. Reconcile the tracker with the code. Do not start over.
+
+Section 25 is partially implemented. Inspect git show fb2fc98, .env.example, scripts/release-config.mjs, app/api/health, app/api/ready, app/api/documents, workers/documents.ts, workers/wrangler.documents.jsonc and tests/document-worker.cjs. D1 stores durable jobs. A generic queue message triggers processing and cron provides fallback. The last run passed 64 integration tests and one Worker test. Only an example staging web dry run used the previous build. Rebuild with the latest changes before validating. No production deployment or resource provisioning has occurred in this work.
+
+Use the pinned pnpm version, frozen dependencies, isolated local migrations and fictional data. Re-run the current CI checks, build, browser tests and Worker emulator tests. Test all four generated profiles and dry-run the web and jobs configurations. Check path resolution, environment isolation, scanner requirements, failure handling, safe defaults, health checks, migration compatibility and secret exclusion. Complete every Section 25 document and verify commands locally. Cite current official sources for pricing or leave estimates as formulas. Never provision, publicly deploy, incur fees, send external messages, change live data or commit secrets without explicit authorization.
+
+Continue with Section 26 and the remaining brief through Section 49 in dependency order. Keep working without asking me to type next. Commit and push verified milestones to the same feature branch, compare local and remote SHAs, update the persistent tracker and report real test outcomes and unresolved external dependencies. Do not merge main. Distinguish local, academic and production readiness. Do not invent benchmark results, users, approvals, independent annotations or compliance claims.
+
+ORIGINAL MASTER BRIEF
+
+# SCOPELEDGER AI — MASTER AUTONOMOUS ENGINEERING AND PROJECT COMPLETION GOAL
+
+## 1. PRIMARY GOAL
+
+Continue developing my existing ScopeLedger AI project until all achievable engineering, artificial intelligence, research, security, commercial, academic, testing and deployment-readiness requirements are completed.
+
+Repository: https://github.com/sam300705/scopeledger
+
+Existing development branch: feature/scopeledger-ai-foundation
+
+Product name: ScopeLedger AI
+
+Tagline: Know what was agreed. Identify what changed. Protect the value of your work.
+
+Academic title: ScopeLedger AI: Evidence-Grounded Scope Change Detection and Commercial Change-Control for Software Service Projects.
+
+Act as my principal software architect, senior full-stack developer, AI/ML engineer, NLP researcher, database architect, cybersecurity engineer, cloud infrastructure engineer, UI/UX designer, quality assurance engineer, SaaS product manager and academic research supervisor.
+
+Take responsibility for the entire implementation lifecycle.
+
+My objective is to receive a genuinely working, professionally designed, technically advanced, research-backed software product suitable for:
+
+- B.Tech final-year project submission.
+- University project demonstration.
+- Academic research publication preparation.
+- Technical interviews and portfolio presentation.
+- Real software agency usage.
+- Commercial SaaS startup development.
+- Future production deployment.
+
+I want the actual working project. Continue implementing and verifying the product until all achievable requirements are satisfied.
+
+Do not stop after creating a roadmap, architecture document, prototype, explanation or single implementation phase.
+
+============================================================
+2. AUTONOMOUS EXECUTION RULES
+============================================================
+
+Follow these instructions throughout the entire goal.
+
+1. Work continuously across implementation phases.
+2. Do not require me to repeatedly type "next", "continue", "yes" or "proceed".
+3. Inspect the actual repository before making architectural decisions.
+4. Preserve existing working functionality.
+5. Continue from the latest available implementation.
+6. Avoid unnecessary complete rewrites.
+7. Make changes directly in the project repository.
+8. Implement functional frontend, backend, database and integration logic.
+9. Every visible feature must have meaningful working behavior.
+10. Do not create disconnected demonstration-only functionality.
+11. Do not leave nonfunctional buttons, fake dashboards or placeholder APIs.
+12. Run relevant tests after every significant implementation.
+13. Investigate and fix underlying failures.
+14. Never disable failing tests to obtain successful results.
+15. Maintain small, meaningful and reviewable Git commits.
+16. Update documentation whenever functionality changes.
+17. Keep a persistent progress tracker inside the repository.
+18. Make routine technical decisions independently.
+19. Avoid asking me unnecessary questions.
+20. Continue other independent work when a task encounters a blocker.
+21. Never falsely mark incomplete features as completed.
+22. Never fabricate research results, deployment results, AI performance or customer feedback.
+23. Never expose credentials, private documents or customer information.
+24. Never overwrite unrelated user changes.
+25. Never delete existing project history.
+26. Never perform destructive production operations, incur paid service charges or publicly deploy without authorization.
+27. Use free, local and open-source implementation options wherever practical.
+28. Implement external service adapters even when live credentials are unavailable.
+29. Clearly separate simulated testing from real external integration verification.
+30. Continue working until the complete definition of done is achieved or all remaining work genuinely depends on external resources.
+
+When a credential, service or external participant is unavailable:
+
+- Identify the exact dependency.
+- Implement the appropriate adapter.
+- Complete configuration support.
+- Add environment variable examples.
+- Implement failure handling.
+- Implement local test fixtures.
+- Write setup and verification instructions.
+- Mark live verification as outstanding.
+- Continue every independent task.
+
+Do not repeatedly stop the goal because of the same external dependency.
+
+Do not continue indefinitely by generating unnecessary documentation, cosmetic changes or repetitive tests.
+
+Prioritize meaningful completion.
+
+============================================================
+3. EXISTING PROJECT HISTORY AND RECOVERY
+============================================================
+
+This is an existing project with substantial previous implementation.
+
+Previously reported commits include:
+
+fad1e94 — Core commercial acceptance workflows
+213d667 — Client proposal authentication return flow
+138ca20 — Recipient account identity binding
+6b3f784 — Generated database schema reference
+455f8f8 — Classifier integration and performance checks
+391734e — Atomic classifier usage limits
+ed4b0b6 — Secure unused contract document removal
+f4bf9d7 — Dissertation, presentation and viva materials
+
+Previously reported implementation includes:
+
+- Multi-tenant organization management.
+- Role-based access control.
+- OIDC authentication adapter.
+- Organization invitations.
+- Project management.
+- PDF, DOCX and TXT document ingestion.
+- Contract extraction.
+- Evidence vault.
+- Contract versioning.
+- Baseline publication.
+- Contract amendment comparison.
+- BM25 retrieval.
+- Local MiniLM semantic embeddings.
+- Reciprocal Rank Fusion.
+- Five-class scope analysis.
+- Human review and correction.
+- Manual classification fallback.
+- Commercial estimates.
+- Versioned proposals.
+- Authenticated client approval portal.
+- Recipient identity binding.
+- Delivery records.
+- Invoice records.
+- Partial payment records.
+- Credits and reversals.
+- Commercial analytics.
+- Evidence ledger.
+- CSV exports.
+- AI usage quotas.
+- Secure unused document removal.
+- Research evaluation framework.
+- Academic dissertation draft.
+- PowerPoint presentation.
+- Viva preparation.
+
+Previously reported verification includes:
+
+- 49 integration tests.
+- 8 browser tests.
+- 6 research benchmark tests.
+- 300 synthetic research requests.
+- 30 synthetic contract families.
+- 1,440 reproducible prediction records.
+- 18 application database tables.
+- Nine migrations through migration 0008.
+- Successful TypeScript checks.
+- Successful lint checks.
+- Successful production build.
+- Local database recovery verification.
+
+Previously reported research results include:
+
+- Hybrid Recall@3: 96.875%.
+- BM25 Recall@3: 88.750%.
+- Recall improvement: 8.125 percentage points.
+- Classification macro-F1: 89.33%.
+- Synthetic test accuracy: 90%.
+- In-scope recall: 50%.
+
+Treat these as historical reports requiring actual verification.
+
+CRITICAL FIRST TASK:
+
+Before modifying any code:
+
+- Inspect the current Git branch.
+- Inspect all available branches.
+- Inspect Git history.
+- Inspect current HEAD.
+- Inspect uncommitted changes.
+- Locate the feature/scopeledger-ai-foundation branch.
+- Check whether the listed commits are available.
+- Locate any previous source ZIP files or Git bundles.
+- Check available backups.
+- Inspect relevant open pull requests when access is available.
+- Identify missing development history.
+
+If the connected repository contains an older main branch, recover the latest available development work safely.
+
+Potential previous backup files include:
+
+ScopeLedger-vault.bundle
+ScopeLedger-source.bundle
+ScopeLedger-academic.zip
+ScopeLedger-research.zip
+ScopeLedger-reviewer.zip
+
+Use the most complete verified source.
+
+Never overwrite advanced work with an older implementation.
+
+If recovery materials are genuinely missing, document the exact missing files and continue independent implementation where safe.
+
+============================================================
+4. COMPLETE REPOSITORY AUDIT
+============================================================
+
+Inspect all existing files and architecture, including:
+
+README.md
+AGENTS.md
+package.json
+pnpm-lock.yaml
+tsconfig.json
+drizzle.config.ts
+db/schema.ts
+drizzle/
+app/
+app/api/
+features/
+components/
+hooks/
+lib/
+scripts/
+tests/
+bench/
+docs/
+.github/workflows/
+
+Read all existing implementation and research documentation.
+
+The previously established technology stack includes:
+
+- React
+- TypeScript
+- Vinext
+- Tailwind CSS
+- Cloudflare Workers
+- Cloudflare D1
+- Drizzle ORM
+- SQLite
+- Managed OIDC authentication
+- Zod
+- MiniLM embeddings
+- BM25
+- Reciprocal Rank Fusion
+- Playwright
+- pnpm
+- GitHub Actions
+
+Preserve this architecture where suitable.
+
+Evaluate compatibility before introducing new dependencies.
+
+Identify:
+
+- Incomplete functionality.
+- Missing APIs.
+- Missing frontend connections.
+- Incorrect business logic.
+- Security weaknesses.
+- Missing database relationships.
+- Technical debt.
+- Broken workflows.
+- Performance issues.
+- Inconsistent user experiences.
+- Missing error handling.
+- Incomplete research experiments.
+- Missing deployment configuration.
+- Missing test coverage.
+- Previous features that exist only as prototypes.
+
+Create or update:
+
+docs/MASTER_COMPLETION_PLAN.md
+docs/MASTER_COMPLETION_STATUS.md
+docs/ACCEPTANCE_MATRIX.md
+docs/EXTERNAL_DEPENDENCIES.md
+docs/RELEASE_READINESS.md
+docs/REPOSITORY_AUDIT.md
+docs/IMPLEMENTATION_STATUS.md
+
+Assign every requirement one of these statuses:
+
+- VERIFIED
+- IMPLEMENTED — VERIFICATION PENDING
+- PARTIALLY IMPLEMENTED
+- IN PROGRESS
+- BLOCKED — EXTERNAL DEPENDENCY
+- NOT STARTED
+- DEFERRED — DOCUMENTED REASON
+
+Record evidence, implementation files, tests, limitations and commit references.
+
+After completing the audit, immediately begin development.
+
+============================================================
+5. PHASE 1 — COMPLETE AUTHENTICATION AND MULTI-TENANCY
+============================================================
+
+Complete independent production-oriented authentication.
+
+Implement or verify:
+
+- Account registration.
+- Secure login.
+- Email verification.
+- OIDC authentication.
+- Provider-supported account recovery.
+- Secure logout.
+- Session expiration.
+- Session revocation.
+- Session management.
+- Secure cookies.
+- PKCE.
+- OAuth state validation.
+- Nonce verification.
+- Issuer verification.
+- Audience verification.
+- Secure redirects.
+- Authentication error handling.
+- Optional provider-supported multifactor authentication.
+- User profile.
+- Account settings.
+- Account deletion request workflow.
+
+Complete organization management:
+
+- Organization creation.
+- Organization switching.
+- Multiple organizations per account.
+- Organization profile.
+- Organization logo.
+- Organization branding.
+- Default currency.
+- Timezone settings.
+- Organization invitations.
+- Invitation acceptance.
+- Invitation rejection.
+- Invitation expiration.
+- Invitation revocation.
+- Team management.
+- Role assignment.
+- Role updates.
+- Member removal.
+- Ownership transfer.
+- Last-owner protection.
+- Organization archival.
+- Organization deletion safeguards.
+
+Provide complete server-side authorization for:
+
+- Owner.
+- Editor.
+- Reviewer.
+- Viewer.
+- External client.
+
+Create a comprehensive permission matrix.
+
+Verify authorization for every API, database query, export, document, proposal, commercial record and background job.
+
+Prevent cross-tenant data exposure.
+
+Preserve existing trusted hosting authentication only behind an explicit deployment configuration.
+
+Do not expose development authentication bypasses in production.
+
+Acceptance criteria:
+
+A new agency can register independently, create an organization, invite team members, manage permissions and securely access only authorized information.
+
+============================================================
+6. PHASE 2 — COMPLETE CLIENT AND PROJECT MANAGEMENT
+============================================================
+
+Create a complete client management subsystem where missing.
+
+Support:
+
+- Client companies.
+- Multiple client contacts.
+- Contact roles.
+- Primary decision-maker.
+- Billing contact.
+- Client email verification.
+- Contact activation and deactivation.
+- Client account binding.
+- Approval permissions.
+- Historical contact relationships.
+- Client notes.
+- Client commercial preferences.
+
+Complete project management:
+
+- Project creation.
+- Project editing.
+- Client association.
+- Project owner.
+- Project team.
+- Project description.
+- Project status.
+- Initial contract value.
+- Original project schedule.
+- Project currency.
+- Hourly rates.
+- Delivery milestones.
+- Project archival.
+- Project restoration.
+- Contract baseline history.
+- Project financial summary.
+- Scope change summary.
+- Project activity.
+- Search.
+- Filtering.
+- Sorting.
+- Cursor pagination.
+
+Implement additive migrations for existing client and project information.
+
+Preserve historical commercial records and previously authenticated client decisions.
+
+Avoid unnecessary CRM or general task management functionality.
+
+============================================================
+7. PHASE 3 — PRODUCTION DOCUMENT INTELLIGENCE
+============================================================
+
+Complete the contract document processing system.
+
+Supported document types:
+
+- PDF.
+- DOCX.
+- TXT.
+- Software requirement specifications.
+- Statements of work.
+- Service agreements.
+- Project proposals.
+- Contract amendments.
+- Approved change orders.
+- Checked OCR text.
+
+Implement:
+
+- Secure upload validation.
+- File content verification.
+- File signature verification.
+- Configurable file size limits.
+- SHA-256 fingerprints.
+- Duplicate detection.
+- Document revision history.
+- Private document storage abstraction.
+- Cloudflare R2-compatible storage adapter.
+- Local storage for development.
+- Quarantine.
+- Malware scanning integration boundary.
+- Safe extraction.
+- OCR adapter.
+- Page mapping.
+- Paragraph mapping.
+- Source anchors.
+- Original text preservation.
+- Extraction confidence indicators.
+- Processing progress.
+- Background processing.
+- Retry-safe jobs.
+- Processing failure recovery.
+- Index reconciliation.
+- Storage reconciliation.
+- Orphaned file detection.
+- Secure document removal.
+- Derived data deletion consistency.
+
+Implement explicit processing states where appropriate:
+
+Uploaded
+Validating
+Quarantined
+Extracting
+Processing
+Awaiting Review
+Indexing
+Ready
+Failed
+Archived
+
+Implement automated extraction of:
+
+- Deliverables.
+- Exclusions.
+- Assumptions.
+- Project dependencies.
+- Acceptance criteria.
+- Functional requirements.
+- Numerical quantities.
+- Revision limits.
+- Commercial terms.
+- Payment terms.
+- Delivery deadlines.
+- Maintenance obligations.
+- Warranty periods.
+- Supported platforms.
+- Integration requirements.
+- Client responsibilities.
+- Technical constraints.
+
+Preserve exact contractual text and verifiable locations.
+
+Never automatically publish an unverified extraction as the authoritative contractual baseline.
+
+============================================================
+8. PHASE 4 — ADVANCED CONTRACT VERSIONING
+============================================================
+
+Implement or strengthen:
+
+- Draft baselines.
+- Immutable published baselines.
+- Effective dates.
+- Scheduled activation.
+- Baseline approval history.
+- Amendment relationships.
+- Source document precedence.
+- Superseded agreements.
+- Historical baseline reconstruction.
+- Clause replacement lineage.
+- Clause retirement.
+- Numerical limit changes.
+- Contractual conflict detection.
+- Side-by-side comparison.
+- Added clauses.
+- Removed clauses.
+- Modified clauses.
+- Highlighted contractual differences.
+- Commercial impact of amendments.
+
+Every historical analysis and proposal must retain its exact governing baseline version.
+
+Prevent accidental overwriting of contractual history.
+
+Provide an intuitive comparison interface suitable for nontechnical agency owners.
+
+============================================================
+9. PHASE 5 — ADVANCED AI AND NLP ENGINE
+============================================================
+
+This is one of the highest-priority remaining development areas.
+
+The existing deterministic classification and retrieval system must be extended with genuinely executed AI inference wherever technically feasible.
+
+Preserve local deterministic rules and manual classification fallback.
+
+Implement the complete intelligence pipeline:
+
+Original client request
+→ Request normalization
+→ Language detection
+→ Atomic requirement decomposition
+→ Structured requirement extraction
+→ Authorized baseline resolution
+→ BM25 retrieval
+→ Semantic embedding retrieval
+→ Hybrid rank fusion
+→ Candidate reranking
+→ Natural-language inference
+→ Structured language-model classification
+→ Evidence validation
+→ Uncertainty assessment
+→ Human review
+→ Commercial recommendation
+
+Create interchangeable interfaces for:
+
+- Embedding providers.
+- Lexical retrieval.
+- Vector retrieval.
+- Reranking.
+- NLI.
+- Structured classification.
+- OCR.
+- Document extraction.
+
+Evaluate compatible local and hosted options including:
+
+- Existing MiniLM models.
+- BGE models.
+- E5 embedding models.
+- ONNX-compatible cross-encoders.
+- DeBERTa-based NLI models.
+- Lightweight local inference.
+- Cloudflare Workers AI.
+- OpenAI-compatible structured inference providers.
+
+Prefer an actually runnable local model when feasible within the environment.
+
+Verify model licensing, memory requirements, compatibility, privacy implications and performance.
+
+Avoid unnecessary paid dependencies.
+
+Do not represent deterministic rules or simulated responses as live language-model inference.
+
+============================================================
+10. ADVANCED REQUEST DECOMPOSITION
+============================================================
+
+Support realistic informal client requests containing multiple requirements.
+
+Example:
+
+"Can you add Google login, two additional dashboard pages, WhatsApp notifications and complete everything by Friday?"
+
+Automatically identify separate atomic requirements.
+
+For each requirement extract:
+
+- Requested functionality.
+- Requested quantity.
+- Existing contractual quantity.
+- Additional quantity.
+- Relevant deliverables.
+- Relevant exclusions.
+- Dependencies.
+- Integration requirements.
+- Deadlines.
+- Assumptions.
+- Missing information.
+- Applicable constraints.
+- Relevant contractual evidence.
+- Potential commercial impact.
+
+Allow users to:
+
+- Edit extracted requirements.
+- Split requirements.
+- Merge requirements.
+- Remove incorrect items.
+- Add missing requirements.
+- Correct extracted quantities.
+- Confirm final decomposition.
+
+Preserve the original client request.
+
+Handle:
+
+- Paraphrases.
+- Synonyms.
+- Informal requirements.
+- Negation.
+- Conditional obligations.
+- Explicit exclusions.
+- Numerical limits.
+- Additional revisions.
+- Mixed-scope requests.
+- Conflicting agreements.
+- Missing evidence.
+- Amendments.
+- Similar but unrelated features.
+
+============================================================
+11. IMPROVE REAL CLASSIFICATION PERFORMANCE
+============================================================
+
+The previous local study reported approximately:
+
+- 89.33% macro-F1.
+- 90% classification accuracy.
+- 96.875% hybrid Recall@3.
+- 50% in-scope recall.
+
+The major observed weakness was failure to recognize positive semantic paraphrases despite retrieving relevant contractual evidence.
+
+Investigate this weakness directly.
+
+Implement controlled experiments for:
+
+- Semantic equivalence.
+- Paraphrase recognition.
+- Contractual entailment.
+- Contradiction.
+- Neutrality.
+- Numerical reasoning.
+- Revision limits.
+- Explicit exclusions.
+- Negation.
+- Conditional requirements.
+- Ambiguity.
+- Unsupported assumptions.
+- Semantic distractors.
+- Cross-document conflicts.
+
+Compare available approaches:
+
+M0 — Existing deterministic rules.
+M1 — BM25 plus deterministic classification.
+M2 — Semantic retrieval plus deterministic classification.
+M3 — Hybrid retrieval plus deterministic classification.
+M4 — Hybrid retrieval plus learned reranking.
+M5 — Hybrid retrieval plus genuine NLI.
+M6 — Hybrid retrieval plus structured LLM classification.
+M7 — Hybrid retrieval plus NLI and structured LLM classification.
+
+Separate retrieval evaluation from reasoning evaluation.
+
+When comparing reasoning approaches, hold candidate evidence constant wherever appropriate.
+
+Do not rename a logistic relevance model as an NLI model.
+
+Do not optimize against previously examined test cases and present the same test results as independent confirmation.
+
+Create new held-out evaluation data for confirmatory experiments.
+
+Research targets:
+
+- Improve in-scope recall.
+- Improve macro-F1.
+- Preserve citation correctness.
+- Reduce unsupported inclusions.
+- Reduce unsupported exclusions.
+- Improve ambiguity detection.
+- Reduce unnecessary abstention.
+- Maintain practical latency.
+- Improve robustness against paraphrases.
+
+These are research objectives.
+
+Never fabricate improved results.
+
+Report negative results, limitations and trade-offs honestly.
+
+============================================================
+12. FIVE-CLASS SCOPE CLASSIFICATION
+============================================================
+
+Preserve exactly five primary classifications:
+
+in_scope
+out_of_scope
+partially_in_scope
+ambiguous
+insufficient_evidence
+
+Return strictly validated structured output containing:
+
+{
+  "analysis_id": "",
+  "baseline_version_id": "",
+  "original_request": "",
+  "request_summary": "",
+  "request_items": [],
+  "overall_classification": "",
+  "per_item_classification": [],
+  "confidence_score": null,
+  "confidence_status": "uncalibrated",
+  "supporting_evidence": [],
+  "conflicting_evidence": [],
+  "applicable_constraints": [],
+  "concise_evidence_based_rationale": "",
+  "unresolved_questions": [],
+  "missing_information": [],
+  "requires_human_review": true,
+  "model_provider": "",
+  "model_identifier": "",
+  "prompt_version": "",
+  "retrieval_version": "",
+  "retrieval_candidates": [],
+  "latency_ms": 0,
+  "estimated_inference_cost": null
+}
+
+Validate:
+
+- Every clause identifier.
+- Exact source quotations.
+- Project authorization.
+- Organization authorization.
+- Baseline version.
+- Source location.
+- Numerical claims.
+- Supporting evidence.
+- Conflicting evidence.
+- Classification consistency.
+
+Reject unsupported or invented citations.
+
+Never treat missing evidence as automatic exclusion.
+
+Never claim calibrated probabilities without experimental calibration.
+
+Store AI recommendations separately from human-confirmed decisions.
+
+AI must never independently approve contractual work, change prices, issue proposals, accept client decisions or create financial commitments.
+
+============================================================
+13. AI RELIABILITY, PRIVACY AND COST MANAGEMENT
+============================================================
+
+Implement:
+
+- Provider configuration validation.
+- Provider availability status.
+- Request timeout handling.
+- Controlled retries.
+- Exponential backoff where appropriate.
+- Circuit breakers.
+- Organization usage limits.
+- Per-user abuse prevention.
+- Atomic usage reservations.
+- Configurable usage quotas.
+- Configurable organization inference budgets.
+- Token usage tracking.
+- Actual provider cost recording where available.
+- Model version tracking.
+- Prompt version tracking.
+- Privacy-safe logging.
+- Request cancellation.
+- Duplicate inference prevention.
+- Provider fallback.
+- Explicit offline mode.
+- Manual analysis mode.
+- Human correction history.
+
+Preserve the existing rolling organization classifier quota.
+
+Ensure unavailable AI services do not prevent essential commercial operations.
+
+============================================================
+14. PHASE 6 — ADVANCED COMMERCIAL IMPACT ENGINE
+============================================================
+
+Implement or verify deterministic calculations for:
+
+- Original contract value.
+- Original project budget.
+- Estimated additional hours.
+- Additional development cost.
+- Hourly pricing.
+- Fixed pricing.
+- Internal labor cost.
+- External expenses.
+- Discount.
+- Absorbed work.
+- Tax.
+- Gross margin.
+- Estimated profit.
+- Additional quoted value.
+- Revised commercial value.
+- Delivery impact.
+- Potential unquoted exposure.
+- Pending additional value.
+- Approved additional value.
+- Delivered value.
+- Invoiced value.
+- Outstanding balance.
+- Actual payments received.
+
+Support estimate scenarios:
+
+- Standard quotation.
+- Discounted quotation.
+- Goodwill work.
+- Partially absorbed work.
+- Partial implementation.
+- Phased implementation.
+- Negotiated pricing.
+
+Provide editable commercial line items.
+
+Preserve integer minor-unit monetary calculations.
+
+Keep pricing server-authoritative.
+
+Prevent incorrect aggregation across different currencies.
+
+Implement:
+
+- Partial payments.
+- Credit notes.
+- Invoice cancellation.
+- Payment correction.
+- Refund recording.
+- Reversal entries.
+- Overdue invoice tracking.
+- Historical financial reconstruction.
+- Schedule impact analysis.
+- Commercial reconciliation.
+
+Never treat approved value as collected revenue.
+
+Never automatically sum overlapping schedule estimates into an unsupported revised deadline.
+
+============================================================
+15. PROFESSIONAL PDF PROPOSALS
+============================================================
+
+Create a real professional downloadable PDF generation system.
+
+Support:
+
+- Agency logo.
+- Agency branding.
+- Agency contact details.
+- Client information.
+- Project information.
+- Proposal reference.
+- Proposal version.
+- Issue date.
+- Expiry date.
+- Original client request.
+- Confirmed scope classification.
+- Relevant contractual references.
+- Proposed deliverables.
+- Explicit exclusions.
+- Assumptions.
+- Itemized commercial estimate.
+- Additional effort.
+- Tax.
+- Discount.
+- Total price.
+- Currency.
+- Schedule impact.
+- Payment terms.
+- Approval instructions.
+- Client decision history.
+
+Implement:
+
+- Professional PDF layouts.
+- Print-friendly documents.
+- Downloadable approval summaries.
+- Responsive proposal preview.
+- Draft saving.
+- Proposal duplication.
+- Proposal revision.
+- Proposal comparison.
+- Proposal issuance.
+- Expiration.
+- Revocation.
+- Superseded-version protection.
+- Historical document access.
+
+Prevent disclosure of:
+
+- Internal costs.
+- Profit margins.
+- Confidential agency notes.
+- Private AI reasoning.
+- Unapproved evidence.
+- Internal employee information.
+
+Test generated PDFs for accurate content, pagination, currency formatting, long descriptions and visual quality.
+
+============================================================
+16. EXTERNAL CLIENT PORTAL
+============================================================
+
+Complete a secure mobile-first external client portal.
+
+Support:
+
+- Independent client authentication.
+- Verified client contacts.
+- Secure proposal-specific access.
+- Exact proposal return after login.
+- Authenticated recipient account binding.
+- Proposal history.
+- Proposal version comparison.
+- Pricing breakdown.
+- Relevant contractual references.
+- Approval.
+- Decline.
+- Revision request.
+- Clarification request.
+- Client comments.
+- Proposal expiration.
+- Proposal revocation.
+- Approval confirmation.
+- Downloadable decision record.
+
+Resolve the remaining email reassignment risk before first recipient binding through verified contact provisioning where feasible.
+
+Verify:
+
+- Another account with the same email cannot inherit an existing bound proposal.
+- Old versions cannot be accepted.
+- Revoked proposals cannot expose protected content.
+- Duplicate approvals are prevented.
+- Concurrent decisions cannot both succeed.
+- Unauthorized users cannot access agency data.
+- Internal financial details never reach external clients.
+- Decision and audit writes remain atomic.
+
+Do not claim legally recognized electronic-signature certification without appropriate evidence.
+
+============================================================
+17. PHASE 7 — NOTIFICATIONS AND BACKGROUND PROCESSING
+============================================================
+
+Implement a durable notification system.
+
+Support:
+
+- In-app notifications.
+- Invitation notifications.
+- New request notifications.
+- Review reminders.
+- Proposal issuance notifications.
+- Proposal expiry reminders.
+- Client decision notifications.
+- Invoice due reminders.
+- Payment overdue reminders.
+- Document processing alerts.
+- Failed processing notifications.
+
+Implement:
+
+- Transactional outbox.
+- Background job records.
+- Queue abstraction.
+- Retry-safe processing.
+- Idempotency.
+- Delivery status.
+- Failure history.
+- Scheduled jobs.
+- Duplicate notification prevention.
+- Notification preferences.
+- Read and unread status.
+- Notification center.
+- Background job monitoring.
+
+Implement transactional email adapters with:
+
+- Safe local preview transport.
+- Disabled default transport.
+- Configurable live provider.
+- Email template preview.
+- Delivery failure handling.
+
+Do not send actual messages to external recipients without explicit authorization.
+
+============================================================
+18. COMPLETE EVIDENCE LEDGER AND PRIVACY MANAGEMENT
+============================================================
+
+Preserve append-oriented evidence history for:
+
+- Authentication administration.
+- Organization changes.
+- Team changes.
+- Client changes.
+- Project creation and updates.
+- Document uploads.
+- Document removals.
+- Extraction results.
+- Contract baseline publication.
+- Amendment relationships.
+- Change request creation.
+- AI recommendations.
+- Human corrections.
+- Estimate revisions.
+- Proposal issuance.
+- Client views.
+- Client decisions.
+- Delivery records.
+- Invoice records.
+- Payments.
+- Credits.
+- Reversals.
+- Privacy actions.
+
+Implement:
+
+- Searchable evidence timeline.
+- Date filtering.
+- Actor filtering.
+- Project filtering.
+- Category filtering.
+- Entity-specific history.
+- Cursor pagination.
+- CSV export.
+- JSON export.
+- Project evidence bundles.
+- Downloadable audit summaries.
+
+Complete privacy workflows for:
+
+- Data access requests.
+- Export requests.
+- Deletion requests.
+- Account deletion.
+- Organization deletion.
+- Retention policies.
+- Secure unused document removal.
+- Derived embedding deletion.
+- Search index cleanup.
+- Cache invalidation.
+- Backup restoration reconciliation.
+- Legal hold exceptions.
+- Deletion verification.
+
+Protect published agreements, linked evidence and historical commercial decisions.
+
+Do not claim cryptographic immutability unless independently protected tamper-evidence mechanisms are genuinely implemented.
+
+============================================================
+19. PHASE 8 — COMPLETE UI/UX REDESIGN AND POLISH
+============================================================
+
+Perform a complete visual and usability audit of the actual working application.
+
+Design ScopeLedger AI as a polished, restrained, premium B2B SaaS product.
+
+The application should feel appropriate for a professional software agency, enterprise implementation team or commercial project manager.
+
+Use:
+
+- Consistent design tokens.
+- Professional typography.
+- Clear information hierarchy.
+- Accessible color contrast.
+- Consistent icons.
+- Responsive grids.
+- Eight-pixel spacing principles.
+- Reusable components.
+- Elegant tables.
+- Meaningful charts.
+- Clear status indicators.
+- Professional empty states.
+- Loading skeletons.
+- Accessible forms.
+- Confirmation dialogs.
+- Useful error states.
+- Subtle purposeful animations.
+- Reduced-motion support.
+
+Avoid:
+
+- Generic AI dashboard appearance.
+- Excessive gradients.
+- Excessive decorative cards.
+- Unnecessary animations.
+- Random colors.
+- Confusing navigation.
+- Fake commercial statistics.
+- Broken mobile layouts.
+- Empty navigation destinations.
+
+Review actual screens at:
+
+320px
+375px
+390px
+768px
+1024px
+1366px
+1440px
+1920px
+
+Fix all significant overflow, navigation, alignment, responsiveness and interaction problems.
+
+============================================================
+20. COMPLETE APPLICATION SCREENS
+============================================================
+
+Implement and polish the following screens according to actual product requirements.
+
+PUBLIC EXPERIENCE:
+
+- Landing page.
+- Product explanation.
+- Feature overview.
+- Fictional interactive demonstration.
+- Pricing hypotheses clearly labeled.
+- Sign-in.
+- Registration.
+- Privacy information.
+- Terms and limitations.
+- Help and support.
+
+AGENCY APPLICATION:
+
+- Today dashboard.
+- Clients.
+- Client details.
+- Projects.
+- Project details.
+- Contract library.
+- Evidence vault.
+- Baseline management.
+- Change requests.
+- Request details.
+- Scope Intelligence.
+- Human review queue.
+- Estimates.
+- Proposals.
+- Approvals.
+- Commercial analytics.
+- Delivery records.
+- Invoice records.
+- Payment records.
+- Evidence ledger.
+- Notifications.
+- Team management.
+- Organization settings.
+- Personal settings.
+- AI usage and configuration.
+- Privacy management.
+- Guided onboarding.
+- Help center.
+
+CLIENT APPLICATION:
+
+- Secure sign-in.
+- Assigned proposals.
+- Proposal details.
+- Version history.
+- Decision confirmation.
+- Decision history.
+- Downloadable documents.
+
+Every visible action must perform meaningful functionality.
+
+Do not add placeholder navigation items.
+
+============================================================
+21. ADVANCED DASHBOARD AND ANALYTICS
+============================================================
+
+Create a useful executive dashboard with real computed data.
+
+Display:
+
+- Active projects.
+- Requests awaiting review.
+- Ambiguous contractual requests.
+- Requests needing clarification.
+- Pending client approvals.
+- Expiring proposals.
+- Unquoted-work exposure.
+- Quoted additional value.
+- Approved additional value.
+- Delivered value.
+- Invoiced amount.
+- Cash received.
+- Outstanding balances.
+- Overdue invoices.
+- Recent commercial activity.
+- Scope change trends.
+- Project-level exposure.
+- Approval turnaround.
+- Human correction trends.
+
+Provide:
+
+- Date filtering.
+- Project filtering.
+- Client filtering.
+- Currency-aware views.
+- Interactive metric drill-down.
+- Reconciled financial charts.
+- Comparison periods where sufficient real data exists.
+
+All statistics must originate from actual authorized application data.
+
+Clearly distinguish fictional sample workspace data.
+
+============================================================
+22. ADVANCED THREE-PANE SCOPE INTELLIGENCE WORKSPACE
+============================================================
+
+Build a professional analysis interface.
+
+LEFT PANE — CLIENT REQUEST
+
+- Original message.
+- Request source.
+- Request date.
+- Extracted atomic items.
+- Editable requirements.
+- Numerical quantities.
+- Dependencies.
+- Missing information.
+- Constraints.
+
+CENTER PANE — CONTRACTUAL EVIDENCE
+
+- Governing agreement.
+- Baseline version.
+- Contract clauses.
+- Highlighted matching text.
+- Supporting passages.
+- Conflicting passages.
+- Exact source anchors.
+- Original document navigation.
+- Amendment references.
+- Search.
+- Surrounding context.
+
+RIGHT PANE — ANALYSIS AND HUMAN REVIEW
+
+- Overall classification.
+- Per-item classification.
+- Concise evidence-based rationale.
+- Confidence status.
+- Uncertainty.
+- Missing evidence.
+- Clarification questions.
+- Confirm recommendation.
+- Correct recommendation.
+- Manual review.
+- Commercial estimate creation.
+
+Every displayed citation must open its verified source.
+
+Implement accessible mobile layouts for all three panes.
+
+============================================================
+23. GUIDED ONBOARDING AND DEMONSTRATION
+============================================================
+
+Create a complete guided workflow:
+
+Create organization
+→ Add client
+→ Create project
+→ Upload agreement
+→ Review extraction
+→ Publish baseline
+→ Submit request
+→ Analyze contractual scope
+→ Confirm classification
+→ Create estimate
+→ Issue proposal
+→ Authenticate client
+→ Obtain client decision
+→ Record delivery
+→ Record invoice
+→ Record payment
+→ Inspect evidence history
+
+Support:
+
+- Onboarding progress.
+- Resume onboarding.
+- Contextual guidance.
+- Help descriptions.
+- Fictional demonstration workspace.
+- Sample agreements.
+- Sample requests.
+- Sample commercial scenarios.
+- Safe demonstration reset.
+- Separate demo and customer data.
+
+The demonstration must use actual application functionality.
+
+Create a reliable ten-minute demonstration workflow for my university evaluation.
+
+============================================================
+24. SECURITY ENGINEERING AND PRIVACY
+============================================================
+
+Perform defensive security reviews within the project and authorized test environments.
+
+Verify:
+
+- Authentication integrity.
+- Server-side authorization.
+- Tenant isolation.
+- Role permissions.
+- Secure session management.
+- Secure cookies.
+- CSRF protection.
+- Safe redirects.
+- Parameterized database queries.
+- Input validation.
+- Output encoding.
+- Browser security headers.
+- Content Security Policy.
+- Secure document access.
+- Upload validation.
+- Request size limits.
+- Rate limiting.
+- Provider usage quotas.
+- Prompt injection resistance.
+- Sensitive data leakage prevention.
+- CSV formula injection protection.
+- Secure logging.
+- Secret management.
+- Dependency risk management.
+- Backup access controls.
+- Privacy controls.
+- Concurrent operation integrity.
+
+Implement automated defensive regression tests.
+
+Create:
+
+docs/SECURITY_AUDIT.md
+docs/THREAT_MODEL.md
+docs/PRIVACY_MODEL.md
+docs/INCIDENT_RESPONSE.md
+docs/SECURITY_TEST_RESULTS.md
+
+Record verified findings, fixes and outstanding limitations.
+
+Do not claim regulatory compliance or security certification without independent evidence.
+
+============================================================
+25. CLOUD INFRASTRUCTURE AND DEPLOYMENT READINESS
+============================================================
+
+Prepare production-compatible infrastructure configuration for:
+
+- Cloudflare Workers.
+- Cloudflare D1.
+- Cloudflare R2.
+- Cloudflare Queues.
+- Scheduled Workers.
+- Cloudflare Vectorize where justified.
+- Managed authentication.
+- AI inference providers.
+- Transactional email.
+- Custom domains.
+- HTTPS.
+- Monitoring.
+- Error reporting.
+- Health checks.
+- Usage monitoring.
+- Backup and restoration.
+
+Separate environment configurations:
+
+local
+test
+staging
+production
+
+Create:
+
+.env.example
+docs/ENVIRONMENT_SETUP.md
+docs/STAGING_SETUP.md
+docs/PRODUCTION_SETUP.md
+docs/DEPLOYMENT_CHECKLIST.md
+docs/ROLLBACK_PLAN.md
+docs/BACKUP_RESTORE.md
+docs/COST_ESTIMATION.md
+
+Include exact setup commands.
+
+Document every required environment variable.
+
+Never include real secrets.
+
+Verify current provider documentation and pricing before making infrastructure cost claims.
+
+Implement local substitutes where external services are unavailable.
+
+Do not publicly deploy or incur external charges without authorization.
+
+============================================================
+26. CI/CD AND RELIABILITY
+============================================================
+
+Complete automated pipelines for:
+
+- Frozen dependency installation.
+- Type checking.
+- Linting.
+- Unit tests.
+- Integration tests.
+- Database migration checks.
+- Schema drift detection.
+- Browser tests.
+- Accessibility tests.
+- Research regression tests.
+- Production build.
+- Dependency scanning.
+- Secret scanning.
+- Artifact generation.
+- Authorized staging verification.
+- Deployment smoke tests.
+- Rollback verification.
+
+Implement:
+
+- Structured logging.
+- Request correlation IDs.
+- Error tracking integration.
+- Health endpoints.
+- Readiness checks.
+- Database status.
+- Queue status.
+- Background job monitoring.
+- Provider availability indicators.
+- Privacy-safe diagnostic information.
+
+Test graceful recovery from:
+
+- Database failures.
+- AI provider outages.
+- Network interruptions.
+- Duplicate submissions.
+- Interrupted uploads.
+- Failed background jobs.
+- Expired sessions.
+- Concurrent updates.
+- Browser refreshes.
+- Partial service availability.
+
+============================================================
+27. PHASE 9 — COMPLETE ADVANCED ACADEMIC RESEARCH
+============================================================
+
+Preserve the existing frozen ScopeChangeBench evaluation and all original results.
+
+Create a new separately versioned research benchmark for additional experiments.
+
+Target 500–1,000 synthetic cases if feasible and scientifically useful.
+
+Include:
+
+- Diverse software agreements.
+- Realistic software requirements.
+- Different contract structures.
+- Multiple amendments.
+- Explicit exclusions.
+- Numerical boundaries.
+- Revision limits.
+- Negative statements.
+- Conditional obligations.
+- Multi-item requests.
+- Difficult paraphrases.
+- Semantic distractors.
+- Missing evidence.
+- Conflicting evidence.
+- Cross-document dependencies.
+- Multilingual examples in separate evaluation splits.
+
+Include software delivery domains such as:
+
+- E-commerce.
+- ERP.
+- CRM.
+- Education platforms.
+- Healthcare administration.
+- Logistics.
+- Booking systems.
+- Financial software workflows.
+- Mobile applications.
+- SaaS dashboards.
+- Inventory systems.
+- Website development.
+- Digital agencies.
+
+Separate training, development and test sets by contract family and scenario structure.
+
+Prevent near-duplicate leakage.
+
+Record dataset hashes.
+
+Freeze evaluation sets before model comparison.
+
+Never present synthetic examples as real customer agreements or independently annotated evidence.
+
+============================================================
+28. MACHINE LEARNING EVALUATION
+============================================================
+
+For every genuinely executed experiment, measure relevant metrics:
+
+- Accuracy.
+- Macro-F1.
+- Weighted F1.
+- Per-class precision.
+- Per-class recall.
+- Per-class F1.
+- Confusion matrix.
+- Recall@1.
+- Recall@3.
+- Recall@5.
+- MRR.
+- nDCG.
+- Citation precision.
+- Citation recall.
+- Invalid citation rate.
+- Unsupported conclusion rate.
+- Abstention precision.
+- Abstention recall.
+- Coverage.
+- Selective error.
+- Confidence calibration.
+- Brier score.
+- Expected calibration error.
+- P50 inference latency.
+- P95 inference latency.
+- Memory consumption.
+- Actual inference cost where available.
+
+Perform:
+
+- Controlled model comparisons.
+- Error analysis.
+- Ablation studies.
+- Paired statistical comparisons.
+- Agreement-level bootstrap confidence intervals.
+- Sensitivity analysis.
+- Reproducibility verification.
+- Failure category analysis.
+- Retrieval versus reasoning failure separation.
+
+Generate reproducible:
+
+- Experiment scripts.
+- Configuration files.
+- Prediction records.
+- Metric tables.
+- Results files.
+- Graphs.
+- Model comparison reports.
+- Research limitations.
+- Reproduction instructions.
+
+Produce publication-quality visualizations for:
+
+- Model performance.
+- Confusion matrices.
+- Per-class precision and recall.
+- Retrieval performance.
+- Citation accuracy.
+- Accuracy versus latency.
+- Calibration.
+- Ablation comparisons.
+- Failure categories.
+
+All research tables and graphs must agree with actual stored predictions.
+
+============================================================
+29. INDEPENDENT ANNOTATION AND RESEARCH VALIDITY
+============================================================
+
+Prepare a complete workflow for two or more independent human reviewers.
+
+Include:
+
+- Blinded annotation packets.
+- Annotation instructions.
+- Classification definitions.
+- Separate practice examples.
+- Evidence selection.
+- Reviewer confidence.
+- Disagreement tracking.
+- Adjudication workflow.
+- Annotation import validation.
+- Cohen's kappa where appropriate.
+- Evidence agreement measurements.
+- Adjudicated dataset generation.
+
+Provide an easy-to-use local annotation interface if useful.
+
+Do not fabricate human reviewers or independent annotations.
+
+Do not use AI-generated annotations and present them as human validation.
+
+If human responses are unavailable, finish the complete annotation infrastructure and clearly document the outstanding research dependency.
+
+============================================================
+30. COMPLETE B.TECH FINAL-YEAR DISSERTATION
+============================================================
+
+Expand the existing dissertation into a substantial, technically accurate final-year engineering report.
+
+Follow university-specific formatting when supplied.
+
+Otherwise use a professional, editable academic format.
+
+Include:
+
+1. Title page.
+2. Declaration template.
+3. Certificate template.
+4. Acknowledgements template.
+5. Abstract.
+6. Table of contents.
+7. List of figures.
+8. List of tables.
+9. Abbreviations.
+10. Introduction.
+11. Problem statement.
+12. Motivation.
+13. Research questions.
+14. Objectives.
+15. Project scope.
+16. Literature review.
+17. Existing systems.
+18. Research gap.
+19. Feasibility study.
+20. Functional requirements.
+21. Non-functional requirements.
+22. Software requirement specification.
+23. Proposed methodology.
+24. System architecture.
+25. Database design.
+26. Contract intelligence.
+27. AI and NLP pipeline.
+28. Mathematical foundations.
+29. Algorithms and pseudocode.
+30. Implementation.
+31. User interface.
+32. Experimental methodology.
+33. Dataset development.
+34. Results.
+35. Comparative analysis.
+36. Ablation studies.
+37. Testing and validation.
+38. Security and privacy.
+39. Ethical considerations.
+40. Limitations.
+41. Commercial feasibility.
+42. Future enhancements.
+43. Conclusion.
+44. References.
+45. Appendices.
+
+Target a comprehensive 60–100 page dissertation if justified by genuine technical content and university requirements.
+
+Do not inflate the report using repetitive text or invented research.
+
+Include verified application screenshots and actual research graphs.
+
+Provide editable Word and PDF formats.
+
+============================================================
+31. REQUIRED ENGINEERING DIAGRAMS
+============================================================
+
+Generate accurate diagrams representing implemented functionality.
+
+Include:
+
+- High-level system architecture.
+- Detailed component architecture.
+- Deployment architecture.
+- Entity relationship diagram.
+- Database relationship diagram.
+- UML use case diagram.
+- Data flow diagram level 0.
+- Data flow diagram level 1.
+- Data flow diagram level 2.
+- UML class diagram.
+- Sequence diagrams.
+- Activity diagrams.
+- Authentication flow.
+- Organization authorization flow.
+- Document processing pipeline.
+- Contract baseline lifecycle.
+- Hybrid retrieval architecture.
+- AI classification pipeline.
+- Human review workflow.
+- Proposal approval lifecycle.
+- Financial state machine.
+- Tenant isolation model.
+- Backup and recovery architecture.
+
+Use maintainable diagram source files such as Mermaid, SVG or another suitable format.
+
+Export high-resolution versions suitable for Word, PDF and PowerPoint.
+
+Every diagram must accurately reflect the real implementation.
+
+Clearly label proposed architecture separately.
+
+============================================================
+32. ACADEMIC RESEARCH PAPER
+============================================================
+
+Prepare a professional research paper based on actual ScopeLedger experiments.
+
+Use suitable academic formatting, including an IEEE-style draft where appropriate.
+
+Include:
+
+- Title.
+- Abstract.
+- Keywords.
+- Introduction.
+- Related work.
+- Research gap.
+- Proposed architecture.
+- Methodology.
+- Dataset.
+- Experimental setup.
+- Evaluation metrics.
+- Results.
+- Statistical analysis.
+- Ablation experiments.
+- Discussion.
+- Limitations.
+- Ethical considerations.
+- Conclusion.
+- References.
+
+Verify all references.
+
+Use authoritative academic sources.
+
+Do not fabricate authors, papers, journals, conference names, DOI identifiers, publication acceptance or research novelty.
+
+Clearly identify the paper as a research manuscript until actual publication.
+
+============================================================
+33. FINAL POWERPOINT PRESENTATION
+============================================================
+
+Create a professional editable 15–20 slide PowerPoint presentation.
+
+Include:
+
+1. Project title.
+2. Problem statement.
+3. Motivation.
+4. Objectives.
+5. Existing system.
+6. Research gap.
+7. Proposed solution.
+8. System architecture.
+9. Database design.
+10. Contract intelligence.
+11. Hybrid retrieval.
+12. AI classification.
+13. Commercial change-control workflow.
+14. Application screenshots.
+15. Live demonstration.
+16. Research results.
+17. Comparative evaluation.
+18. Security and limitations.
+19. Future scope.
+20. Conclusion and questions.
+
+Use real screenshots and professional diagrams.
+
+Include presenter notes.
+
+Avoid overcrowded slides.
+
+Maintain consistent typography, spacing, visual hierarchy and color palette.
+
+Provide PPTX and PDF versions.
+
+============================================================
+34. VIVA AND LIVE DEMONSTRATION PREPARATION
+============================================================
+
+Prepare at least 100 meaningful viva questions with technically accurate answers.
+
+Cover:
+
+- Project motivation.
+- Original contribution.
+- Software engineering.
+- Requirements engineering.
+- React.
+- TypeScript.
+- Full-stack architecture.
+- API design.
+- Database normalization.
+- Database transactions.
+- Authentication.
+- Authorization.
+- Multi-tenancy.
+- Artificial intelligence.
+- Machine learning.
+- NLP.
+- Tokenization.
+- Embeddings.
+- BM25.
+- Cosine similarity.
+- Reciprocal Rank Fusion.
+- Cross-encoders.
+- NLI.
+- Language models.
+- Retrieval-augmented generation.
+- Evaluation metrics.
+- Precision and recall.
+- F1 score.
+- Confusion matrix.
+- Confidence calibration.
+- Statistical significance.
+- Data leakage.
+- Security.
+- Privacy.
+- Scalability.
+- Deployment.
+- Commercial feasibility.
+- Limitations.
+- Future research.
+
+Include difficult examiner follow-up questions.
+
+Prepare:
+
+- A one-minute introduction.
+- A three-minute elevator pitch.
+- A five-minute project explanation.
+- A ten-minute live demonstration.
+- A fifteen-minute technical presentation.
+- A backup demonstration without internet access.
+- A recovery guide for AI service failure.
+- A demonstration checklist.
+- A list of expected examiner objections and accurate answers.
+
+============================================================
+35. REAL-WORLD COMMERCIAL PILOT PREPARATION
+============================================================
+
+Prepare a practical pilot program for software agencies.
+
+Create:
+
+- Customer interview questionnaire.
+- Agency recruitment template.
+- Product introduction.
+- Pilot consent form.
+- Privacy and data handling explanation.
+- Onboarding guide.
+- Fictional sample contracts.
+- Fictional change requests.
+- Feedback form.
+- Usability testing protocol.
+- Task completion checklist.
+- Willingness-to-pay questionnaire.
+- Pilot success criteria.
+- Pilot evaluation dashboard.
+- Pilot results analysis template.
+
+Implement real measurements for:
+
+- Request-to-analysis time.
+- Request-to-decision time.
+- Formal quotation frequency.
+- Proposal turnaround.
+- Approval turnaround.
+- Human correction frequency.
+- Repeated usage.
+- Weekly active organizations.
+- Feature usage.
+- User satisfaction.
+- Willingness to pay.
+
+Support 5–10 agency interviews and controlled real-world pilots when participants are available.
+
+Never contact external participants without authorization.
+
+Never fabricate interview responses or customer outcomes.
+
+============================================================
+36. PHASE 10 — ADVANCED OPTIONAL ENHANCEMENTS
+============================================================
+
+Respect the original core acceptance requirements.
+
+Before enabling Phase 10, verify the complete primary commercial journey.
+
+The application must support:
+
+Independent authentication
+→ Organization creation
+→ Client creation
+→ Project creation
+→ Agreement upload
+→ Extraction verification
+→ Baseline publication
+→ Request submission
+→ Evidence retrieval
+→ Scope classification
+→ Human confirmation
+→ Estimate generation
+→ Versioned proposal
+→ Authenticated client decision
+→ Delivery
+→ Invoice
+→ Payment
+→ Evidence history
+
+The same commercial workflow must function during AI unavailability.
+
+Record separately which requirements are locally verified and which require authorized hosted validation.
+
+Do not falsely declare core acceptance to bypass dependencies.
+
+After the applicable core acceptance requirements are satisfied, implement the following advanced enhancements.
+
+============================================================
+37. INTERACTIVE SCOPE GRAPH
+============================================================
+
+Build an interactive relationship graph representing:
+
+Organization
+→ Client
+→ Project
+→ Agreement
+→ Baseline
+→ Clause
+→ Deliverable
+→ Constraint
+→ Request
+→ AI analysis
+→ Human review
+→ Commercial estimate
+→ Proposal
+→ Approval
+→ Delivery
+→ Invoice
+→ Payment
+
+Relationship types may include:
+
+contains
+supports
+excludes
+limits
+depends_on
+conflicts_with
+amends
+supersedes
+derived_from
+reviewed_by
+approved_by
+delivered_under
+invoiced_under
+paid_against
+
+Implement:
+
+- Interactive graph exploration.
+- Search.
+- Filters.
+- Zoom.
+- Pan.
+- Expand and collapse.
+- Relationship highlighting.
+- Node details.
+- Clause navigation.
+- Historical version selection.
+- Evidence tracing.
+- Exportable visualizations.
+- Accessible list alternative.
+
+Use actual persisted application relationships.
+
+Never invent relationships to populate the visualization.
+
+Avoid unnecessary graph database infrastructure.
+
+============================================================
+38. READ-ONLY AI CONTRACT ASSISTANT
+============================================================
+
+Implement an evidence-grounded AI assistant for authorized project information.
+
+Example questions:
+
+- What functionality is included in the agreement?
+- How many revisions are allowed?
+- Is payment gateway integration included?
+- Which clause excludes mobile development?
+- What changed between baseline versions?
+- Which requests are awaiting approval?
+- What additional work was approved?
+- How much payment remains outstanding?
+- Which requests exceeded contractual limits?
+
+Implement:
+
+- Verified source citations.
+- Exact contractual references.
+- Project authorization.
+- Baseline version awareness.
+- Conversation history with privacy controls.
+- Explicit uncertainty.
+- Safe cancellation.
+- Source navigation.
+- Streaming responses where supported.
+- Prompt injection resistance.
+- Read-only financial queries.
+- Strict tool permissions.
+
+Use deterministic authorized calculations for financial facts.
+
+The assistant must never independently modify agreements, approve requests, issue invoices or access unauthorized data.
+
+============================================================
+39. HINDI AND HINGLISH INTELLIGENCE
+============================================================
+
+Implement support for:
+
+- English.
+- Hindi.
+- Hinglish.
+- Romanized Hindi.
+- Mixed-language client messages.
+
+Example:
+
+"Bhai login ke saath Google authentication bhi add kar dena aur do extra pages bana dena."
+
+Extract requested features, quantities and constraints while preserving the original message.
+
+Implement:
+
+- Language detection.
+- Multilingual embedding evaluation.
+- Translation provider abstraction where required.
+- Cross-language retrieval.
+- Multilingual classification.
+- Original-language evidence preservation.
+- Human correction.
+- Language-specific datasets.
+- Separate evaluation reports.
+
+Never claim multilingual accuracy without actual measured evaluation.
+
+============================================================
+40. ADDITIONAL ADVANCED FEATURES
+============================================================
+
+Implement the following according to verified demand and dependency order.
+
+SCOPE DRIFT DETECTION:
+
+- Repeated additional requests.
+- Increased project quantities.
+- Revision consumption.
+- Unapproved additional work.
+- Cumulative commercial impact.
+- Evidence-backed scope growth indicators.
+- Project-level trends.
+
+EMAIL-TO-REQUEST INGESTION:
+
+- Explicit consent.
+- Safe email parsing.
+- Sender verification.
+- Duplicate prevention.
+- Attachment validation.
+- User confirmation before persistence.
+
+EXTERNAL INTEGRATIONS:
+
+Select one high-value integration first.
+
+- GitHub Issues.
+- Jira.
+- ClickUp.
+
+Support:
+
+- Authorized connection.
+- Secure credential handling.
+- Project mapping.
+- Explicit synchronization.
+- Duplicate prevention.
+- Failure recovery.
+- Disconnection.
+- Audit history.
+
+PROGRESSIVE WEB APP:
+
+- Installability.
+- Responsive mobile layouts.
+- Safe offline behavior.
+- Version update handling.
+- Sensitive cache restrictions.
+
+ORGANIZATION ANALYTICS:
+
+- AI usage.
+- Provider cost.
+- Scope classification patterns.
+- Commercial impact.
+- Approval turnaround.
+- Human correction trends.
+- Model performance.
+
+Avoid expanding the product into unrelated CRM, ERP, accounting, payroll or general project management software.
+
+============================================================
+41. COMPREHENSIVE TESTING REQUIREMENTS
+============================================================
+
+Complete the testing pyramid.
+
+UNIT TESTS:
+
+- Domain logic.
+- Validation.
+- Monetary calculations.
+- Discounts.
+- Tax.
+- Currency.
+- Rounding.
+- Permissions.
+- State transitions.
+- Clause extraction.
+- Numeric reasoning.
+- Retrieval.
+- Rank fusion.
+- Classification.
+- Financial reconciliation.
+
+INTEGRATION TESTS:
+
+- Database migrations.
+- Authentication.
+- Session expiration.
+- Organization isolation.
+- Client management.
+- Document ingestion.
+- Document removal.
+- Baseline publication.
+- Amendments.
+- Retrieval.
+- Provider failures.
+- AI quotas.
+- Human review.
+- Versioned proposals.
+- Recipient binding.
+- Client decisions.
+- Invoice handling.
+- Payment allocation.
+- Credits.
+- Reversals.
+- Audit history.
+- Notifications.
+- Background jobs.
+- Privacy workflows.
+- Backup and restoration.
+
+BROWSER TESTS:
+
+- Independent onboarding.
+- Complete agency workflow.
+- External client journey.
+- Mobile proposal approval.
+- Provider outage.
+- Manual fallback.
+- Document review.
+- Amendment comparison.
+- Proposal generation.
+- PDF downloads.
+- Payment recording.
+- Evidence export.
+- Keyboard navigation.
+- Accessibility.
+- Responsive behavior.
+- Error recovery.
+
+PERFORMANCE TESTS:
+
+- Application startup.
+- Dashboard loading.
+- Large request registers.
+- Large event histories.
+- Contract ingestion.
+- Clause extraction.
+- Embedding generation.
+- Hybrid retrieval.
+- AI inference.
+- Proposal generation.
+- PDF generation.
+- Export generation.
+- Concurrent client decisions.
+
+ACCESSIBILITY TESTS:
+
+Target WCAG 2.2 AA where applicable.
+
+Check:
+
+- Color contrast.
+- Keyboard navigation.
+- Focus management.
+- Semantic headings.
+- Accessible labels.
+- Error announcements.
+- Screen-reader compatibility.
+- Dialog accessibility.
+- Reduced motion.
+- Mobile touch targets.
+- Zoom behavior.
+- Responsive reflow.
+
+Record actual results and remaining limitations.
+
+============================================================
+42. MANDATORY FINAL COMMANDS AND VERIFICATION
+============================================================
+
+Discover the repository's actual supported commands.
+
+Execute applicable commands including:
+
+pnpm install --frozen-lockfile
+pnpm exec tsc --noEmit
+pnpm run lint
+pnpm run build
+pnpm run test:acceptance
+node --test tests/integration.cjs
+pnpm exec tsx --test tests/retrieval-bench.test.ts
+pnpm run bench dev
+pnpm run bench:classify dev
+pnpm run bench:study
+node scripts/schema-reference.mjs --check
+
+Run browser tests with the supported Chromium and Playwright environment.
+
+Run migration checks and recovery drills against isolated local test databases.
+
+Add appropriate verification commands for new functionality.
+
+Fix discovered failures.
+
+Repeat relevant tests after modifications.
+
+Record:
+
+- Actual commands.
+- Runtime versions.
+- Test counts.
+- Passed tests.
+- Failed tests.
+- Skipped tests.
+- Build warnings.
+- Measured performance.
+- Known limitations.
+- Commit references.
+
+Do not claim production readiness based solely on a successful local build.
+
+============================================================
+43. FINAL PROJECT DOCUMENTATION
+============================================================
+
+Create or update:
+
+README.md
+CONTRIBUTING.md
+CHANGELOG.md
+LICENSE information where appropriate
+.env.example
+
+docs/ARCHITECTURE.md
+docs/DATA_MODEL.md
+docs/SCHEMA_REFERENCE.md
+docs/API_REFERENCE.md
+docs/SECURITY_MODEL.md
+docs/THREAT_MODEL.md
+docs/PRIVACY_MODEL.md
+docs/DEPLOYMENT_GUIDE.md
+docs/ENVIRONMENT_SETUP.md
+docs/RESEARCH_METHODOLOGY.md
+docs/TEST_REPORT.md
+docs/USER_MANUAL.md
+docs/ADMIN_GUIDE.md
+docs/TROUBLESHOOTING.md
+docs/KNOWN_LIMITATIONS.md
+docs/FINAL_DEMO.md
+docs/MASTER_COMPLETION_STATUS.md
+docs/ACCEPTANCE_MATRIX.md
+docs/RELEASE_READINESS.md
+
+The README must allow another developer to:
+
+- Understand the product.
+- Understand the architecture.
+- Install all dependencies.
+- Configure environment variables.
+- Apply database migrations.
+- Start the application.
+- Use the fictional demonstration workspace.
+- Run tests.
+- Reproduce research experiments.
+- Prepare deployment.
+- Troubleshoot common problems.
+
+============================================================
+44. FINAL SOURCE CODE AND BACKUP REQUIREMENTS
+============================================================
+
+Before completing the goal:
+
+- Verify the correct development branch.
+- Verify all intended commits.
+- Review the complete Git diff.
+- Preserve unrelated user work.
+- Ensure no credentials are committed.
+- Ensure no private documents are included.
+- Verify database migration ordering.
+- Verify clean-checkout installation.
+- Verify application startup.
+- Verify production build.
+- Verify all academic deliverables.
+- Check all documentation links.
+- Confirm that generated files open correctly.
+
+Create a complete Git bundle containing the latest development branch, HEAD and full available history.
+
+Create a clean source ZIP containing all required application source files.
+
+Exclude:
+
+- node_modules.
+- Temporary build files.
+- Private credentials.
+- Actual environment secrets.
+- Local database contents.
+- Customer documents.
+- Unnecessary caches.
+
+Verify the Git bundle.
+
+Extract the source ZIP into a separate temporary directory and verify that the packaged project is usable.
+
+Generate SHA-256 checksums for important deliverables.
+
+Do not leave the only copy of the completed project inside a temporary cloud environment.
+
+============================================================
+45. FINAL DOWNLOADABLE DELIVERY PACKAGE
+============================================================
+
+Produce an organized package with the following structure, adapting names only when technically necessary.
+
+ScopeLedger-AI-Final/
+│
+├── 01-Source-Code/
+│   ├── ScopeLedger-AI-Source.zip
+│   ├── ScopeLedger-AI-Git-History.bundle
+│   └── README.md
+│
+├── 02-Application-Documentation/
+│   ├── Setup-Guide.pdf
+│   ├── User-Manual.pdf
+│   ├── Technical-Documentation.pdf
+│   ├── API-Reference.pdf
+│   ├── Admin-Guide.pdf
+│   └── Deployment-Guide.pdf
+│
+├── 03-Academic-Submission/
+│   ├── Dissertation.docx
+│   ├── Dissertation.pdf
+│   ├── Synopsis.docx
+│   ├── Synopsis.pdf
+│   ├── Abstract.pdf
+│   ├── Research-Paper.docx
+│   ├── Research-Paper.pdf
+│   ├── SRS.pdf
+│   ├── Presentation.pptx
+│   ├── Presentation.pdf
+│   └── Viva-Preparation.pdf
+│
+├── 04-Research/
+│   ├── Dataset/
+│   ├── Experiments/
+│   ├── Predictions/
+│   ├── Results/
+│   ├── Graphs/
+│   ├── Annotation-Kit/
+│   └── Reproduction-Guide.md
+│
+├── 05-Diagrams/
+│   ├── Architecture/
+│   ├── UML/
+│   ├── ER-Diagram/
+│   ├── DFD/
+│   └── AI-Pipeline/
+│
+├── 06-Testing/
+│   ├── Test-Report.pdf
+│   ├── Security-Report.pdf
+│   ├── Accessibility-Report.pdf
+│   ├── Performance-Report.pdf
+│   └── Acceptance-Matrix.md
+│
+├── 07-Demonstration/
+│   ├── Demo-Script.pdf
+│   ├── Fictional-Contracts/
+│   ├── Sample-Requests/
+│   ├── Screenshots/
+│   ├── Presentation-Notes.pdf
+│   └── Offline-Demo-Guide.pdf
+│
+├── 08-Commercial-Pilot/
+│   ├── Interview-Guide.pdf
+│   ├── Feedback-Form.pdf
+│   ├── Consent-Template.pdf
+│   ├── Pilot-Guide.pdf
+│   └── Commercial-Validation-Plan.pdf
+│
+└── 09-Project-Status/
+    ├── Completion-Report.md
+    ├── Known-Limitations.md
+    ├── External-Dependencies.md
+    ├── Release-Readiness.md
+    └── Checksums.txt
+
+Provide one consolidated downloadable ZIP.
+
+Also provide individual download links for:
+
+- Latest source code.
+- Git history.
+- Dissertation.
+- Presentation.
+- Research paper.
+- Viva preparation.
+- Research dataset.
+- Test report.
+- Architecture diagrams.
+- Installation guide.
+
+Clearly label drafts and unverified materials.
+
+============================================================
+46. STRICT FINAL ACCEPTANCE CRITERIA
+============================================================
+
+The complete core application must support the following working end-to-end journey:
+
+1. Register an independent agency account.
+2. Create an organization.
+3. Invite team members.
+4. Create a client.
+5. Register authorized client contacts.
+6. Create a project.
+7. Upload an agreement.
+8. Extract contractual clauses.
+9. Review extracted evidence.
+10. Publish a contractual baseline.
+11. Submit a complex client request.
+12. Decompose requested requirements.
+13. Retrieve relevant supporting evidence.
+14. Receive a five-class scope recommendation.
+15. Verify every relevant citation.
+16. Confirm or correct the classification.
+17. Calculate commercial impact.
+18. Create a professional estimate.
+19. Generate a versioned PDF proposal.
+20. Share the proposal securely.
+21. Authenticate the external client.
+22. Obtain a client decision.
+23. Prevent stale and duplicate approvals.
+24. Record delivery.
+25. Record an invoice.
+26. Record partial payments.
+27. Record full settlement.
+28. Generate commercial reports.
+29. Inspect complete evidence history.
+30. Export authorized data.
+31. Manage applicable privacy requests.
+32. Continue essential workflows during AI failure.
+33. Recover from supported operational failures.
+
+Additional completion requirements:
+
+- Every critical workflow is connected to actual application functionality.
+- Essential APIs enforce server-side authorization.
+- Critical business operations are transactionally safe.
+- Database migrations preserve existing records.
+- User interfaces are responsive.
+- Security safeguards are implemented and tested.
+- Research experiments are reproducible.
+- Academic documents match actual functionality.
+- Installation instructions are verified.
+- Generated deliverables are readable and downloadable.
+- External dependencies are accurately documented.
+- Remaining limitations are explicitly disclosed.
+
+============================================================
+47. PROGRESS REPORTING
+============================================================
+
+Maintain a persistent implementation tracker throughout execution.
+
+For every significant milestone record:
+
+- Completed requirements.
+- Files modified.
+- New functionality.
+- Database changes.
+- Problems discovered.
+- Problems fixed.
+- Test results.
+- Research results.
+- Commit identifiers.
+- Remaining requirements.
+- Genuine external blockers.
+
+Continue automatically after each milestone.
+
+Do not ask me to type "next".
+
+Do not repeatedly provide the same status summary.
+
+Do not use arbitrary completion percentages.
+
+Measure progress using the number of independently verified acceptance criteria and clearly identified remaining tasks.
+
+If context is compacted or the execution environment restarts, read the persistent tracker, verify repository state and resume from the last completed milestone.
+
+Never unnecessarily restart the entire project.
+
+============================================================
+48. FINAL EXECUTION ORDER
+============================================================
+
+Begin immediately and follow this dependency order:
+
+STEP 1 — Recover and verify latest project history.
+
+STEP 2 — Audit all existing functionality and incomplete requirements.
+
+STEP 3 — Create the persistent master acceptance tracker.
+
+STEP 4 — Fix critical existing bugs and architectural weaknesses.
+
+STEP 5 — Complete authentication, organizations and client management.
+
+STEP 6 — Complete document processing and storage architecture.
+
+STEP 7 — Complete contract intelligence and version comparison.
+
+STEP 8 — Implement genuine AI reasoning and advanced classification where feasible.
+
+STEP 9 — Improve commercial logic and generate professional PDFs.
+
+STEP 10 — Complete the external client portal.
+
+STEP 11 — Implement notifications and background processing.
+
+STEP 12 — Complete evidence, privacy and security controls.
+
+STEP 13 — Improve the entire application UI/UX.
+
+STEP 14 — Complete dashboard, analytics and guided onboarding.
+
+STEP 15 — Prepare infrastructure and CI/CD.
+
+STEP 16 — Expand research experiments and execute genuine model comparisons.
+
+STEP 17 — Complete independent annotation infrastructure.
+
+STEP 18 — Prepare commercial pilot materials.
+
+STEP 19 — Verify core product acceptance.
+
+STEP 20 — Implement Phase 10 advanced features after applicable acceptance gates.
+
+STEP 21 — Run comprehensive regression testing.
+
+STEP 22 — Fix every actionable remaining defect.
+
+STEP 23 — Capture verified application screenshots.
+
+STEP 24 — Complete dissertation, research paper, diagrams, presentation and viva materials.
+
+STEP 25 — Verify installation from a clean checkout.
+
+STEP 26 — Generate final source code, Git backup and academic packages.
+
+STEP 27 — Perform an independent evidence-based final readiness review.
+
+STEP 28 — Deliver the completed working project and all downloadable artifacts.
+
+============================================================
+49. FINAL NON-NEGOTIABLE GOAL
+============================================================
+
+Your mission is to transform my existing ScopeLedger AI repository into the strongest genuinely functional, technically defensible and professionally presented version achievable within the authorized environment.
+
+I want a complete working software project that I can:
+
+- Run on my own computer.
+- Demonstrate in my college.
+- Explain confidently during viva.
+- Present in technical interviews.
+- Include in my professional portfolio.
+- Evaluate through reproducible AI research.
+- Show to real software agencies.
+- Prepare for commercial SaaS deployment.
+- Continue developing as a startup.
+
+Prioritize functionality, correctness, evidence, security, research quality, maintainability and user experience.
+
+Do not stop after giving another implementation plan.
+
+Do not stop after completing only one phase.
+
+Do not require repeated continuation prompts.
+
+Do not spend the entire goal writing documentation without implementing the application.
+
+Do not declare completion simply because the application builds.
+
+Do not fabricate unavailable results.
+
+Do not bypass core acceptance requirements.
+
+Continue all meaningful authorized development autonomously.
+
+When all achievable development has been completed, provide:
+
+1. Final verified implementation summary.
+2. Complete feature acceptance matrix.
+3. Actual test results.
+4. Actual AI research results.
+5. Remaining external dependencies.
+6. Exact deployment instructions.
+7. Latest source code ZIP.
+8. Complete Git history bundle.
+9. Academic submission package.
+10. Research and evaluation package.
+11. Demonstration materials.
+12. Consolidated downloadable project ZIP.
+13. Honest final assessment of local, academic and production readiness.
+
+START NOW.
+
+Inspect the existing repository, recover the latest verified implementation, create the completion tracker and immediately continue building the remaining functionality.
+
+Keep working toward the complete goal without waiting for me to repeatedly instruct you to continue.
