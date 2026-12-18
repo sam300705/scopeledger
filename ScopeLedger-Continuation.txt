@@ -1,18 +1,110 @@
-Resume ScopeLedger AI at Section 25, Cloud Infrastructure and Deployment Readiness. The full original 49-section master brief follows this handoff. Treat its recovery steps as already started. Use this newer checkpoint for progress and the original brief for requirements. Start implementing immediately.
+SCOPELEDGER AI | START HERE | SECTION 26
+=========================================
 
-GitHub https://github.com/sam300705/scopeledger
+You are taking over my existing university and commercial engineering project. Read this handoff first, then the original 49 sections included below. This file supersedes the previous Section 25 starting instruction. Treat original history and target metrics as claims to check. Use the current Git tree, tests and release evidence for progress. Do not ask for a second attachment or recreate the application.
+
+Repository https://github.com/sam300705/scopeledger
 Branch feature/scopeledger-ai-foundation
-Verified checkpoint fb2fc9865549a4d203fb2a6b9634b11a9400f185
+Last inspected implementation e76a638721dd720613ffc14e53f11f83531059f7
+Previous handoff 9a68cdf1b9a9e1b642e5ebdda164ae6f50b3124e
+Previous infrastructure checkpoint fb2fc9865549a4d203fb2a6b9634b11a9400f185
 
-Fetch the feature branch, preserve local edits, check its history and confirm that the checkpoint is present. Use the latest compatible descendant. Never reset or force-push. If you only have main, fetch the feature branch first. Read repository instructions, README, docs/MASTER_COMPLETION_STATUS.md (latest entries first), docs/MASTER_COMPLETION_PLAN.md, docs/ACCEPTANCE_MATRIX.md, docs/TEST_REPORT.md, docs/SECURITY_AUDIT.md and docs/DEPLOYMENT_GUIDE.md. Old attachment paths are from a different account. This file supplies the master request. Earlier sections have significant implementation and remaining gaps. Reconcile the tracker with the code. Do not start over.
+Your first deliverable is a verified Section 26 reliability and CI milestone. Begin with the two browser regressions and tracked-source lint below. Reconcile outstanding Section 25 gates in parallel with local work. Continue through 49 using the original acceptance criteria and dependency ordering. Do not stop at a plan or require repeated “next” messages.
 
-Section 25 is partially implemented. Inspect git show fb2fc98, .env.example, scripts/release-config.mjs, app/api/health, app/api/ready, app/api/documents, workers/documents.ts, workers/wrangler.documents.jsonc and tests/document-worker.cjs. D1 stores durable jobs. A generic queue message triggers processing and cron provides fallback. The last run passed 64 integration tests and one Worker test. Only an example staging web dry run used the previous build. Rebuild with the latest changes before validating. No production deployment or resource provisioning has occurred in this work.
+A. RECOVER SAFELY
 
-Use the pinned pnpm version, frozen dependencies, isolated local migrations and fictional data. Re-run the current CI checks, build, browser tests and Worker emulator tests. Test all four generated profiles and dry-run the web and jobs configurations. Check path resolution, environment isolation, scanner requirements, failure handling, safe defaults, health checks, migration compatibility and secret exclusion. Complete every Section 25 document and verify commands locally. Cite current official sources for pricing or leave estimates as formulas. Never provision, publicly deploy, incur fees, send external messages, change live data or commit secrets without explicit authorization.
+On a new machine with authorized GitHub access, use the feature branch directly.
 
-Continue with Section 26 and the remaining brief through Section 49 in dependency order. Keep working without asking me to type next. Commit and push verified milestones to the same feature branch, compare local and remote SHAs, update the persistent tracker and report real test outcomes and unresolved external dependencies. Do not merge main. Distinguish local, academic and production readiness. Do not invent benchmark results, users, approvals, independent annotations or compliance claims.
+git clone --branch feature/scopeledger-ai-foundation https://github.com/sam300705/scopeledger.git scopeledger
+cd scopeledger
+git status -sb
+git fetch origin refs/heads/feature/scopeledger-ai-foundation:refs/remotes/origin/feature/scopeledger-ai-foundation
+git rev-list --left-right --count HEAD...origin/feature/scopeledger-ai-foundation
+git merge-base --is-ancestor e76a638721dd720613ffc14e53f11f83531059f7 HEAD
+git log --oneline -15
 
-ORIGINAL MASTER BRIEF
+For an existing checkout, omit clone and preserve all user changes. A plain fetch previously skipped the feature ref in a narrow clone. If clean and on the correct branch, fast-forward only. For divergence, inspect both histories first. Verify any newer changes before following file-specific instructions. Do not reset, force-push, merge main or replace migration history.
+
+Read repository instructions and README, then docs/MASTER_COMPLETION_STATUS.md from the bottom, docs/MASTER_COMPLETION_PLAN.md, docs/ACCEPTANCE_MATRIX.md, docs/TEST_REPORT.md, docs/KNOWN_LIMITATIONS.md and docs/EXTERNAL_DEPENDENCIES.md. Older absolute /workspace/attachments paths belong to prior environments. All original requirements are embedded below. Reconcile stale tracker entries against source and executed checks.
+
+Branch comparison at the inspected implementation
+- main 6ab8cda is an ancestor, 97 commits behind. It is not the working product.
+- PR head 1 hardening/commercial-pilot 9a7caef is contained by PR head 2 hardening/production-gap-pass-2 c8f978f. The latter has 134 commits unique to its side and the feature branch has 98 unique to its side. Their common base is 2217493. Current PR status must be checked separately.
+- Compare #2's tests/readiness.cjs, idempotency, identity binding, pagination, and operational controls for missing behavior. Port selected ideas with new tests. Its 0001–0007 migrations conflict with the active chain. Never apply them wholesale or assume it is a newer version of this app.
+- All eight historical commit IDs in original Section 3 were unavailable in the inspected full checkout. No academic ZIP, source bundle, dissertation or slides were located in that tree. Preserve subsequently supplied backups separately, compare them before reusing content, and keep building when history is unavailable.
+
+B. IMPLEMENTATION MAP
+
+The audited tree contains 32 API route modules and 20 SQL migrations 0000–0019. Use db/schema.ts and drizzle/ together. Read docs/API_REFERENCE.md and docs/DATA_MODEL.md. Add migrations sequentially and test upgrades from representative older data. Preserve tenant checks, transaction boundaries, foreign keys and historical evidence.
+
+- UI entry app/workspace-app.tsx, app/globals.css, features/public and features/onboarding. Existing desktop and narrow layouts, sample agreement, owner guide and resumable milestones. Guide progress aggregates the organization. Restarting creates an additional isolated demo. See docs/UNIVERSITY_DEMO.md. A timed end-to-end rehearsal remains open.
+- Auth features/auth, lib/server.ts, lib/identity.ts, app/api/auth and app/api/invitations. Independent OIDC and trusted Sites are separate realms. Verify issuer, audience, PKCE, nonce, state, origin, cookies, expiry, logout and revocation. Preserve owner, editor, reviewer and viewer boundaries. Clients are a separate recipient audience. Never turn mock identity into a public fallback.
+- Clients, projects, settings and members use scoped records and version checks. A request pins the effective published baseline at creation. Project and organization archives affect active access. Check prior decisions before changing relationships.
+- Contracts features/contracts, app/api/documents and app/api/baselines. TXT, DOCX and PDF extraction, private D1 staging, optional R2, scanner and OCR bindings, immutable published versions, amendment comparisons and held sources. Confirm original bytes and citation anchors. The search viewer highlights extracted text, without visual PDF overlays.
+- Retrieval features/retrieval and app/api/retrieval. Local MiniLM, BM25 and reciprocal rank fusion. Browser IDs must be verified server-side against the authorized version. Local indexing is ephemeral. Do not add hosted vector infrastructure without evidence of need.
+- Analysis features/analysis and app/api/analyses. Item decomposition, quantity and condition rules, suggestions, optional private classifier, manual review and persisted corrections. Confidence is uncalibrated or unavailable. A model cannot authorize work. Human review and clarification filters use the latest analysis. Owner usage distinguishes reported cost and outstanding reservations.
+- Commercial features/commercial, features/proposals, app/portal and app/api/portal. Estimates use integer minor units. Preserve immutable draft and issue versions, recipient principal plus email, active permissions, expiry, revocation and stale decision protection. Staff-recorded decisions differ from authenticated portal responses. Delivery, invoices, receipts, credits and reversals are recorded manually. No real payment processor. Report date filters affect the ledger only. Multi-month visual verification is still needed.
+- Activity, export, holds, retention, privacy and notifications. Preserve historical records, redaction, retry leases and retention checks. Account closure retains evidence. See PRIVACY_MODEL.md, SECURITY_AUDIT.md, SECURITY_TEST_RESULTS.md, THREAT_MODEL.md and INCIDENT_RESPONSE.md under docs. No independent certification.
+- Release infra scripts/release-config.mjs, scripts/verify-release.sh, workers/documents.ts, .env.example, app/api/health and app/api/ready. Queues carry a drain signal. D1 remains authoritative with scheduled retries. The scanner and storage policy now contribute to readiness. Readiness is a configuration and schema check, not a live test of every service.
+
+C. FRESH VERIFICATION AND IMMEDIATE TASKS
+
+At e76a638 I used Node 24.22.3, pnpm 11.25.0 and existing dependencies. This was a local review. No paid services, production migration, deployment, external email or real customer data. No claim of a clean frozen install in this run.
+
+Observed passes
+- node --test tests/integration.cjs tests/restore.cjs tests/release-config.mjs — 68 checks (65 integration, one restore, two configuration).
+- pnpm exec tsx --test tests/retrieval-bench.test.ts — three checks.
+- pnpm exec tsc --noEmit and pnpm run build passed.
+- bash scripts/verify-release.sh passed eight Wrangler dry runs for web and jobs across local, test, staging and production examples, local migrations through 0019 and five HTTP checks on loopback port 8794. These cover both HTML policies, health, readiness and denial of anonymous workspace reads. Remote deployment is unverified.
+- pnpm run bench:compare test reproduced all 100 prediction objects and the summary exactly against bench/results/comparison-test.json.
+- A fresh portable copy from git archive using the installed dependencies, isolated .wrangler/state, all local migrations and a newly created fictional workspace reproduced both targeted failures below. This was a focused two-test run. Do not imply a full browser suite pass or failure.
+
+Priority 1. Make browser tests independent and repair sign-out.
+1. In a disposable clean checkout install the pinned dependencies. Read docs/ENVIRONMENT_SETUP.md. Use the portable local developer server on loopback only. No external identity headers. Create the demo through the actual UI. Existing fixtures need the selected demo, so automate setup in CI. Use isolated test data and serial execution where state is shared. Ensure a consistent localhost origin and available Chromium. Playwright was available via the prior environment and should be pinned explicitly for portable CI.
+2. tests/activity-browser.cjs around line 41 timed out looking for Project created. app/api/workspace/route.ts seeds projects directly, with workspace and sample request events. The test searches before creating its own project. Create a unique fixture BEFORE filtering, await the successful write and verify the exact event and export. Keep cursor, keyboard, project hold, role and mobile coverage. Verify both a clean and a previously used demo.
+3. The same file around line 176 timed out awaiting the sign-in link after logout. Vinext logged that origin "null" was blocked on /api/auth/logout. Inspect the POST form in app/workspace-app.tsx, the no-referrer header in next.config.ts, native navigation, local dispatcher build/sites-vite-plugin.ts and features/auth/oidc.ts. A referrer-policy interaction is a hypothesis. Confirm browser request behavior using only nonsensitive metadata. Preserve strict origin validation and no-referrer privacy. Test a same-origin logout flow that sends the expected Origin, clears the right session and returns to a signed-out page. Do not accept null origins, bypass CSRF, weaken the header globally or use longer sleeps as a fix. Test OIDC revocation and Sites separately.
+4. Test paths once prerequisites are ready, in separate terminals as appropriate.
+
+pnpm install --frozen-lockfile
+pnpm exec wrangler d1 migrations apply DB --local --config workers/wrangler.documents.jsonc --persist-to "$PWD/.wrangler/state"
+pnpm run dev --host 127.0.0.1
+
+Use http://localhost:5173/signin-with-chatgpt on the local portable profile and choose Explore sample data. Then run the tests from the same checkout.
+
+CHROMIUM_PATH=/usr/bin/chromium node --test --test-name-pattern='sample history|local owner signs' tests/activity-browser.cjs
+CHROMIUM_PATH=/usr/bin/chromium node --test --test-concurrency=1 tests/*-browser.cjs
+
+Priority 2. Fix lint scope and source diagnostics.
+- Tracked TypeScript, TSX, MJS and CJS lint returned 57 errors and two warnings over 208 input files. 55 errors are no-require-imports in CommonJS tests. Use a narrow legitimate CommonJS override or migrate these tests. The other two are react-hooks/set-state-in-effect and next/no-html-link-for-pages in app/workspace-app.tsx. Address the unused variable and review the ignored build/sites-vite-plugin.ts. This build folder contains authored code. Avoid a blanket suppression.
+- Running pnpm exec eslint . in the populated checkout also included generated assets, producing 267 errors and 9,292 warnings. This is a separate count, sensitive to local outputs. Exclude generated directories precisely. Compare tracked-source lint with package lint and the current CI allowlist. Keep the source gate meaningful. Reproduce the tracked check with:
+git ls-files -z '*.ts' '*.tsx' '*.mjs' '*.cjs' | xargs -0 pnpm exec eslint
+
+Priority 3. Complete the remaining Section 26 gates.
+- .github/workflows/ci.yml already runs frozen installation, integration, restore, Worker emulation, benchmark checks, dev experiments, selected lint, type checking and build. The acceptance matrix says Section 26 has not started. Update it with narrower criteria backed by commands. Current CI uses Node 22. Verify its patch level and pnpm compatibility.
+- Add release-config tests, built probes, migration replay and drift checks, isolated browser and accessibility runs, tracked-source lint, dependency and secret checks, privacy-safe artifacts, failure diagnostics, rollback rehearsal and staging checks gated on explicit authorization. Preserve SSR and client behavior. Do not publish credentials, cookies, real proposals or test traces containing private records.
+- Add privacy-safe request correlation and monitoring. Measure queued work, retries, age and failed jobs, differentiate configured providers from availability, and exercise each partial outage in Section 26. Keep public probes minimal. Re-run tests/document-worker.cjs after bundling as described in CI. Check interruption, duplicate delivery, expiry, race and fallback behavior.
+- Keep Section 25 live gates open. Read docs/ENVIRONMENT_SETUP.md, STAGING_SETUP.md, PRODUCTION_SETUP.md, DEPLOYMENT_CHECKLIST.md, ROLLBACK_PLAN.md, BACKUP_RESTORE.md and COST_ESTIMATION.md. Real managed authentication, scanner, private storage, queues, DNS/TLS, backups, alerting, email, budgets, provider terms and rollback need external verification. The example configurations do not authorize provisioning. Do not enable paid inference, send messages or publish the app.
+
+D. RESEARCH, ACADEMIC AND PRODUCT ROADMAP
+
+Sections 27–29. Preserve the original pilot and establish a separate benchmark version.
+- bench/scopechangebench.json SHA-256 53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30 matches bench/dataset.sha256. Ten synthetic agreements, six clauses each and five cases per agreement make 50 requests total. The inspected test split contains four families and 20 cases. Reproducing five methods gives 100 predictions, not 100 independent cases. No independent label agreement established.
+- Reproduced comparison-test.json metrics, expressed as fractions. M0 deterministic all terms macro-F1 0.2133. M1 BM25 0.1562. M2 MiniLM, M3 RRF and M4 logistic reranking each 0.5346 macro-F1, 0.55 accuracy and 0.25 in-scope recall. M3 and M4 citation precision 0.875 and citation recall 0.5833. Recall@3 for the 16 cases with evidence was 0.625 BM25, 0.9375 MiniLM and 1.0 for M3 and M4. Four missing-evidence cases are separate. Retrieval success did not ensure correct decisions. The logistic model trained on 37 candidate examples and tied fusion here. Avoid claims of superiority.
+- The original brief's 300 cases, 30 families, 1,440 predictions, 96.875% hybrid Recall@3, 89.33% macro-F1 and 90% accuracy are historical claims without matching artifacts in this checkout. Never substitute those numbers for current evidence. The existing split has already been inspected. It is exploratory. Supplied item boundaries and heuristic clause categories limit interpretation.
+- Read bench/README.md, docs/RESEARCH_METHODOLOGY.md and bench/{fixture,run,metrics,classify,compare}.ts. Keep original results immutable. Aim for 500–1,000 new useful cases if feasible per Section 27, using varied families, amendments, constraints, negatives, uncertainty and multilingual requests. Freeze family-separated splits and hashes before tuning. Record leakage checks, seeds, exact versions and raw outputs. Separate retrieval, decomposition and decision evaluation. Compare approved models and ablations fairly, with confidence intervals, citations, abstentions, costs, latency and failure analysis. Do not imply that a logistic relevance scorer is NLI.
+- Build blinded packets, import checks, independent review, adjudication and agreement measurement. Provide practical local substitutes where credentials are absent. Report independent annotation as pending until actual people participate.
+
+Sections 30–35. Prepare the dissertation, diagrams, paper, editable slides, viva, demonstration and commercial pilot materials using verified evidence. Check each required subsection, render and inspect exports, cite sources and separate experiments from actual users. Preserve placeholders for signatures and identities. Rehearse and time the university demo. Do not invent independent participation, endorsements, deployments or sales.
+
+Sections 36–40. Evaluate optional graph, read-only cited assistant, Hindi/Hinglish support and advanced features after core acceptance. Preserve tenant boundaries, exact source grounding, manual fallback and human approval authority. Document deferred work explicitly.
+
+Sections 41–49. Execute the comprehensive acceptance journeys and required commands. Reconcile the matrix against individual checks, do an independent clean install, verify backups and bundle restoration in isolation, and inspect all final downloadable packages. Include source, Git history, research outputs, academic materials, demo assets, evidence and a manifest with hashes. Keep generated secrets, databases, credentials and customer originals out. Report local, academic and production readiness separately.
+
+E. EXECUTION CONTRACT
+
+Work autonomously through the original brief. Fix confirmed problems at the source and keep an evidence trail. Preserve other contributors' work. Update docs/MASTER_COMPLETION_STATUS.md and docs/ACCEPTANCE_MATRIX.md for each milestone with changed files, verified results, remaining failures, external dependencies and the precise next action. Commit coherent changes and push only to feature/scopeledger-ai-foundation under my existing project instructions. Fetch again before pushing if another account has been working. Verify remote SHA. No force pushes, no main merge, no destructive work, external communications, public deployments, real customer processing or expenditures without explicit approval. Keep moving on independent tasks. If a check fails, record it honestly. Do not use arbitrary percentages.
+
+The original master brief below is preserved verbatim. Its older status descriptions are historical. This updated handoff controls the starting point.
 
 # SCOPELEDGER AI — MASTER AUTONOMOUS ENGINEERING AND PROJECT COMPLETION GOAL
 

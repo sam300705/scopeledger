@@ -150,3 +150,11 @@ Queue wake-ups use a generic drain message with scheduled fallback. Added health
 ## Section 25 · local release verification after fb2fc98 and handoff 9a68cdf
 
 The active master is ScopeLedger-Continuation.txt in this branch. Clean initial checkout, Node 24.22.3 and pinned pnpm 11.25.0. All ten original CI verification commands after install and before build passed. Fresh build passed. Added release input guards, scanner and storage readiness checks, deployment runbooks and isolated profile verification. No migration edits. 65 integration and two config checks passed. All eight example dry runs, migrations 0000–0019, built health and ready, anonymous denial and two header tests passed. Separate restore and document Worker fixtures passed. Remote service configuration, backups and live rollback remain unverified. Section 26 follows up on browser failures in fresh history search and logout plus full lint.
+
+## Section 26 handoff audit of e76a638
+
+Read ScopeLedger-Continuation.txt at the repository root. Its updated opening includes branch history, verified commands, implementation map, remaining release checks, research evidence and a prioritized Section 26 plan. The original 49 sections are intact.
+
+Local rerun passed 68 combined integration, restore and configuration checks, three benchmark tests, type checking, the production build, eight profile dry runs and five HTTP checks. The five-method pilot comparison reproduced all 100 saved prediction objects on 20 previously examined cases. Independent research remains open.
+
+Two targeted Chromium workflows failed on a fresh portable demo. The activity filter expected Project created before creating a fixture. The portable development server rejected a null Origin during logout. Tracked-source lint reported 57 errors and two warnings. Start with those issues. Preserve origin checks. This audit made no application changes and performed no live deployment.
