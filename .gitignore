@@ -47,3 +47,6 @@ next-env.d.ts
 
 *.tsbuildinfo
 /public/retrieval-v1/
+
+!.env.example
+.dev.vars*

@@ -6,6 +6,7 @@ export const bindings=env as {
   PRIVATE_DOCUMENTS?:R2Bucket;
   DOCUMENT_STORAGE?:"d1"|"r2";
   DOCUMENT_BACKGROUND?:string;
+  DOCUMENT_QUEUE?:{send:(message:{kind:"drain"})=>Promise<void>};
 };
 export type Location={workspace_id:string;project_id:string;id:string;object_key:string|null;sha256:string;original:ArrayBuffer};
 

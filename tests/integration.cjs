@@ -924,9 +924,14 @@ test('private object staging, concurrent extraction, inventory and durable clean
   let puts=0,offline=true,failDelete=true;
   env.DOCUMENT_STORAGE='r2';
   env.DOCUMENT_BACKGROUND='true';
+  const messages=[];
+  env.DOCUMENT_QUEUE={async send(message){
+    messages.push(message);
+    if(messages.length===1)throw Error('fixture outage');
+  }};
   t.after(()=>{
     user=before;
-    for(const key of ['PRIVATE_DOCUMENTS','DOCUMENT_STORAGE','DOCUMENT_BACKGROUND'])delete env[key];
+    for(const key of ['PRIVATE_DOCUMENTS','DOCUMENT_STORAGE','DOCUMENT_BACKGROUND','DOCUMENT_QUEUE'])delete env[key];
   });
   const path='documents?workspace='+wid+'&project='+pid;
   const send=()=>docs.POST(new Request('https://scopeledger.test/api/'+path+'&kind=Agreement',{
@@ -944,6 +949,7 @@ test('private object staging, concurrent extraction, inventory and durable clean
   assert.equal(uploaded.status,202);
   const {id}=await uploaded.json();
   assert.equal((await (await send()).json()).id,id);
+  assert.deepEqual(messages,[{kind:'drain'},{kind:'drain'}]);
   const row=()=>database.prepare('SELECT status,object_key,sha256,length(original) bytes,attempts FROM contract_sources WHERE id=?').get(id);
   assert.equal((await jobs.drain()).failed,1);
   assert.equal(row().attempts,1);
@@ -1617,4 +1623,19 @@ test('application header policy and private JSON defaults',async()=>{
   assert.match(headers.get('Content-Security-Policy'),/object-src 'none'/);
   const {json}=load('lib/server.ts');
   assert.equal(json({}).headers.get('Cache-Control'),'no-store');
+});
+
+test('health and readiness return only service status and respect required bindings',async t=>{
+  const health=load('app/api/health/route.ts'),ready=load('app/api/ready/route.ts');
+  const db=env.DB;
+  t.after(()=>{env.DB=db;delete env.DOCUMENT_STORAGE;});
+  assert.deepEqual(await (await ready.GET()).json(),{status:'ready'});
+  env.DOCUMENT_STORAGE='r2';
+  assert.equal((await ready.GET()).status,503);
+  delete env.DOCUMENT_STORAGE;
+  env.DB=undefined;
+  assert.deepEqual(await (await health.GET()).json(),{status:'ok'});
+  const res=await ready.GET();
+  assert.equal(res.status,503);
+  assert.deepEqual(await res.json(),{status:'unavailable'});
 });

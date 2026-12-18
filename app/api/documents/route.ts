@@ -39,6 +39,11 @@ async function source(scope:Scope,id:string) {
 async function dispatch(scope:Scope,id:string){
   if(bindings.DOCUMENT_BACKGROUND==="true"){
     const row=await source(scope,id);
+    if(row.status==="uploaded"&&bindings.DOCUMENT_QUEUE){
+      // D1 is authoritative. A missed wake-up is covered by the scheduled drain.
+      try{await bindings.DOCUMENT_QUEUE.send({kind:"drain"});}
+      catch{console.warn(JSON.stringify({event:"document_queue_deferred"}));}
+    }
     return json({id,status:row.status,issue:row.issue},row.status==="uploaded"?202:200);
   }
   return json(await processSource(scope.keys,id,scope.u.email,true));

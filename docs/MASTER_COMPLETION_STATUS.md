@@ -142,3 +142,7 @@ Continue with defensive engineering and documentation in section 24 of /workspac
 8a8bba8 bounds JSON stream decoding in lib/server.ts and adds explicit HTML response policies in next.config.ts. tests/local-headers.cjs checks the built Worker after a wildcard rule missed the root page. See SECURITY_AUDIT.md, SECURITY_TEST_RESULTS.md, THREAT_MODEL.md, PRIVACY_MODEL.md and INCIDENT_RESPONSE.md. 64 integration and restore tests and two local HTTP checks passed. TypeScript, targeted ESLint and production build passed. No migration or deployment. Live provider, infrastructure and backup controls require separate evidence.
 
 Continue section 25 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc347/Pasted text.txt. Prepare environment separation and deployment readiness without provisioning services, changing production, publishing a site or incurring costs.
+
+## Section 25 · infrastructure checkpoint in progress
+
+Queue wake-ups use a generic drain message with scheduled fallback. Added health and readiness endpoints, .env.example and scripts/release-config.mjs. Local integration checks (64) and document Worker test (1) passed. The staging example web configuration completed a Wrangler dry run against the existing build. No live resources were provisioned. Resume by rebuilding the app with these changes, validating generated profiles and completing the section 25 setup, recovery and cost documentation.

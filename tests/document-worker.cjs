@@ -29,6 +29,9 @@ test("scheduled extraction moves a verified original from D1 staging to private 
     (id,workspace_id,project_id,filename,kind,sha256,original,revision,status,uploaded_by,created_at,object_key)
     VALUES('s','w','p','source.txt','Agreement',?,?,1,'uploaded','user','2026',?)`).bind(hash,bytes,key).run();
   const worker=await mf.getWorker();
+  const delivery=await worker.queue("local-documents",[{id:"wake",timestamp:new Date(),body:{kind:"drain"},attempts:1}]);
+  assert.equal(delivery.outcome,"ok");
+  assert.equal((await db.prepare("SELECT status FROM contract_sources WHERE id='s'").first()).status,"ready");
   await worker.scheduled();
   await worker.scheduled();
   const row=await db.prepare("SELECT status,attempts,length(original) AS bytes,clauses FROM contract_sources").first();
