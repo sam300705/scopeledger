@@ -9,7 +9,7 @@ const https=z.string().url().refine(s=>{
   return url.protocol==="https:"&&!url.username&&!url.password&&!url.search&&!url.hash;
 });
 const inputs=z.object({
-  RELEASE_TARGET:target,APP_ORIGIN:https.refine(s=>new URL(s).origin===s),
+  RELEASE_TARGET:target,APP_ORIGIN:https.refine(s=>new URL(s).origin===s&&!new URL(s).port),
   OIDC_ISSUER:https,OIDC_CLIENT_ID:z.string().trim().min(1).max(256),
   D1_ID:z.string().uuid(),DOCUMENT_SCANNER_SERVICE:service,
   DOCUMENT_OCR_SERVICE:service.optional(),SCOPE_CLASSIFIER_SERVICE:service.optional(),NOTICE_SERVICE_NAME:service.optional(),
@@ -26,7 +26,10 @@ export function releaseConfig(name,env,example=false){
     DOCUMENT_SCANNER_SERVICE:prefix+"-scan",
   }:env);
   if(c.RELEASE_TARGET!==name)throw Error("Environment does not match release target");
-  if(!sample&&([c.APP_ORIGIN,c.OIDC_ISSUER].some(s=>/\.(invalid|example|test)$/.test(new URL(s).hostname))||
+  if(!sample&&([c.APP_ORIGIN,c.OIDC_ISSUER].some(s=>{
+    const host=new URL(s).hostname;
+    return !host.includes(".")||/(^|\.)(invalid|example|test|localhost|local)$/.test(host)||/^[0-9.]+$/.test(host)||host.endsWith(".");
+  })||
       c.D1_ID.startsWith("00000000-")||c.OIDC_CLIENT_ID.startsWith("example-")))throw Error("Replace example settings");
   const queue=prefix+"-documents";
   const shared={

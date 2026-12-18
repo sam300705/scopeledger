@@ -1639,3 +1639,21 @@ test('health and readiness return only service status and respect required bindi
   assert.equal(res.status,503);
   assert.deepEqual(await res.json(),{status:'unavailable'});
 });
+
+test("readiness rejects invalid policy and missing scanner without invoking external services",async t=>{
+  const ready=load("app/api/ready/route.ts");
+  const keys=["DOCUMENT_SCAN_REQUIRED","DOCUMENT_SCANNER","DOCUMENT_STORAGE","DOCUMENT_BACKGROUND","DOCUMENT_QUEUE"];
+  t.after(()=>{for(const key of keys)delete env[key];});
+  for(const settings of [{DOCUMENT_STORAGE:"unknown"},{DOCUMENT_BACKGROUND:"yes"},
+    {DOCUMENT_SCAN_REQUIRED:"true"},{DOCUMENT_SCAN_REQUIRED:"invalid"},
+    {DOCUMENT_BACKGROUND:"true",DOCUMENT_QUEUE:{}}]){
+    Object.assign(env,settings);
+    const res=await ready.GET();
+    assert.equal(res.status,503);
+    assert.deepEqual(await res.json(),{status:"unavailable"});
+    for(const key of keys)delete env[key];
+  }
+  env.DOCUMENT_SCAN_REQUIRED="true";
+  env.DOCUMENT_SCANNER={fetch(){throw Error("Unexpected outbound call")}};
+  assert.equal((await ready.GET()).status,200);
+});

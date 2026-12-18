@@ -44,3 +44,7 @@ node --test tests/document-worker.cjs
 The scheduled worker runs every two minutes. It claims up to five uploads with three-minute leases, defers failed work with exponential backoff and stops automatic extraction after five attempts. Operators can retry from the vault. Avoid changing bindings while jobs are active. A source remains in D1 until the R2 upload, digest readback and extraction complete. Quarantined originals stay private. Successful offload clears the staged bytes. A failed object deletion leaves a durable cleanup entry. The worker retries up to ten cleanup entries per run.
 
 Use Check storage as an owner to compare project records against the private prefix. Investigate missing originals, malformed clause lists, pending uploads and unlinked objects before taking corrective action. The check lists at most 1,000 objects and reports an error on truncation. It never deletes unexpected objects. Original reads also verify SHA-256. Search indexes are rebuilt locally from reviewed terms, with no persistent remote vector index to repair.
+
+## Independent release runbooks
+
+Use [environment setup](ENVIRONMENT_SETUP.md), [staging](STAGING_SETUP.md), [production](PRODUCTION_SETUP.md), [release evidence](DEPLOYMENT_CHECKLIST.md), [rollback](ROLLBACK_PLAN.md), [backup](BACKUP_RESTORE.md) and [costs](COST_ESTIMATION.md). The incremental migration notes above are historical. Apply the complete numbered chain through 0019 for this revision.

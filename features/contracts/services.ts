@@ -13,6 +13,11 @@ type Configuration={
 };
 const config=env as Configuration;
 
+export function scannerReady(){
+  const required=config.DOCUMENT_SCAN_REQUIRED??"false";
+  return required==="false"||(required==="true"&&typeof config.DOCUMENT_SCANNER?.fetch==="function");
+}
+
 export function uploadLimit(){
   const value=Number(config.DOCUMENT_LIMIT_BYTES??maxBytes);
   if(!Number.isSafeInteger(value)||value<1||value>maxBytes)

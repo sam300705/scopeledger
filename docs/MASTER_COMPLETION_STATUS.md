@@ -146,3 +146,7 @@ Continue section 25 of /workspace/attachments/21f12575-af2c-4c11-9787-8805a05bc3
 ## Section 25 · infrastructure checkpoint in progress
 
 Queue wake-ups use a generic drain message with scheduled fallback. Added health and readiness endpoints, .env.example and scripts/release-config.mjs. Local integration checks (64) and document Worker test (1) passed. The staging example web configuration completed a Wrangler dry run against the existing build. No live resources were provisioned. Resume by rebuilding the app with these changes, validating generated profiles and completing the section 25 setup, recovery and cost documentation.
+
+## Section 25 · local release verification after fb2fc98 and handoff 9a68cdf
+
+The active master is ScopeLedger-Continuation.txt in this branch. Clean initial checkout, Node 24.22.3 and pinned pnpm 11.25.0. All ten original CI verification commands after install and before build passed. Fresh build passed. Added release input guards, scanner and storage readiness checks, deployment runbooks and isolated profile verification. No migration edits. 65 integration and two config checks passed. All eight example dry runs, migrations 0000–0019, built health and ready, anonymous denial and two header tests passed. Separate restore and document Worker fixtures passed. Remote service configuration, backups and live rollback remain unverified. Section 26 follows up on browser failures in fresh history search and logout plus full lint.
