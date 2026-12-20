@@ -37,3 +37,17 @@ Optional rendering requires Pandoc, Chromium and Playwright available to Node vi
 ### Reviewing quantity conflicts
 
 The offline SQLite experiment stores rejected commit attempts for stale revisions, changed idempotency payloads and unknown evidence in the conflict table. Inspect reason, expected and observed revisions, quantity and token against the scoped audit record. Repeated identical failures at the same revision produce one record. Only an authorized reviewer or owner can submit. Previews and denied requests leave no records. Correct the underlying evidence and review a fresh preview before submitting with a new token. This rehearsal has no hosted endpoint or automatic resolution.
+
+### G22 paired rehearsal
+
+Run `pnpm exec tsx experiments/paired-rehearsal.ts` from the repository root. Eight fictional pairs retain their ordered digit sequences (including Devanagari) and the counts of explicit negative markers in this narrow vocabulary. Two require particular attention. “Add 2 pages and include SMS nahi” receives a Likely English hint and is split. “४ pages jodo aur २ reports nahi” contains two quantities and one negation. Review which action the negation modifies. UTF-16 spans refer separately to the original and gloss, including an emoji fixture. Neither matching counts nor the absence of a flag establishes meaning. The glosses have no independent bilingual approval. Keep the output separate from benchmark labels.
+
+### G24 extended checks
+
+Use a fresh clone and the frozen install above, then run the following with Playwright and Chromium available. The worker dry run generates local code used by the emulator.
+
+```sh
+export CHROMIUM_PATH=/usr/bin/chromium
+pnpm exec wrangler deploy --dry-run --config workers/wrangler.documents.jsonc --outdir "$PWD/outputs/docworker"
+node --test tests/integration.cjs tests/entitlements.test.mjs tests/pilot-browser.cjs tests/restore.cjs tests/document-worker.cjs tests/release-config.mjs
+```
