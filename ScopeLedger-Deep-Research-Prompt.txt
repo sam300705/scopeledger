@@ -1,0 +1,2749 @@
+# SCOPELEDGER AI — MASTER DEEP RESEARCH, PRODUCT INNOVATION,
+# ADVANCED AI ENGINEERING AND COMMERCIALIZATION RESEARCH
+
+## 1. PRIMARY OBJECTIVE
+
+Conduct an exhaustive, evidence-based, multidisciplinary
+deep research investigation into my existing project,
+ScopeLedger AI.
+
+My objective is to develop ScopeLedger AI into an exceptional:
+
+1. B.Tech Computer Science and Engineering final-year project.
+2. Artificial intelligence research project.
+3. Advanced Natural Language Processing application.
+4. Research-paper-worthy engineering contribution.
+5. Production-capable multi-tenant SaaS platform.
+6. Commercially viable startup product.
+7. Professional software engineering portfolio project.
+8. Potential enterprise-grade contract intelligence platform.
+
+I want to understand everything that is still required to
+make this project genuinely innovative, useful, reliable,
+technically advanced and commercially competitive.
+
+Research beyond my existing requirements.
+
+Identify gaps I have overlooked.
+
+Challenge my assumptions.
+
+Recommend stronger alternatives where justified by evidence.
+
+Investigate whether my existing architecture, research
+methodology and commercial strategy are appropriate.
+
+Do not simply praise the project.
+
+Provide an independent, critical and technically detailed
+assessment grounded in verifiable evidence.
+
+The final research must be directly actionable by an AI
+software engineering agent that will implement the findings.
+
+============================================================
+2. EXISTING PROJECT INFORMATION
+============================================================
+
+Project name:
+ScopeLedger AI
+
+Repository:
+https://github.com/sam300705/scopeledger
+
+Primary development branch:
+feature/scopeledger-ai-foundation
+
+Last known verified handoff commit:
+6fef49deef972d01b685b649caf1c67e7990bb55
+
+Full master project requirements:
+ScopeLedger-Continuation.txt
+
+Direct URL:
+https://raw.githubusercontent.com/sam300705/scopeledger/6fef49deef972d01b685b649caf1c67e7990bb55/ScopeLedger-Continuation.txt
+
+Check the latest available repository state before beginning.
+
+The repository may have received additional implementation
+after the above commit.
+
+Use the newest compatible implementation.
+
+Do not assume that the default main branch contains all
+current development.
+
+Inspect the available branches and determine which code
+represents the current application.
+
+Read the following files where available:
+
+- README.md
+- ScopeLedger-Continuation.txt
+- docs/MASTER_COMPLETION_PLAN.md
+- docs/MASTER_COMPLETION_STATUS.md
+- docs/ACCEPTANCE_MATRIX.md
+- docs/ARCHITECTURE.md
+- docs/DATA_MODEL.md
+- docs/API_REFERENCE.md
+- docs/IMPLEMENTATION_STATUS.md
+- docs/KNOWN_LIMITATIONS.md
+- docs/EXTERNAL_DEPENDENCIES.md
+- docs/RESEARCH.md
+- docs/RESEARCH_METHODOLOGY.md
+- docs/RETRIEVAL.md
+- docs/SCOPE_ANALYSIS.md
+- docs/COMMERCIAL.md
+- docs/SECURITY_MODEL.md
+- docs/SECURITY_AUDIT.md
+- docs/THREAT_MODEL.md
+- docs/PRIVACY_MODEL.md
+- docs/TEST_REPORT.md
+- docs/DEPLOYMENT_GUIDE.md
+- docs/UNIVERSITY_DEMO.md
+- bench/README.md
+- bench/results/
+- bench/scopechangebench.json
+- .github/workflows/ci.yml
+
+Inspect relevant implementation files, database schemas,
+API routes, evaluation scripts and tests.
+
+If repository access is unavailable, explicitly identify
+which conclusions rely on the supplied documentation.
+
+Never pretend to have inspected inaccessible files.
+
+============================================================
+3. PROJECT PROBLEM STATEMENT
+============================================================
+
+Software development agencies, freelancers, consultants and
+service companies frequently experience scope creep.
+
+Clients request additional functionality, design changes,
+integrations, revisions, operational support and other work
+through informal messages.
+
+These requests may exceed previously agreed deliverables.
+
+Organizations frequently perform this additional work
+without documenting its contractual basis, financial impact,
+delivery impact or approval status.
+
+This causes:
+
+- Revenue leakage.
+- Unpaid work.
+- Reduced profit margins.
+- Project delays.
+- Contractual disputes.
+- Client dissatisfaction.
+- Unclear delivery expectations.
+- Weak commercial evidence.
+- Poor resource planning.
+- Employee overwork.
+- Unrecorded commitments.
+- Inconsistent project management.
+
+ScopeLedger AI attempts to solve this problem by combining:
+
+- Contract ingestion.
+- Requirements engineering.
+- Document intelligence.
+- Natural Language Processing.
+- Semantic search.
+- Retrieval-Augmented Generation.
+- Contractual evidence analysis.
+- Scope classification.
+- Explainable AI.
+- Human review.
+- Commercial estimation.
+- Client authorization.
+- Delivery tracking.
+- Financial reconciliation.
+- Evidence management.
+- SaaS architecture.
+
+Research whether this problem is sufficiently important,
+commercially valuable and academically meaningful.
+
+Investigate the strongest possible formulation of the
+problem.
+
+Determine where existing project management, contract
+management and financial systems fail to solve it.
+
+============================================================
+4. CURRENT IMPLEMENTATION BASELINE
+============================================================
+
+The existing project includes substantial implementation of:
+
+- Independent OIDC authentication.
+- Organization management.
+- Role-based access control.
+- Team invitations.
+- Client management.
+- Project management.
+- Contract ingestion.
+- TXT, PDF and DOCX processing.
+- Optional OCR integration.
+- Versioned contractual baselines.
+- Contract amendment management.
+- Evidence vault.
+- Hybrid clause retrieval.
+- BM25.
+- MiniLM embeddings.
+- Reciprocal Rank Fusion.
+- Atomic request decomposition.
+- Five-class scope classification.
+- Numerical constraint detection.
+- Human review and correction.
+- Commercial estimation.
+- Versioned PDF proposals.
+- Independent client portal.
+- Authenticated approval workflows.
+- Delivery management.
+- Invoice and partial payment records.
+- Credits and reversals.
+- Commercial reporting.
+- Audit history.
+- Privacy management.
+- AI usage monitoring.
+- Guided onboarding.
+- Background processing.
+- Cloudflare deployment configuration.
+- Local deployment verification.
+
+The existing architecture includes technologies such as:
+
+- TypeScript.
+- React.
+- Next.js-compatible Vinext.
+- Cloudflare Workers.
+- Cloudflare D1.
+- Cloudflare R2.
+- Cloudflare Queues.
+- Drizzle ORM.
+- Zod.
+- Local ONNX inference.
+- Semantic embeddings.
+- SQLite-based testing.
+
+Verify the actual implementation before treating these
+features as complete.
+
+The previously recorded milestone was Section 26,
+CI/CD and reliability.
+
+============================================================
+5. CURRENT RESEARCH PERFORMANCE
+============================================================
+
+The previously reproducible research pilot contained:
+
+- 50 synthetic requests.
+- 10 fictional contract families.
+- 60 contractual clauses.
+- 20 test requests.
+- Five target classifications.
+- Five comparison methods.
+- 100 comparison predictions.
+
+Previously reproduced results included:
+
+Hybrid Recall@3:
+100% across 16 evidence-bearing test requests.
+
+Classification macro-F1:
+Approximately 53.46%.
+
+Classification accuracy:
+55%.
+
+In-scope recall:
+25%.
+
+Citation precision:
+87.5%.
+
+Citation recall:
+58.33%.
+
+These are exploratory results from a small synthetic pilot.
+
+Historical claims of a 300-request benchmark, 89.33%
+macro-F1 and 90% classification accuracy require independent
+artifact verification.
+
+Research the actual current benchmark files and determine
+which results can be reproduced.
+
+Do not combine metrics from incompatible experimental
+conditions.
+
+Do not present historical claims as verified results.
+
+Investigate why good retrieval performance can coexist with
+weak classification performance.
+
+Determine what methodological and architectural changes
+could improve the results.
+
+============================================================
+6. RESEARCH METHODOLOGY AND SOURCE QUALITY
+============================================================
+
+Perform genuine deep research using current and credible
+sources.
+
+Prioritize:
+
+1. Peer-reviewed research papers.
+2. ACL Anthology.
+3. IEEE Xplore.
+4. ACM Digital Library.
+5. Springer and Elsevier research.
+6. Official benchmark repositories.
+7. Author-published research implementations.
+8. Official technical documentation.
+9. Official model cards.
+10. Government and regulatory publications.
+11. Reputable industry reports.
+12. Official competitor documentation.
+13. Official cloud infrastructure pricing.
+14. Public customer feedback where appropriate.
+
+Use preprints carefully and distinguish them from
+peer-reviewed work.
+
+Include foundational research and the latest available
+developments through the date of the investigation.
+
+Aim for 60–100 high-quality sources where justified.
+
+Prioritize relevance and authenticity over citation count.
+
+For important references, provide:
+
+- Paper or publication title.
+- Authors or publishing organization.
+- Publication year.
+- Venue.
+- DOI where available.
+- Direct URL.
+- Main contribution.
+- Research methodology.
+- Dataset.
+- Reported results.
+- Limitations.
+- Relevance to ScopeLedger.
+- Potential implementation value.
+
+Verify citation existence.
+
+Never invent:
+
+- Academic papers.
+- Authors.
+- DOI numbers.
+- Model results.
+- Market statistics.
+- Customer interviews.
+- Product capabilities.
+- Pricing information.
+- Regulatory requirements.
+
+Clearly separate:
+
+- Verified facts.
+- Experimental evidence.
+- Engineering recommendations.
+- Estimates.
+- Assumptions.
+- Research hypotheses.
+- Unverified claims.
+- Open questions.
+
+============================================================
+7. SYSTEMATIC LITERATURE REVIEW
+============================================================
+
+Conduct a structured literature review covering:
+
+- Automated contract analysis.
+- Legal Natural Language Processing.
+- Requirements engineering.
+- Software requirements traceability.
+- Scope creep detection.
+- Software change request management.
+- Contractual obligation extraction.
+- Natural Language Inference.
+- Semantic textual similarity.
+- Document-level reasoning.
+- Legal question answering.
+- Explainable AI.
+- Human-in-the-loop decision support.
+- Automated software effort estimation.
+- Revenue leakage detection.
+- AI-assisted project management.
+- Contract lifecycle management.
+- Commercial risk intelligence.
+
+Document:
+
+- Search databases.
+- Search queries.
+- Inclusion criteria.
+- Exclusion criteria.
+- Duplicate handling.
+- Publication periods.
+- Quality assessment.
+- Research themes.
+- Unresolved research problems.
+
+Provide a literature review comparison matrix.
+
+Identify at least 20 highly relevant academic works for
+detailed examination if credible sources are available.
+
+Identify where existing research stops and where
+ScopeLedger can contribute.
+
+Explain what would constitute a legitimate novel research
+contribution.
+
+Avoid claiming that ScopeLedger is the world's first system
+unless strong evidence supports that claim.
+
+============================================================
+8. RESEARCH GAP AND ACADEMIC NOVELTY
+============================================================
+
+Investigate possible research contributions including:
+
+A. Evidence-grounded scope creep classification.
+
+B. Contract-aware change request analysis.
+
+C. Hybrid retrieval and structured contractual reasoning.
+
+D. Numerical constraint-aware scope classification.
+
+E. Amendment-aware contractual intelligence.
+
+F. Explainable commercial impact prediction.
+
+G. Multilingual scope change detection.
+
+H. Human correction-driven learning.
+
+I. Evidence-backed uncertainty estimation.
+
+J. Contract-to-requirement traceability graphs.
+
+K. Joint classification and contractual evidence selection.
+
+L. Cumulative scope consumption analysis.
+
+M. Temporal contractual reasoning.
+
+N. Human-AI collaborative scope assessment.
+
+Evaluate each contribution according to:
+
+- Originality.
+- Existing literature.
+- Technical difficulty.
+- Academic significance.
+- Measurability.
+- Dataset availability.
+- Commercial value.
+- Reproducibility.
+- Implementation cost.
+- B.Tech feasibility.
+- Publication potential.
+
+Rank the strongest research contributions.
+
+Recommend:
+
+1. One primary research contribution.
+2. Two secondary research contributions.
+3. One optional experimental contribution.
+
+Develop:
+
+- Research title.
+- Problem statement.
+- Research questions.
+- Research hypotheses.
+- Independent variables.
+- Dependent variables.
+- Experimental controls.
+- Evaluation methods.
+- Expected contribution.
+- Threats to validity.
+
+Investigate whether the following proposed research title
+is appropriate:
+
+“ScopeLedger AI: An Evidence-Grounded Hybrid Retrieval and
+Constraint-Aware Framework for Contractual Scope Change
+Detection in Software Development Projects.”
+
+Suggest stronger alternatives if appropriate.
+
+============================================================
+9. ADVANCED AI ARCHITECTURE
+============================================================
+
+Research the optimal architecture for ScopeLedger AI.
+
+Compare:
+
+- Rule-based classification.
+- Classical machine learning.
+- Transformer-based classification.
+- Sentence embeddings.
+- Bi-encoders.
+- Cross-encoders.
+- Natural Language Inference.
+- Retrieval-Augmented Generation.
+- Knowledge Graph RAG.
+- Small language models.
+- Large language models.
+- Neuro-symbolic reasoning.
+- Hybrid deterministic and probabilistic systems.
+
+Evaluate the following proposed pipeline:
+
+Client request
+→ Language detection
+→ Input normalization
+→ Request decomposition
+→ Entity extraction
+→ Numerical constraint extraction
+→ Relevant baseline selection
+→ Lexical retrieval
+→ Semantic retrieval
+→ Rank fusion
+→ Cross-encoder reranking
+→ Contractual entailment analysis
+→ Numerical reasoning
+→ Amendment resolution
+→ Evidence verification
+→ Scope classification
+→ Confidence and uncertainty estimation
+→ Human review
+→ Commercial impact estimation
+→ Proposal generation
+→ Client decision
+→ Evidence preservation.
+
+Determine which stages are necessary.
+
+Identify redundant complexity.
+
+Recommend alternatives where simpler approaches are likely
+to perform equally well.
+
+Provide:
+
+- High-level architecture.
+- Detailed component architecture.
+- Data flow.
+- Inference sequence.
+- Failure handling.
+- Model interfaces.
+- Input and output schemas.
+- Training and evaluation separation.
+- Local execution options.
+- Cloud execution options.
+- Estimated resource requirements.
+- Latency considerations.
+- Cost considerations.
+
+============================================================
+10. CONTRACT INTELLIGENCE AND LEGAL NLP
+============================================================
+
+Research and compare relevant datasets and frameworks such as:
+
+- ContractNLI.
+- CUAD.
+- LEDGAR.
+- LexGLUE.
+- LegalBench.
+- MAUD.
+- DocNLI.
+- MultiNLI.
+- SNLI.
+- BEIR.
+- Other suitable contemporary benchmarks.
+
+Verify their actual contents, licenses and suitability.
+
+Determine whether these datasets can be used for:
+
+- Transfer learning.
+- Fine-tuning.
+- Evaluation.
+- Weak supervision.
+- Clause classification.
+- Contractual entailment.
+- Obligation extraction.
+- Evidence retrieval.
+
+Explain the domain mismatch between general legal documents
+and software development agreements.
+
+Investigate how to model:
+
+- Deliverables.
+- Explicit inclusions.
+- Explicit exclusions.
+- Assumptions.
+- Client responsibilities.
+- Dependencies.
+- Acceptance criteria.
+- Revision limits.
+- Maintenance obligations.
+- Support periods.
+- Warranty clauses.
+- Payment conditions.
+- Third-party services.
+- Integrations.
+- Change-order requirements.
+- Contractual exceptions.
+- Conditional obligations.
+- Precedence.
+- Effective dates.
+
+Design a structured contract representation suitable for
+ScopeLedger AI.
+
+Determine how to preserve exact source quotations, page
+numbers, paragraph references and clause identifiers.
+
+Research how the application should communicate uncertainty
+without implying legal authority.
+
+============================================================
+11. ADVANCED RETRIEVAL AND RAG
+============================================================
+
+Investigate how to improve the current retrieval engine.
+
+Compare:
+
+- BM25.
+- TF-IDF.
+- Dense embeddings.
+- Hybrid retrieval.
+- Reciprocal Rank Fusion.
+- Weighted rank fusion.
+- Cross-encoder reranking.
+- Multi-vector retrieval.
+- Hierarchical retrieval.
+- Graph-based retrieval.
+- Query expansion.
+- Contextual retrieval.
+- Parent-child document retrieval.
+- Late interaction retrieval.
+
+Evaluate relevant model families, including:
+
+- MiniLM.
+- MPNet.
+- BGE.
+- E5.
+- GTE.
+- multilingual-e5.
+- BGE-M3.
+- Modern embedding and reranking models available at
+  the time of research.
+
+Verify:
+
+- Commercial licensing.
+- Model size.
+- Supported languages.
+- Context limits.
+- CPU feasibility.
+- Browser feasibility.
+- ONNX availability.
+- Inference latency.
+- Memory requirements.
+- Infrastructure requirements.
+- Training data limitations.
+- Expected domain suitability.
+
+Determine the best retrieval strategy for:
+
+- Small contracts.
+- Large multi-page contracts.
+- Multiple contractual documents.
+- Multiple amendment versions.
+- Cross-document contradictions.
+- Multilingual requests.
+- Implicit requirements.
+- Numerical constraints.
+- Missing contractual evidence.
+
+Research whether Cloudflare Vectorize is justified at
+different customer scales.
+
+Compare browser-local retrieval with hosted vector search.
+
+Recommend when to use each architecture.
+
+============================================================
+12. IMPROVING FIVE-CLASS SCOPE CLASSIFICATION
+============================================================
+
+Investigate how to improve the existing five-class classifier.
+
+Current classes:
+
+1. In Scope.
+2. Out of Scope.
+3. Partially in Scope.
+4. Ambiguous.
+5. Insufficient Evidence.
+
+Develop precise, mutually distinguishable definitions.
+
+Investigate whether five classes are sufficient.
+
+Consider cases where:
+
+- A request is explicitly included.
+- A request is explicitly excluded.
+- A request exceeds a numerical limit.
+- A request contains both included and excluded components.
+- The contract contains conflicting clauses.
+- The agreement is silent.
+- An amendment changes an original obligation.
+- A request is a defect correction.
+- A request is maintenance.
+- A request is a clarification.
+- A request is an enhancement.
+- A request involves third-party dependency.
+- A request has already been partially fulfilled.
+
+Determine whether defect, enhancement, maintenance and
+clarification should be separate classifications or
+additional attributes.
+
+Investigate the causes of low in-scope recall.
+
+Research:
+
+- Class imbalance.
+- Conservative classification bias.
+- Retrieval and classification mismatch.
+- Evidence threshold selection.
+- Negative sampling.
+- Hard-negative mining.
+- Contrastive learning.
+- Label ambiguity.
+- Domain adaptation.
+- Multi-task learning.
+- Cost-sensitive classification.
+- Selective prediction.
+- Abstention policies.
+- Confidence calibration.
+
+Recommend an experimental strategy for improving macro-F1
+without compromising precision, reliability or contractual
+evidence quality.
+
+Do not guarantee any numerical performance.
+
+============================================================
+13. NUMERICAL AND CUMULATIVE SCOPE REASONING
+============================================================
+
+Research a dedicated numerical reasoning engine.
+
+Examples:
+
+Contract:
+Includes three revision rounds.
+
+Previously completed:
+Two revision rounds.
+
+New request:
+Two more revision rounds.
+
+Expected interpretation:
+One remaining included revision.
+One potentially additional revision.
+
+Another example:
+
+Contract:
+Includes ten API endpoints.
+
+Delivered:
+Eight endpoints.
+
+Requested:
+Five additional endpoints.
+
+Expected interpretation:
+Two potentially included endpoints and three potentially
+additional endpoints, subject to endpoint equivalence,
+previous decisions and applicable contract conditions.
+
+Investigate:
+
+- Quantity extraction.
+- Unit normalization.
+- Written numbers.
+- Ordinal numbers.
+- Comparative expressions.
+- Maximum and minimum limits.
+- Inclusive and exclusive boundaries.
+- Additional versus replacement quantities.
+- Cumulative entitlement consumption.
+- Partial fulfillment.
+- Shared allowances.
+- Revision history.
+- Reversals and corrections.
+- Amendment-adjusted quantities.
+- Dependencies.
+- Time-based limits.
+- Recurring allowances.
+- Missing delivery history.
+
+Develop a formal mathematical representation.
+
+Design an entitlement ledger that preserves:
+
+- Original allowance.
+- Approved amendments.
+- Consumed quantity.
+- Reserved quantity.
+- Reversed quantity.
+- Remaining quantity.
+- Potential overage.
+- Supporting evidence.
+- Effective date.
+- Human verification.
+
+Research how to prevent double-counting and concurrent
+allocation conflicts.
+
+Do not assume that requested work has already consumed a
+contractual entitlement.
+
+Evaluate whether this mechanism could become a primary
+academic research contribution.
+
+============================================================
+14. CONTRACT AMENDMENT AND TEMPORAL REASONING
+============================================================
+
+Investigate how to determine the governing agreement when
+multiple documents exist.
+
+Examples:
+
+- Original master service agreement.
+- Statement of work.
+- Revised statement of work.
+- Amendment.
+- Approved change order.
+- Client email clarification.
+- Signed meeting minutes.
+- Subsequent commercial proposal.
+
+Research:
+
+- Contract hierarchy.
+- Explicit precedence.
+- Effective dates.
+- Superseded clauses.
+- Replacement clauses.
+- Partial amendments.
+- Contradictory provisions.
+- Retroactive changes.
+- Future effective changes.
+- Authorization evidence.
+- Historical reconstruction.
+
+Design a version-aware reasoning engine.
+
+Explain when the system can automatically select a governing
+version and when human review is mandatory.
+
+Preserve historical decisions against the exact contractual
+version used at the time.
+
+============================================================
+15. CONTRACT KNOWLEDGE GRAPH
+============================================================
+
+Research a knowledge graph architecture connecting:
+
+- Organizations.
+- Clients.
+- Projects.
+- Contracts.
+- Contract versions.
+- Clauses.
+- Requirements.
+- Deliverables.
+- Obligations.
+- Exclusions.
+- Dependencies.
+- Numerical entitlements.
+- Change requests.
+- Scope items.
+- Estimates.
+- Proposals.
+- Approvals.
+- Deliveries.
+- Invoices.
+- Payments.
+- Evidence.
+
+Evaluate relationship types including:
+
+- Includes.
+- Excludes.
+- Depends on.
+- Replaces.
+- Supersedes.
+- Contradicts.
+- Supports.
+- Consumes.
+- Exceeds.
+- Authorizes.
+- Delivers.
+- Invoices.
+- Settles.
+
+Compare relational graph representations, recursive SQL,
+specialized graph databases and hybrid architectures.
+
+Determine whether an independent graph database is actually
+necessary.
+
+Design the following capabilities:
+
+- Interactive scope graph.
+- Requirement traceability.
+- Amendment impact analysis.
+- Unfulfilled obligation detection.
+- Conflicting commitment detection.
+- Scope consumption visualization.
+- Evidence lineage.
+- Commercial impact visualization.
+
+Recommend suitable visualization libraries and graph layout
+strategies.
+
+Evaluate usability and accessibility.
+
+Explain the research value of graph-assisted retrieval
+compared with standard hybrid retrieval.
+
+============================================================
+16. NEW SCOPECHANGEBENCH RESEARCH DATASET
+============================================================
+
+Design a new versioned benchmark that preserves the existing
+frozen pilot.
+
+Target 500–1,000 high-quality cases if feasible and
+scientifically useful.
+
+Investigate the appropriate number of:
+
+- Contract families.
+- Contracts.
+- Amendments.
+- Clauses.
+- Request messages.
+- Atomic requests.
+- Positive evidence examples.
+- Negative evidence examples.
+- Difficult examples.
+- Multilingual examples.
+
+Include:
+
+- Websites.
+- E-commerce applications.
+- Mobile applications.
+- SaaS platforms.
+- ERP systems.
+- CRM systems.
+- Payment integrations.
+- Cloud migrations.
+- AI applications.
+- API development.
+- UI/UX design.
+- Maintenance agreements.
+- Technical consulting.
+- Digital marketing services.
+- Support contracts.
+
+Include challenging cases involving:
+
+- Negation.
+- Paraphrasing.
+- Numerical exceedance.
+- Partial coverage.
+- Conditional statements.
+- Contradictions.
+- Missing information.
+- Amendment changes.
+- Implicit assumptions.
+- Informal client language.
+- Typographical mistakes.
+- Multiple simultaneous requests.
+- Cumulative consumption.
+- Defect versus enhancement ambiguity.
+
+Develop:
+
+1. Dataset schema.
+2. Data dictionary.
+3. Annotation guidelines.
+4. Synthetic generation protocol.
+5. Human validation protocol.
+6. Dataset quality checks.
+7. Deduplication procedure.
+8. Contract-family separation.
+9. Train, development and test splitting.
+10. Leakage prevention.
+11. Frozen test-set procedure.
+12. Dataset versioning.
+13. Dataset documentation.
+14. Licensing and consent policy.
+
+Determine whether the requested dataset size is sufficient
+for each proposed experiment.
+
+Use statistical reasoning to justify sample sizes.
+
+Never present synthetic data as real customer data.
+
+============================================================
+17. INDEPENDENT HUMAN ANNOTATION
+============================================================
+
+Design a scientifically credible independent annotation
+workflow.
+
+Include:
+
+- At least two independent reviewers.
+- Reviewer eligibility.
+- Reviewer training.
+- Separate practice examples.
+- Blind annotation.
+- Evidence selection.
+- Classification selection.
+- Uncertainty recording.
+- Disagreement tracking.
+- Adjudication.
+- Quality control.
+- Import validation.
+- Inter-annotator agreement.
+- Evidence-level agreement.
+- Dataset correction history.
+
+Investigate:
+
+- Cohen's kappa.
+- Krippendorff's alpha.
+- Weighted agreement where appropriate.
+- Jaccard similarity for evidence sets.
+- Span-level evidence F1.
+- Raw agreement.
+- Class-specific agreement.
+
+Recommend suitable metrics and explain limitations.
+
+Estimate the reviewer effort required.
+
+Design a small local annotation application where useful.
+
+Do not invent annotators, annotation results, reviewer
+agreement or adjudication decisions.
+
+============================================================
+18. EXPERIMENTAL DESIGN
+============================================================
+
+Propose a rigorous experiment matrix.
+
+Possible experiments:
+
+E0 — Deterministic keyword rules.
+
+E1 — BM25 with a fixed classifier.
+
+E2 — Dense embedding retrieval with a fixed classifier.
+
+E3 — Hybrid retrieval with Reciprocal Rank Fusion.
+
+E4 — Hybrid retrieval with cross-encoder reranking.
+
+E5 — Hybrid retrieval with Natural Language Inference.
+
+E6 — Hybrid retrieval with numerical reasoning.
+
+E7 — Hybrid retrieval with amendment-aware reasoning.
+
+E8 — Hybrid retrieval with cumulative entitlement tracking.
+
+E9 — Evidence-constrained language model classification.
+
+E10 — Combined hybrid neuro-symbolic architecture.
+
+E11 — Knowledge graph-assisted contractual reasoning.
+
+E12 — Human-AI collaborative decision making.
+
+Identify which experiments are essential, optional or
+infeasible within a student budget.
+
+Ensure fair comparison.
+
+Where possible, vary one component at a time.
+
+Include ablation studies for:
+
+- Semantic embeddings.
+- BM25.
+- Reranking.
+- Numerical constraints.
+- Amendment resolution.
+- Request decomposition.
+- Evidence verification.
+- Knowledge graph context.
+- Uncertainty thresholds.
+- Human feedback.
+
+Include both oracle atomic segmentation and automatic
+segmentation to quantify decomposition error.
+
+Distinguish retrieval improvements from classifier
+improvements.
+
+Avoid tuning on the final held-out test set.
+
+============================================================
+19. EVALUATION AND STATISTICAL ANALYSIS
+============================================================
+
+Develop a complete evaluation framework.
+
+Retrieval metrics:
+
+- Recall@1.
+- Recall@3.
+- Recall@5.
+- Precision@K.
+- MRR.
+- nDCG.
+- Evidence coverage.
+- Missing-evidence behavior.
+
+Classification metrics:
+
+- Accuracy.
+- Macro-F1.
+- Weighted F1.
+- Micro-F1 where informative.
+- Per-class precision.
+- Per-class recall.
+- Per-class F1.
+- Confusion matrix.
+- Balanced accuracy.
+- Matthews correlation coefficient.
+
+Evidence metrics:
+
+- Citation precision.
+- Citation recall.
+- Citation F1.
+- Exact source match.
+- Unsupported claim rate.
+- Fabricated citation rate.
+- Contradiction identification.
+
+Confidence metrics:
+
+- Brier score.
+- Expected Calibration Error.
+- Reliability diagrams.
+- Coverage versus risk.
+- Abstention performance.
+
+Operational metrics:
+
+- Inference latency.
+- p50, p95 and p99 latency.
+- Memory consumption.
+- Token consumption.
+- Cost per analysis.
+- Throughput.
+- Error rate.
+
+Human evaluation metrics:
+
+- Decision time.
+- Correction frequency.
+- Reviewer agreement.
+- Evidence inspection time.
+- Perceived workload.
+- Trust calibration.
+- User satisfaction.
+
+Investigate appropriate statistical techniques:
+
+- Contract-clustered bootstrap confidence intervals.
+- Paired statistical tests.
+- McNemar’s test where appropriate.
+- Permutation tests.
+- Effect sizes.
+- Multiple-comparison correction.
+- Power analysis.
+
+Explain which metrics should be primary.
+
+Develop a reproducibility protocol including:
+
+- Random seeds.
+- Environment versions.
+- Model versions.
+- Dataset hashes.
+- Configuration files.
+- Raw predictions.
+- Confidence intervals.
+- Failure analysis.
+- Experiment manifests.
+
+============================================================
+20. CONFIDENCE, UNCERTAINTY AND EXPLAINABLE AI
+============================================================
+
+Research how to provide meaningful confidence indicators.
+
+Investigate:
+
+- Temperature scaling.
+- Isotonic regression.
+- Platt scaling.
+- Conformal prediction.
+- Selective classification.
+- Evidence sufficiency scores.
+- Contradiction scores.
+- Retrieval agreement.
+- Model disagreement.
+- Out-of-distribution detection.
+- Decision thresholds.
+
+Explain when a system should abstain.
+
+Design an evidence-grounded recommendation containing:
+
+- Overall classification.
+- Atomic item classifications.
+- Supporting clauses.
+- Conflicting clauses.
+- Relevant quantities.
+- Remaining allowances.
+- Concise evidence-based rationale.
+- Missing information.
+- Uncertainty status.
+- Clarification questions.
+- Recommended human action.
+- Commercial implications.
+
+Do not display invented confidence percentages.
+
+Investigate how to communicate uncertainty so that users
+understand the limitations of AI-generated recommendations.
+
+============================================================
+21. HUMAN-IN-THE-LOOP LEARNING
+============================================================
+
+Research how ScopeLedger can improve through user corrections.
+
+Design a workflow recording:
+
+- Original model prediction.
+- Supporting evidence.
+- Human correction.
+- Corrected evidence.
+- Correction reason.
+- Reviewer role.
+- Model version.
+- Contract version.
+- Timestamp.
+- Final commercial outcome.
+
+Investigate:
+
+- Active learning.
+- Hard-example selection.
+- Feedback quality.
+- Reviewer disagreement.
+- Label noise.
+- Model drift.
+- Dataset contamination.
+- Privacy-preserving feedback.
+- Tenant-specific preferences.
+- Model evaluation before promotion.
+- Rollback after performance degradation.
+
+Determine whether customer corrections should be used for
+training.
+
+Default to keeping customer data isolated.
+
+Require explicit authorization and appropriate privacy
+controls before any cross-customer training.
+
+============================================================
+22. MULTILINGUAL AND HINGLISH INTELLIGENCE
+============================================================
+
+Research how ScopeLedger could support the Indian software
+services and freelance market.
+
+Investigate:
+
+- English.
+- Hindi.
+- Romanized Hindi.
+- Hinglish.
+- Code-switching.
+- Informal abbreviations.
+- Regional language expressions.
+- Speech-to-text transcripts.
+- WhatsApp-style messages.
+
+Examples:
+
+“Bhai ek aur payment gateway add kar do.”
+
+“Ye toh pehle se scope mein tha.”
+
+“Bas ek chhota sa change hai.”
+
+“Isme 2 aur reports bhi chahiye.”
+
+“Client bol raha hai ki changes free mein karne hain.”
+
+Evaluate:
+
+- Multilingual embeddings.
+- Indic language models.
+- Multilingual E5.
+- IndicBERT.
+- MuRIL.
+- XLM-R.
+- Translation-first pipelines.
+- Direct multilingual classification.
+- Language-aware normalization.
+
+Verify contemporary model suitability and licensing.
+
+Research whether multilingual software scope classification
+could be an academically novel contribution.
+
+Design a multilingual benchmark and evaluation strategy.
+
+Preserve original messages alongside any translation.
+
+============================================================
+23. PREDICTIVE SCOPE CREEP AND COMMERCIAL ANALYTICS
+============================================================
+
+Research whether ScopeLedger can predict project risks
+before serious commercial problems occur.
+
+Investigate:
+
+- Scope creep probability.
+- Project budget overrun.
+- Delivery delay probability.
+- Unapproved work exposure.
+- Client approval delays.
+- Invoice payment risk.
+- Revision exhaustion.
+- Requirement volatility.
+- Contract ambiguity risk.
+- Project profitability deterioration.
+- Resource utilization.
+
+Propose transparent indicators that can operate using
+limited historical data.
+
+Separate deterministic calculations from machine learning
+predictions.
+
+Research suitable models including:
+
+- Logistic regression.
+- Gradient boosting.
+- Random forests.
+- Survival analysis.
+- Time-series methods.
+- Bayesian models where justified.
+
+Define required data, labels, prediction horizons and
+minimum sample sizes.
+
+Identify potential target leakage.
+
+Explain when there is insufficient evidence for a predictive
+model.
+
+Avoid inventing risk scores before validation.
+
+Develop commercially useful metrics, such as:
+
+- Scope change frequency.
+- Approved additional revenue.
+- Unquoted exposure.
+- Absorbed work value.
+- Effective project margin.
+- Unbilled approved work.
+- Approval turnaround.
+- Contract utilization.
+- Revision consumption rate.
+- Delivery-to-invoice delay.
+- Invoice-to-payment delay.
+
+Propose mathematical formulas for all metrics.
+
+Prevent double-counting of approved, delivered, invoiced
+and collected amounts.
+
+============================================================
+24. ADVANCED COMMERCIAL ESTIMATION
+============================================================
+
+Research accurate software change effort estimation.
+
+Investigate:
+
+- Expert estimation.
+- Three-point estimation.
+- PERT.
+- Function points.
+- Story points.
+- COCOMO II where applicable.
+- Historical analogies.
+- Reference-class forecasting.
+- Machine learning estimation.
+- Monte Carlo simulation.
+- Confidence intervals.
+
+Design an estimation engine capable of handling:
+
+- Developer hours.
+- Designer hours.
+- QA effort.
+- Project management effort.
+- DevOps effort.
+- Integration costs.
+- Infrastructure costs.
+- Third-party licensing.
+- Risk contingency.
+- Profit margins.
+- Taxes.
+- Discounts.
+- Client concessions.
+- Absorbed work.
+- Currency.
+- Delivery dependencies.
+- Parallel tasks.
+
+Research how to estimate delivery impacts without simply
+adding every delay together.
+
+Investigate scenario comparisons:
+
+- Standard delivery.
+- Expedited delivery.
+- Partial absorption.
+- Strategic discount.
+- Deferred delivery.
+- Reduced functionality.
+
+Recommend explainable estimate generation.
+
+Ensure that human authorization remains mandatory for
+commercial commitments.
+
+============================================================
+25. READ-ONLY AI CONTRACT ASSISTANT
+============================================================
+
+Research a trustworthy conversational assistant capable of
+answering questions such as:
+
+- Is payment gateway integration included?
+- How many revisions remain?
+- Which contractual clause supports this decision?
+- What changed after the latest amendment?
+- Which requests are awaiting approval?
+- How much approved work remains uninvoiced?
+- Which agreements expire next month?
+- What evidence supports this charge?
+
+Design:
+
+- Permission-aware retrieval.
+- Contract-scoped answers.
+- Exact citations.
+- Context management.
+- Source navigation.
+- Evidence sufficiency checks.
+- Abstention.
+- Conversation history controls.
+- Cost limits.
+- Clear uncertainty indicators.
+
+Ensure the assistant cannot independently:
+
+- Approve financial requests.
+- Change contracts.
+- Issue invoices.
+- Send client messages.
+- Modify historical decisions.
+- Access another tenant's data.
+
+Determine whether conversational AI genuinely improves
+the product compared with existing structured interfaces.
+
+============================================================
+26. CONTROLLED AI WORKFLOW AUTOMATION
+============================================================
+
+Investigate safe AI-assisted workflows.
+
+Examples:
+
+- Suggesting scope classifications.
+- Preparing clarification questions.
+- Drafting professional change requests.
+- Summarizing amendments.
+- Preparing estimate descriptions.
+- Drafting client-friendly explanations.
+- Highlighting missing acceptance criteria.
+- Scheduling reminders.
+- Suggesting evidence for review.
+
+Define clear boundaries between:
+
+- Read-only operations.
+- Draft generation.
+- Human-approved actions.
+- Prohibited autonomous actions.
+
+Research approval gates, action previews, cancellation,
+audit records, idempotency and recovery.
+
+Recommend a practical implementation with minimal
+unnecessary complexity.
+
+============================================================
+27. COMPETITOR AND MARKET RESEARCH
+============================================================
+
+Perform current competitor research.
+
+Investigate relevant products such as:
+
+- Jira.
+- Asana.
+- ClickUp.
+- Monday.com.
+- Linear.
+- Notion.
+- Productive.
+- Scoro.
+- Teamwork.
+- Bonsai.
+- HoneyBook.
+- PandaDoc.
+- DocuSign.
+- Ironclad.
+- Juro.
+- Contractbook.
+- Icertis.
+- SpotDraft.
+- Sirion.
+- Other direct or emerging competitors.
+
+Verify whether each product is still active and relevant.
+
+Compare:
+
+- Contract ingestion.
+- Contract intelligence.
+- Scope change detection.
+- Requirements traceability.
+- AI-assisted classification.
+- Automated effort estimation.
+- Commercial change requests.
+- Client approvals.
+- Evidence management.
+- Profitability tracking.
+- Payment tracking.
+- Integrations.
+- Pricing.
+- Small agency suitability.
+- Enterprise suitability.
+
+Investigate direct competitors specifically addressing
+scope creep and unpaid client change requests.
+
+Create:
+
+- Feature comparison matrix.
+- Pricing comparison matrix.
+- Positioning map.
+- SWOT analysis.
+- Market gaps.
+- Competitive advantages.
+- Switching barriers.
+- Differentiation strategy.
+- Reasons customers might reject ScopeLedger.
+- Features customers would pay for.
+- Features that add complexity without value.
+
+Do not assume competitors lack functionality without checking
+their current official documentation.
+
+============================================================
+28. CUSTOMER DISCOVERY AND PRODUCT-MARKET FIT
+============================================================
+
+Research potential customer segments:
+
+- Freelance developers.
+- Web development agencies.
+- Software consultancies.
+- Digital marketing agencies.
+- Design studios.
+- IT service providers.
+- SaaS implementation partners.
+- Custom ERP vendors.
+- Outsourcing companies.
+- Small and medium enterprises.
+
+Identify:
+
+- Primary buyer.
+- Daily user.
+- Decision maker.
+- Pain severity.
+- Current alternatives.
+- Willingness-to-pay hypotheses.
+- Procurement barriers.
+- Trust requirements.
+- Integration requirements.
+- Adoption risks.
+
+Design a real-world pilot program with:
+
+- 5–10 organizations where feasible.
+- Interview questions.
+- Recruitment criteria.
+- Consent process.
+- Baseline measurements.
+- Onboarding procedure.
+- Pilot duration.
+- Success metrics.
+- Feedback forms.
+- Exit criteria.
+- Data retention policy.
+
+Research measurable business outcomes such as:
+
+- Reduced unapproved work.
+- Faster scope decisions.
+- Improved documentation.
+- Reduced proposal preparation time.
+- Higher approval rates.
+- Reduced revenue leakage.
+- Improved client transparency.
+
+Never fabricate interviews or business results.
+
+Provide a validation plan that I can execute independently.
+
+============================================================
+29. PRICING AND BUSINESS MODEL
+============================================================
+
+Investigate suitable pricing strategies for ScopeLedger.
+
+Compare:
+
+- Freemium.
+- Per-user pricing.
+- Per-organization pricing.
+- Per-project pricing.
+- Usage-based pricing.
+- AI credit pricing.
+- Hybrid subscriptions.
+- Enterprise contracts.
+- Lifetime deals.
+
+Develop potential pricing hypotheses for:
+
+- Indian freelancers.
+- Indian software agencies.
+- International freelancers.
+- International agencies.
+- Enterprise customers.
+
+Provide INR and USD estimates with dated exchange-rate
+assumptions.
+
+Model:
+
+- Monthly recurring revenue.
+- Annual recurring revenue.
+- Customer acquisition cost.
+- Customer lifetime value.
+- Gross margin.
+- Infrastructure cost.
+- AI inference cost.
+- Support cost.
+- Churn.
+- Break-even point.
+- Free-to-paid conversion.
+
+Create sensitivity analyses for:
+
+- 10 organizations.
+- 100 organizations.
+- 1,000 organizations.
+- 10,000 organizations.
+
+Use transparent assumptions and formulas.
+
+Do not present hypothetical revenue as actual revenue.
+
+============================================================
+30. UI/UX AND PRODUCT DESIGN RESEARCH
+============================================================
+
+Research professional SaaS design patterns suitable for
+ScopeLedger.
+
+Study:
+
+- Information architecture.
+- Dashboard usability.
+- Decision-oriented workflows.
+- Progressive disclosure.
+- Three-pane evidence review.
+- Contract comparison.
+- Financial data visualization.
+- Mobile usability.
+- Keyboard navigation.
+- Accessibility.
+- Search.
+- Notifications.
+- Empty states.
+- Error recovery.
+- Loading states.
+- Onboarding.
+- Data tables.
+- Command palettes.
+- Contextual help.
+
+Evaluate appropriate design inspiration from contemporary
+professional SaaS applications.
+
+Create an original design direction for ScopeLedger.
+
+Design recommendations for:
+
+- Landing page.
+- Product demonstration.
+- Authentication.
+- Organization selection.
+- Executive dashboard.
+- Project workspace.
+- Evidence vault.
+- Contract intelligence.
+- Scope review.
+- Entitlement ledger.
+- Estimates.
+- Proposals.
+- Client portal.
+- Financial analytics.
+- Reports.
+- Settings.
+- Mobile navigation.
+
+Recommend:
+
+- Color system.
+- Typography.
+- Spacing.
+- Component hierarchy.
+- Responsive breakpoints.
+- Chart design.
+- Accessible interaction states.
+- Data visualization semantics.
+
+Research WCAG 2.2 AA requirements.
+
+Develop a usability evaluation plan using:
+
+- Task completion rate.
+- Time on task.
+- Error rate.
+- System Usability Scale.
+- Cognitive workload.
+- Reviewer confidence.
+- Accessibility checks.
+
+Do not invent usability study results.
+
+============================================================
+31. ADVANCED FEATURE DISCOVERY
+============================================================
+
+Identify at least 30 genuinely useful additional features.
+
+Investigate features including:
+
+1. Scope entitlement ledger.
+2. Contract knowledge graph.
+3. Amendment impact analyzer.
+4. Contract contradiction detector.
+5. Missing requirement detector.
+6. Request-to-clause traceability.
+7. Scope consumption dashboard.
+8. Revision allowance tracker.
+9. AI contract assistant.
+10. Scope change simulator.
+11. Commercial scenario comparison.
+12. Project exposure timeline.
+13. Margin erosion analysis.
+14. Requirement dependency map.
+15. Acceptance criteria generator.
+16. Client clarification workflow.
+17. Proposal comparison.
+18. Project health indicators.
+19. Evidence completeness indicators.
+20. Contract obligation calendar.
+21. Human correction analytics.
+22. Custom organizational scope policies.
+23. Multilingual request analysis.
+24. Voice request transcription.
+25. Email request ingestion.
+26. Project management integrations.
+27. Client-facing scope summaries.
+28. Commercial reconciliation reports.
+29. Reusable contract templates.
+30. Negotiation history.
+31. Approval delegation.
+32. Change request dependencies.
+33. Historical decision search.
+34. Contract version playback.
+35. Financial exposure forecasting.
+36. Project retrospective intelligence.
+37. Automated evidence bundles.
+38. Portfolio-wide risk indicators.
+39. Custom report generation.
+40. Agency profitability intelligence.
+
+For each recommended feature, provide:
+
+- User problem.
+- Target audience.
+- Functional specification.
+- Research value.
+- Commercial value.
+- Data requirements.
+- Engineering complexity.
+- Dependencies.
+- Infrastructure cost.
+- Privacy implications.
+- Failure cases.
+- Acceptance criteria.
+- Recommended priority.
+
+Use a consistent prioritization framework.
+
+Identify features that should be rejected or deferred.
+
+Avoid adding features solely to increase project size.
+
+============================================================
+32. SYSTEM ARCHITECTURE AND SCALABILITY
+============================================================
+
+Evaluate the current architecture for long-term scalability.
+
+Research:
+
+- Modular monolith architecture.
+- Serverless architecture.
+- Event-driven processing.
+- Background queues.
+- Worker-based document processing.
+- Tenant isolation.
+- Database scalability.
+- Object storage.
+- Full-text search.
+- Vector search.
+- Caching.
+- Search indexing.
+- Transaction consistency.
+- Idempotency.
+- Pagination.
+- Report generation.
+- Observability.
+
+Compare the current Cloudflare stack with suitable
+alternatives including:
+
+- PostgreSQL.
+- Supabase.
+- AWS.
+- Google Cloud.
+- Azure.
+- Vercel.
+- Managed vector databases.
+- Self-hosted inference.
+
+Verify current provider documentation and limits.
+
+Investigate architecture requirements for:
+
+- 10 organizations.
+- 100 organizations.
+- 1,000 organizations.
+- 10,000 organizations.
+
+Estimate:
+
+- Database writes.
+- Database reads.
+- Storage.
+- Queue throughput.
+- Embedding volume.
+- AI inference volume.
+- Monthly infrastructure costs.
+- Latency.
+- Operational complexity.
+
+Identify measurable migration triggers.
+
+Do not recommend rewriting the current system without
+clear engineering justification.
+
+Provide:
+
+- Architecture diagrams.
+- Deployment diagrams.
+- Component interfaces.
+- Capacity planning.
+- Scaling thresholds.
+- Performance budgets.
+- Failure recovery strategy.
+- Technology decision records.
+
+============================================================
+33. ENTERPRISE INTEGRATIONS
+============================================================
+
+Research potential integrations with:
+
+- Jira.
+- GitHub.
+- GitLab.
+- Slack.
+- Microsoft Teams.
+- Gmail.
+- Outlook.
+- Google Drive.
+- Dropbox.
+- Notion.
+- Figma.
+- ClickUp.
+- Asana.
+- Trello.
+- Stripe.
+- Razorpay.
+- Accounting platforms.
+- Electronic signature providers.
+- WhatsApp Business Platform.
+
+For each integration, verify:
+
+- Official API availability.
+- Authentication.
+- Required permissions.
+- Webhook support.
+- Current pricing.
+- Rate limits.
+- Data protection considerations.
+- Platform terms.
+- User consent.
+- Commercial value.
+- Implementation effort.
+
+Prioritize the minimum integration set needed for an
+effective commercial pilot.
+
+Investigate draft-only ingestion and explicit authorization
+before external actions.
+
+============================================================
+34. SECURITY, PRIVACY AND AI GOVERNANCE
+============================================================
+
+Perform defensive architecture research based on recognized
+security and privacy standards.
+
+Study relevant guidance from:
+
+- OWASP ASVS.
+- OWASP API Security guidance.
+- OWASP Top 10 for LLM Applications.
+- NIST AI Risk Management Framework.
+- NIST Cybersecurity Framework.
+- ISO 27001.
+- ISO 42001.
+- SOC 2.
+- Relevant privacy-by-design frameworks.
+
+Verify current versions and applicability.
+
+Investigate:
+
+- Secure authentication.
+- Multi-factor authentication.
+- Passkeys.
+- Session management.
+- Least privilege.
+- Organization isolation.
+- Role permissions.
+- Document confidentiality.
+- Secure object storage.
+- Data retention.
+- Customer-controlled deletion.
+- Backup access.
+- Audit logging.
+- AI provider data retention.
+- Prompt injection mitigation.
+- Untrusted model output.
+- Human authorization.
+- Secure secret management.
+- Supply-chain integrity.
+- Disaster recovery.
+- Incident response.
+
+Focus on defensive controls, secure implementation,
+appropriate configuration and regression testing.
+
+Create a prioritized security control matrix.
+
+Separate local implementation evidence from controls
+requiring a live environment or independent review.
+
+Do not claim security certification or regulatory
+compliance without sufficient evidence.
+
+============================================================
+35. INDIAN AND INTERNATIONAL REGULATORY RESEARCH
+============================================================
+
+Research the applicability of current laws and regulations
+to ScopeLedger.
+
+Investigate:
+
+- India's Digital Personal Data Protection framework.
+- Current notified rules and implementation dates.
+- Information Technology Act provisions.
+- Electronic record requirements.
+- Electronic signature requirements.
+- Indian Contract Act considerations.
+- Applicable electronic evidence rules.
+- GST invoicing considerations.
+- Cross-border data processing.
+- GDPR where applicable.
+- EU AI Act where applicable.
+- Other relevant international requirements.
+
+Use primary government and regulatory sources.
+
+Distinguish between:
+
+- Internal approval records.
+- Electronic signatures.
+- Legally binding acceptance.
+- Qualified or regulated signature services.
+- Commercial invoice records.
+- Tax-compliant invoices.
+- AI-generated recommendations.
+- Professional legal advice.
+
+Identify required:
+
+- Privacy notices.
+- Terms of service.
+- Data processing agreements.
+- Retention disclosures.
+- User consent.
+- AI transparency disclosures.
+- Customer responsibilities.
+- Provider agreements.
+- Data export and deletion procedures.
+
+State where qualified professional legal or tax advice is
+required.
+
+Do not provide unsupported legal guarantees.
+
+============================================================
+36. PRODUCTION INFRASTRUCTURE AND COST RESEARCH
+============================================================
+
+Research current pricing and technical limitations for all
+recommended services.
+
+Include:
+
+- Cloudflare Workers.
+- D1.
+- R2.
+- Queues.
+- Vectorize.
+- AI Gateway.
+- Workers AI.
+- Managed authentication.
+- Transactional email.
+- OCR.
+- PDF processing.
+- Embedding APIs.
+- Language model APIs.
+- Error monitoring.
+- Logging.
+- Backup storage.
+- Custom domains.
+- Payment processors.
+
+Investigate appropriate free-tier and student-budget options.
+
+Develop:
+
+A. Fully local demonstration architecture.
+
+B. Minimum-cost university deployment architecture.
+
+C. Commercial pilot architecture.
+
+D. Scalable production architecture.
+
+Calculate expected recurring costs for each.
+
+Include:
+
+- Free-tier limits.
+- Cost assumptions.
+- Estimated usage.
+- Overage risks.
+- Provider dependencies.
+- Budget alerts.
+- Service degradation options.
+- Vendor lock-in.
+- Data location.
+- Recovery requirements.
+
+Cite current official pricing pages and access dates.
+
+Do not provision services or incur charges.
+
+============================================================
+37. TESTING AND SOFTWARE QUALITY
+============================================================
+
+Research a comprehensive software quality strategy for the
+existing application.
+
+Include:
+
+- Unit tests.
+- Integration tests.
+- Contract tests.
+- Browser tests.
+- Accessibility tests.
+- Visual regression tests.
+- Database migration tests.
+- Schema consistency.
+- Data integrity.
+- Concurrent operation tests.
+- Idempotency tests.
+- Performance tests.
+- Recovery tests.
+- Privacy regression tests.
+- AI evaluation tests.
+- Retrieval regression tests.
+- Document processing tests.
+- Financial reconciliation tests.
+
+Address the previously reported:
+
+- Activity history browser failure.
+- Logout browser failure.
+- Tracked-source lint errors.
+- Generated artifact lint noise.
+- Missing full CI coverage.
+
+Research suitable tools and CI architecture.
+
+Develop a complete acceptance matrix linking:
+
+Requirement
+→ Implementation
+→ Test
+→ Evidence
+→ Current status
+→ Remaining work.
+
+Define measurable release criteria.
+
+Include a strategy for reproducible builds and clean
+environment verification.
+
+============================================================
+38. ACADEMIC DISSERTATION AND PUBLICATION RESEARCH
+============================================================
+
+Investigate how to turn ScopeLedger into a high-quality
+B.Tech dissertation and a credible academic research paper.
+
+Develop a recommended dissertation structure including:
+
+1. Title page.
+2. Abstract.
+3. Introduction.
+4. Motivation.
+5. Problem statement.
+6. Research objectives.
+7. Literature review.
+8. Research gap.
+9. Requirements analysis.
+10. System architecture.
+11. Mathematical formulation.
+12. Dataset design.
+13. Proposed methodology.
+14. Implementation.
+15. Experimental setup.
+16. Results.
+17. Comparative analysis.
+18. Ablation studies.
+19. Statistical analysis.
+20. Human evaluation.
+21. Limitations.
+22. Threats to validity.
+23. Ethical considerations.
+24. Commercial feasibility.
+25. Conclusion.
+26. Future work.
+27. References.
+28. Appendices.
+
+Research appropriate publication venues.
+
+Verify:
+
+- Scope.
+- Submission requirements.
+- Publication fees.
+- Review process.
+- Indexing claims.
+- Current submission dates where relevant.
+
+Avoid predatory publication venues.
+
+Prepare a research methodology that academically
+distinguishes implemented experiments from proposed work.
+
+Recommend suitable diagrams:
+
+- System context.
+- Use case.
+- Component.
+- Deployment.
+- Sequence.
+- Activity.
+- Entity relationship.
+- Data flow.
+- Class.
+- State transition.
+- AI inference pipeline.
+- Contract knowledge graph.
+- Evidence lineage.
+- Research experiment workflow.
+
+============================================================
+39. PATENTABILITY, LICENSING AND INTELLECTUAL PROPERTY
+============================================================
+
+Research potential intellectual property considerations.
+
+Investigate:
+
+- Existing patents and published applications.
+- Academic prior art.
+- Open-source licenses.
+- Model licenses.
+- Dataset licenses.
+- Commercial deployment restrictions.
+- Attribution requirements.
+- Third-party component redistribution.
+- University intellectual property policies.
+
+Assess whether any technically specific contribution may
+justify further professional patent consultation.
+
+Investigate prior art for:
+
+- Contract-aware scope classification.
+- Numerical entitlement consumption.
+- Amendment-aware contractual reasoning.
+- Evidence-linked commercial change management.
+- Contractual obligation graphs.
+- Human-reviewed scope change recommendations.
+
+Do not claim patentability or freedom to operate.
+
+Provide relevant patent identifiers and official sources
+where available.
+
+============================================================
+40. FUTURE RESEARCH AND PRODUCT INNOVATION
+============================================================
+
+Think beyond my existing architecture.
+
+Investigate emerging research directions including:
+
+- Long-context document reasoning.
+- Structure-aware document models.
+- Multimodal contract understanding.
+- Graph neural networks.
+- Temporal knowledge graphs.
+- Neuro-symbolic AI.
+- Conformal prediction.
+- Explainable decision support.
+- Privacy-preserving AI.
+- Small language models.
+- Human preference learning.
+- AI-assisted requirements engineering.
+- Automated contract risk analysis.
+- Process mining.
+- Causal business impact evaluation.
+- Digital twins of project scope and commercial commitments.
+
+Determine which directions offer realistic value.
+
+Separate:
+
+- Immediately implementable improvements.
+- Research prototypes.
+- Medium-term commercial opportunities.
+- Advanced academic research.
+- Speculative concepts.
+
+Avoid recommending technologies simply because they are
+popular.
+
+============================================================
+41. COMPLETE GAP ANALYSIS
+============================================================
+
+After completing the research, produce a comprehensive
+comparison of:
+
+A. Current ScopeLedger implementation.
+
+B. Original 49-section master goal.
+
+C. Findings from this new research.
+
+D. State-of-the-art academic methods.
+
+E. Commercial product requirements.
+
+F. Production engineering requirements.
+
+For every gap, provide:
+
+- Unique gap ID.
+- Requirement.
+- Existing functionality.
+- Evidence from repository.
+- Missing functionality.
+- Recommended solution.
+- Supporting research.
+- Relevant source files.
+- Required database changes.
+- Required API changes.
+- Required UI changes.
+- Dependencies.
+- Implementation difficulty.
+- Estimated effort range.
+- Priority.
+- Acceptance criteria.
+- Verification method.
+
+Use these statuses:
+
+- Verified.
+- Implemented but insufficiently verified.
+- Partially implemented.
+- Missing.
+- External dependency.
+- Research hypothesis.
+- Deferred.
+- Rejected.
+
+Do not assign arbitrary completion percentages.
+
+============================================================
+42. PRIORITIZED IMPLEMENTATION ROADMAP
+============================================================
+
+Create three independent roadmaps.
+
+ROADMAP A — UNIVERSITY SUBMISSION
+
+Prioritize a reliable demonstration, rigorous research,
+dissertation, diagrams, reproducibility, presentation and viva.
+
+ROADMAP B — RESEARCH PUBLICATION
+
+Prioritize dataset quality, independent annotation,
+scientific novelty, controlled experiments and statistical
+validity.
+
+ROADMAP C — COMMERCIAL SAAS
+
+Prioritize reliability, customer validation, onboarding,
+security, pricing, integrations and production operations.
+
+For each roadmap, provide:
+
+- Milestones.
+- Dependencies.
+- Critical path.
+- Estimated person-days.
+- Required external resources.
+- Hardware requirements.
+- Cloud requirements.
+- Risks.
+- Exit criteria.
+- Deliverables.
+- Tasks that can run in parallel.
+
+Create a unified roadmap that avoids unnecessary duplication.
+
+Include alternative plans for:
+
+- Two weeks.
+- One month.
+- Three months.
+- Six months.
+
+State all assumptions.
+
+============================================================
+43. REQUIRED RESEARCH DELIVERABLES
+============================================================
+
+Produce the following deliverables where supported by the
+research environment:
+
+01_EXECUTIVE_RESEARCH_SUMMARY.md
+02_CURRENT_REPOSITORY_AUDIT.md
+03_SYSTEMATIC_LITERATURE_REVIEW.md
+04_RESEARCH_GAP_AND_NOVELTY.md
+05_ADVANCED_AI_ARCHITECTURE.md
+06_CONTRACT_INTELLIGENCE.md
+07_RETRIEVAL_AND_RERANKING.md
+08_SCOPE_CLASSIFICATION.md
+09_NUMERICAL_ENTITLEMENT_ENGINE.md
+10_TEMPORAL_CONTRACT_REASONING.md
+11_KNOWLEDGE_GRAPH.md
+12_SCOPECHANGEBENCH_V2.md
+13_ANNOTATION_PROTOCOL.md
+14_EXPERIMENTAL_DESIGN.md
+15_STATISTICAL_EVALUATION.md
+16_EXPLAINABLE_AI.md
+17_MULTILINGUAL_INTELLIGENCE.md
+18_PREDICTIVE_ANALYTICS.md
+19_COMMERCIAL_ESTIMATION.md
+20_COMPETITOR_ANALYSIS.md
+21_MARKET_VALIDATION.md
+22_PRICING_AND_UNIT_ECONOMICS.md
+23_UI_UX_RESEARCH.md
+24_SCALABILITY_ARCHITECTURE.md
+25_SECURITY_AND_PRIVACY.md
+26_REGULATORY_RESEARCH.md
+27_INFRASTRUCTURE_COSTS.md
+28_ACADEMIC_PUBLICATION_PLAN.md
+29_FEATURE_PRIORITY_MATRIX.md
+30_COMPLETE_GAP_ANALYSIS.md
+31_MASTER_IMPLEMENTATION_ROADMAP.md
+32_RESEARCH_REFERENCES.bib
+33_EXPERIMENT_MATRIX.csv
+34_FEATURE_COMPARISON.csv
+35_ACCEPTANCE_MATRIX.csv
+36_RESEARCH_TO_ENGINEERING_HANDOFF.md
+37_MASTER_IMPLEMENTATION_PROMPT.txt
+
+Also provide:
+
+- Consolidated research report.
+- Searchable references.
+- Architecture diagrams.
+- Data models.
+- Mathematical specifications.
+- Research experiment tables.
+- Product feature prioritization.
+- Commercial feasibility model.
+- Risk register.
+- Implementation dependency graph.
+- Downloadable ZIP if supported.
+
+If file generation is unavailable, present structured
+sections that can be saved into these files.
+
+Avoid creating numerous shallow documents.
+
+Prioritize completeness, technical depth and consistency.
+
+============================================================
+44. AI SOFTWARE ENGINEERING HANDOFF
+============================================================
+
+The final research must include a comprehensive engineering
+prompt for the next AI coding agent.
+
+The prompt must instruct the engineering agent to:
+
+1. Recover the latest ScopeLedger repository.
+2. Read the existing 49-section master requirements.
+3. Read the new research findings.
+4. Verify the current implementation.
+5. Reconcile new findings with existing code.
+6. Preserve implemented functionality.
+7. Complete Section 26 reliability requirements.
+8. Implement research improvements in dependency order.
+9. Create the new evaluation dataset.
+10. Implement independent annotation infrastructure.
+11. Run reproducible experiments.
+12. Improve classification and evidence verification.
+13. Implement approved commercial enhancements.
+14. Complete academic deliverables.
+15. Complete production-readiness documentation.
+16. Perform comprehensive verification.
+17. Produce final downloadable packages.
+
+For every engineering task include:
+
+- Task identifier.
+- Objective.
+- Relevant repository paths.
+- Preconditions.
+- Design specification.
+- Data model.
+- API contract.
+- Business rules.
+- Authorization rules.
+- Edge cases.
+- Test cases.
+- Acceptance criteria.
+- Completion evidence.
+- Research citation supporting the decision.
+
+The engineering handoff must be sufficiently detailed that
+another AI account can continue without access to previous
+conversations.
+
+============================================================
+45. FINAL RESEARCH QUESTIONS
+============================================================
+
+Conclude the investigation by answering:
+
+1. What is the strongest version of ScopeLedger AI?
+
+2. Which problem should it solve better than any existing
+   alternative?
+
+3. What is its strongest defensible academic contribution?
+
+4. What is its strongest commercial differentiator?
+
+5. What is currently missing from the implementation?
+
+6. Which existing features require redesign?
+
+7. Which features should be removed or deferred?
+
+8. What architecture should be retained?
+
+9. What architecture should be changed?
+
+10. Which AI models should be evaluated first?
+
+11. How can classification reliability be improved?
+
+12. What dataset is needed?
+
+13. What would make the research scientifically credible?
+
+14. What would make the project impressive during a
+    university evaluation?
+
+15. What would make a real agency willing to pay?
+
+16. What would make the application suitable for production?
+
+17. What would make it attractive to potential investors?
+
+18. What could prevent commercial success?
+
+19. What can realistically be achieved by one student
+    using AI-assisted development?
+
+20. What is the minimum viable commercial product?
+
+21. What is the ideal enterprise product?
+
+22. What should be completed before adding more features?
+
+23. What are the ten highest-impact improvements?
+
+24. What research opportunities are currently overlooked?
+
+25. What exact engineering work should begin immediately
+    after this research?
+
+============================================================
+46. RESEARCH EXECUTION RULES
+============================================================
+
+Conduct the research thoroughly.
+
+Use multiple research passes when necessary.
+
+If the environment limits the investigation size, divide it
+into the following stages:
+
+Stage 1 — Repository audit and literature review.
+Stage 2 — Advanced AI and contract intelligence.
+Stage 3 — Dataset and experimental methodology.
+Stage 4 — Commercial and competitor research.
+Stage 5 — Architecture, security and infrastructure.
+Stage 6 — Academic publication and commercialization.
+Stage 7 — Consolidated engineering roadmap.
+
+Preserve findings between stages.
+
+Maintain a research progress tracker.
+
+Cross-check important claims against independent sources.
+
+Do not conceal negative findings.
+
+Do not recommend unnecessary architectural complexity.
+
+Do not confuse a research hypothesis with a completed result.
+
+Do not claim that a feature is absent without inspecting
+the available implementation.
+
+Explain trade-offs.
+
+Identify assumptions.
+
+Recommend solutions suitable for an Indian B.Tech
+engineering student with limited financial resources and
+access to AI-assisted software development.
+
+Prefer free, open-source and locally executable solutions
+where they satisfy the requirements.
+
+Do not purchase services, deploy publicly, contact customers,
+submit academic work, or create external accounts without
+explicit authorization.
+
+This task is research and strategic planning.
+
+Do not modify application code during the research phase.
+
+Produce implementation specifications for the subsequent
+engineering phase.
+
+============================================================
+47. FINAL NON-NEGOTIABLE OBJECTIVE
+============================================================
+
+The goal is to transform ScopeLedger AI into an exceptional,
+academically credible, evidence-grounded, commercially useful
+and production-capable software platform.
+
+I want a project that demonstrates genuine understanding of:
+
+- Artificial intelligence.
+- Machine learning.
+- Natural Language Processing.
+- Information retrieval.
+- Requirements engineering.
+- Knowledge representation.
+- Software architecture.
+- Database engineering.
+- Distributed systems.
+- Cloud computing.
+- Human-computer interaction.
+- Explainable AI.
+- Responsible AI.
+- Statistical experimentation.
+- Software project management.
+- Commercial software development.
+
+The final output must help me build a project that can be
+defended confidently before university examiners, technical
+interviewers, researchers, software agencies and potential
+customers.
+
+Start by inspecting the existing repository and identifying
+the most important research gaps.
+
+Then conduct the complete deep research investigation.
+
+Do not stop after providing a generic feature list.
+
+Deliver an evidence-based research report and a detailed,
+prioritized, implementation-ready engineering roadmap.
