@@ -586,6 +586,50 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.deepEqual(context.terms,original.terms);
   assert.equal(linked(),draft.id);
   assert.equal(database.prepare("SELECT baseline_id FROM changes WHERE id=?").get(cid).baseline_id,null);
+  const preview=load('app/api/entitlements/preview/route.ts');
+  const previewURL='entitlements/preview'+query+'&change='+changeId;
+  const inspect=(patch={},path=previewURL)=>preview.POST(req(path,'POST',{
+    mode:'request',demand:4,effective:'2099-02-01T00:00:00.000Z',known:'2099-02-02T00:00:00.000Z',...patch,
+  }));
+  const writes=()=>database.prepare('SELECT total_changes() AS n').get().n;
+  const beforePreview=writes();
+  const response=await inspect();
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  const result=await response.json();
+  assert.equal(result.baseline,draft.id);
+  assert.equal(result.result.status,'unknown');
+  assert.equal(result.result.excess,null);
+  assert.ok(result.clauses.some(r=>r.text==='Two revision rounds.'&&r.anchor===clauses[1].anchor));
+  assert.ok(!JSON.stringify(result).includes('Three revision rounds.'));
+  assert.deepEqual(await (await inspect()).json(),result);
+  const early=await (await inspect({known:'2000-01-01T00:00:00.000Z'})).json();
+  assert.equal(early.result.status,'unknown');
+  assert.deepEqual(early.clauses,[]);
+  assert.equal((await inspect({complete:true})).status,400);
+  assert.equal((await inspect({demand:1.5})).status,400);
+  const demo={mode:'example',effective:'2026-03-05T00:00:00.000Z',known:'2026-03-10T00:00:00.000Z'};
+  assert.equal((await (await inspect(demo)).json()).result.covered,2);
+  for(const id of [wid,pid,changeId]){
+    const denied=await inspect(demo,previewURL.replace(id,crypto.randomUUID()));
+    assert.equal(denied.status,404);
+    assert.doesNotMatch(await denied.text(),/covered|Fictional|rounds/);
+  }
+  for(const id of ['viewer','editor','bob']){
+    user={id,email:id+'@example.com'};
+    const denied=await inspect();
+    assert.ok([403,404].includes(denied.status));
+    assert.doesNotMatch(await denied.text(),/covered|Fictional|rounds/);
+  }
+  user={id:'alice',email:'alice@example.com'};
+  assert.equal((await inspect()).status,200);
+  assert.equal(writes(),beforePreview);
+  user={id:'reviewer',email:'reviewer@example.com'};
+  database.exec('SAVEPOINT revoke_preview');
+  try{
+    database.prepare('DELETE FROM members WHERE workspace_id=? AND email=?').run(wid,user.email);
+    assert.equal((await inspect(demo)).status,404);
+  }finally{database.exec('ROLLBACK TO revoke_preview; RELEASE revoke_preview')}
   const terms=(await snapshot(next.id)).terms;
   assert.equal(terms.length,3);
   assert.equal(terms[2].text,'Three revision rounds.');

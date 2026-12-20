@@ -15,7 +15,14 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
     page.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'),
     page.goto('/signin-with-chatgpt'),
   ]);
-  const data=await response.json();
+  let data=await response.json();
+  if(!data.workspace){
+    const [created]=await Promise.all([
+      page.waitForResponse(r=>new URL(r.url()).pathname==='/api/workspace'&&r.request().method()==='GET'&&r.ok()),
+      page.getByRole('button',{name:'Explore sample data'}).click(),
+    ]);
+    data=await created.json();
+  }
   assert.equal(data.workspace?.demo,1);
   assert.equal(data.workspace.role,'owner');
   const button=name=>page.getByRole('button',{name,exact:true});
@@ -87,6 +94,19 @@ test('owner reviews source evidence, publishes and verifies an amendment',async 
   await button(requestTitle).click();
   await button('Analyze scope').click();
   const panel=page.getByRole('dialog',{name:/Scope review/});
+  const rounds=panel.getByText('Revision round preview',{exact:true});
+  await rounds.click();
+  await button('Preview rounds').click();
+  await panel.getByText(/^Unknown ·/).waitFor();
+  await panel.getByLabel('Evidence set').selectOption('example');
+  await button('Preview rounds').click();
+  await panel.getByText('Fictional · 0 covered · 4 excess').waitFor();
+  await panel.getByLabel('Known through (UTC)').fill('2026-03-10');
+  await button('Preview rounds').click();
+  await panel.getByText('Fictional · 2 covered · 2 excess').waitFor();
+  await panel.getByText(/Evidence against extra work/).click();
+  await panel.getByText(/Two more rounds effective March 1/).waitFor();
+  await rounds.click();
   await panel.getByLabel(/Request items/).fill('Add a third page.\nInclude hosting.');
   await button('Analyze items').click();
   await panel.getByText('Requested 3 versus a reviewed limit of 2 (page).').waitFor({timeout:60000});

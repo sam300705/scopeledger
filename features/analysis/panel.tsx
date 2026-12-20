@@ -1,4 +1,5 @@
 "use client";
+import {EntitlementPanel} from "@/features/entitlements/panel";
 
 import {useEffect,useRef,useState,type FormEvent} from "react";
 import {PinnedEvidence} from "./evidence";
@@ -133,6 +134,7 @@ function Workbench({workspace,change,role,onSaved}:Props){
         <p className="whitespace-pre-wrap">{change.description}</p>
         <small>{languageHint(change.description)} · English rules. Verify the interpretation before review.</small>
         <details><summary>Original source</summary><p>{change.source}</p></details>
+        {canReview&&<EntitlementPanel query={query} change={change.id}/>}
         {role!=="viewer"&&<>
           <label>Request items · one per line
             <textarea rows={6} value={items} disabled={busy} onChange={e=>setItems(e.target.value)}/>
