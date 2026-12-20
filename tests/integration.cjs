@@ -1252,7 +1252,7 @@ test('draft revisions require current human review and exclude private pricing a
   assert.equal((await proposals.GET(req(url))).status,404);
 });
 
-for(const outcome of ['manual','approved','rejected'])test('independent proposal issues and recipient isolation · '+outcome,async t=>{
+for(const [outcome,mode] of [['manual','manual'],['approved','manual'],['rejected','manual'],['approved','local']])test('independent proposal issues and recipient isolation · '+outcome+' via '+mode,async t=>{
   const issuer='https://proposal.test',audience='proposal-test';
   Object.assign(env,{AUTH_MODE:'oidc',OIDC_ISSUER:issuer,OIDC_CLIENT_ID:audience,APP_ORIGIN:'https://scopeledger.test'});
   t.after(()=>{env.AUTH_MODE='sites';sessionCookie='';});
@@ -1268,11 +1268,31 @@ for(const outcome of ['manual','approved','rejected'])test('independent proposal
   const {id:w}=await (await workspace.POST(req('workspace','POST',{name:'Agency',currency:'USD'}))).json();
   const base='?workspace='+w;
   const {id:p}=await (await projects.POST(req('projects'+base,'POST',{...project,client_email:email}))).json();
+  const scope=base+'&project='+p;
+  const documents=load('app/api/documents/route.ts'),baselines=load('app/api/baselines/route.ts');
+  const file=await (await documents.POST(new Request('https://scopeledger.test/api/documents'+scope+'&kind=Agreement',{
+    method:'POST',headers:{'Content-Type':'application/octet-stream','X-Document-Name':'terms.txt',Origin:'https://scopeledger.test'},
+    body:'Deliver shipment tracking.\nExcludes SMS notifications.'
+  }))).json();
+  assert.equal(file.status,'ready');
+  const {clauses}=await (await documents.GET(req('documents'+scope+'&id='+file.id))).json();
+  const draftTerms={source:file.id,parent:null,version:1,revision:0,effective:'2025-01-01',reason:'Reviewed by agency.',
+    decisions:clauses.map(c=>({category:c.suggestion})),retired:[]};
+  assert.equal((await baselines.POST(req('baselines'+scope,'POST',draftTerms))).status,200);
+  const {versions}=await (await baselines.GET(req('baselines'+scope))).json();
+  assert.equal((await baselines.PATCH(req('baselines'+scope,'PATCH',{id:versions[0].id,revision:1,action:'publish',confirmed:true}))).status,200);
   const {id:c}=await (await changes.POST(req('changes'+base,'POST',{...change,project_id:p}))).json();
-  const query=base+'&project='+p+'&change='+c;
+  const query=scope+'&change='+c;
   const post=async(name,data)=>load('app/api/'+name+'/route.ts').POST(req(name+query,'POST',data));
-  const run=await (await post('analyses',{sequence:0,items:['Add SMS'],mode:'manual'})).json();
-  const reviewed=await load('app/api/analyses/route.ts').PATCH(req('analyses'+query,'PATCH',{id:run.analysis_id,action:'manual',labels:['out_of_scope'],note:'Verified against agreement.'}));
+  const payload={sequence:0,items:['Add SMS notifications']};
+  if(mode==='manual')assert.equal((await post('analyses',{...payload,mode:'provider'})).status,503);
+  const run=await (await post('analyses',{...payload,mode})).json();
+  assert.equal(run.baseline_version_id,versions[0].id);
+  if(mode==='local'){
+    assert.equal(run.overall_classification,'out_of_scope');
+    assert.equal(run.evidence[0].file.filename,'terms.txt');
+  }
+  const reviewed=await load('app/api/analyses/route.ts').PATCH(req('analyses'+query,'PATCH',{id:run.analysis_id,action:mode==='local'?'confirm':'manual',labels:['out_of_scope'],note:'Verified against agreement.'}));
   assert.equal(reviewed.status,201);
   const estimate=(await (await post('estimates',{sequence:0,input:estimateFixture})).json()).id;
   const details={contact:'agency@example.org',expires:'2099-01-01',references:'Contract 1',exclusions:'Hosting',assumptions:'Access',payment:'Net 30',schedule:'After kickoff',instructions:'Reply to agency'};
