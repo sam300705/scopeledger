@@ -1,4 +1,8 @@
-# V2 evidence register • Phase 1
+# V2 evidence register
+
+See [offline validation and reconciliation](OFFLINE-HISTORY.md) for the 13 reconstructed documents reviewed at a27b62e. The original results ZIP remains unavailable.
+
+## Historical Phase 1 inventory
 
 The first document reviewed was NEXT-ACCOUNT.md at GitHub commit a831e3d. The two commits after 709661f added planning material only. All eight entries in docs/research-v2/SHA256SUMS verified locally. ScopeLedger-Research-Kit-V2.zip contains four inputs (prompt, competitor HTML, competitor CSV and earlier source archive). The separate results ZIP was not present in the repository or accessible attachments.
 

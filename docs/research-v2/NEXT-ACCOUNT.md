@@ -1,6 +1,6 @@
 # ScopeLedger AI • Next account implementation plan
 
-**Status — the read-only preview is implemented locally and tested.** See [the Phase 1 guide](READ-ONLY-PREVIEW.md) and [the evidence register](RECONCILIATION.md). The original planning notes below remain provisional. Results reconciliation and all persistent entitlement work are pending.
+**Current checkpoint** — [Offline history validation](OFFLINE-HISTORY.md) follows the read-only preview. All 13 reconstructions were reviewed. Original results remain unavailable. Stop before persistence. The planning notes below preserve earlier checkpoints.
 
 Repository [sam300705/scopeledger](https://github.com/sam300705/scopeledger), branch `feature/scopeledger-ai-foundation`. The reviewed GitHub snapshot is `41594a55980d5d4fde7707e0b7bb97977d257d98`. Its application, experiments, tests and schema match engineering checkpoint `709661f6777dd3b5b341c3e7b78b3fdbc886d779`. The later commit added research inputs and archives. Use branch HEAD for recovery. Do not reset the branch to either checkpoint.
 
