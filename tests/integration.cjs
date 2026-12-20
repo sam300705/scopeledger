@@ -609,6 +609,7 @@ test('evidence ingestion, human review and immutable amendments',async t=>{
   assert.equal((await inspect({complete:true})).status,400);
   assert.equal((await inspect({demand:1.5})).status,400);
   const demo={mode:'example',effective:'2026-03-05T00:00:00.000Z',known:'2026-03-10T00:00:00.000Z'};
+  for(const mode of ["request","example"])assert.equal((await inspect({mode,history:{events:[]}})).status,400);
   assert.equal((await (await inspect(demo)).json()).result.covered,2);
   for(const id of [wid,pid,changeId]){
     const denied=await inspect(demo,previewURL.replace(id,crypto.randomUUID()));
