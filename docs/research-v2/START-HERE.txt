@@ -1,0 +1,9 @@
+ScopeLedger AI • Cross-account research handoff
+
+Open ScopeLedger-Deep-Research-V2.txt at the repository root. Run all 16 sections using Deep Research. Include section 15 on India–EU trade, remote software exports and economic impact. Check the current legal position against official sources before drawing conclusions.
+
+Use https://github.com/sam300705/scopeledger on feature/scopeledger-ai-foundation. Report the current branch SHA. The verified application baseline is 709661f6777dd3b5b341c3e7b78b3fdbc886d779. Later research packaging does not change the application.
+
+The research kit contains the prompt, competitor report, CSV and baseline source ZIP. The separate 709661f archive includes the editable academic materials, baseline source, Git bundle, manifests and test evidence. The recount ZIP contains an independent scoring script and results. Extract nested archives before use. The original user-supplied trade report is separate. If unavailable, continue with primary sources.
+
+Treat competitor claims as leads. Distinguish local verification from live operation. The 13 requested outputs are research tasks. Do not deploy or change application code during research.

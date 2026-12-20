@@ -1,0 +1,83 @@
+709661f6777dd3b5b341c3e7b78b3fdbc886d779
+v24.22.3
+11.25.0
+G19 verified 53680a0625616cd3eeceb270fd3323efd8e86f0ca8c9926066c886689536bd30 M3 correct by class [ 1, 3, 1, 2, 4 ] 100 questions
+✔ scheduled extraction moves a verified original from D1 staging to private R2 (5490.030861ms)
+✔ event and knowledge horizons, reversals and limits (2.588585ms)
+✔ reservation, replay, authorization, conflict and atomic audit (6.540516ms)
+✔ conflicts retain both revisions for review without reserving more units (1.76304ms)
+✔ API lifecycle, access control, export, and transactional history (159.983435ms)
+✔ history pages preserve equal timestamps, workspace and entity boundaries (62.862396ms)
+✔ unexpected errors correlate with redacted logs (1.233014ms)
+✔ request filters leave commercial totals and project counts intact (8.993456ms)
+✔ all role and status pairs enforce the decision matrix (0.218778ms)
+✔ Sites adapter keeps provider subject separate from normalized email (7.248611ms)
+✔ paged register and bounded dashboard agree with the full workspace (57.05749ms)
+✔ team roster pages stay separate from the workspace dashboard (7.446378ms)
+✔ CSV exports stream in stable batches without leaking internal audit IDs (54.079063ms)
+✔ history download stops if access is withdrawn mid-stream (7.62924ms)
+✔ dashboard payload stays bounded at the 2,000-request pilot limit (527.3668ms)
+ℹ SQLite response bytes: full 2909632, dashboard 9324. 20 dashboard calls p50 4.85 ms, p95 32.48 ms.
+✔ independent OIDC, organization membership and invitation lifecycle (463.346142ms)
+✔ missing identity settings do not select hosted authentication (0.487813ms)
+✔ identity migration preserves existing organizations, memberships and project baselines (1.854827ms)
+✔ evidence ingestion, human review and immutable amendments (502.116338ms)
+✔ BM25, cosine threshold and rank fusion are deterministic (27.60896ms)
+✔ scope reasoning separates coverage, excess, ambiguity and missing evidence (35.568098ms)
+✔ analysis uses pinned evidence, preserves human correction and never approves work (87.473529ms)
+✔ organization settings protect currency, invitation history and archive ownership (23.974558ms)
+✔ organization calendar dates can differ at the same instant (0.446682ms)
+✔ client directory separates organizations and retains contacts across role changes (26.648216ms)
+✔ client backfill preserves project snapshots and groups only matching tenant records (4.290669ms)
+✔ project lifecycle, stable cursor, assignments and historical pricing (18.700293ms)
+✔ document service fixtures gate extraction and preserve page-specific OCR provenance (45.505807ms)
+✔ private object staging, concurrent extraction, inventory and durable cleanup (17.393866ms)
+✔ amendment differences preserve exact text, compare compatible units and flag possible conflicts (8.220998ms)
+✔ atomic classifier reservations limit duplicate work, cost, users and service failures (6.348437ms)
+✔ atomic suggestions preserve qualifiers, identify integrations and avoid assuming consumed units (0.722919ms)
+✔ estimate arithmetic rounds half up per line, excludes tax from margin and bounds concessions (9.144842ms)
+✔ estimate snapshots enforce pending state, tenant, pricing authority, role and version (16.432589ms)
+✔ ledger separates cash from approvals and preserves reversible invoice history (70.81422ms)
+✔ portfolio separates schedule estimates and reconciles local-day cash without mixing currencies (4.843866ms)
+✔ draft revisions require current human review and exclude private pricing and notes (65.610993ms)
+✔ independent proposal issues and recipient isolation · manual via manual (73.444948ms)
+✔ independent proposal issues and recipient isolation · approved via manual (149.608707ms)
+✔ independent proposal issues and recipient isolation · rejected via manual (119.934435ms)
+✔ independent proposal issues and recipient isolation · approved via local (103.811761ms)
+✔ notification scheduling, inbox isolation, safe previews and retry leases (640.748413ms)
+✔ evidence filters, paged exports and owner project snapshots stay scoped (27.843316ms)
+✔ personal data stays account-scoped and confirmed closure severs sessions and login identity (138.515149ms)
+✔ organization closure requires ownership, archive, exact confirmation and no dependent records (10.2731ms)
+✔ pipeline respects issue calendar, zero quotes, reviews and archived projects (3.539063ms)
+✔ owner guide resumes persisted milestones and fresh demos leave prior work intact (15.18928ms)
+✔ bounded JSON accepts split Unicode and stops reading at the character limit (3.108115ms)
+✔ application header policy and private JSON defaults (5.858866ms)
+✔ health and readiness return only service status and respect required bindings (10.304311ms)
+✔ readiness rejects invalid policy and missing scanner without invoking external services (0.908246ms)
+✔ fictional sheet requires opt-in, exports only approved rows and erases on exit (2671.523669ms)
+✔ profiles isolate resources and align jobs with web policies (6.834678ms)
+✔ configured release excludes secrets and rejects ambiguous destinations (3.773993ms)
+✔ offline restore check flags stale privacy records without changing either snapshot (392.088735ms)
+ℹ tests 74
+ℹ suites 0
+ℹ pass 74
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6047.626711
+✔ ScopeChangeBench manifest, family splits and evidence references (13.982951ms)
+✔ retrieval metrics distinguish partial recall from first relevant rank and missing evidence (1.463442ms)
+✔ reranking uses identical training families and preserves candidate membership (3.194909ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1649.948762
+TypeScript --noEmit passed
+  Build complete. Run `vinext start` to start the production server.
+336
+tracked files matched
