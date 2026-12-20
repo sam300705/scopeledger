@@ -1,0 +1,16 @@
+Edition,Arm,Comparator,Change and fixed conditions,Primary check,Failure or interpretation,Status
+Reconstructed V2,A0,Current practice,Blinded reviewer plus spreadsheet with identical history,Wrongful extras and total minutes,If equivalent and cheaper prefer spreadsheet,Proposed
+Reconstructed V2,A1,A0,"Reviewed evidence checklist, no model",Coverage and agreement,Separates structure from AI benefit,Proposed
+Reconstructed V2,A2,A1,General assistant with same permitted documents and fixed budget,Unsupported claims and cost,No private uploads or unverified citations,Proposed
+Reconstructed V2,A3,Pilot M3,Freeze same rule engine and encoder on unseen families,Macro-F1 and item evidence recall,Do not transfer pilot scores,Proposed
+Reconstructed V2,A4,A3,"Replace ranked candidates with adjudicated evidence only, no label",Residual label error,"Diagnostic ceiling only, never deploy gold",Proposed
+Reconstructed V2,A5,A3,Automatic instead of supplied item boundaries,Boundary F1 and end-to-end harm,Attribute lost qualifiers,Proposed
+Reconstructed V2,A6,A3,Rerank same candidate pool with fixed depth,"Evidence recall, latency",Require downstream benefit,Proposed
+Reconstructed V2,A7,A3,NLI on same spans with frozen decision mapping,Contradiction and neutral confusion,Measure exceptions and language shift,Proposed
+Reconstructed V2,A8,A3,Structured LLM decisions on identical spans,"Evidence support, schema failure, cost",No silent fallback counted as model success,Proposed
+Reconstructed V2,A9,A1,Add deterministic split on reviewed terms and complete history,Exact split and wrong units,Repeated confirmations must not double count,Proposed
+Reconstructed V2,A10,A9,Add recording cutoff to effective-only replay on paired histories,Future leakage and time accuracy,Effective-only control is offline only,Proposed
+Reconstructed V2,A11,A10,Add charge-weakening evidence challenge at fixed token budget,Wrongful extras at matched coverage,Log correlated errors across passes,Proposed
+Reconstructed V2,A12,A11,Remove challenge or use deterministic evidence check,Marginal cost per prevented error,Prefer simpler arm if tied,Proposed
+Reconstructed V2,A13,A10,Compare original and bilingual gloss with paired reviewer judgments,Negation and unit preservation by language,No pooled English claim,Blocked on bilingual reviewers
+Reconstructed V2,A14,A0,Blinded counterbalanced workflow comparison,"Harm, missed extras, coverage and review time",Follow stop gates in 08,Blocked on permissions

@@ -1,0 +1,10 @@
+Edition,Scenario,Firms,Annual INR additional collections per firm,Refunds,Displaced receipts,Extra labor,Tool cost,Break even per firm,Net receipts per firm,Benefit per firm,Aggregate benefit,Check net,Check benefit,Check aggregate
+Reconstructed V2 illustrative,Low,10,12000,2000,4000,9000,6000,=SUM(E2:H2),=D2-E2-F2,=J2-G2-H2,=K2*C2,6000,-9000,-90000
+Reconstructed V2 illustrative,Low,100,12000,2000,4000,9000,6000,=SUM(E3:H3),=D3-E3-F3,=J3-G3-H3,=K3*C3,6000,-9000,-900000
+Reconstructed V2 illustrative,Low,1000,12000,2000,4000,9000,6000,=SUM(E4:H4),=D4-E4-F4,=J4-G4-H4,=K4*C4,6000,-9000,-9000000
+Reconstructed V2 illustrative,Base,10,50000,3000,5000,12000,12000,=SUM(E5:H5),=D5-E5-F5,=J5-G5-H5,=K5*C5,42000,18000,180000
+Reconstructed V2 illustrative,Base,100,50000,3000,5000,12000,12000,=SUM(E6:H6),=D6-E6-F6,=J6-G6-H6,=K6*C6,42000,18000,1800000
+Reconstructed V2 illustrative,Base,1000,50000,3000,5000,12000,12000,=SUM(E7:H7),=D7-E7-F7,=J7-G7-H7,=K7*C7,42000,18000,18000000
+Reconstructed V2 illustrative,High,10,140000,5000,10000,24000,18000,=SUM(E8:H8),=D8-E8-F8,=J8-G8-H8,=K8*C8,125000,83000,830000
+Reconstructed V2 illustrative,High,100,140000,5000,10000,24000,18000,=SUM(E9:H9),=D9-E9-F9,=J9-G9-H9,=K9*C9,125000,83000,8300000
+Reconstructed V2 illustrative,High,1000,140000,5000,10000,24000,18000,=SUM(E10:H10),=D10-E10-F10,=J10-G10-H10,=K10*C10,125000,83000,83000000

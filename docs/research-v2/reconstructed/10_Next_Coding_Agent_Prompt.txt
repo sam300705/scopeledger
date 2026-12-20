@@ -1,0 +1,15 @@
+ScopeLedger AI — Reconstructed V2 handoff. Read this with 01, 04, 05 and 09.
+
+Repository https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Phase 1 source b3ac3963cfa32774e61be4f1932a801d7c72f572
+
+Use the live branch and inspect HEAD, local changes and divergence before editing. Never reset a newer checkout. Read docs/research-v2/READ-ONLY-PREVIEW.md and docs/research-v2/reconstructed/. These 13 files reconstruct an unavailable ZIP. Do not represent them as original findings or authorization to implement every phase.
+
+Once authorized to code, begin with a bounded offline history validation task. Reuse features/entitlements/preview.ts and example.ts. Inspect app/api/entitlements/preview/route.ts and tests/entitlement-preview.test.ts. Phase 1 already works. Do not rebuild it or make real request balances numeric.
+
+Create a test-only trusted-history fixture adapter with explicit provenance, obligation, counting rule, period, review revision, source anchors and completeness for the exact effective and known cutoffs. Reject stale attestations, cross-project evidence, duplicate consumption, unknown units and unsupported corrections. Never accept history from the browser. Compare paired March cases with the independent expected results in 05. Test that withheld evidence cannot leak, that order does not affect results, that unknown quantities stay null and that repeated previews cause no writes. Keep manual review and client approval working.
+
+Run pnpm install --frozen-lockfile if required, pnpm exec tsx --test tests/entitlement-preview.test.ts, node --test tests/integration.cjs, pnpm exec tsc --noEmit and pnpm run build. Follow docs/study/README.md for extended checks. Report failures and blocked checks honestly. Record the diff, test output, residual risk and next decision.
+
+Stop before persistence. Obtain reviewer agreement on completeness, evidence of real countable demand and authorization for migrations. No production operations, real customer data, external contact, model uploads or billing. If the original ZIP arrives, document discrepancies first.
