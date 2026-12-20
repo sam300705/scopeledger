@@ -1,0 +1,54 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'">
+<title>ScopeLedger • Pilot rehearsal</title>
+<style>body{font:18px/1.5 system-ui;margin:3rem auto;max-width:40rem;padding:0 1rem;color:#163245}label,button{display:block;margin:1rem 0}button,select,input{font:inherit;padding:.4rem}button{background:#075e58;color:white;border:0;padding:.6rem}button:disabled{background:#546372}</style>
+<h1>Agency pilot rehearsal</h1>
+<p>Fictional data only. No study approval or participant consent is implied. Record one observation per event. Do not enter names, contract text or customer identifiers.</p>
+<p>Nothing is transmitted or saved automatically. Exit clears the sheet. Downloaded copies must be deleted separately.</p>
+<form autocomplete="off">
+<label><input type="checkbox" id="opt"> I choose to record fictional observations locally.</label>
+<fieldset disabled><legend>Observation</legend>
+<label>Agency code <input id="agency" required pattern="A[0-9]{3}" maxlength="4" placeholder="A001"></label>
+<label>Period <select id="period"><option>baseline</option><option>follow-up</option></select></label>
+<label>Outcome <select id="result"><option>quoted</option><option>unquoted</option><option>pending</option><option>declined-cost</option><option>declined-privacy</option><option>declined-time</option><option>declined-other</option></select></label>
+<label>Minutes to decision <input id="minutes" type="number" min="0" max="525600" required></label>
+<button>Add observation</button></fieldset>
+<p role="status" id="summary">0 observations</p>
+<label><input id="permit" type="checkbox" disabled> I choose to export this sheet to this device.</label>
+<button type="button" id="save" disabled>Download CSV</button>
+<button type="button" id="leave">Exit and erase sheet</button></form>
+<script>
+const get=id=>document.getElementById(id), form=document.querySelector('form'), fields=document.querySelector('fieldset')
+const rows=[]
+function clearSheet(){
+ rows.length=0
+ form.reset()
+ fields.disabled=get('minutes').required=get('permit').disabled=get('save').disabled=true
+ get('minutes').disabled=false
+ get('summary').textContent='0 observations'
+}
+get('opt').onchange=()=>{if(get('opt').checked)fields.disabled=false;else clearSheet()}
+get('result').onchange=()=>{get('minutes').disabled=!['quoted','unquoted'].includes(get('result').value)}
+form.onsubmit=e=>{
+ e.preventDefault()
+ if(!get('opt').checked)return
+ rows.push([get('agency').value,get('period').value,get('result').value,get('minutes').disabled?'':Number(get('minutes').value)])
+ get('permit').checked=get('permit').disabled=false
+ get('save').disabled=true
+ get('minutes').value=''
+ get('summary').textContent=rows.length+' observations recorded'
+}
+get('permit').onchange=()=>{get('save').disabled=!get('permit').checked}
+get('save').onclick=()=>{
+ if(!get('opt').checked||!get('permit').checked||!rows.length)return
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob(['agency,period,outcome,minutes\n'+rows.map(r=>r.join(',')).join('\n')+'\n'],{type:'text/csv'}))
+ a.download='fictional-rehearsal.csv'
+ a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+get('leave').onclick=clearSheet
+window.onpagehide=clearSheet
+clearSheet()
+</script></html>
