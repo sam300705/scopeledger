@@ -20,6 +20,7 @@ jobs:
       - run: pnpm exec wrangler deploy --dry-run --config workers/wrangler.documents.jsonc --outdir "$PWD/outputs/docworker"
       - run: node --test tests/document-worker.cjs
       - run: pnpm exec tsx --test tests/retrieval-bench.test.ts
+      - run: pnpm exec tsx --test tests/entitlement-preview.test.ts
       - run: pnpm run bench dev
       - run: pnpm run bench:classify dev
       - run: pnpm run bench:compare dev
