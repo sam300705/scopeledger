@@ -158,3 +158,7 @@ Read ScopeLedger-Continuation.txt at the repository root. Its updated opening in
 Local rerun passed 68 combined integration, restore and configuration checks, three benchmark tests, type checking, the production build, eight profile dry runs and five HTTP checks. The five-method pilot comparison reproduced all 100 saved prediction objects on 20 previously examined cases. Independent research remains open.
 
 Two targeted Chromium workflows failed on a fresh portable demo. The activity filter expected Project created before creating a fixture. The portable development server rejected a null Origin during logout. Tracked-source lint reported 57 errors and two warnings. Start with those issues. Preserve origin checks. This audit made no application changes and performed no live deployment.
+
+## V2 phase 1 from a831e3d
+
+1172f72 adds a deterministic two-cutoff preview and acceptance tests. f4898c3 adds the owner/reviewer endpoint and scope review panel with verified pinned clauses and a separate fictional exercise. Real usage remains unknown until reviewed histories exist. No schema, money ledger, client authorization, historical experiments or benchmark labels changed. See [verification](TEST_REPORT.md), [the walkthrough](research-v2/READ-ONLY-PREVIEW.md) and [the pending research inputs](research-v2/RECONCILIATION.md). Hosted verification, independent evaluation, agency permissions and bilingual adjudication remain outstanding.

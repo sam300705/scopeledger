@@ -89,3 +89,12 @@ Local runs passed 49 integration tests, 3 retrieval tests, 1 document worker emu
 Local SQLite integration checks (60 passed) include refusing draft context and retaining version 1 terms after a later publication. The Chromium contract workflow used two fictional versions, inspected the pinned version and amendment count, moved focus by keyboard at 320 px, searched for hosting and expanded adjacent source text. The source download URL was checked. Saving a correction enabled opening the existing estimate editor inside the review. The test returned to request details and continued through the commercial workflow.
 
 Search uses case-insensitive substring matching in reviewed terms. The browser submits up to five matching IDs per page for server verification. Highlighted words are reading aids. Context comes from the stored extraction and checks source, clause ID, anchor and exact text before displaying neighboring passages. Adjacent passages may be outside the published scope. This test does not establish OCR fidelity or verify visual placement in a PDF.
+
+## V2 phase 1 • read-only revision preview
+
+Based on a831e3d. The existing offline entitlement suite passed three tests before changes. The synthetic reproduction and coverage rules are in [the preview guide](research-v2/READ-ONLY-PREVIEW.md).
+
+- 1172f72 adds four calculation tests to CI. The local TypeScript test run passed those four and three retrieval tests.
+- f4898c3 adds authorization, pinning, read-only and workflow checks. The six-file extended command in study/README.md passed 74 checks after local Worker bundling. Playwright and system Chromium were supplied by the test environment.
+- Seven serial browser tests passed across contracts, onboarding, portal, portfolio, privacy and responsive views on the disposable portable server. The contract test also passed on a fresh demo. This was a targeted run, not every browser test in the repository.
+- Frozen dependency installation, TypeScript, targeted ESLint for the TypeScript changes and production build passed. Vinext reported its route classification advisory. No live deployment or agency evidence.
