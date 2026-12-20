@@ -39,3 +39,29 @@ test('reservation, replay, authorization, conflict and atomic audit',()=>{
   assert.equal(db.prepare('SELECT count(*) n FROM audit').get().n,1)
   db.close()
 })
+test('conflicts retain both revisions for review without reserving more units',()=>{
+  const db=new DatabaseSync(':memory:')
+  initialize(db)
+  db.exec(`INSERT INTO access VALUES('t','p','a','owner');
+    INSERT INTO book VALUES('t','p','b',0,1);
+    INSERT INTO entry VALUES('t','p','b','grant',8,1,1,'source')`)
+  const request={tenant:'t',project:'p',term:'b',q:2,revision:0,token:'original'}
+  const run=(updates={},commit=true)=>evaluate(db,'a',{...request,...updates},6,commit)
+  assert.equal(run().included,2)
+  assert.throws(()=>run({token:'late'},false),/review revision/)
+  assert.throws(()=>run({project:'other'}),/denied/)
+  assert.throws(()=>run({unexpected:true}),/invalid input/)
+  const conflicts=()=>db.prepare('SELECT * FROM conflict ORDER BY rowid').all()
+  assert.equal(conflicts().length,0)
+  for(let i=0;i<2;i++){
+    assert.throws(()=>run({q:4}),/key conflict/)
+    assert.throws(()=>run({token:'late'}),/review revision/)
+  }
+  assert.deepEqual(conflicts().map(c=>[c.actor,c.token,c.reason,c.expected,c.observed,c.quantity]),[
+    ['a','original','key conflict',0,1,4],['a','late','review revision',0,1,2]
+  ])
+  assert.equal(run({revision:1,token:'fresh'},false).B,6)
+  assert.equal(run().included,2)
+  assert.equal(db.prepare('SELECT count(*) n FROM audit').get().n,1)
+  db.close()
+})

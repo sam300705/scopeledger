@@ -8,7 +8,7 @@ export function split(events,q,at,known){
   for(const e of events){
     if(!integer(e.at)||!integer(e.recorded))return null
     if(e.at>at||e.recorded>known)continue
-    if(!Object.hasOwn(totals,e.kind)||!e.evidence?.trim()||!Number.isSafeInteger(e.units)||
+    if(!Object.hasOwn(totals,e.kind)||typeof e.evidence!=='string'||!e.evidence.trim()||!Number.isSafeInteger(e.units)||
       (e.kind!=='amend'&&e.units<0))return null
     if(e.kind==='grant')grants++
     totals[e.kind]+=e.units
@@ -24,10 +24,14 @@ export function initialize(db){
     PRIMARY KEY(tenant,project,term));
     CREATE TABLE access(tenant,project,actor,role,PRIMARY KEY(tenant,project,actor));
     CREATE TABLE entry(tenant,project,term,kind,units,at,recorded,evidence);
+    CREATE TABLE conflict(tenant,project,term,actor,token,reason,expected,observed,quantity,recorded,
+      UNIQUE(tenant,project,term,actor,token,reason,expected,observed,quantity));
     CREATE TABLE audit(tenant,project,term,actor,token,payload,result,recorded,
       PRIMARY KEY(tenant,project,term,token));`)
 }
 export function evaluate(db,actor,input,now,commit=false){
+  if(!input||typeof commit!=='boolean'||
+    Object.keys(input).sort().join(',')!=='project,q,revision,tenant,term,token')throw Error('invalid input')
   const {tenant,project,term,q,revision,token}=input
   const keys=[tenant,project,term]
   if(![...keys,actor,token].every(s=>typeof s==='string'&&s.trim())||
@@ -38,19 +42,29 @@ export function evaluate(db,actor,input,now,commit=false){
     const {role} = db.prepare('SELECT role FROM access WHERE tenant=? AND project=? AND actor=?')
       .get(tenant,project,actor)??{}
     if(!['owner','reviewer'].includes(role))throw Error('denied')
+    const book=db.prepare('SELECT * FROM book WHERE '+where).get(...keys)
+    if(!book)throw Error('denied')
+    // Only reachable before any reservation or audit write. Deduplicate retries.
+    function conflict(reason){
+      if(commit){
+        db.prepare('INSERT INTO conflict VALUES(?,?,?,?,?,?,?,?,?,?) ON CONFLICT DO NOTHING')
+          .run(...keys,actor,token,reason,revision,book.revision,q,now)
+        db.exec('COMMIT')
+      }
+      throw Error(reason)
+    }
     const payload=JSON.stringify([actor,q,revision])
     const prior=db.prepare('SELECT * FROM audit WHERE '+where+' AND token=?').get(...keys,token)
     if(commit&&prior){
-      if(prior.payload!==payload)throw Error('key conflict')
+      if(prior.payload!==payload)conflict('key conflict')
       db.exec('COMMIT')
       return JSON.parse(prior.result)
     }
-    const book=db.prepare('SELECT * FROM book WHERE '+where).get(...keys)
-    if(!book||book.revision!==revision)throw Error('review revision')
+    if(book.revision!==revision)conflict('review revision')
     const rows=db.prepare('SELECT * FROM entry WHERE '+where).all(...keys)
     const result=book.complete===1?split(rows,q,now,now):null
     if(commit){
-      if(!result)throw Error('unknown evidence')
+      if(!result)conflict('unknown evidence')
       if(db.prepare('UPDATE book SET revision=revision+1 WHERE '+where+' AND revision=?')
         .run(...keys,revision).changes!==1)throw Error('review revision')
       if(result.included)db.prepare('INSERT INTO entry VALUES(?,?,?,?,?,?,?,?)')
@@ -60,5 +74,5 @@ export function evaluate(db,actor,input,now,commit=false){
     }
     db.exec('COMMIT')
     return result
-  }catch(error){db.exec('ROLLBACK');throw error}
+  }catch(error){if(db.isTransaction)db.exec('ROLLBACK');throw error}
 }
