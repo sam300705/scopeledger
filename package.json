@@ -7,7 +7,7 @@
   },
   "scripts": {
     "reviewer": "tsx research/reviewer/tool.mjs",
-    "test:reviewer": "tsx --test tests/reviewer.test.mjs",
+    "test:reviewer": "tsx --test tests/reviewer.test.mjs tests/reviewer-score.test.mjs",
     "install:ci": "bash scripts/install-pnpm.sh",
     "dev": "node scripts/run-framework.mjs dev",
     "build": "node scripts/run-framework.mjs build",

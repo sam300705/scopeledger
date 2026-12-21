@@ -1,3 +1,5 @@
+import {score} from "./score.mjs";
+import {report} from "./report.mjs";
 import {readFileSync, mkdirSync, writeFileSync, statSync} from "node:fs";
 import {join,resolve} from "node:path";
 import {pathToFileURL} from "node:url";
@@ -41,6 +43,10 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
   if(command==="generate"){
     generate(root);
     console.log("Created 12 packets per reviewer. Send only one assigned HTML at a time. Keep coordinator/ private.");
+  }else if(command==="score"){
+    const result=score(reviewer??join(root,"responses"));
+    console.log("Private report",report(join(root,"coordinator"),result));
+    if(result.invalid.length)process.exitCode=2;
   }else if(command==="collect"&&file){
     try{
       collect(root,reviewer,file);
@@ -50,7 +56,7 @@ if(process.argv[1] && pathToFileURL(resolve(process.argv[1])).href===import.meta
       process.exitCode=1;
     }
   }else{
-    console.error("Use generate or collect A|B path/to/response.json");
+    console.error("Use generate, score [response-directory] or collect A|B path/to/response.json");
     process.exitCode=1;
   }
 }
