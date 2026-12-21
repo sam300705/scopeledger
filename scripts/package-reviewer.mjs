@@ -10,7 +10,7 @@ const dir=mkdtempSync("outputs/Goal-2-");
 const files=[
   "research/reviewer/cases.ts","tests/fixtures/trusted-history.ts",
   "features/entitlements/preview.ts","features/entitlements/example.ts",
-  ...["tool.mjs","score.mjs","report.mjs","response.mjs","simulate.mjs","form.html"].map(f=>"research/reviewer/"+f),
+  ...["tool.mjs","score.mjs","agreement.mjs","report.mjs","response.mjs","simulate.mjs","form.html"].map(f=>"research/reviewer/"+f),
   "tests/reviewer-score.test.mjs","tests/reviewer.test.mjs",
   "docs/research-v2/GOAL-1.md","docs/research-v2/GOAL-2.md","docs/research-v2/GOAL-3-PROMPT.txt"
 ];

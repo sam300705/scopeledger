@@ -22,6 +22,8 @@ jobs:
       - run: pnpm exec tsx --test tests/retrieval-bench.test.ts
       - run: pnpm exec tsx --test tests/entitlement-preview.test.ts
       - run: pnpm run test:reviewer
+      - run: pnpm run test:benchmark-v2
+      - run: pnpm run test:annotation
       - run: pnpm run bench dev
       - run: pnpm run bench:classify dev
       - run: pnpm run bench:compare dev

@@ -50,3 +50,5 @@ next-env.d.ts
 
 !.env.example
 .dev.vars*
+
+__pycache__/

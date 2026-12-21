@@ -1,0 +1,84 @@
+{
+  "events": [
+    {
+      "id": "schedule",
+      "effective": "2026-06-01T00:00:00.000Z",
+      "recorded": "2026-06-01T00:00:00.000Z",
+      "text": "🌐 Café Canopy localization schedule L1. Four manual pages per target language in June. Count one page per signed source-page ID. Official totals stand until a signed correction takes effect. Invoicing requires separate approval."
+    },
+    {
+      "id": "gap",
+      "effective": "2026-06-06T00:00:00.000Z",
+      "recorded": "2026-06-06T00:00:00.000Z",
+      "text": "June 6 audit — the French usage register for June 1–6 is missing. No later June 6 changes."
+    },
+    {
+      "id": "register",
+      "effective": "2026-06-06T00:00:00.000Z",
+      "recorded": "2026-06-08T00:00:00.000Z",
+      "text": "Recovered complete French register through June 6. Three signed pages F1, F2 and F3. No reservations."
+    },
+    {
+      "id": "exclude",
+      "effective": "2026-06-10T00:00:00.000Z",
+      "recorded": "2026-06-10T00:00:00.000Z",
+      "text": "Signed schedule A effective June 10. Translation of customer invoices is excluded from all entitlements."
+    },
+    {
+      "id": "annex",
+      "effective": "2026-06-10T00:00:00.000Z",
+      "recorded": "2026-06-12T00:00:00.000Z",
+      "text": "Signed schedule B effective June 10. Translation of customer invoices is included without limit. Both schedules have equal rank. No priority or supersession clause."
+    },
+    {
+      "id": "usage",
+      "effective": "2026-06-17T00:00:00.000Z",
+      "recorded": "2026-06-17T00:00:00.000Z",
+      "text": "German manual register certified June 17. Five signed pages G1, G2, G3, G4 and G5. No holds. Unless updated, this is the complete German register. Separate signed corrections apply on their effective dates."
+    },
+    {
+      "id": "correction",
+      "effective": "2026-06-19T00:00:00.000Z",
+      "recorded": "2026-06-20T00:00:00.000Z",
+      "text": "Signed German correction effective June 19. Void G4 and G5 as duplicate approvals of G1 and G2. Restore two pages."
+    }
+  ],
+  "items": [
+    {
+      "id": "l1",
+      "request": "Translate two French manual pages.",
+      "T": "2026-06-06T00:00:00.000Z",
+      "K": "2026-06-06T00:00:00.000Z"
+    },
+    {
+      "id": "l2",
+      "request": "Translate two French manual pages.",
+      "T": "2026-06-06T00:00:00.000Z",
+      "K": "2026-06-08T00:00:00.000Z"
+    },
+    {
+      "id": "l3",
+      "request": "Translate two customer invoice pages.",
+      "T": "2026-06-10T00:00:00.000Z",
+      "K": "2026-06-10T00:00:00.000Z"
+    },
+    {
+      "id": "l4",
+      "request": "Translate two customer invoice pages.",
+      "T": "2026-06-10T00:00:00.000Z",
+      "K": "2026-06-12T00:00:00.000Z"
+    },
+    {
+      "id": "l5",
+      "request": "Cancel the invoice request. Translate two German manual pages.",
+      "T": "2026-06-18T00:00:00.000Z",
+      "K": "2026-06-20T00:00:00.000Z"
+    },
+    {
+      "id": "l6",
+      "request": "Cancel the invoice request. Translate two German manual pages.",
+      "T": "2026-06-19T00:00:00.000Z",
+      "K": "2026-06-20T00:00:00.000Z"
+    }
+  ]
+}
