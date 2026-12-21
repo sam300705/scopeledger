@@ -1,0 +1,147 @@
+SCOPELEDGER AI — MASTER CONTINUATION PROMPT
+Implement Goals 9 and 10 together • Offline research only
+
+Use this entire file as my assignment. Work in the connected repository. Implement, test, document, commit and push both goals. Finish Goal 9 first and continue directly to Goal 10. A plan alone is insufficient. Stop after the combined handoff. Do not implement Goals 11 or 12.
+
+1. Recover the correct project
+
+Repository https://github.com/sam300705/scopeledger
+Development branch feature/scopeledger-ai-foundation
+Last verified implementation bafc66cd71d0a543581db660c772cb6bf5415d15
+The commit adding this prompt and any later work will follow that checkpoint.
+
+Read applicable AGENTS.md files. Inspect git status, remotes, recent history, package scripts and the lockfile. Fetch the branch and compare local and remote ancestry. Preserve local edits and newer compatible commits. Fast-forward only when safe. Do not reset to the checkpoint, work on main, force-push, or discard another account's work. Verify the starting SHA and record the environment. If later work already implements part of this request, verify it and complete only the remaining gaps. Treat old prompts as historical context. This combined assignment governs the current scope.
+
+2. Product and boundaries
+
+ScopeLedger helps service teams decide whether a requested change is covered by an agreement. Give both parties a reviewable explanation of the governing terms, prior use, remaining rights, evidence gaps and suggested next action. Avoid both wrongful extras and missed legitimate extras. An excess recommendation is never a charge or legal determination.
+
+Keep this work local, offline, deterministic and isolated from production. Use public fictional material and clearly labelled synthetic controls only. Preserve authentication, organizations, RBAC, evidence vault, portal, manual approvals, application APIs and read-only preview. No customer records, recruitment, messages, external inference, paid APIs, uploads of documents, deployment, schema changes, database migrations, persistent entitlement operations, invoices or automatic approvals. The requested GitHub publication covers verified public code and documentation only.
+
+Independent agreement on historical completeness, genuine demand with recoverable usage histories, and explicit migration authorization are still outstanding. Simulations cannot satisfy those gates. Real customer balances remain unknown.
+
+3. Read before editing
+
+- docs/MASTER_COMPLETION_STATUS.md and docs/study/README.md
+- docs/research-v2/RECONCILIATION.md, READ-ONLY-PREVIEW.md and OFFLINE-HISTORY.md
+- docs/research-v2/GOAL-1.md through GOAL-8.md, available SIMULATED reports, GOALS-7-8-PROMPT.txt and research/pipeline/PROTOCOL.md
+- docs/research-v2/reconstructed/05 through 09 and 13. These are provisional reconstructions. The original research results archive was unavailable.
+- features/entitlements/preview.ts and example.ts, tests/fixtures/trusted-history.ts, tests/entitlement-preview.test.ts and tests/entitlements.test.mjs
+- features/retrieval, features/analysis/domain.ts, bench/fixture.ts and the retrieval tests
+- research/reviewer, baseline, benchmark-v2, annotation, evaluation and pipeline under research/, plus their tests. Trace packet projection, schema validation, explicit abstention, matching, citation validation, safety checks and quantity denominators before designing new adapters.
+
+Verify the Goals 5–6 and 7–8 archives from docs/research-v2 with sha256sum -c against GOALS-5-6-SHA256SUMS and GOALS-7-8-SHA256SUMS. Record hashes of frozen reports and the G19 verification result. Run relevant existing tests before editing. Never regenerate original reports in place or change a reference to make a test pass.
+
+4. What already happened
+
+Goals 1–4 built isolated reviewer packets, harm scoring, spreadsheet comparisons and a family-separated benchmark design. Goals 5–6 added annotation, first-pass locking, adjudication and paired evaluation. The A0 spreadsheet and A1 checklist responses are scripted. The planned 24-family study contains zero admitted families.
+
+Goal 7 at 4e78ff3 ran real local BM25, quantized MiniLM, reciprocal rank fusion and English rule classification on 12 public decisions in two families. A3 deferred ten numeric requests. Two non-countable repair decisions were submitted, one incorrectly. Raw classifier suggestions and accepted submissions are distinct.
+
+Goal 8 predeclared the experiments at 80e64c9. Adding the visible counting rule increased top-three fusion recall from 12/16 to 15/16 museum anchors and 13/15 to 15/15 localization anchors. All raw labels stayed unchanged. The warranty guard rejected the unsupported repair but lost the supported one too. No production change was justified.
+
+All public examples, controls, derivatives, translations and earlier pilots are permanently exposed. Keep them out of genuine development, validation and locked study partitions. Keep all linked variants together. No new admissions are authorized.
+
+5. Predeclare the evaluation
+
+Before inspecting new scores, commit a short protocol describing hypotheses, supported inputs, coverage, failure categories, comparisons, fixed settings, controls and stop conditions. Freeze an inventory of source hashes and versioned rules. Use the same visible facts, timestamps, action, demand, unit and evidence for compared arms. Verify packet hashes and reference hashes. Never pass adjudication responses, simulated labels, privileged events, future tags, expected evidence lists, pair IDs or peer decisions to inference.
+
+Separate tracks explicitly. A calculator receiving additional reviewed structured facts is an assisted diagnostic. Do not compare it as though it had only raw text. For an end-to-end claim, derive every input from the identical visible records and report extraction errors and unsupported forms. Never use fixture IDs, project names, exact answers, case-specific keyword tables or strings copied from the solution key to decide outcomes.
+
+6. Goal 9 — Contractual reasoning engine
+
+Build a pure, typed offline calculation library and a reproducible CLI. Prefer a research module with narrow adapters. Reuse existing semantics where compatible. The current preview explicitly requires revision-round. Preserve that production restriction and existing behavior. Never relabel pages or pickups as rounds to bypass it.
+
+A. Input contract and provenance
+
+Represent workspace, project, contract baseline, obligation, service or asset, language where relevant, unit, period, counting rule and revision. Require an atomic positive request, demand where countable, effective time T and knowledge time K. Separate reviewed terms, usage events, review assertions and proposed actions. Bind each extracted fact to an original visible record, precise quote and source revision. Identify who or what supplied a completeness assertion and its boundaries. Clearly mark fictional attestations. A numeric cap or retrieved subset cannot establish completeness.
+
+B. Time and identity
+
+Validate canonical UTC instants. Use inclusive event cutoffs effective <= T AND recorded <= K. Preserve prospective T greater than K. Enforce reviewed period start inclusive and end exclusive. Resolve visible versions without leaking a later correction or discarding the earlier version prematurely. Filter privately before building public packets, retrieval indexes, traces and cache keys. Reject injected out-of-scope records. A changed withheld record must leave all observable predictions and explanations unchanged apart from operational timing. Validate both clocks independently.
+
+C. Accounting
+
+Support reviewed revision rounds as a regression case, signed studio pickups and manual pages per target language as offline extensions. Track grants, signed amendments, eligible consumption, reversals, active holds and linked releases. Count acceptance only when required by the governing rule. A delivery awaiting acceptance is separate. Do not double-count a consumed booking and its hold. Distinguish independently signed units from repeated evidence of the same unit.
+
+Reject conflicting duplicate identities, invalid correction parents, cycles, excessive reversals, double releases, cross-scope targets, incompatible units, unsafe integer arithmetic and unsupported negative values. Permit reductions only as validated amendments under a compatible policy. Do not add an aggregate total and its component records twice. Do not infer cancellation from silence. If an authoritative record is missing or precedence unresolved, return the appropriate non-numeric result.
+
+For complete, compatible histories compute
+allowance = valid grants + signed changes
+used = qualifying consumption − valid reversals
+held = active reservations after valid releases or documented conversion
+net = allowance − used − held
+available = max(0, net)
+prior deficit = max(0, −net)
+covered = min(demand, available)
+excess = demand − covered
+
+Require safe whole-number intermediates and covered + excess = demand. Keep prior deficit outside this request. Keep unknown amounts null. An explicit zero, a missing fact, a non-countable action, a refusal and an invalid record are different states.
+
+D. Trace and tests
+
+Return structured status, applicable rule, cutoffs, accepted events, included and excluded reasoning for visible records only, arithmetic trace, conflicts, supporting and opposing evidence, missing facts and a targeted clarification. Require manual review. Never output hidden-event descriptions or counts.
+
+Reproduce the four March historical checks for demand four. For March T/K day pairs 5/5, 5/10, 5/11 and 11/11 the expected covered/excess results are 0/4, 2/2, 2/2 and 3/1. These are regression expectations only. Test new unit rules separately. Include reordered inputs, repeated execution without mutation, grant exhaustion, partial demand, pre-existing deficits, stale reviews, backdated amendments, missing registers, disputed facts, wrong language, duplicate approvals, invalid targets, boundary times and arithmetic overflow. Use independently hand-calculated expectations and randomized invariant checks with recorded seeds.
+
+Commit Goal 9 after verification. Document supported syntax and unsupported cases. Continue immediately.
+
+7. Goal 10 — Evidence-backed decisions
+
+Integrate Goal 9 with the local retrieval pipeline and Goal 6 evaluator. Preserve frozen A3 behavior and existing tests. Add separately versioned research arms, using the evaluator's supported identifiers and explicit abstention handling. Preserve A0 and A1 meanings. If pairwise A3 comparison needs a new adapter, add it without renaming A3 as A0 or weakening existing matching rules.
+
+A. Evidence acquisition
+
+Start with the frozen settings in research/pipeline/local.mjs. Preserve model and tokenizer checksum checks, ranking tie handling and original action for classification. Test a scoped second retrieval pass for governing terms, exclusions, acceptance rules, applicable amendments, usage, reservations, corrections and warranty evidence. Keep first-pass rankings, second-pass rankings and decision evidence separately inspectable. Retrieval may locate facts but cannot certify a complete history. Never expand beyond the permitted projection.
+
+B. Decision logic
+
+Use IN_SCOPE, OUT_OF_SCOPE, PARTIALLY_IN_SCOPE, AMBIGUOUS and INSUFFICIENT_EVIDENCE consistently with Goal 5. Distinguish formal adapter abstention from a supported uncertainty label. Invalid output is a separate failure.
+
+Require affirmative evidence for coverage or exclusion. Missing retrieval alone cannot prove exclusion. Resolve precedence only when a visible rule authorizes it. Conflicting equal-rank schedules require ambiguity. Missing usage requires a specific question. Honor negation, cancellations and sibling actions without treating cancelled work as positive demand.
+
+For repairs require the applicable warranty clause and verified fault evidence for the requested asset within the applicable period. Evidence for another track cannot transfer. Verified warranty work has null ordinary quantities. A reported fault without verification calls for clarification. Do not generalize from a single example or hard-code track numbers.
+
+C. Reviewable explanation
+
+Return a concise plain-language conclusion, applicable terms, visible timeline, arithmetic where valid, contrary evidence, conditions, unresolved facts, next question and next manual action. Provide exact Unicode code point offsets using zero-based half-open spans. Validate every quote against the original visible source. Test citation identity, factual relevance and polarity separately. Never invent sources, probabilities, human review times or confidence. Document any compatibility marker required by a legacy schema. Escape HTML and protect CSV exports. No automatic commercial action.
+
+8. Controlled comparisons and acceptance
+
+Run actual local computations. Compare frozen A3, a retrieval-only change, a reasoning-only change where comparable, and the combined candidate. Keep assisted diagnostics separate. Predeclare any additional variant. Confirm equality of visible inputs before joining. Retain failed and missing submissions before filtering. Explain all differences rather than tuning repeatedly on public results.
+
+Create fresh fictional development-only control families distinct from the museum and localization cases. Include at least one unchanged-outcome edit and one meaningful transition for each major capability. Test unrelated text edits, scope isolation, conflicting terms, sparse retrieval, supported and unsupported repairs, signed versus delivered work, reservation release, language separation, negation, retroactive changes, duplicate correction and incomplete histories. Include negative leakage probes and a case where the correct result remains unknown. Keep controls separate from the 12-case denominator.
+
+Report per arm and family
+- Raw label correctness, accepted answers, coverage, abstentions, missing and invalid cases, confusion matrix and macro-F1 with absent-class policy.
+- Precision and recall at one and three, actual returned counts, omitted critical facts, quote validity, unsupported conclusions and safety failures.
+- Numeric coverage and exact splits among eligible and answered cases. For predicted excess p and reference excess e report wrongful max(0,p−e) and missed max(0,e−p). Reuse Goal 2 and Goal 6 denominators. Report deferred reference covered and excess separately. Never pool unlike units or treat deferral as zero harm.
+- Pair correctness, direction of changes, invariant controls, effective and knowledge cutoff failures, prior deficits and incorrect warranty transfers.
+- Stage latency with startup and indexing conventions, measured costs only, and confidence coverage. Show unavailable for absent evidence or empty denominators.
+
+Use family-level matched differences. Preserve the existing seed 4104 and 10,000 whole-family bootstrap convention where supported. One family per unit cannot provide a meaningful interval. Mark inference unavailable for these public cases. No claim of superiority, independent validation, financial savings or deployment readiness. A fabricated citation or unauthorized disclosure blocks safety clearance. A candidate that merely abstains more must show the lost coverage. Negative findings are valid results. Do not promote either experiment to production.
+
+9. Verification and packaging
+
+Read actual scripts and adapt these starting commands if paths changed. Use the locked package manager, local model and supported Node version. Run from repository root.
+
+node --test tests/annotation-*.test.mjs tests/evaluation-*.test.mjs tests/benchmark-v2.test.mjs
+CHROMIUM_PATH=/usr/bin/chromium node --test tests/annotation-browser.cjs tests/evaluation-dashboard.cjs tests/reviewer-browser.cjs
+pnpm exec tsx --test tests/reviewer*.test.mjs tests/baseline.test.mjs tests/entitlement-preview.test.ts tests/retrieval-bench.test.ts
+pnpm run test:pipeline
+node --test tests/integration.cjs tests/entitlements.test.mjs tests/pilot-browser.cjs tests/restore.cjs tests/document-worker.cjs tests/release-config.mjs
+node scripts/check-study.mjs
+pnpm exec tsc --noEmit
+pnpm run build
+
+Add documented commands for new unit, safety and end-to-end tests. Run both goals through the offline CLI twice. Compare deterministic results separately from timestamps and latency. Verify source, model, configuration and reference hashes. Confirm unchanged frozen G19 and Goals 7–8 artifacts. Report real pass, fail and skip counts, any environment blockers and unverified checks. Do not weaken tests.
+
+Write docs/research-v2/GOAL-9.md, GOAL-10.md, clearly labelled SIMULATED machine-readable and readable reports, reproducibility manifest, Goals-9-10-Reports.zip and GOALS-9-10-SHA256SUMS. Update docs/MASTER_COMPLETION_STATUS.md. Include a concise example showing what a reviewer sees and why the decision can change. Include runnable instructions, a limitations section and next-account guidance grounded in observed failures. Keep secrets, private records, caches, dependency trees and build products out of the archive. Check the archive contents and checksums.
+
+10. Save and report
+
+You are authorized to commit and push the verified Goals 9 and 10 work to feature/scopeledger-ai-foundation in sam300705/scopeledger. Inspect git diff, staged files, git diff --cached --check and status. Keep meaningful separate commits for each goal. Fetch again and preserve concurrent changes. Never force-push. Verify remote SHA with git ls-remote, verify the downloaded archive against its local checksum and report remaining working-tree changes.
+
+Give me the starting and ending commits, direct commit-pinned links to the reports and ZIP, what changed, actual test results, a compact comparison of improvements and regressions, outstanding gates and the next two proposed goals. If unable to push, preserve the commits and give the exact blocker and a downloadable fallback. Do not claim work was saved remotely without verification.
+
+Begin with repository inspection. Complete both goals and stop.
