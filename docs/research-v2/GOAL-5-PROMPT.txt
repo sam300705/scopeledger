@@ -1,0 +1,7 @@
+ScopeLedger AI • Suggested Goal 5 only • Offline annotation rehearsal
+
+Fetch sam300705/scopeledger branch feature/scopeledger-ai-foundation and check the latest remote against local work before editing. Read docs/research-v2/GOAL-4.md, GOAL-2.md, GOAL-3.md and reconstructed/06 and 07. Preserve the manual workflow and all prior checkpoints.
+
+Build a local independent annotation and adjudication rehearsal for the public museum family and a second distinct fictional training family. Keep both permanently outside scored partitions. Generate one visible assignment at a time, support the five labels, nullable quantities, exact evidence spans and clarification questions. Validate first passes, prevent overwrites, and keep adjudication separate until both responses are locked. Use only clearly labelled simulated responses to test disagreement, missing evidence, invalid spans and withheld events. Report pre-adjudication agreement and limitations. Do not claim independent results or fill locked partitions.
+
+Run design, reviewer, baseline, preview and retrieval checks and any additional tests relevant to the changes. Document reproducible steps. Commit, push to the same branch without force and verify the remote SHA. No recruitment, private records, external APIs, migrations, deployment or production changes. Stop after this rehearsal.

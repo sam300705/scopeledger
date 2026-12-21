@@ -1,0 +1,78 @@
+{
+  "events": [
+    {
+      "id": "terms",
+      "effective": "2026-06-01T12:00:00.000Z",
+      "recorded": "2026-06-01T12:00:00.000Z",
+      "text": "Atlas museum audio guide, June schedule v1. Six English narration pickups included. Each signed studio acceptance uses one pickup. Delivery alone uses none. Active bookings reserve capacity until cancellation. Additional pickups need written approval."
+    },
+    {
+      "id": "log",
+      "effective": "2026-06-03T12:00:00.000Z",
+      "recorded": "2026-06-03T12:00:00.000Z",
+      "text": "Four pickups accepted. One further delivery awaits acceptance. One other pickup booked. All changes recorded separately. The register is authoritative as known at each cutoff."
+    },
+    {
+      "id": "release",
+      "effective": "2026-06-05T12:00:00.000Z",
+      "recorded": "2026-06-08T12:00:00.000Z",
+      "text": "The studio cancelled the outstanding booking effective June 5."
+    },
+    {
+      "id": "rider",
+      "effective": "2026-06-11T12:00:00.000Z",
+      "recorded": "2026-06-09T12:00:00.000Z",
+      "text": "Signed rider adds two June pickups effective June 11."
+    },
+    {
+      "id": "repair",
+      "effective": "2026-06-01T12:00:00.000Z",
+      "recorded": "2026-06-01T12:00:00.000Z",
+      "text": "Correction of a verified recording fault is covered separately and consumes no pickup."
+    },
+    {
+      "id": "fault",
+      "effective": "2026-06-07T12:00:00.000Z",
+      "recorded": "2026-06-07T12:00:00.000Z",
+      "text": "Engineer verified clipping on track 12."
+    }
+  ],
+  "items": [
+    {
+      "id": "p1",
+      "request": "Record two new pickups.",
+      "T": "2026-06-06T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z"
+    },
+    {
+      "id": "p2",
+      "request": "Record two new pickups.",
+      "T": "2026-06-06T12:00:00.000Z",
+      "K": "2026-06-08T12:00:00.000Z"
+    },
+    {
+      "id": "p3",
+      "request": "Record three new pickups.",
+      "T": "2026-06-10T12:00:00.000Z",
+      "K": "2026-06-10T12:00:00.000Z"
+    },
+    {
+      "id": "p4",
+      "request": "Record three new pickups.",
+      "T": "2026-06-11T12:00:00.000Z",
+      "K": "2026-06-10T12:00:00.000Z"
+    },
+    {
+      "id": "p5",
+      "request": "Correct clipping on track 12.",
+      "T": "2026-06-10T12:00:00.000Z",
+      "K": "2026-06-10T12:00:00.000Z"
+    },
+    {
+      "id": "p6",
+      "request": "Correct clipping on track 13.",
+      "T": "2026-06-10T12:00:00.000Z",
+      "K": "2026-06-10T12:00:00.000Z"
+    }
+  ]
+}

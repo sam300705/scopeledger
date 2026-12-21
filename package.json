@@ -6,6 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "test:benchmark-v2": "node --test tests/benchmark-v2.test.mjs",
     "baseline": "tsx research/baseline/compare.mjs",
     "test:baseline": "tsx --test tests/baseline.test.mjs",
     "baseline:simulate": "tsx research/baseline/simulate.mjs",

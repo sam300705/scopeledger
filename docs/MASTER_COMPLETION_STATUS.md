@@ -174,3 +174,7 @@ Implementation 166fa95 adds validated scenario pairing, missingness, agreement a
 ## Goal 3 — Offline spreadsheet baseline
 
 [Coordinator guide and downloads](research-v2/GOAL-3.md). Completed a simulated comparison of 24 workbook returns across 12 fictional cases and two slots. Evidence remains insufficient to choose a workflow. Independent review, observed demand, actual effort and migration approval remain open.
+
+## Goal 4 — ScopeChangeBench V2 design
+
+[Protocol and public rehearsal](research-v2/GOAL-4.md). Six public practice decisions, a metadata checker and five design tests are available. The proposed 24-family study has zero admitted families and no independent results. Keep evaluation records private. No change to approval gates.
