@@ -21,6 +21,7 @@ jobs:
       - run: node --test tests/document-worker.cjs
       - run: pnpm exec tsx --test tests/retrieval-bench.test.ts
       - run: pnpm exec tsx --test tests/entitlement-preview.test.ts
+      - run: pnpm run test:reviewer
       - run: pnpm run bench dev
       - run: pnpm run bench:classify dev
       - run: pnpm run bench:compare dev

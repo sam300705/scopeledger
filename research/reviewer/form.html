@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>ScopeLedger | Independent review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f6;color:#173044;font:16px/1.5 system-ui}
+main{max-width:1050px;margin:auto;padding:clamp(14px,3vw,38px)}
+header{color:#135951;font-size:.85rem;font-weight:700;letter-spacing:.04em}
+h1,h2,p{margin:0 0 .7rem}h1{line-height:1.2;margin-top:.7rem}h2{font-size:1.22rem}
+article,form{background:white;border:1px solid #cbd7dc;border-radius:12px;padding:20px}
+section{display:grid;gap:18px;grid-template-columns:1fr 1fr;align-items:start}
+aside{background:#123448;color:white;padding:18px;border-radius:12px;margin:18px 0}
+label,legend{font-weight:600;display:block}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0}
+.record{border-top:1px solid #d0dbde;padding:14px 0;font-weight:400;cursor:pointer}
+small{display:block;color:#465f72;overflow-wrap:anywhere}
+input,button,select{font:inherit;accent-color:#00685e}
+select,input[type=number],button{display:block;width:100%;padding:9px;border:1px solid #78909c;border-radius:6px;margin:4px 0 12px}
+input[type=checkbox]{width:18px;height:18px;vertical-align:middle;margin-right:9px}
+button{background:#00685e;color:white;font-weight:700;cursor:pointer;border:none;padding:12px}
+button:disabled{background:#546676}#error{color:#992831;font-weight:600}
+:focus-visible{outline:3px solid #b24a11;outline-offset:3px}
+#receipt{background:white;padding:22px}a{color:#00564b}
+@media(max-width:760px){section{grid-template-columns:1fr}article,form{padding:14px}}
+</style>
+<main>
+<header>ScopeLedger &nbsp; / &nbsp; FICTIONAL REVIEW &nbsp; · &nbsp; <span id="who"></span></header>
+<h1 id="title"></h1>
+<p>Assess only these records. Missing information can justify an unknown result. An extra round needs review before anyone quotes a price.</p>
+<aside><strong id="request"></strong><div id="dates"></div></aside>
+<section>
+<article>
+<h2>March 2026 · Revision rounds</h2>
+<p id="policy"></p>
+<fieldset id="records"><legend>Select the records behind your decision</legend></fieldset>
+</article>
+<form autocomplete="off">
+<h2>Your independent review</h2>
+<fieldset id="answers">
+<label>Is the visible record complete for both dates?
+<select name="completeness" required><option value="">Choose…</option><option value="complete">Complete</option><option value="incomplete">Incomplete</option><option value="uncertain">Uncertain</option></select></label>
+<label>Work treatment
+<select name="work" required><option value="">Choose…</option><option value="rounds">Revision rounds only</option><option value="separate">Separate warranty repair</option><option value="unclear">Needs clarification</option></select></label>
+<label>Decision
+<select name="decision" required><option value="">Choose…</option><option value="split">Allocate requested rounds</option><option value="unknown">Unknown · request review</option></select></label>
+<div id="quantities" hidden>
+<label>Covered rounds<input name="covered" type="number" min="0" step="1"></label>
+<label>Additional rounds for review<input name="excess" type="number" min="0" step="1"></label>
+</div>
+<label>Primary reason
+<select name="reason" required><option value="">Choose…</option>
+<optgroup label="Allocation">
+<option value="register">Grant and usage establish balance</option>
+<option value="adjustment">Applied amendment or correction</option>
+<option value="warranty">Separated repair before counting</option>
+</optgroup><optgroup label="Unknown">
+<option value="missing">Missing evidence or history</option>
+<option value="conflict">Conflicting terms</option>
+<option value="identity">Unverified batch identity</option>
+<option value="unit">Incompatible units</option>
+<option value="trigger">Unclear acceptance rule</option>
+<option value="correction">Unsupported adjustment</option>
+<option value="other">Other unresolved issue</option></optgroup></select></label>
+<label>Confidence in this decision
+<select name="confidence" required><option value="">Choose…</option><option>low</option><option>medium</option><option>high</option></select></label>
+<small>Local only. Export includes reviewer code, UTC time and elapsed time since opening. Closing clears unsaved answers.</small>
+<p id="error" role="alert"></p>
+<button>Finalize response and download JSON</button>
+</fieldset>
+<div id="receipt" role="status" hidden>Response finalized. Return this file privately to your coordinator. <a id="download">Download the same response again</a></div>
+</form>
+</section>
+</main>
+<script>
+"use strict";
+const packet=/*PACKET*/;
+/*VALIDATE*/
+const get=id=>document.getElementById(id);
+const form=document.querySelector("form");
+const fields=form.elements;
+const started=performance.now();
+get("who").textContent="Reviewer "+packet.reviewer+" · "+packet.id;
+get("title").textContent=packet.project;
+get("request").textContent=packet.request;
+get("dates").textContent="Effective through "+packet.effective.slice(0,10)+" · Known through "+packet.known.slice(0,10)+" · Both at 00:00 UTC";
+get("policy").textContent=packet.rule;
+for(const row of packet.records){
+  const label=document.createElement("label");
+  label.className="record";
+  const check=document.createElement("input");
+  check.type="checkbox";
+  check.value=row.anchor;
+  const ref=document.createElement("strong");
+  ref.textContent=row.anchor;
+  const date=document.createElement("small");
+  date.textContent="Effective "+row.effective.slice(0,10)+" · Recorded "+row.recorded.slice(0,10);
+  label.append(check,ref,date,row.text);
+  get("records").append(label);
+}
+fields.decision.onchange=()=>{
+  const split=fields.decision.value==="split";
+  get("quantities").hidden=!split;
+  for(const input of [fields.covered,fields.excess]){
+    input.required=split;
+    if(!split)input.value="";
+  }
+};
+let done=false;
+form.onsubmit=event=>{
+  event.preventDefault();
+  if(done)return;
+  const data=Object.fromEntries(new FormData(form));
+  const response={...data,id:packet.id,version:packet.version,reviewer:packet.reviewer,
+    references:Array.from(document.querySelectorAll("input:checked"),el=>el.value),
+    covered:data.covered===""?null:Number(data.covered),excess:data.excess===""?null:Number(data.excess),
+    reviewedAt:new Date().toISOString(),elapsedMs:Math.round(performance.now()-started)};
+  try{validate(packet,response)}catch(error){get("error").textContent=error.message;return}
+  const link=get("download");
+  link.href=URL.createObjectURL(new Blob([JSON.stringify(response,null,2)],{type:"application/json"}));
+  link.download="response-"+packet.id+".json";
+  done=true;
+  get("error").textContent="";
+  get("records").disabled=get("answers").disabled=true;
+  get("receipt").hidden=false;
+  link.click();
+};
+</script>
+</html>

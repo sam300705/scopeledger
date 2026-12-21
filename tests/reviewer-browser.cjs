@@ -1,0 +1,53 @@
+const {test}=require("node:test");
+const assert=require("node:assert/strict");
+const {chromium}=require("playwright");
+const fs=require("node:fs");
+const root="outputs/reviewer/";
+test("offline forms export a split and an abstention without sending data",async t=>{
+  const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH});
+  t.after(()=>browser.close());
+  const key=JSON.parse(fs.readFileSync(root+"coordinator/key.json"));
+  for(const reviewer of ["A","B"]){
+    const page=await browser.newPage({offline:true,viewport:{width:375,height:812}});
+    page.setDefaultTimeout(4000);
+    const errors=[],requests=[],downloads=[];
+    page.on("pageerror",e=>errors.push(e));
+    page.on("request",r=>requests.push(r.url()));
+    page.on("download",d=>downloads.push(d));
+    const entry=key.find(c=>c.reviewer===reviewer);
+    await page.setContent(fs.readFileSync(root+"packets/"+reviewer+"/"+entry.file,"utf8"));
+    assert.deepEqual(errors,[]);
+    assert.equal(await page.locator("#records input").count(),3);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+    const select=(field,value)=>page.selectOption("select[name="+field+"]",value);
+    await select("work","rounds");
+    await select("confidence","high");
+    await select("completeness","complete");
+    await select("decision","split");
+    await select("reason","register");
+    await page.fill("[name=covered]","1");
+    await page.fill("[name=excess]","2");
+    await page.click("button");
+    assert.match(await page.textContent("#error"),/visible records/);
+    await page.locator("#records input").first().check();
+    await page.click("button");
+    assert.match(await page.textContent("#error"),/totaling/);
+    if(reviewer==="B"){
+      await select("decision","unknown");
+      await select("completeness","uncertain");
+      await select("reason","trigger");
+    }else await page.fill("[name=excess]","3");
+    const [download]=await Promise.all([page.waitForEvent("download"),page.click("button")]);
+    const response=JSON.parse(fs.readFileSync(await download.path(),"utf8"));
+    assert.equal(response.reviewer,reviewer);
+    assert.equal(response.version,entry.version);
+    assert.equal(response.covered,reviewer==="B"?null:1);
+    assert.equal(response.excess,reviewer==="B"?null:3);
+    assert.equal(await page.isDisabled("button"),true);
+    await page.evaluate(()=>document.querySelector("form").requestSubmit());
+    assert.equal(downloads.length,1);
+    assert.deepEqual(requests,[]);
+    assert.deepEqual(errors,[]);
+    await page.close();
+  }
+});
