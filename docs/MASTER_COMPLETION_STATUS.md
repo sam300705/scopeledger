@@ -188,3 +188,7 @@ Coordinator downloads include [annotation](research-v2/Goal-5-Annotation-Toolkit
 ## Goals 7 and 8 — Local retrieval and failure analysis
 
 [Local run](research-v2/GOAL-7.md) and [controlled comparisons](research-v2/GOAL-8.md) on public fictional evidence only. More relevant retrieval did not change decisions. The warranty check deferred both repairs. No changes to production behavior or study admission. Keep approval gates open.
+
+## Goals 9 and 10 • Public contractual reasoning
+
+Branch checkpoint 7a9c561, protocol 0b0eb7c, [structured accounting](research-v2/GOAL-9.md) 66cc178, frozen English rules 32c3208 and [matched comparison](research-v2/GOAL-10.md) 3ef4c34. All 150 local tests passed. Both CLI reruns matched deterministic artifacts. [Results](research-v2/GOAL-10-SIMULATED.md) compare local computations on public inputs only. A11 matched 12 labels but missed five signed evidence matches. No generalization or commercial finding. [Reports](research-v2/Goals-9-10-Reports.zip) and [proposed continuation](research-v2/GOALS-11-12-PROMPT.txt). No product, migration, permission or billing changes.

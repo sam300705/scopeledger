@@ -1,0 +1,1252 @@
+{
+  "mode": "SIMULATED assisted diagnostic • retrospective March 12 review",
+  "runs": [
+    {
+      "input": {
+        "term": {
+          "scope": {
+            "workspace": "fictional",
+            "project": "brochure",
+            "baseline": "signed-v1",
+            "obligation": "revision-clause",
+            "unit": "revision-round",
+            "period": "2026-03",
+            "revision": "1",
+            "language": "en",
+            "service": "brochure"
+          },
+          "start": "2026-03-01T00:00:00.000Z",
+          "end": "2026-04-01T00:00:00.000Z",
+          "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+          "grant": "Agreement §4",
+          "reductions": false
+        },
+        "query": {
+          "action": "Add four revision rounds",
+          "demand": 4,
+          "T": "2026-03-05T00:00:00.000Z",
+          "K": "2026-03-05T00:00:00.000Z"
+        },
+        "sources": [
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Agreement §4",
+            "text": "Five revision rounds in March.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-01T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Delivery log 4",
+            "text": "Four feedback batches completed.",
+            "version": 1,
+            "effective": "2026-03-03T00:00:00.000Z",
+            "recorded": "2026-03-03T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Hold 5",
+            "text": "One additional round held.",
+            "version": 1,
+            "effective": "2026-03-04T00:00:00.000Z",
+            "recorded": "2026-03-04T00:00:00.000Z"
+          }
+        ],
+        "facts": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ]
+      },
+      "review": {
+        "supplier": "Fictional March review",
+        "fictional": true,
+        "complete": true,
+        "conflicts": [],
+        "snapshot": "6ccc9270ba4a72d4ceaea9d6bd1b096d14df1659c58a8674f0b19c0dcac5ff08"
+      },
+      "result": {
+        "manual": true,
+        "T": "2026-03-05T00:00:00.000Z",
+        "K": "2026-03-05T00:00:00.000Z",
+        "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+        "status": "calculated",
+        "covered": 0,
+        "excess": 4,
+        "available": 0,
+        "deficit": 0,
+        "arithmetic": {
+          "allowance": 5,
+          "used": 4,
+          "held": 1,
+          "net": 0
+        },
+        "accepted": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "excluded": [],
+        "support": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          }
+        ],
+        "oppose": [
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "question": null,
+        "conflicts": [],
+        "missing": [],
+        "supplier": "Fictional March review",
+        "scope": {
+          "workspace": "fictional",
+          "project": "brochure",
+          "baseline": "signed-v1",
+          "obligation": "revision-clause",
+          "unit": "revision-round",
+          "period": "2026-03",
+          "revision": "1",
+          "language": "en",
+          "service": "brochure"
+        },
+        "action": "Add four revision rounds",
+        "exclusionReason": "Unsigned delivery does not consume accepted capacity."
+      }
+    },
+    {
+      "input": {
+        "term": {
+          "scope": {
+            "workspace": "fictional",
+            "project": "brochure",
+            "baseline": "signed-v1",
+            "obligation": "revision-clause",
+            "unit": "revision-round",
+            "period": "2026-03",
+            "revision": "1",
+            "language": "en",
+            "service": "brochure"
+          },
+          "start": "2026-03-01T00:00:00.000Z",
+          "end": "2026-04-01T00:00:00.000Z",
+          "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+          "grant": "Agreement §4",
+          "reductions": false
+        },
+        "query": {
+          "action": "Add four revision rounds",
+          "demand": 4,
+          "T": "2026-03-05T00:00:00.000Z",
+          "K": "2026-03-10T00:00:00.000Z"
+        },
+        "sources": [
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Agreement §4",
+            "text": "Five revision rounds in March.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-01T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Amendment §1",
+            "text": "Two more rounds effective March 1.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-10T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Delivery log 4",
+            "text": "Four feedback batches completed.",
+            "version": 1,
+            "effective": "2026-03-03T00:00:00.000Z",
+            "recorded": "2026-03-03T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Hold 5",
+            "text": "One additional round held.",
+            "version": 1,
+            "effective": "2026-03-04T00:00:00.000Z",
+            "recorded": "2026-03-04T00:00:00.000Z"
+          }
+        ],
+        "facts": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ]
+      },
+      "review": {
+        "supplier": "Fictional March review",
+        "fictional": true,
+        "complete": true,
+        "conflicts": [],
+        "snapshot": "efc82e6c9e4d9a05a681f3cc80886e976fb72205088e72e0ad6900c44906c0f3"
+      },
+      "result": {
+        "manual": true,
+        "T": "2026-03-05T00:00:00.000Z",
+        "K": "2026-03-10T00:00:00.000Z",
+        "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+        "status": "calculated",
+        "covered": 2,
+        "excess": 2,
+        "available": 2,
+        "deficit": 0,
+        "arithmetic": {
+          "allowance": 7,
+          "used": 4,
+          "held": 1,
+          "net": 2
+        },
+        "accepted": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "excluded": [],
+        "support": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          }
+        ],
+        "oppose": [
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "question": null,
+        "conflicts": [],
+        "missing": [],
+        "supplier": "Fictional March review",
+        "scope": {
+          "workspace": "fictional",
+          "project": "brochure",
+          "baseline": "signed-v1",
+          "obligation": "revision-clause",
+          "unit": "revision-round",
+          "period": "2026-03",
+          "revision": "1",
+          "language": "en",
+          "service": "brochure"
+        },
+        "action": "Add four revision rounds",
+        "exclusionReason": "Unsigned delivery does not consume accepted capacity."
+      }
+    },
+    {
+      "input": {
+        "term": {
+          "scope": {
+            "workspace": "fictional",
+            "project": "brochure",
+            "baseline": "signed-v1",
+            "obligation": "revision-clause",
+            "unit": "revision-round",
+            "period": "2026-03",
+            "revision": "1",
+            "language": "en",
+            "service": "brochure"
+          },
+          "start": "2026-03-01T00:00:00.000Z",
+          "end": "2026-04-01T00:00:00.000Z",
+          "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+          "grant": "Agreement §4",
+          "reductions": false
+        },
+        "query": {
+          "action": "Add four revision rounds",
+          "demand": 4,
+          "T": "2026-03-05T00:00:00.000Z",
+          "K": "2026-03-11T00:00:00.000Z"
+        },
+        "sources": [
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Agreement §4",
+            "text": "Five revision rounds in March.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-01T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Amendment §1",
+            "text": "Two more rounds effective March 1.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-10T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Delivery log 4",
+            "text": "Four feedback batches completed.",
+            "version": 1,
+            "effective": "2026-03-03T00:00:00.000Z",
+            "recorded": "2026-03-03T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Hold 5",
+            "text": "One additional round held.",
+            "version": 1,
+            "effective": "2026-03-04T00:00:00.000Z",
+            "recorded": "2026-03-04T00:00:00.000Z"
+          }
+        ],
+        "facts": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ]
+      },
+      "review": {
+        "supplier": "Fictional March review",
+        "fictional": true,
+        "complete": true,
+        "conflicts": [],
+        "snapshot": "5ac9b0e52be54e18beb009e3a0b7270ef76ab48ecb0fa5d6ae9ab422ea98a4ad"
+      },
+      "result": {
+        "manual": true,
+        "T": "2026-03-05T00:00:00.000Z",
+        "K": "2026-03-11T00:00:00.000Z",
+        "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+        "status": "calculated",
+        "covered": 2,
+        "excess": 2,
+        "available": 2,
+        "deficit": 0,
+        "arithmetic": {
+          "allowance": 7,
+          "used": 4,
+          "held": 1,
+          "net": 2
+        },
+        "accepted": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "excluded": [],
+        "support": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          }
+        ],
+        "oppose": [
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "question": null,
+        "conflicts": [],
+        "missing": [],
+        "supplier": "Fictional March review",
+        "scope": {
+          "workspace": "fictional",
+          "project": "brochure",
+          "baseline": "signed-v1",
+          "obligation": "revision-clause",
+          "unit": "revision-round",
+          "period": "2026-03",
+          "revision": "1",
+          "language": "en",
+          "service": "brochure"
+        },
+        "action": "Add four revision rounds",
+        "exclusionReason": "Unsigned delivery does not consume accepted capacity."
+      }
+    },
+    {
+      "input": {
+        "term": {
+          "scope": {
+            "workspace": "fictional",
+            "project": "brochure",
+            "baseline": "signed-v1",
+            "obligation": "revision-clause",
+            "unit": "revision-round",
+            "period": "2026-03",
+            "revision": "1",
+            "language": "en",
+            "service": "brochure"
+          },
+          "start": "2026-03-01T00:00:00.000Z",
+          "end": "2026-04-01T00:00:00.000Z",
+          "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+          "grant": "Agreement §4",
+          "reductions": false
+        },
+        "query": {
+          "action": "Add four revision rounds",
+          "demand": 4,
+          "T": "2026-03-11T00:00:00.000Z",
+          "K": "2026-03-11T00:00:00.000Z"
+        },
+        "sources": [
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Agreement §4",
+            "text": "Five revision rounds in March.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-01T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Amendment §1",
+            "text": "Two more rounds effective March 1.",
+            "version": 1,
+            "effective": "2026-03-01T00:00:00.000Z",
+            "recorded": "2026-03-10T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Cancellation 5",
+            "text": "The client withdrew the held batch.",
+            "version": 1,
+            "effective": "2026-03-11T00:00:00.000Z",
+            "recorded": "2026-03-11T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Delivery log 4",
+            "text": "Four feedback batches completed.",
+            "version": 1,
+            "effective": "2026-03-03T00:00:00.000Z",
+            "recorded": "2026-03-03T00:00:00.000Z"
+          },
+          {
+            "scope": {
+              "workspace": "fictional",
+              "project": "brochure",
+              "baseline": "signed-v1",
+              "obligation": "revision-clause",
+              "unit": "revision-round",
+              "period": "2026-03",
+              "revision": "1",
+              "language": "en",
+              "service": "brochure"
+            },
+            "id": "Hold 5",
+            "text": "One additional round held.",
+            "version": 1,
+            "effective": "2026-03-04T00:00:00.000Z",
+            "recorded": "2026-03-04T00:00:00.000Z"
+          }
+        ],
+        "facts": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Cancellation 5",
+            "source": "Cancellation 5",
+            "version": 1,
+            "n": 1,
+            "kind": "release",
+            "start": 0,
+            "end": 35,
+            "quote": "The client withdrew the held batch.",
+            "target": "Hold 5",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ]
+      },
+      "review": {
+        "supplier": "Fictional March review",
+        "fictional": true,
+        "complete": true,
+        "conflicts": [],
+        "snapshot": "d869611e8aa8ca04324111191389c3a1cf3b3e8e015ef695516557cf58a160af"
+      },
+      "result": {
+        "manual": true,
+        "T": "2026-03-11T00:00:00.000Z",
+        "K": "2026-03-11T00:00:00.000Z",
+        "rule": "One consolidated client feedback batch per revision round. Warranty defects are separate.",
+        "status": "calculated",
+        "covered": 3,
+        "excess": 1,
+        "available": 3,
+        "deficit": 0,
+        "arithmetic": {
+          "allowance": 7,
+          "used": 4,
+          "held": 0,
+          "net": 3
+        },
+        "accepted": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          },
+          {
+            "id": "Cancellation 5",
+            "source": "Cancellation 5",
+            "version": 1,
+            "n": 1,
+            "kind": "release",
+            "start": 0,
+            "end": 35,
+            "quote": "The client withdrew the held batch.",
+            "target": "Hold 5",
+            "signed": true
+          }
+        ],
+        "excluded": [],
+        "support": [
+          {
+            "id": "Agreement §4",
+            "source": "Agreement §4",
+            "version": 1,
+            "n": 5,
+            "kind": "grant",
+            "start": 0,
+            "end": 30,
+            "quote": "Five revision rounds in March.",
+            "signed": true
+          },
+          {
+            "id": "Amendment §1",
+            "source": "Amendment §1",
+            "version": 1,
+            "n": 2,
+            "kind": "amend",
+            "start": 0,
+            "end": 34,
+            "quote": "Two more rounds effective March 1.",
+            "signed": true
+          },
+          {
+            "id": "Cancellation 5",
+            "source": "Cancellation 5",
+            "version": 1,
+            "n": 1,
+            "kind": "release",
+            "start": 0,
+            "end": 35,
+            "quote": "The client withdrew the held batch.",
+            "target": "Hold 5",
+            "signed": true
+          }
+        ],
+        "oppose": [
+          {
+            "id": "Delivery log 4",
+            "source": "Delivery log 4",
+            "version": 1,
+            "n": 4,
+            "kind": "accept",
+            "start": 0,
+            "end": 32,
+            "quote": "Four feedback batches completed.",
+            "signed": true,
+            "identities": [
+              "B1",
+              "B2",
+              "B3",
+              "B4"
+            ]
+          },
+          {
+            "id": "Hold 5",
+            "source": "Hold 5",
+            "version": 1,
+            "n": 1,
+            "kind": "hold",
+            "start": 0,
+            "end": 26,
+            "quote": "One additional round held.",
+            "signed": true,
+            "identities": [
+              "booking-5"
+            ]
+          }
+        ],
+        "question": null,
+        "conflicts": [],
+        "missing": [],
+        "supplier": "Fictional March review",
+        "scope": {
+          "workspace": "fictional",
+          "project": "brochure",
+          "baseline": "signed-v1",
+          "obligation": "revision-clause",
+          "unit": "revision-round",
+          "period": "2026-03",
+          "revision": "1",
+          "language": "en",
+          "service": "brochure"
+        },
+        "action": "Add four revision rounds",
+        "exclusionReason": "Unsigned delivery does not consume accepted capacity."
+      }
+    }
+  ]
+}

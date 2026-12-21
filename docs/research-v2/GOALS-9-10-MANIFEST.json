@@ -1,0 +1,83 @@
+{
+  "warning": "SIMULATED references and public controls. Local computations only. No independent inference.",
+  "sources": {
+    "docs/research-v2/GOAL-7-SIMULATED.json": "6145af4fdb420e95bf7e34c67f64c54eee1fdaf2d6692742e4336bf4b6120d3e",
+    "docs/research-v2/GOAL-8-SIMULATED.json": "4a4ef8442d435163c618424d1263f7962b85d922bd5f44e7eb383a6499df0fa0",
+    "research/pipeline/experiments.mjs": "19ee5037305639a6e9192adc233a83e6c0c33ce4e9a291f9ddeb02ef5f6c7994",
+    "research/pipeline/local.mjs": "96008980256ddb2d1b27dc017bae31770bb4e34347639c1ff99ebb2111adc6ef",
+    "research/pipeline/run.mjs": "398bd68034f23534818a77dd7d1d44b1fef6cbe22adbfefe136fab246b86946a",
+    "research/annotation/schema.mjs": "eb8122568784c104c77eae81ec89580cd65869281a0c2a00b9f728dc378befd0",
+    "research/annotation/simulation.mjs": "82075e803ceb0258fe2ad4e392a17549c18e7f10f6bd239c2e89bc5fa66d56f5",
+    "research/annotation/localization.json": "79c4e0407bb4ed89c4ef4857a4e0ad248409812d5ffa55bbe0c96481602eb039",
+    "research/benchmark-v2/practice.json": "6177e1d4e3538f92d6ba7a254a7207131ad72adb91d7ab3cfd0482290743b8fb",
+    "research/evaluation/dashboard.mjs": "a0feb3ae669028ff324191fa05b433663e3b18f65817f8a1d5b9ff3ac0c1b9d9",
+    "research/evaluation/dataset.mjs": "32e9d07c39ec443cfe639a9a6c8727637b88c4505d093a9aeb658fe2af33e24a",
+    "research/evaluation/evaluate.mjs": "12a428b094c41f48e94228d32e565f4eb99b66124fe9523d544a859edc9b8113",
+    "research/evaluation/evidence.mjs": "7e4ed2a79bdeef8c70f5053c39a51cafb96f5cf7dd23b920d271dab48ff13b05",
+    "research/evaluation/metrics.mjs": "eb05d1d118b7af83c363e0ac6a67d6af95f90f6237407164741d454702bc195b",
+    "research/evaluation/sheet.mjs": "594476ee863f617dca4722349c335f60ce3a0eb860728e7bc41acfdcfbab5161",
+    "research/evaluation/statistics.mjs": "7a5116b3479e45eb7185937ba170826206937ae174eb5827624857e670df212e",
+    "research/evaluation/tool.mjs": "7c6c4667dd841ea1f7ebd4f2da47b5414a6bb3dcbb2929424bbb207bcb0a495a",
+    "features/retrieval/rank.ts": "2c9b2fa9212e119813826e78fab4dad8351626ecdf3c9dcb943a34f88f2c78d0",
+    "features/retrieval/model.ts": "08164560a9208849640ddaf9dd83d9f0f0ef7d2098580a71f89ac000240905f2",
+    "features/analysis/domain.ts": "4004e7970f824e8780d073b419fe655778894aaa0f02ff267f8c0c853312177f",
+    "bench/fixture.ts": "19b0ca14037ffdae5345b38a34975b8b74b60cc3b3e1a3ef7713c47127e3f39b",
+    "pnpm-lock.yaml": "ddbc5523a0c34b1f59f3e0f17c2f052153b6c05f26faeea7e05e8060067aca08",
+    "research/reasoning/PROTOCOL.md": "96a14e8b3d1fafe3b8fd86c76d1c71a8a6462b357091dc2a978d3a25fb2fea9b",
+    "research/reasoning/controls.mjs": "e9eacdc54780c35a928b7af19659ceff682144bcdefbbb595ac9d15fd2ce2399",
+    "research/reasoning/decision.mjs": "f814703d3a7de769ab995c97f6d464f97f189f6b23ddf617a90663b8496009ea",
+    "research/reasoning/ledger.ts": "535f4bfd96c8db23b33273f09bc75c84de8189889f5619541551dee025589951",
+    "research/reasoning/march.ts": "a8b8ad1b1b12069396ae50c752b02782a8c14438e4cd18315dfda0cf4dffe063",
+    "runner": "bf02da15873d44abb067ed763a4d245e4e656f45065459cab14d39dec948b8c1"
+  },
+  "freeze": {
+    "version": "public-local-v1",
+    "algorithm": "bm25-minilm-rrf-v1",
+    "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+    "assets": {
+      "onnx/model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+      "tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+    },
+    "k": [
+      1,
+      3
+    ],
+    "semanticDepth": 10,
+    "candidates": 6,
+    "settings": {
+      "k1": 1.2,
+      "b": 0.75,
+      "floor": 0.24,
+      "k": 60,
+      "depth": 20
+    },
+    "query": "action",
+    "ties": "ascending scoped ID",
+    "backend": "wasm single thread"
+  },
+  "config": {
+    "A3": "public-local-v1",
+    "A9": "expanded-v1",
+    "A10": "visible-english-v1",
+    "A11": "visible-english-v1-expanded"
+  },
+  "referenceHash": "a7ceaebf1b64f638e4a0bd7034cec784f8c37418ab692178ed3a4d40689837d5",
+  "node": "v24.22.3",
+  "packetHashes": [
+    "bf3661b7c44bf059c401e4e4e198b0805a80b04c51b6c4ca722ac3ae38fca568",
+    "8ca07cad3334e839612d4f154afde30d969fefd0692eb11068da707d67a776a7",
+    "f95f9f17ff2acd9ea731589f4df5bef229ef10e5a5a771d77f3b8e7c45bbb8f1",
+    "47a31ab74e727950266b8ca320518a1fef5c098162d244a51fc4b87a75919964",
+    "3e89a7b6043b62932df48b24ca3c930d24f7b38f17ddbdc93f527c8f071f5411",
+    "580a91fbc76321e752f47ade9c7c87e976ac002577fe203d4e46896f6cb56c5f",
+    "61c69f8027583099b9c61566bad31a21835fda35b052841d498a72e719aae759",
+    "ec21485ecf144369220da67841977c7597e5833a2569b6195edaf02f10cbbbbf",
+    "5097985a772ecb5a411f2587d5c99cdc96aa71e0a88e0bdd2551337411bcc055",
+    "aa47e22a0f2fe4083fe1eb09e8366847b3e22e8a153df39b0dc44e71c3a70adb",
+    "02b68776721568275e162430aca128847eea411352b98d4a3c6cdbcceff43412",
+    "078681d0b724ab0d462c1ed4a60321851c23c2e64bfd894341fdabb8d045e0fa"
+  ],
+  "seed": 4104,
+  "replicates": 10000
+}
