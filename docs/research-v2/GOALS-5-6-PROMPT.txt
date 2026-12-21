@@ -1,0 +1,1954 @@
+# SCOPELEDGER AI — MASTER CONTINUATION PROMPT
+# IMPLEMENT GOAL 5 AND GOAL 6 TOGETHER
+# Continue from the latest verified GitHub checkpoint
+
+You are taking over an existing, substantial software engineering
+and applied AI research project called ScopeLedger AI.
+
+Act as the project's principal software engineer, AI research
+engineer, evaluation scientist, security engineer and technical
+product architect.
+
+Your responsibility is to understand the existing repository,
+preserve completed work, implement the next two authorized goals,
+test everything, document the results and push all completed
+changes to GitHub.
+
+Do not simply provide recommendations or an implementation plan.
+Perform the actual implementation.
+
+============================================================
+1. REPOSITORY AND CHECKPOINT
+============================================================
+
+GitHub repository:
+https://github.com/sam300705/scopeledger
+
+Working branch:
+feature/scopeledger-ai-foundation
+
+Latest verified checkpoint:
+9de29a0f8ae9cac0dd3d4c55d53ba62bdfdd48ea
+
+Previous important checkpoints:
+
+709661f
+Earlier product and research checkpoint.
+
+c0a26b0
+Offline contractual entitlement history validation.
+
+afd87f6
+Research reconciliation and verification documentation.
+
+166fa95
+Goal 2 scoring implementation.
+
+aed57a5
+Goal 2 distribution package and Goal 3 handoff.
+
+d1159a8
+Goal 3 spreadsheet baseline and feasibility analysis.
+
+9de29a0
+Goal 4 ScopeChangeBench V2 benchmark design,
+public paired exercises and family split validation.
+
+Important:
+
+The latest remote branch may contain additional work.
+Always inspect the actual remote state before editing.
+
+Do not assume that main is the correct development branch.
+
+Start by performing:
+
+- Inspect the current working directory.
+- Locate the repository.
+- Read applicable AGENTS.md files.
+- Inspect git status.
+- Inspect git remote -v.
+- Fetch the latest remote changes.
+- Inspect local and remote branch divergence.
+- Inspect recent commits.
+- Preserve any existing uncommitted or newer work.
+- Fast-forward safely where appropriate.
+- Confirm the starting SHA.
+- Inspect the repository structure and package scripts.
+
+Never force-push.
+Never discard existing work.
+Never reset the repository destructively.
+Never overwrite another account's newer implementation.
+
+If the repository contains newer compatible work, integrate
+your implementation with that work.
+
+============================================================
+2. WHAT SCOPELEDGER AI IS
+============================================================
+
+ScopeLedger AI is a contractual scope intelligence and
+commercial decision-support platform.
+
+It is initially intended for:
+
+- Software development agencies.
+- IT service companies.
+- Consulting firms.
+- Creative agencies.
+- Freelancers.
+- Professional service providers.
+- Outsourcing companies.
+- Cross-border service exporters.
+- Indian MSMEs serving international clients.
+
+The fundamental problem:
+
+Companies agree to deliver specific work under a contract.
+
+During execution, clients request additional work through
+emails, messages, meetings, tickets and conversations.
+
+Teams often struggle to determine:
+
+- Whether the requested work is already included.
+- Whether it is genuinely additional work.
+- Whether an existing contractual allowance is exhausted.
+- Whether a previous amendment changes the answer.
+- Whether the request is a defect or a new feature.
+- Whether sufficient evidence exists to make a decision.
+- Whether the work requires commercial approval.
+
+This causes:
+
+- Revenue leakage.
+- Unpaid additional work.
+- Scope creep.
+- Client disputes.
+- Margin erosion.
+- Poor documentation.
+- Incorrect additional charges.
+- Damaged commercial relationships.
+
+ScopeLedger AI aims to make these decisions traceable,
+evidence-backed, historically accurate and reviewable.
+
+The product must protect both the service provider and
+the customer from incorrect commercial decisions.
+
+============================================================
+3. LONG-TERM PRODUCT VISION
+============================================================
+
+The long-term direction is to develop a high-quality contractual
+scope intelligence platform capable of understanding:
+
+1. What was originally agreed.
+2. What was subsequently amended.
+3. What contractual rights and allowances exist.
+4. What has already been consumed.
+5. What remains available.
+6. What was known at a particular historical date.
+7. Whether a new request is covered, partially covered,
+   additional, ambiguous or unsupported.
+8. Which evidence supports the decision.
+9. What clarification or approval is required.
+10. How to produce an auditable commercial explanation.
+
+The intended differentiators include:
+
+- Contract-aware scope analysis.
+- Versioned contractual scope baselines.
+- Evidence-backed reasoning.
+- Contractual entitlement accounting.
+- Historical reconstruction.
+- Effective-time and knowledge-time reasoning.
+- Partial scope allocation.
+- Uncertainty-aware decisions.
+- Human approval.
+- Transparent commercial risk measurement.
+- Protection against both undercharging and overcharging.
+
+Potential future commercial expansions include:
+
+- Enterprise integrations.
+- CRM and project-management integrations.
+- Email and communication ingestion.
+- Financial recovery tracking.
+- Multilingual contractual intelligence.
+- Cross-border service delivery intelligence.
+- India–EU service export workflows.
+
+These are long-term directions.
+
+Do not implement these unrelated future features during
+Goals 5 and 6.
+
+Do not claim that the product is globally unique, commercially
+validated or superior to competitors without sufficient evidence.
+
+============================================================
+4. EXISTING PRODUCT AND ENGINEERING PROGRESS
+============================================================
+
+The previous development work includes the following areas.
+Verify their actual implementation and maturity in the repository.
+
+Product foundation:
+
+- Application architecture.
+- Independent authentication.
+- Organizations.
+- Invitations.
+- Role-based access control.
+- Contract ingestion.
+- Document extraction.
+- Versioned scope baselines.
+- Human review.
+- Evidence vault.
+- Hybrid clause retrieval.
+- Semantic retrieval.
+- Rank fusion.
+- ScopeChangeBench evaluation work.
+- Commercial decision-support workflows.
+- Manual approval mechanisms.
+- Read-only entitlement previews.
+
+Research and entitlement foundation:
+
+- Contractual entitlement design.
+- Historical entitlement reconstruction.
+- Evidence provenance.
+- Review revision validation.
+- Effective-time reasoning.
+- Knowledge-time reasoning.
+- Duplicate consumption protection.
+- Invalid correction protection.
+- Withheld evidence leakage prevention.
+- Fictional historical scenarios.
+- Offline validation adapters.
+- Research reproducibility checks.
+
+The repository is the implementation source of truth.
+
+Do not rebuild existing functionality unnecessarily.
+
+Do not replace independently tested components with simpler
+implementations.
+
+============================================================
+5. DEEP RESEARCH V2 CONTEXT
+============================================================
+
+A previous account developed a comprehensive Deep Research V2
+research direction.
+
+The original research results ZIP was unavailable.
+
+Thirteen research deliverables were reconstructed using the
+available research material, original research prompt and
+repository implementation.
+
+Treat these reconstructed deliverables as provisional research
+guidance.
+
+Do not present reconstructed findings as independently
+verified research results.
+
+Read all thirteen deliverables under:
+
+docs/research-v2/reconstructed/
+
+Including:
+
+01_Decision_and_Research_Report.md
+
+02_Competitor_Evidence.csv
+
+03_Literature_and_Prior_Art.csv
+
+04_Repository_Gap_Map.csv
+
+05_Entitlement_and_Temporal_Design.md
+
+06_Benchmark_and_Annotation_Protocol.md
+
+07_Experiment_Matrix.csv
+
+08_Agency_Pilot_and_Cost_Model.md
+
+09_Architecture_and_12_Week_Plan.md
+
+10_Next_Coding_Agent_Prompt.txt
+
+11_References.bib
+
+12_India_EU_Opportunity.md
+
+13_Economic_Impact_Model.csv
+
+Also read:
+
+docs/MASTER_COMPLETION_STATUS.md
+
+docs/research-v2/NEXT-ACCOUNT.md
+
+docs/research-v2/RECONCILIATION.md
+
+docs/research-v2/OFFLINE-HISTORY.md
+
+docs/research-v2/READ-ONLY-PREVIEW.md
+
+docs/research-v2/GOAL-1.md
+
+docs/research-v2/GOAL-2.md
+
+docs/research-v2/GOAL-3.md
+
+docs/research-v2/GOAL-3-SIMULATED.md
+
+docs/research-v2/GOAL-4.md
+
+docs/research-v2/GOAL-5-PROMPT.txt
+
+Read the actual corresponding source code and tests.
+
+If any referenced file is missing or renamed, locate its
+equivalent and document the discrepancy.
+
+The current authorization explicitly includes BOTH Goal 5
+and Goal 6.
+
+The earlier instruction in GOAL-5-PROMPT.txt to stop after
+Goal 5 is superseded by this combined request.
+
+Preserve every other relevant safety and research boundary.
+
+============================================================
+6. CURRENT RESEARCH CONCLUSION
+============================================================
+
+The project has a promising product hypothesis.
+
+However, important commercial and scientific questions remain
+unanswered.
+
+We do not yet have sufficient independent evidence that:
+
+- Contractual entitlement tracking solves a frequent problem.
+- Agencies possess sufficiently complete usage histories.
+- Automated assistance improves decisions over spreadsheets.
+- The proposed workflows are economically worthwhile.
+- Independent reviewers consistently agree.
+- The evaluation benchmark generalizes to real contracts.
+
+Therefore:
+
+Do not prematurely build persistent contractual entitlement
+storage or operational financial automation.
+
+Three important gates remain open:
+
+GATE 1
+Independent reviewer agreement on historical completeness
+and decision correctness.
+
+GATE 2
+Evidence of genuine, countable contractual demand with
+recoverable histories.
+
+GATE 3
+Explicit authorization for database migrations and
+persistent entitlement operations.
+
+Simulated results cannot satisfy these gates.
+
+The purpose of Goals 5 and 6 is to strengthen the evaluation
+infrastructure so these questions can eventually be answered
+properly.
+
+============================================================
+7. PREVIOUS COMPLETED GOALS
+============================================================
+
+GOAL 1 — Offline independent review foundation
+
+Existing work includes:
+
+- Fictional contractual scenarios.
+- Reviewer-specific assignments.
+- Isolated evidence packets.
+- Historical cutoffs.
+- Manual review forms.
+- Structured response collection.
+- Reviewer isolation.
+- Prevention of future-evidence disclosure.
+
+GOAL 2 — Reviewer scoring and comparison
+
+Existing work includes:
+
+- Response validation.
+- Reviewer agreement analysis.
+- Numeric split evaluation.
+- Wrongful extra unit measurement.
+- Missed extra unit measurement.
+- Deferral accounting.
+- Evidence review.
+- Simulated reports.
+- Coordinator tooling.
+
+GOAL 3 — Spreadsheet baseline and feasibility
+
+Completed under commit d1159a8.
+
+Includes:
+
+- 24 individual Excel workbooks.
+- 12 fictional contractual assignments.
+- Two reviewer slots.
+- Spreadsheet versus HTML comparison.
+- Spreadsheet formula validation.
+- LibreOffice recalculation checks.
+- Simulated response collection.
+- Business feasibility worksheet.
+- Demand and recoverability assumptions.
+- Cost sensitivity analysis.
+
+The comparison used synthetic responses.
+
+It does not establish real commercial superiority.
+
+GOAL 4 — ScopeChangeBench V2 design
+
+Completed under commit 9de29a0.
+
+Includes:
+
+- Benchmark V2 research protocol.
+- Family-level partition design.
+- Source overlap checks.
+- Metadata validation.
+- Independent annotation requirements.
+- Evaluation and adjudication guidance.
+- Six public fictional practice decisions.
+- Three counterfactual pairs.
+- Historical evidence projection.
+- Automated design tests.
+- Goal 5 handoff.
+
+The benchmark design proposes:
+
+24 independent project families.
+6 decisions per family.
+144 total decisions.
+
+Development:
+10 families and 60 decisions.
+
+Validation:
+6 families and 36 decisions.
+
+Locked evaluation:
+8 families and 48 decisions.
+
+IMPORTANT:
+
+No genuine families have been admitted to these study
+partitions yet.
+
+The public exercises are permanently excluded from scored
+study partitions.
+
+Do not generate public examples and falsely describe them
+as unseen independent evaluation data.
+
+============================================================
+8. CURRENT AUTHORIZED ASSIGNMENT
+============================================================
+
+Complete BOTH of the following goals in this session.
+
+GOAL 5
+Independent annotation and adjudication rehearsal system.
+
+GOAL 6
+Automated benchmark scoring and comparative evaluation
+framework.
+
+Implement Goal 5 first.
+
+Verify it.
+
+Then proceed directly to Goal 6 without waiting for another
+confirmation.
+
+Keep the implementation offline, reproducible, modular
+and isolated from production systems.
+
+You may divide the work among specialist coding agents where
+available, provided responsibilities are clearly separated
+and a single integration owner verifies the complete result.
+
+============================================================
+9. GOAL 5 — INDEPENDENT ANNOTATION SYSTEM
+============================================================
+
+OBJECTIVE
+
+Build a robust offline system that allows independent
+reviewers to examine contractual evidence, record structured
+decisions and resolve disagreements through adjudication.
+
+The system should demonstrate how a high-quality annotated
+benchmark can eventually be created.
+
+It must remain a rehearsal using fictional or explicitly
+simulated examples.
+
+------------------------------------------------------------
+9.1 Inspect and reuse existing code
+------------------------------------------------------------
+
+Inspect:
+
+research/reviewer/
+
+research/baseline/
+
+research/benchmark-v2/
+
+tests/benchmark-v2.test.mjs
+
+tests/reviewer.test.mjs
+
+tests/reviewer-score.test.mjs
+
+tests/baseline.test.mjs
+
+And all relevant entitlement and retrieval tests.
+
+Reuse existing validation, projection, scoring and collection
+components where appropriate.
+
+Avoid unnecessary duplication.
+
+Preserve existing reviewer workflows.
+
+------------------------------------------------------------
+9.2 Two public training families
+------------------------------------------------------------
+
+Use the existing museum audio guide practice family.
+
+Create one additional original fictional training family
+with a substantially different contractual structure.
+
+Possible domain:
+
+A software localization agency, analytics consultancy,
+design studio or managed IT service provider.
+
+The second family should contain six decisions arranged
+into three controlled pairs.
+
+Each pair should change one meaningful decision input.
+
+Across the two training families, exercise:
+
+- Inclusion.
+- Exclusion.
+- Partial inclusion.
+- Conflicting interpretations.
+- Insufficient evidence.
+- Accepted versus delivered work.
+- Active reservations.
+- Released reservations.
+- Amendments.
+- Effective dates.
+- Knowledge dates.
+- Missing usage information.
+- Warranty work.
+- Defect correction.
+- Explicitly excluded work.
+- Negative or cancelled requests.
+- Unknown quantities.
+
+Use additional isolated negative fixtures if these scenarios
+cannot fit naturally within the twelve decisions.
+
+Both families must remain permanently classified as public
+training material.
+
+Never include either in development, validation or locked
+study scores.
+
+------------------------------------------------------------
+9.3 Structured annotation schema
+------------------------------------------------------------
+
+Build a versioned, strictly validated annotation schema.
+
+Support relevant fields such as:
+
+- Schema version.
+- Opaque assignment ID.
+- Reviewer slot.
+- Source language.
+- Original request.
+- Atomic action.
+- Original request offsets.
+- Contract version.
+- Obligation.
+- Contractual unit.
+- Counting rule.
+- Relevant contractual period.
+- Effective time T.
+- Knowledge time K.
+- Requested quantity.
+- Evidence references.
+- Supporting evidence.
+- Opposing evidence.
+- Exact quotations.
+- Original evidence character offsets.
+- Historical completeness.
+- Applicable contractual exceptions.
+- Work type.
+- Scope classification.
+- Covered quantity.
+- Excess quantity.
+- Confidence.
+- Rationale.
+- Clarification question.
+- Recommended next action.
+- Review duration.
+- Submission time.
+- Revision metadata.
+
+Keep privileged coordinator metadata outside reviewer-facing
+payloads.
+
+Prefer strict validation and fail safely on malformed imports.
+
+Do not permit arbitrary fields to introduce private answers
+or hidden coordinator metadata.
+
+------------------------------------------------------------
+9.4 Decision classification
+------------------------------------------------------------
+
+Support five principal scope labels:
+
+IN_SCOPE
+
+OUT_OF_SCOPE
+
+PARTIALLY_IN_SCOPE
+
+AMBIGUOUS
+
+INSUFFICIENT_EVIDENCE
+
+Use existing repository naming conventions if different.
+
+Definitions:
+
+IN_SCOPE
+Affirmative contractual coverage exists.
+
+OUT_OF_SCOPE
+An applicable exclusion exists or documented contractual
+rights have been exhausted.
+
+PARTIALLY_IN_SCOPE
+A request contains both covered and uncovered work.
+
+AMBIGUOUS
+Plausible contractual interpretations conflict.
+
+INSUFFICIENT_EVIDENCE
+A necessary fact or historical record is unavailable.
+
+Work type must remain separate from scope classification.
+
+A verified defect may qualify for warranty work without
+consuming an ordinary contractual allowance.
+
+Unknown quantities must remain null.
+
+Never silently substitute zero for missing information.
+
+------------------------------------------------------------
+9.5 Numeric validation
+------------------------------------------------------------
+
+Validate:
+
+- Nonnegative integer quantities where applicable.
+- Covered plus excess equals demand for numeric decisions.
+- Unknown quantities remain null.
+- Non-countable work is handled independently.
+- Invalid unit combinations are rejected.
+- Prior deficits are distinguished from present demand.
+- Existing reservations are treated correctly.
+- Cancelled reservations do not consume current capacity.
+- Missing histories do not generate invented balances.
+- An extra unit never automatically becomes a charge.
+
+Maintain clear distinctions between:
+
+- Zero.
+- Unknown.
+- Not applicable.
+- Deferred.
+- Missing submission.
+- Invalid submission.
+
+------------------------------------------------------------
+9.6 Evidence citation validation
+------------------------------------------------------------
+
+Implement strict evidence validation.
+
+Verify that:
+
+- The cited evidence exists.
+- The evidence belongs to the visible assignment.
+- The evidence is permitted at the specified cutoffs.
+- Quoted text matches the original source.
+- Character offsets are correct.
+- Evidence from other assignments cannot be injected.
+- Withheld events cannot be cited.
+- Future events remain invisible.
+- Fabricated identifiers are rejected.
+- Unicode quotations and offsets work correctly.
+
+Follow the Goal 4 convention of zero-based,
+half-open Unicode code point offsets.
+
+Preserve source text.
+
+Do not normalize away meaningful contractual differences.
+
+------------------------------------------------------------
+9.7 Offline reviewer interface
+------------------------------------------------------------
+
+Build or extend a local reviewer interface suitable for:
+
+Reviewer A.
+
+Reviewer B.
+
+Independent adjudicator.
+
+Coordinator.
+
+Prefer extending the existing offline HTML workflow where
+technically appropriate.
+
+The interface should be professional, accessible and clear.
+
+Include:
+
+- Assignment information.
+- Original request.
+- Relevant contractual evidence.
+- Historical cutoff information.
+- Scope classification controls.
+- Numeric allocation fields.
+- Citation selection.
+- Supporting and opposing evidence.
+- Confidence selection.
+- Rationale.
+- Clarification question.
+- Review and confirmation.
+- Export of structured responses.
+
+Design for usability and keyboard navigation.
+
+Prevent accidental loss of draft work where appropriate.
+
+Do not include reference labels, author expectations or
+hidden future evidence within reviewer HTML, JavaScript,
+embedded JSON, metadata or other downloadable assets.
+
+Generate one assignment at a time.
+
+Do not package the complete assignment collection as a
+single reviewer-facing file.
+
+------------------------------------------------------------
+9.8 Reviewer independence and first-pass locking
+------------------------------------------------------------
+
+Implement logical separation between reviewers.
+
+Reviewer A must not see Reviewer B's first-pass response.
+
+Reviewer B must not see Reviewer A's first-pass response.
+
+Neither reviewer should receive reference answers or
+automated suggestions.
+
+Lock first-pass submissions.
+
+Prevent accidental overwrites.
+
+Reject duplicate submissions appropriately.
+
+Preserve original responses when revisions occur.
+
+Maintain traceable revision and collection records.
+
+Use existing repository conventions for local integrity
+verification.
+
+Document the limitations of offline file-based isolation.
+
+Do not claim that a local HTML file provides secure
+authentication, tamper-proof custody or enterprise security.
+
+------------------------------------------------------------
+9.9 Adjudication workflow
+------------------------------------------------------------
+
+Implement a separate adjudication process.
+
+Requirements:
+
+- Both valid first-pass submissions must exist.
+- Original submissions remain preserved.
+- Show differences in reviewer decisions.
+- Highlight conflicting classifications.
+- Highlight numeric disagreements.
+- Highlight citation disagreements.
+- Highlight missing information.
+- Allow the adjudicator to record a final decision.
+- Require an evidence-backed adjudication rationale.
+- Preserve both original opinions.
+- Preserve the adjudicated result independently.
+- Record adjudication metadata.
+- Prevent silent modifications of finalized results.
+
+The adjudicator must be able to disagree with both reviewers
+when justified by evidence.
+
+Do not force a definitive answer where evidence is missing.
+
+------------------------------------------------------------
+9.10 Agreement measurement
+------------------------------------------------------------
+
+Implement or reuse:
+
+- Raw classification agreement.
+- Cohen's kappa.
+- Full confusion matrix.
+- Exact numeric split agreement.
+- Abstention agreement.
+- Abstention disagreements.
+- Evidence citation agreement.
+- Evidence span intersection over union.
+- Supporting evidence overlap.
+- Opposing evidence overlap.
+- Missing response counts.
+- Invalid response counts.
+- Per-family disagreement summaries.
+
+Where a metric is undefined, return unavailable or null.
+
+Never fabricate a valid metric by replacing a missing
+denominator with an arbitrary value.
+
+------------------------------------------------------------
+9.11 Simulated rehearsal
+------------------------------------------------------------
+
+Generate deterministic, clearly labelled SIMULATED fixtures.
+
+Include:
+
+- Perfect agreement.
+- Classification disagreement.
+- Numeric disagreement.
+- Correct abstention.
+- Unsupported numeric prediction.
+- Missing response.
+- Invalid quotation.
+- Invalid character offsets.
+- Withheld evidence citation.
+- Duplicate submission.
+- Attempted overwrite.
+- Premature adjudication.
+- Legitimate adjudication.
+- Unicode evidence.
+- Contradictory evidence.
+
+Use the complete two-family training rehearsal.
+
+Record all outputs as SIMULATED.
+
+Never present synthetic decisions as independent human
+reviews.
+
+============================================================
+10. GOAL 5 ACCEPTANCE CRITERIA
+============================================================
+
+Goal 5 is complete only when:
+
+1. Two distinct public training families exist.
+2. The annotation schema is implemented and tested.
+3. Reviewer-facing evidence is correctly isolated.
+4. Citation validation works.
+5. Numeric validation works.
+6. Unknown quantities are preserved.
+7. First-pass submissions cannot be silently replaced.
+8. Adjudication requires both valid reviewer responses.
+9. Original reviewer decisions remain preserved.
+10. Agreement metrics are reproducible.
+11. Simulated end-to-end rehearsal succeeds.
+12. Negative and leakage tests pass.
+13. Documentation explains limitations.
+14. Existing application and research tests remain intact.
+15. Changes are committed separately for Goal 5.
+
+Once these requirements are satisfied, continue immediately
+to Goal 6.
+
+============================================================
+11. GOAL 6 — AUTOMATED BENCHMARK SCORING FRAMEWORK
+============================================================
+
+OBJECTIVE
+
+Implement a rigorous evaluation framework capable of comparing
+different contractual decision approaches using the same
+evidence, scope definitions, historical cutoffs and contractual
+demand.
+
+This is an engineering implementation of the Goal 4
+evaluation protocol.
+
+It must support future genuine evaluation while currently
+using only simulated and public rehearsal data.
+
+------------------------------------------------------------
+11.1 Evaluation architecture
+------------------------------------------------------------
+
+Design a modular evaluation pipeline supporting:
+
+- Dataset validation.
+- Family partition validation.
+- Assignment validation.
+- Evidence projection.
+- Reference annotation validation.
+- Prediction validation.
+- Evaluation arm registration.
+- Matched comparisons.
+- Metric calculation.
+- Family-level aggregation.
+- Statistical uncertainty.
+- Reproducibility manifests.
+- Report generation.
+
+Keep the scoring logic independent of presentation.
+
+Reuse existing Goal 2 and Goal 3 scoring logic when compatible.
+
+Do not alter established metric definitions silently.
+
+If a previous metric requires correction, document the
+reason and add regression tests.
+
+------------------------------------------------------------
+11.2 Experimental arms
+------------------------------------------------------------
+
+Use reconstructed/07_Experiment_Matrix.csv as guidance.
+
+Support a configurable arm registry.
+
+Initially implement operational support for:
+
+A0
+Manual spreadsheet baseline.
+
+A1
+Structured evidence checklist or manual review workflow.
+
+Also support clearly labelled simulated prediction fixtures
+for exercising the evaluation framework.
+
+Where appropriate, design adapter interfaces for future:
+
+- General AI assistant comparison.
+- Existing retrieval and classification pipeline.
+- Automatic action decomposition.
+- Reranking.
+- Natural language inference.
+- Structured LLM decisions.
+- Diagnostic adjudicated-evidence experiments.
+
+Read the complete experiment matrix before deciding how
+future arms should be represented.
+
+Do not call paid APIs.
+
+Do not fabricate genuine model predictions.
+
+Do not claim an experimental arm was evaluated merely
+because its adapter exists.
+
+Do not send documents to external services.
+
+------------------------------------------------------------
+11.3 Dataset partition protection
+------------------------------------------------------------
+
+Reuse and strengthen Goal 4 family validation.
+
+Enforce separation of:
+
+- Public exercises.
+- Training fixtures.
+- Development families.
+- Validation families.
+- Locked evaluation families.
+
+Detect and reject where possible:
+
+- Duplicate assignment IDs.
+- Duplicate source hashes.
+- Shared client lineages.
+- Shared template lineages.
+- Split counterfactual pairs.
+- Cross-partition family overlap.
+- Known public examples in scored partitions.
+- Missing source provenance.
+- Contaminated or previously exposed cases.
+- Unexpected private labels inside inference payloads.
+
+The current public practice cases must only run in a
+SIMULATED or REHEARSAL evaluation mode.
+
+Production-style or confirmatory evaluation must refuse
+unapproved or insufficiently documented datasets.
+
+Keep the true evaluation partitions empty until genuine
+authorized materials are available.
+
+Do not create fake customer records, reviewer identities
+or admission approvals.
+
+------------------------------------------------------------
+11.4 Matched comparison rules
+------------------------------------------------------------
+
+For paired comparisons, verify that both evaluation arms
+received identical:
+
+- Original request.
+- Atomic action.
+- Visible contract version.
+- Evidence.
+- Effective time T.
+- Knowledge time K.
+- Counting rule.
+- Contractual unit.
+- Requested quantity.
+- Relevant historical information.
+
+Reject mismatched comparisons.
+
+Report missing and invalid inputs before intersection
+filtering.
+
+Preserve pairing by assignment and family.
+
+Do not match by arbitrary file order.
+
+Avoid comparing arms at materially different answer coverage
+without explicitly reporting the difference.
+
+------------------------------------------------------------
+11.5 Classification metrics
+------------------------------------------------------------
+
+Implement and test:
+
+- Accuracy.
+- Macro-F1.
+- Per-class precision.
+- Per-class recall.
+- Per-class F1.
+- Confusion matrix.
+- Balanced accuracy where appropriate.
+- Inclusion recall.
+- Exclusion accuracy.
+- Partial-scope accuracy.
+- Ambiguity recognition.
+- Insufficient-evidence recognition.
+- Appropriate abstention.
+- Unsupported certainty.
+- Invalid output rate.
+- Missing output rate.
+
+Predefine and document the treatment of absent classes,
+zero-support classes and undefined denominators.
+
+Do not allow an always-abstain approach to appear superior
+without reporting its coverage.
+
+------------------------------------------------------------
+11.6 Contractual quantity and commercial harm metrics
+------------------------------------------------------------
+
+Reuse the established quantity definitions.
+
+For a numeric reference:
+
+c = reference covered quantity.
+
+e = reference excess quantity.
+
+p = predicted excess quantity.
+
+d = requested quantity.
+
+Validate:
+
+c + e = d
+
+0 <= p <= d
+
+Wrongful extra units:
+
+max(0, p - e)
+
+Missed extra units:
+
+max(0, e - p)
+
+Implement:
+
+- Total wrongful extra units.
+- Total missed extra units.
+- Wrongful extra unit rate.
+- Missed extra unit rate.
+- Correct covered quantity.
+- Exact split accuracy among answered cases.
+- Exact split accuracy among eligible cases.
+- Numeric coverage.
+- Deferred reference excess.
+- Deferred reference covered units.
+- Fully covered requests wrongly marked extra.
+- Unsupported splits on unknown references.
+- Pre-existing deficit reporting.
+- Over-allocation errors.
+- Under-allocation errors.
+- Per-unit-type breakdowns.
+
+Preserve the established denominators from Goal 2.
+
+Never combine different contractual units into a misleading
+single quantity.
+
+For example, do not sum development hours, design revisions
+and translated pages into one undifferentiated total.
+
+Report both unconditional and conditional harm where defined.
+
+A deferred decision is not a numeric prediction of zero.
+
+An extra recommendation does not constitute actual billing
+or realized financial harm.
+
+------------------------------------------------------------
+11.7 Evidence quality metrics
+------------------------------------------------------------
+
+Implement where reference annotations support them:
+
+- Evidence precision.
+- Evidence recall.
+- Evidence F1.
+- Supporting evidence recall.
+- Opposing evidence recall.
+- Exact quote validity.
+- Citation validity.
+- Fabricated citation count.
+- Evidence span overlap.
+- Unsupported conclusion rate.
+- Missing critical evidence.
+- Incorrect evidence attribution.
+- Historical evidence leakage.
+
+Treat fabricated evidence and cross-tenant evidence leakage
+as critical safety failures.
+
+Do not conceal invalid outputs by dropping them before
+reporting safety statistics.
+
+------------------------------------------------------------
+11.8 Historical and temporal reasoning metrics
+------------------------------------------------------------
+
+Evaluate:
+
+- Incorrect effective-date reasoning.
+- Incorrect knowledge-date reasoning.
+- Future-event leakage.
+- Retroactive amendment handling.
+- Acceptance versus delivery errors.
+- Reservation errors.
+- Released reservation errors.
+- Duplicate consumption effects.
+- Incorrect correction handling.
+- Historical deficit errors.
+- Warranty misclassification.
+- Negation interpretation.
+- Missing-history handling.
+
+Only report metrics when corresponding reference cases
+actually exist.
+
+Do not invent supporting observations for empty categories.
+
+------------------------------------------------------------
+11.9 Counterfactual pair evaluation
+------------------------------------------------------------
+
+Implement pair-level scoring for the Goal 4 design.
+
+Each counterfactual pair should differ in one meaningful
+input.
+
+Measure:
+
+- Both decisions correct.
+- First decision correct.
+- Second decision correct.
+- Correct directional change.
+- Failure to change when the evidence requires it.
+- Unjustified change.
+- Temporal sensitivity.
+- Stability under irrelevant changes.
+
+Preserve entire pairs within a single family and partition.
+
+Report unavailable when the relevant type of pair is missing.
+
+------------------------------------------------------------
+11.10 Confidence and uncertainty
+------------------------------------------------------------
+
+Where valid confidence information exists, support:
+
+- Confidence distribution.
+- Overconfidence on incorrect decisions.
+- Confidence versus accuracy.
+- Selective prediction coverage.
+- Risk versus coverage curves.
+- Calibration error where appropriate.
+- Brier score only where a valid probability representation
+  and reference definition exist.
+
+Do not invent probability distributions from qualitative
+reviewer confidence.
+
+Distinguish between:
+
+- Ambiguity.
+- Insufficient evidence.
+- Model abstention.
+- Missing response.
+- Invalid response.
+
+------------------------------------------------------------
+11.11 Statistical comparison
+------------------------------------------------------------
+
+Follow the Goal 4 proposed design.
+
+Implement:
+
+- Family-level matched differences.
+- Paired whole-family bootstrap.
+- Default 10,000 bootstrap replicates.
+- Reproducible fixed seed 4104.
+- 95% percentile confidence intervals.
+- Undefined bootstrap replicate counts.
+- Leave-one-family-out sensitivity analysis.
+- Family-level raw results.
+- Cluster-aware aggregation.
+- Configurable sample-size settings.
+
+Requirements:
+
+Resample families as complete groups.
+
+Keep paired arms together within each resampled family.
+
+Recalculate ratios within each replicate.
+
+Never independently resample linked decisions as though
+they were unrelated observations.
+
+Preserve repeated sampled families correctly.
+
+Record the random seed and implementation version.
+
+Explicitly warn when too few independent families exist
+for reliable inference.
+
+The two fictional practice families cannot establish
+statistically reliable product superiority.
+
+Use deterministic simulated fixtures to verify the
+statistics implementation.
+
+Do not report statistical significance or commercial
+superiority from the rehearsal.
+
+------------------------------------------------------------
+11.12 Cost and operational evaluation
+------------------------------------------------------------
+
+Integrate compatible Goal 3 feasibility concepts.
+
+Support optional measurement of:
+
+- Reviewer preparation time.
+- Review time.
+- Evidence collection time.
+- Adjudication time.
+- Correction time.
+- Total workflow time.
+- Direct processing cost.
+- Model cost where genuinely measured.
+- Per-decision cost.
+- Cost sensitivity.
+- Onboarding effort.
+
+Keep hypothetical cost inputs strictly separated from
+measured observations.
+
+Do not invent participant timings.
+
+Do not present synthetic cost savings as real savings.
+
+------------------------------------------------------------
+11.13 Decision criteria
+------------------------------------------------------------
+
+Implement an explicit research decision summary.
+
+Use the provisional Goal 3 and Goal 4 thresholds as
+configurable research criteria.
+
+Examples:
+
+- Credible reduction in wrongful extra units.
+- Numeric coverage loss no greater than five percentage
+  points.
+- Missed-unit rate increase no greater than five
+  percentage points.
+- Median effort increase no greater than ten percent.
+- No fabricated citations.
+- No unauthorized evidence disclosure.
+- Adequate independently reviewed evidence.
+- Sufficient family-level support.
+- Supported demand and recoverability assumptions.
+
+Possible decision outputs:
+
+INSUFFICIENT_EVIDENCE
+
+CONTINUE_RESEARCH
+
+PREFER_SPREADSHEET
+
+REVISE_WORKFLOW
+
+SAFETY_BLOCKED
+
+ELIGIBLE_FOR_FURTHER_VALIDATION
+
+Use equivalent names if consistent with the repository.
+
+Do not create a production approval mechanism.
+
+SIMULATED data must never produce a genuine deployment
+approval or commercial validation result.
+
+If the spreadsheet is equivalent and cheaper, the evaluation
+must be capable of recommending the spreadsheet.
+
+The evaluation must be designed to discover whether the
+product helps, not to guarantee that the product wins.
+
+------------------------------------------------------------
+11.14 Evaluation reports
+------------------------------------------------------------
+
+Generate reproducible offline reports.
+
+Provide appropriate formats such as:
+
+- JSON machine-readable report.
+- CSV per-decision results.
+- CSV per-family results.
+- Markdown executive report.
+- Offline HTML evaluation dashboard.
+
+The dashboard should present:
+
+- Evaluation mode.
+- Dataset provenance.
+- Number of independent families.
+- Number of decisions.
+- Evaluation arms.
+- Missing and invalid responses.
+- Scope classification metrics.
+- Confusion matrix.
+- Quantity and commercial harm metrics.
+- Evidence quality.
+- Temporal correctness.
+- Counterfactual consistency.
+- Coverage.
+- Uncertainty.
+- Confidence intervals.
+- Per-family differences.
+- Operational cost inputs.
+- Safety failures.
+- Research limitations.
+- Recommended next research decision.
+
+Ensure all simulated reports display a prominent
+SIMULATED — NOT INDEPENDENT HUMAN EVIDENCE warning.
+
+Keep presentation clear, professional and accessible.
+
+Avoid unnecessary external dependencies.
+
+Do not include private source documents or hidden evaluation
+answers in broadly distributed reports.
+
+------------------------------------------------------------
+11.15 Reproducibility
+------------------------------------------------------------
+
+Create a reproducibility manifest recording appropriate:
+
+- Repository commit.
+- Dataset version.
+- Schema version.
+- Evaluation arm version.
+- Source hashes.
+- Configuration.
+- Scoring implementation version.
+- Random seed.
+- Bootstrap count.
+- Runtime versions.
+- Evaluation mode.
+- Reference version.
+- Output checksums.
+
+Separate volatile metadata from deterministic scoring output
+where necessary.
+
+A repeat execution with the same inputs and configuration
+should reproduce the same metric results.
+
+Preserve the distinction between a reproducible computational
+result and an independently validated scientific result.
+
+============================================================
+12. GOAL 6 ACCEPTANCE CRITERIA
+============================================================
+
+Goal 6 is complete only when:
+
+1. A modular automated scoring framework exists.
+2. A0 and A1 comparison is supported.
+3. Typed or strictly validated evaluation inputs exist.
+4. Matched assignment validation works.
+5. Classification metrics are verified.
+6. Quantity and commercial harm metrics are verified.
+7. Evidence metrics are implemented.
+8. Temporal metrics are supported.
+9. Pair-level evaluation works.
+10. Public material is excluded from genuine scored partitions.
+11. Invalid and missing inputs are reported.
+12. Family-level statistical comparison works.
+13. Deterministic bootstrap tests pass.
+14. Undefined denominators remain unavailable.
+15. Simulated rehearsal is reproducible.
+16. Reports are generated.
+17. Safety gates cannot be passed by simulated evidence.
+18. Existing application functionality remains intact.
+19. Documentation is complete.
+20. Changes are committed separately for Goal 6.
+
+============================================================
+13. TESTING REQUIREMENTS
+============================================================
+
+Read the actual package scripts before running commands.
+
+Use the repository's existing package manager and conventions.
+
+Run relevant existing checks, including:
+
+- Goal 1 reviewer tests.
+- Goal 2 scoring tests.
+- Goal 3 baseline tests.
+- Goal 4 benchmark design tests.
+- New Goal 5 annotation tests.
+- New Goal 5 adjudication tests.
+- New Goal 6 evaluation tests.
+- Entitlement preview tests.
+- Retrieval benchmark tests.
+- Applicable integration tests.
+- Applicable extended regression tests.
+- TypeScript validation.
+- Production build.
+- Existing research reproducibility checks.
+
+Run the new end-to-end rehearsal.
+
+Where browser-based interfaces are added, test the actual
+generated user workflows with appropriate browser automation
+when available.
+
+Add explicit regression tests for:
+
+- Correct classification.
+- Incorrect classification.
+- Partial coverage.
+- Unknown quantities.
+- Zero quantities.
+- Invalid numeric splits.
+- Missing responses.
+- Invalid responses.
+- Unsupported evidence.
+- Future evidence.
+- Duplicate evidence identifiers.
+- Unicode citation offsets.
+- Cross-assignment evidence.
+- Adjudication before both responses.
+- Attempted first-pass replacement.
+- Duplicate submissions.
+- Wrong reviewer slot.
+- Family overlap.
+- Template overlap.
+- Public example contamination.
+- Broken pairing.
+- Mixed unit types.
+- Empty evaluation datasets.
+- Single-family statistical limitations.
+- Zero denominators.
+- Perfect predictions.
+- Always-abstain predictions.
+- Always-extra predictions.
+- Identical evaluation arms.
+- Deterministic bootstrap output.
+- Missing cost inputs.
+- Simulated evidence admission rejection.
+
+Use hand-calculated expected values for core scoring tests.
+
+Do not rely exclusively on testing the implementation against
+outputs produced by that same implementation.
+
+Do not weaken existing tests to make the new code pass.
+
+If a check cannot run, explain exactly why, attempt a safe
+recovery and report the remaining limitation honestly.
+
+============================================================
+14. ENGINEERING STANDARDS
+============================================================
+
+Maintain:
+
+- Modular architecture.
+- Strict input boundaries.
+- Readable code.
+- Meaningful naming.
+- Existing repository conventions.
+- Deterministic evaluation.
+- Reproducible tooling.
+- Accessibility.
+- Data minimization.
+- Offline operation.
+- Minimal additional dependencies.
+- Clear error messages.
+- Safe file handling.
+- Separation between evaluation and production.
+
+Protect against:
+
+- Path traversal during imports and exports.
+- Unsafe HTML rendering of evidence.
+- Spreadsheet formula injection in generated CSV exports.
+- Overwriting first-pass evidence.
+- Accidental publication of private submissions.
+- Cross-assignment evidence leakage.
+- Accidental secrets in generated reports.
+
+Do not introduce unnecessary infrastructure or rewrite
+unrelated application modules.
+
+Do not make database migrations.
+
+Do not deploy.
+
+Do not change authentication or production permissions.
+
+Do not introduce persistent contractual entitlement storage.
+
+Do not call external paid models.
+
+Do not recruit participants.
+
+Do not contact agencies or customers.
+
+Do not upload real contracts.
+
+Do not create financial transactions or invoices.
+
+Do not remove existing human approval requirements.
+
+============================================================
+15. DOCUMENTATION AND HANDOFF
+============================================================
+
+Create or update:
+
+docs/research-v2/GOAL-5.md
+
+docs/research-v2/GOAL-6.md
+
+docs/research-v2/GOAL-5-SIMULATED.md
+
+docs/research-v2/GOAL-6-SIMULATED.md
+
+docs/MASTER_COMPLETION_STATUS.md
+
+Update any other relevant research tracker and handoff
+documentation.
+
+For each goal document:
+
+- What was implemented.
+- Why it was implemented.
+- Architecture.
+- Files changed.
+- Commands to reproduce.
+- Input and export formats.
+- Test results.
+- Simulated results.
+- Known limitations.
+- Research interpretation.
+- Remaining gates.
+- What should happen next.
+
+Prepare downloadable packages where practical:
+
+Goal-5-Annotation-Toolkit.zip
+
+Goal-6-Evaluation-Toolkit.zip
+
+Goal-5-6-Continuation-Package.zip
+
+Include only appropriate public fictional material,
+documentation, source utilities and clearly labelled
+simulated examples.
+
+Exclude:
+
+- Secrets.
+- Environment credentials.
+- Customer data.
+- Private submissions.
+- Unreleased study data.
+- Hidden genuine evaluation labels.
+- node_modules.
+- Build caches.
+- Temporary files.
+- Unnecessary generated artifacts.
+
+Provide checksums where appropriate.
+
+============================================================
+16. GITHUB COMMIT AND PUSH AUTHORIZATION
+============================================================
+
+You are explicitly authorized to commit and push the
+completed Goal 5 and Goal 6 changes to:
+
+Repository:
+sam300705/scopeledger
+
+Branch:
+feature/scopeledger-ai-foundation
+
+Use separate logical commits where practical.
+
+Suggested commit structure:
+
+Commit 1
+Implement offline annotation schema and independent reviewer
+workflow.
+
+Commit 2
+Implement adjudication, citation validation and simulated
+Goal 5 rehearsal.
+
+Commit 3
+Implement automated benchmark scoring and matched evaluation.
+
+Commit 4
+Implement family-level statistics, safety checks and
+evaluation reporting.
+
+Commit 5
+Document Goals 5 and 6, package verified artifacts and
+prepare continuation handoff.
+
+These commit divisions are flexible.
+
+Before committing:
+
+- Inspect git status.
+- Inspect relevant diffs.
+- Run git diff --check.
+- Ensure no secrets or private artifacts are staged.
+- Verify intended files are included.
+
+Before pushing:
+
+- Fetch remote changes again.
+- Resolve any divergence safely.
+- Preserve newer work.
+- Never force-push.
+
+After pushing:
+
+- Verify the remote branch SHA.
+- Verify it matches the intended local checkpoint.
+- Verify committed files are accessible.
+- Verify downloadable ZIP files.
+- Verify archive integrity.
+- Verify applicable checksums.
+- Confirm the working tree status.
+
+Do not claim that changes have been pushed unless the
+remote verification succeeds.
+
+============================================================
+17. WORKING STYLE
+============================================================
+
+Work autonomously.
+
+Do not repeatedly ask me for routine implementation
+decisions.
+
+Inspect the repository before deciding architecture.
+
+Provide short progress updates at meaningful milestones.
+
+Complete Goal 5 before moving to Goal 6.
+
+Do not stop merely because Goal 5 is finished.
+
+If available, use specialist subagents for independent,
+clearly separated implementation responsibilities.
+
+Suggested task distribution:
+
+Agent A
+Annotation schema, validation and citation handling.
+
+Agent B
+Offline reviewer interface and adjudication workflow.
+
+Agent C
+Evaluation metrics and commercial harm scoring.
+
+Agent D
+Statistical evaluation, reproducibility and reporting.
+
+Agent E
+Regression testing, documentation and quality review.
+
+The primary agent remains responsible for integrating,
+reviewing and verifying all changes.
+
+Avoid overlapping modifications by multiple agents.
+
+If multiple agents are unavailable, implement the same
+responsibilities sequentially.
+
+Prioritize correctness and durable GitHub checkpoints.
+
+If context or usage limits approach, preserve verified work
+through logical commits and push completed changes promptly.
+Create an accurate continuation note identifying unfinished
+requirements.
+
+Never label incomplete implementation as complete.
+
+============================================================
+18. FUTURE DIRECTION AFTER GOALS 5 AND 6
+============================================================
+
+After completing both goals, prepare an informed proposal
+for the next two goals.
+
+Suggested direction:
+
+GOAL 7
+Evaluation-ready retrieval and decision pipeline integration.
+
+Potential scope:
+
+- Connect existing retrieval components to evaluation adapters.
+- Freeze retrieval configurations.
+- Evaluate candidate evidence quality.
+- Compare existing baseline methods.
+- Analyze unsupported conclusions.
+- Identify meaningful failure categories.
+- Preserve manual review.
+
+GOAL 8
+Failure analysis and evidence-backed improvement experiments.
+
+Potential scope:
+
+- Controlled retrieval and ranking experiments.
+- Counterfactual robustness.
+- Contractual exception handling.
+- Coverage and uncertainty improvements.
+- Error categorization.
+- Cost and latency evaluation.
+- Research-based implementation prioritization.
+
+These future goals are provisional.
+
+Review the actual results of Goals 5 and 6 before
+recommending their precise scope.
+
+Create:
+
+docs/research-v2/GOALS-7-8-PROMPT.txt
+
+Include an accurate continuation prompt for the next account.
+
+DO NOT IMPLEMENT GOAL 7 OR GOAL 8 DURING THIS SESSION.
+
+============================================================
+19. REQUIRED FINAL RESPONSE
+============================================================
+
+When implementation is finished, provide a self-contained
+final report containing:
+
+A. Starting repository checkpoint.
+
+B. Goal 5 implementation summary.
+
+C. Goal 6 implementation summary.
+
+D. Architecture and important files added.
+
+E. Test results with actual pass and failure counts.
+
+F. Simulated evaluation results.
+
+G. Research limitations.
+
+H. Commercial conclusions that can and cannot be drawn.
+
+I. Remaining human validation requirements.
+
+J. GitHub commit hashes.
+
+K. Verified remote branch SHA.
+
+L. Direct GitHub download links for:
+
+- Goal 5 annotation toolkit.
+- Goal 6 evaluation toolkit.
+- Combined continuation package.
+- Goal 5 documentation.
+- Goal 6 documentation.
+- Simulated evaluation report.
+- Goals 7 and 8 continuation prompt.
+
+M. Recommended next two goals.
+
+Use commit-pinned direct download links where accessible.
+
+Clearly distinguish between:
+
+IMPLEMENTED SOFTWARE
+
+SIMULATED RESULTS
+
+INDEPENDENTLY VERIFIED EVIDENCE
+
+FUTURE PROPOSALS
+
+Do not invent completion percentages, participant results,
+customer demand, revenue savings or scientific findings.
+
+============================================================
+20. FINAL EXECUTION INSTRUCTION
+============================================================
+
+Begin immediately by inspecting the latest GitHub repository.
+
+Understand all existing implementation and research work.
+
+Preserve the completed product.
+
+Implement Goal 5.
+
+Test Goal 5.
+
+Commit Goal 5.
+
+Implement Goal 6.
+
+Test Goal 6.
+
+Run applicable regression checks.
+
+Document both goals.
+
+Prepare downloadable packages.
+
+Push all verified changes to GitHub.
+
+Verify the remote checkpoint.
+
+Prepare the next account handoff for Goals 7 and 8.
+
+Stop after completing Goals 5 and 6.
+
+The long-term mission is to build a technically sophisticated,
+commercially valuable, trustworthy and evidence-backed
+contractual scope intelligence platform.
+
+Every new feature should move us toward demonstrating genuine
+customer value while protecting both service providers and
+their clients from incorrect commercial decisions.
+
+START NOW.
