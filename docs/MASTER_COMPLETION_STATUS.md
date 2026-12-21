@@ -166,3 +166,7 @@ Two targeted Chromium workflows failed on a fresh portable demo. The activity fi
 ## Goal 1 • Offline independent reviewer toolkit
 
 Implementation 181472c follows 6b91fb4. [Rehearsal and verification](research-v2/GOAL-1.md) covers 12 fictional scenarios per reviewer, isolated forms and validated local collection. The benchmark replay also passed scripts/check-study.mjs. No participant evidence, storage permission or real project balances were added. The [Goal 2 handoff](research-v2/GOAL-2-PROMPT.txt) assigns scoring and agreement analysis to the next account.
+
+## Goal 2 • Offline scoring and agreement
+
+Implementation 166fa95 adds validated scenario pairing, missingness, agreement and harm accounting, plus separate blinded adjudication and reconciliation. See the [guide](research-v2/GOAL-2.md), [coordinator toolkit](research-v2/Goal-2-Toolkit.zip), [SIMULATED reports](research-v2/Goal-2-SIMULATED-reports.zip) and [Goal 3 handoff](research-v2/GOAL-3-PROMPT.txt). A clean ZIP extraction passed eight tests and reproduced all four reports byte for byte. No human evaluation, migration or customer entitlement storage occurred.
