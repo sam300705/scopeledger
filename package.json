@@ -6,6 +6,7 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "pipeline:local": "tsx research/pipeline/run.mjs",
     "annotation": "node research/annotation/tool.mjs",
     "test:annotation": "node --test tests/annotation-*.test.mjs",
     "evaluate:offline": "node research/evaluation/tool.mjs",
