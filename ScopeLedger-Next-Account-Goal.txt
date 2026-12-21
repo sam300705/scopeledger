@@ -1,0 +1,99 @@
+SCOPELEDGER AI | CONTINUATION GOAL AFTER OFFLINE HISTORY VALIDATION
+
+Use this as my active engineering goal. Continue my existing project. Work through the authorized offline milestone below without waiting for repeated “continue” messages. Produce working tools, tests, results and a clean handoff. Do not start persistent entitlement storage.
+
+1. Recover the correct project
+
+Repository https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Last verified remote checkpoint afd87f6005e8be463f37c9514076c8f0b48f1eb4
+Implementation report https://github.com/sam300705/scopeledger/blob/afd87f6005e8be463f37c9514076c8f0b48f1eb4/docs/research-v2/OFFLINE-HISTORY.md
+
+Check repository instructions, remotes, branch, HEAD, history and uncommitted files. Fetch the branch and compare it to this checkpoint. If it has advanced, reconcile the newer work before coding. Never reset newer work, overwrite unrelated edits or start from main. The prior account reported 14 local commits on preserved-local-9d377dd. That branch was not verified on the GitHub remote. Preserve it if present. Do not merge it blindly. If GitHub is inaccessible, use the supplied source snapshot for offline work and report the limitation.
+
+Read these in order:
+- docs/research-v2/OFFLINE-HISTORY.md, READ-ONLY-PREVIEW.md, RECONCILIATION.md and NEXT-ACCOUNT.md in that folder.
+- docs/research-v2/reconstructed/01 through 13, especially 05–10. These are reconstructed research deliverables. File 10 describes an assignment already completed. Use the later report and code to determine current status. The original results ZIP remains unavailable. If recovered, record material differences.
+- docs/MASTER_COMPLETION_STATUS.md, docs/TEST_REPORT.md, docs/study/README.md, docs/study/paper.md, bench/README.md and the current CI workflow.
+- features/entitlements/preview.ts, example.ts and panel.tsx in the same directory, app/api/entitlements/preview/route.ts, tests/fixtures/trusted-history.ts, tests/entitlement-preview.test.ts and tests/integration.cjs.
+- Inspect features/analysis/, features/retrieval/, db/schema.ts, drizzle/ and the relevant commercial routes before making assumptions. Earlier prompts and experiment schedules are background material, not a queue of authorized changes.
+
+2. What we are building
+
+Small fixed-price software agencies receive informal change requests. We want both sides to see what was promised, what has been consumed, what is still covered and which evidence could change that conclusion. The central question is “How much of this request was covered at the time, given the information available then?”
+
+Our proposed B.Tech contribution is an evidence-grounded verifier for software-service entitlements with two independent time dimensions. Effective time T says when a term or event applies. Knowledge time K says when the record was available. Historical replay must preserve the original decision and explain the effect of later evidence. A retrospective review date is a third fact. Never imply the retrospective reviewer acted on the earlier date.
+
+The research hypothesis is that explicit counting rules and time-aware evidence reduce unjustified extra-charge recommendations compared with a spreadsheet or general AI assistant, while retaining legitimate extras and keeping review time practical. Try to falsify this. Public competitors already offer scope detection, quotas and approval workflows. Do not claim first-in-the-world novelty or verified economic impact.
+
+3. What we have already covered
+
+- The current React/TypeScript, Vinext, Workers, D1 and Drizzle application includes authentication, organizations, permissions, clients, projects, PDF/DOCX/TXT ingestion, human-reviewed versioned baselines and an evidence vault.
+- BM25, MiniLM and reciprocal rank fusion retrieve clauses. Five recommendation classes cover in scope, out of scope, partial, ambiguous and insufficient evidence. Preserve exact source verification, human correction and the manual workflow when inference is unavailable.
+- Estimates, versioned proposals, recipient-bound decisions, delivery, invoices, payment records, credits and reversals are existing product workflows. Recorded payments do not establish live payment processing. The money ledger cannot establish consumed revision rounds.
+- 709661f established the earlier engineering checkpoint. The SQLite experiment is historical research code. Do not copy its transaction approach into D1. b3ac396 records Phase 1, which added the pure preview, pinned evidence and an isolated fictional example. a27b62e published the 13 reconstructions.
+- c0a26b0 added a TEST-ONLY trusted-history adapter, provenance and review revision checks, duplicate and correction checks, cutoff isolation, non-mutation tests and browser-history rejection. afd87f6 records reconciliation, test evidence and a blank reviewer worksheet.
+- The adapter matches four synthetic March manifests. It cannot discover omitted real records, authenticate an independent reviewer or establish that delivery meant acceptance. Reusing the test oracle in production is prohibited.
+- Real request mode must remain unknown with null quantities until trusted reviewed histories exist. A verified clause alone is insufficient. The owner/reviewer preview must never create a quote, reservation, payment, audit write or entitlement record.
+
+Historical verification reported 7 preview tests, 66 integration tests, 74 extended tests including those 66, and 3 retrieval benchmark tests. TypeScript, build and research checks were reported successful. Do not add overlapping suites or claim a fresh pass before running them.
+
+The original 50-request synthetic pilot had 20 previously inspected test requests. Fusion found the gold clauses within three results on all 16 evidence-bearing requests, but classified only 11/20 correctly. Macro-F1 was 0.5346. Inclusion and partial recall were each 1/4. Whole-request retrieval and item classification use different inputs. The pilot does not show that quantity reasoning fixes those errors. Keep the original results unchanged.
+
+4. Immediate authorized milestone — offline blind review and feasibility toolkit
+
+Turn the existing worksheet into an offline exercise that two real reviewers can use independently. Build it in a separate test or research area. Use synthetic records only. No production imports from fixtures, new app endpoints, schema changes, hosted services or automatic customer decisions. Prefer existing dependencies. If equivalent tooling exists, verify it and close only genuine gaps.
+
+A. Produce reviewer materials. Build a deterministic local command that generates separate equivalent packets for reviewers A and B. Include only the evidence visible at each T,K, the question, scope, counting rule if known, visible source excerpts and blank response fields. Give cases opaque IDs. Keep the scoring key, full history, adjudication and other reviewer responses outside the packets. Ensure filenames, metadata, comments, hidden fields and source IDs do not disclose withheld facts. Avoid presenting both halves of a time pair together where that would reveal future evidence. Use independent sessions or counterbalanced assignment and document residual learning effects.
+
+B. Cover the four existing March cases and new, clearly separated fictional development cases. Include an unconfirmed delivery, missing acceptance trigger, duplicated batch, incomplete register, conflicting amendment, wrong unit, release without a valid hold, repeated reversal, cross-project record, covered defect mixed with extra work and a multilingual negation example. For each, specify the expected action and reason in a separate key. Never infer completeness just because the visible rows balance. If source completeness cannot be established, require review.
+
+C. Collect structured responses locally. Include pseudonymous reviewer ID, recorded review time, applicable rule, source anchors, evidence completeness and reason, unresolved conflicts, covered/excess units or unknown, and elapsed review time. Validate contradictory answers, negative or fractional rounds, totals that exceed demand, stale packet versions and duplicate submissions. Treat a missing answer differently from a deliberate unknown. Reject pasted private data in demonstration materials. Keep responses, participant identities and real records out of Git.
+
+D. Compare independent judgments. Provide a reproducible scorer and an adjudication worksheet. Report raw completeness agreement, confusion counts, exact split agreement among jointly answerable cases, abstention disagreements, unsupported numerical answers, extra units wrongly proposed, missed extras, coverage, median time and denominators. Report Cohen's kappa where defined. Return unavailable for empty denominators or degenerate agreement. Preserve first responses and record adjudication separately. Synthetic scorer fixtures must say SIMULATED. They cannot satisfy the independent human gate.
+
+E. Prepare a spreadsheet/checklist baseline with the same visible facts. Measure reviewer entry time as well as decision time. Provide a pilot protocol for 30–40 permissioned completed histories across several agencies, including failures, unknowns and qualitative requests. No outreach or real data collection under this goal. The reconstructed suggestion of one third recoverable cases across at least three agencies is a proposed feasibility threshold, not established evidence or automatic authorization.
+
+5. Independent correctness checks
+
+A is the reviewed grant plus effective, known amendments. C is confirmed consumption net of valid linked reversals. R is outstanding reservations net of linked releases. Balance B = max(0,A-C-R). For validated incremental demand q, covered = min(q,B), excess = q minus covered. Show pre-existing deficit separately. Excess only triggers review. Unknown must not be encoded as zero. Preserve the existing limit of one correction per original unless the rule is explicitly changed.
+
+For the fictional March 2026 case, demand is four rounds, grant five, four used and one held. Two additional rounds become effective March 1 and are recorded March 10. The hold is released March 11. Under the existing fictional completeness assertions, verify the following independently at the documented UTC instants.
+- T March 5, K March 5 gives covered 0 and excess 4.
+- T March 5, K March 10 gives covered 2 and excess 2.
+- T March 5, K March 11 still gives covered 2 and excess 2.
+- T March 11, K March 11 gives covered 3 and excess 1.
+
+Keep these expected answers outside reviewer packets. Add tests showing that unavailable future records cannot change visible evidence, input reordering cannot change the answer, and repeated previews leave state untouched. Include a negative test where an apparently plausible total hides missing evidence. Verify a fresh reader can generate packets, complete a fictional rehearsal and reproduce the scoring report using documented commands.
+
+6. Gates before any persistent entitlement work
+
+Keep all three OPEN until supported separately:
+1. Independent reviewers agree on what establishes historical completeness, the counting rule, acceptance triggers and treatment of duplicate imports. Document unresolved disagreements.
+2. Permissioned real histories demonstrate material demand for countable contractual decisions. Show denominators and comparison against the simpler baseline.
+3. I explicitly authorize the specific database migration scope. This prompt grants no migration authorization.
+
+Do not create persistent entitlement tables, migrations, reservations, real history ingestion or production mutations. Never fabricate sign-off, agency interviews, user data, independent agreement or economic benefits. Do not deploy, incur charges, contact anyone or upload confidential documents. Continue useful offline work when a gate is blocked.
+
+7. Direction after the milestone
+
+If evidence supports it and separate approval is granted, design reviewed term versions, append-only scoped events, cutoff-specific attestations and an immutable decision history. Prove D1 conditional writes, authorized idempotent replay, one winner for the final unit and rollback on audit failure before enabling real mutations. Preserve original decisions and require renewed consent after material corrections. Build charge-weakening evidence review and explainable replay before adding infrastructure.
+
+For ScopeChangeBench V2, plan 120–180 decisions across at least 24 independent contract families with 8–10 frozen for evaluation. Separate templates, translations and paired histories across splits by family. Use independent annotations and report uncertainty. Compare supplied versus automatic items, retrieved versus gold evidence, rules, time-aware reasoning and a balanced challenge pass. No tuning on the old test split.
+
+Longer term, investigate a redacted India–EU change-evidence pack for Indian software exporters. Preserve governing wording, reviewed translations, applicable dates, currency, approvals and payment references. Independently verify current legal conditions before claims. Measure additional collections net of costs against a comparison group. Defer automatic negotiation, forecasting, generalized compliance, payment processing and graph infrastructure until justified.
+
+8. Verification and handoff
+
+Run the current repository checks using its documented environment. Start with:
+pnpm exec tsx --test tests/entitlement-preview.test.ts
+node --test tests/integration.cjs
+pnpm exec tsx --test tests/retrieval-bench.test.ts
+pnpm exec tsc --noEmit
+pnpm run build
+
+Add one documented command for the new toolkit tests. Follow docs/research-v2/OFFLINE-HISTORY.md for the document-worker dry run, extended regression suite and benchmark reproduction. Run relevant checks after each change. Record skipped checks and why. Never weaken tests to obtain green output.
+
+Commit only intended work in reviewable commits. If authorized to push in this session, push to feature/scopeledger-ai-foundation and verify the remote SHA. Do not force push or merge main. Otherwise supply the local SHA and exportable patch. Keep generated answers and actual reviewer data private.
+
+Finish with a short explanation, changed paths, commands and results, a downloadable fictional reviewer kit separated from the answer key, the updated gate register and the next decision. Stop when the offline toolkit is verified and only human or separately authorized work remains. Do not claim that building the toolkit validates real demand or completes the product.
