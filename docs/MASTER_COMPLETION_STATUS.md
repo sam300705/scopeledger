@@ -170,3 +170,7 @@ Implementation 181472c follows 6b91fb4. [Rehearsal and verification](research-v2
 ## Goal 2 • Offline scoring and agreement
 
 Implementation 166fa95 adds validated scenario pairing, missingness, agreement and harm accounting, plus separate blinded adjudication and reconciliation. See the [guide](research-v2/GOAL-2.md), [coordinator toolkit](research-v2/Goal-2-Toolkit.zip), [SIMULATED reports](research-v2/Goal-2-SIMULATED-reports.zip) and [Goal 3 handoff](research-v2/GOAL-3-PROMPT.txt). A clean ZIP extraction passed eight tests and reproduced all four reports byte for byte. No human evaluation, migration or customer entitlement storage occurred.
+
+## Goal 3 — Offline spreadsheet baseline
+
+[Coordinator guide and downloads](research-v2/GOAL-3.md). Completed a simulated comparison of 24 workbook returns across 12 fictional cases and two slots. Evidence remains insufficient to choose a workflow. Independent review, observed demand, actual effort and migration approval remain open.

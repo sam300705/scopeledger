@@ -58,7 +58,7 @@ function compareReference(r,key){
   return {status:delta>0?"over":delta<0?"under":"exact",wrongful:Math.max(0,delta),missed:Math.max(0,-delta)};
 }
 
-function summarize(rows,role){
+export function summarize(rows,role){
   const valid=rows.filter(p=>p[role]);
   const answers=valid.map(p=>p[role]);
   const times=answers.map(r=>r.elapsedMs).sort((a,b)=>a-b);

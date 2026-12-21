@@ -6,6 +6,9 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "baseline": "tsx research/baseline/compare.mjs",
+    "test:baseline": "tsx --test tests/baseline.test.mjs",
+    "baseline:simulate": "tsx research/baseline/simulate.mjs",
     "reviewer": "tsx research/reviewer/tool.mjs",
     "test:reviewer": "tsx --test tests/reviewer.test.mjs tests/reviewer-score.test.mjs",
     "install:ci": "bash scripts/install-pnpm.sh",
