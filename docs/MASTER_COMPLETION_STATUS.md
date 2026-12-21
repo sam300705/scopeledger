@@ -178,3 +178,9 @@ Implementation 166fa95 adds validated scenario pairing, missingness, agreement a
 ## Goal 4 — ScopeChangeBench V2 design
 
 [Protocol and public rehearsal](research-v2/GOAL-4.md). Six public practice decisions, a metadata checker and five design tests are available. The proposed 24-family study has zero admitted families and no independent results. Keep evaluation records private. No change to approval gates.
+
+## Goals 5 and 6 • Offline public benchmark rehearsal
+
+Starting branch 50170fa included the combined instructions after design checkpoint 9de29a0. Goal 5 commit 382cc8c implemented [independent annotation and adjudication](research-v2/GOAL-5.md). Goal 6 commit f9f7325 added [matched evaluation and verification](research-v2/GOAL-6.md). All 134 local checks passed. [Scripted results](research-v2/GOAL-6-SIMULATED.md) support software checks only. No human study, customer demand or commercial evidence was acquired. No schema, product or deployment changes. The three gates remain open. [Next account proposal](research-v2/GOALS-7-8-PROMPT.txt) covers local retrieval adapters and controlled failure analysis.
+
+Coordinator downloads include [annotation](research-v2/Goal-5-Annotation-Toolkit.zip), [evaluation](research-v2/Goal-6-Evaluation-Toolkit.zip) and [combined continuation](research-v2/Goal-5-6-Continuation-Package.zip). Rebuild with `python3 scripts/package-training.py` from the repository root. The packager reads pinned implementation sources, current named guides and fresh simulations only. In docs/research-v2 verify with `sha256sum -c GOALS-5-6-SHA256SUMS`. In each extracted root verify SHA256SUMS. Clean extracts passed 10, 30 and 30 bundled tests respectively and reproduced their simulated reports byte for byte. These are reruns of existing checks.
