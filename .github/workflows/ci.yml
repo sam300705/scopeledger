@@ -24,6 +24,8 @@ jobs:
       - run: pnpm run test:reviewer
       - run: pnpm run test:benchmark-v2
       - run: pnpm run test:annotation
+      - run: python3 -m pip install openpyxl==3.1.5
+      - run: pnpm run test:evaluation
       - run: pnpm run bench dev
       - run: pnpm run bench:classify dev
       - run: pnpm run bench:compare dev
