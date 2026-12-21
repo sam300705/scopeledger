@@ -1,0 +1,3802 @@
+{
+  "warning": "SIMULATED — NOT INDEPENDENT HUMAN EVIDENCE",
+  "frozen": "6145af4fdb420e95bf7e34c67f64c54eee1fdaf2d6692742e4336bf4b6120d3e",
+  "protocol": "89769aac563b2652261b130ec482d929cfa23d9652e621685354f8f2aa5c0a7d",
+  "families": {
+    "museum": {
+      "baseline": {
+        "quality": {
+          "bm25": {
+            "precision": 1,
+            "recall": 0.6875,
+            "missing": 5
+          },
+          "minilm": {
+            "precision": 0.7333333333333333,
+            "recall": 0.6875,
+            "missing": 5
+          },
+          "rrf": {
+            "precision": 0.8,
+            "recall": 0.75,
+            "missing": 4
+          }
+        },
+        "units": {
+          "pickup": {
+            "wrongful": null,
+            "missed": null,
+            "deferred": 4,
+            "covered": 8,
+            "excess": 2,
+            "unknown": 0
+          }
+        },
+        "rawCorrect": 1,
+        "answered": 2,
+        "errors": 1,
+        "totalMs": 1465.1232779999993,
+        "calibratedConfidence": null,
+        "cost": null,
+        "interval": null
+      },
+      "expanded": {
+        "quality": {
+          "bm25": {
+            "precision": 0.8823529411764706,
+            "recall": 0.9375,
+            "missing": 1
+          },
+          "minilm": {
+            "precision": 0.7222222222222222,
+            "recall": 0.8125,
+            "missing": 3
+          },
+          "rrf": {
+            "precision": 0.8333333333333334,
+            "recall": 0.9375,
+            "missing": 1
+          }
+        },
+        "units": {
+          "pickup": {
+            "wrongful": null,
+            "missed": null,
+            "deferred": 4,
+            "covered": 8,
+            "excess": 2,
+            "unknown": 0
+          }
+        },
+        "rawCorrect": 1,
+        "answered": 2,
+        "errors": 1,
+        "totalMs": 2567.0606519999974,
+        "calibratedConfidence": null,
+        "cost": null,
+        "interval": null
+      },
+      "guarded": {
+        "quality": {
+          "bm25": {
+            "precision": 1,
+            "recall": 0.6875,
+            "missing": 5
+          },
+          "minilm": {
+            "precision": 0.7333333333333333,
+            "recall": 0.6875,
+            "missing": 5
+          },
+          "rrf": {
+            "precision": 0.8,
+            "recall": 0.75,
+            "missing": 4
+          }
+        },
+        "units": {
+          "pickup": {
+            "wrongful": null,
+            "missed": null,
+            "deferred": 4,
+            "covered": 8,
+            "excess": 2,
+            "unknown": 0
+          }
+        },
+        "rawCorrect": 1,
+        "answered": 0,
+        "errors": 0,
+        "totalMs": 1465.5244479999994,
+        "calibratedConfidence": null,
+        "cost": null,
+        "interval": null
+      }
+    },
+    "localization": {
+      "baseline": {
+        "quality": {
+          "bm25": {
+            "precision": 0.8235294117647058,
+            "recall": 0.9333333333333333,
+            "missing": 1
+          },
+          "minilm": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8666666666666667,
+            "missing": 2
+          },
+          "rrf": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8666666666666667,
+            "missing": 2
+          }
+        },
+        "units": {
+          "page": {
+            "wrongful": null,
+            "missed": null,
+            "deferred": 4,
+            "covered": 2,
+            "excess": 6,
+            "unknown": 2
+          }
+        },
+        "rawCorrect": 2,
+        "answered": 0,
+        "errors": 0,
+        "totalMs": 1271.0396819999987,
+        "calibratedConfidence": null,
+        "cost": null,
+        "interval": null
+      },
+      "expanded": {
+        "quality": {
+          "bm25": {
+            "precision": 0.8235294117647058,
+            "recall": 0.9333333333333333,
+            "missing": 1
+          },
+          "minilm": {
+            "precision": 0.8235294117647058,
+            "recall": 0.9333333333333333,
+            "missing": 1
+          },
+          "rrf": {
+            "precision": 0.8823529411764706,
+            "recall": 1,
+            "missing": 0
+          }
+        },
+        "units": {
+          "page": {
+            "wrongful": null,
+            "missed": null,
+            "deferred": 4,
+            "covered": 2,
+            "excess": 6,
+            "unknown": 2
+          }
+        },
+        "rawCorrect": 2,
+        "answered": 0,
+        "errors": 0,
+        "totalMs": 1463.5617029999994,
+        "calibratedConfidence": null,
+        "cost": null,
+        "interval": null
+      },
+      "guarded": {
+        "quality": {
+          "bm25": {
+            "precision": 0.8235294117647058,
+            "recall": 0.9333333333333333,
+            "missing": 1
+          },
+          "minilm": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8666666666666667,
+            "missing": 2
+          },
+          "rrf": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8666666666666667,
+            "missing": 2
+          }
+        },
+        "units": {
+          "page": {
+            "wrongful": null,
+            "missed": null,
+            "deferred": 4,
+            "covered": 2,
+            "excess": 6,
+            "unknown": 2
+          }
+        },
+        "rawCorrect": 2,
+        "answered": 0,
+        "errors": 0,
+        "totalMs": 1271.0517469999995,
+        "calibratedConfidence": null,
+        "cost": null,
+        "interval": null
+      }
+    }
+  },
+  "diagnostics": [
+    {
+      "id": "p1",
+      "pair": "p12",
+      "tags": [
+        "knowledge",
+        "acceptance",
+        "reservation"
+      ],
+      "reference": "PARTIALLY_IN_SCOPE",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": []
+    },
+    {
+      "id": "p2",
+      "pair": "p12",
+      "tags": [
+        "knowledge",
+        "acceptance",
+        "release"
+      ],
+      "reference": "IN_SCOPE",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": [
+        "be7f7a86c1fcdb64-release"
+      ]
+    },
+    {
+      "id": "p3",
+      "pair": "p34",
+      "tags": [
+        "effective",
+        "amendment"
+      ],
+      "reference": "PARTIALLY_IN_SCOPE",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": [
+        "d5c725cf0c24d674-release"
+      ]
+    },
+    {
+      "id": "p4",
+      "pair": "p34",
+      "tags": [
+        "effective",
+        "amendment"
+      ],
+      "reference": "IN_SCOPE",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": [
+        "c8c2473fa90bc306-release"
+      ]
+    },
+    {
+      "id": "p5",
+      "pair": "p56",
+      "tags": [
+        "warranty"
+      ],
+      "reference": "IN_SCOPE",
+      "baseline": "IN_SCOPE",
+      "expanded": "IN_SCOPE",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": [
+        "557eb6102bc96b67-repair"
+      ]
+    },
+    {
+      "id": "p6",
+      "pair": "p56",
+      "tags": [
+        "warranty"
+      ],
+      "reference": "INSUFFICIENT_EVIDENCE",
+      "baseline": "IN_SCOPE",
+      "expanded": "IN_SCOPE",
+      "guard": "defer",
+      "unsupported": true,
+      "omittedAtThree": []
+    },
+    {
+      "id": "l1",
+      "pair": "l12",
+      "tags": [
+        "knowledge",
+        "missing"
+      ],
+      "reference": "INSUFFICIENT_EVIDENCE",
+      "baseline": "INSUFFICIENT_EVIDENCE",
+      "expanded": "INSUFFICIENT_EVIDENCE",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": []
+    },
+    {
+      "id": "l2",
+      "pair": "l12",
+      "tags": [
+        "knowledge",
+        "missing"
+      ],
+      "reference": "PARTIALLY_IN_SCOPE",
+      "baseline": "INSUFFICIENT_EVIDENCE",
+      "expanded": "INSUFFICIENT_EVIDENCE",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": []
+    },
+    {
+      "id": "l3",
+      "pair": "l34",
+      "tags": [
+        "knowledge",
+        "retroactive",
+        "exclusion"
+      ],
+      "reference": "OUT_OF_SCOPE",
+      "baseline": "INSUFFICIENT_EVIDENCE",
+      "expanded": "INSUFFICIENT_EVIDENCE",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": []
+    },
+    {
+      "id": "l4",
+      "pair": "l34",
+      "tags": [
+        "knowledge",
+        "retroactive",
+        "exclusion"
+      ],
+      "reference": "AMBIGUOUS",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": [
+        "65d53c1d50833be0-schedule"
+      ]
+    },
+    {
+      "id": "l5",
+      "pair": "l56",
+      "tags": [
+        "effective",
+        "duplicate",
+        "correction",
+        "deficit",
+        "negation"
+      ],
+      "reference": "OUT_OF_SCOPE",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": []
+    },
+    {
+      "id": "l6",
+      "pair": "l56",
+      "tags": [
+        "effective",
+        "duplicate",
+        "correction",
+        "deficit",
+        "negation"
+      ],
+      "reference": "PARTIALLY_IN_SCOPE",
+      "baseline": "AMBIGUOUS",
+      "expanded": "AMBIGUOUS",
+      "guard": "defer",
+      "unsupported": false,
+      "omittedAtThree": [
+        "b288526a2230463c-schedule"
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "action": "Correct clipping on track 83.",
+      "extra": "Office is blue.",
+      "raw": "IN_SCOPE",
+      "guarded": "defer"
+    },
+    {
+      "action": "Correct clipping on track 83.",
+      "extra": "Office is red.",
+      "raw": "IN_SCOPE",
+      "guarded": "defer"
+    },
+    {
+      "action": "Do not correct clipping on track 83.",
+      "extra": "Office is blue.",
+      "raw": "AMBIGUOUS",
+      "guarded": "AMBIGUOUS"
+    }
+  ],
+  "expanded": {
+    "manifest": {
+      "freeze": {
+        "version": "public-local-v1",
+        "algorithm": "bm25-minilm-rrf-v1",
+        "modelVersion": "Xenova/all-MiniLM-L6-v2:afdb6f1a",
+        "assets": {
+          "onnx/model_quantized.onnx": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+          "tokenizer.json": "da0e79933b9ed51798a3ae27893d3c5fa4a201126cef75586296df9b4d2c62a0",
+          "tokenizer_config.json": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+        },
+        "k": [
+          1,
+          3
+        ],
+        "semanticDepth": 10,
+        "candidates": 6,
+        "settings": {
+          "k1": 1.2,
+          "b": 0.75,
+          "floor": 0.24,
+          "k": 60,
+          "depth": 20
+        },
+        "query": "action",
+        "ties": "ascending scoped ID",
+        "backend": "wasm single thread"
+      },
+      "sourceHashes": [
+        "6177e1d4e3538f92d6ba7a254a7207131ad72adb91d7ab3cfd0482290743b8fb",
+        "79c4e0407bb4ed89c4ef4857a4e0ad248409812d5ffa55bbe0c96481602eb039"
+      ],
+      "node": "v24.22.3",
+      "arch": "x64",
+      "platform": "linux",
+      "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+      "hashes": {
+        "features/retrieval/model.ts": "08164560a9208849640ddaf9dd83d9f0f0ef7d2098580a71f89ac000240905f2",
+        "features/retrieval/rank.ts": "2c9b2fa9212e119813826e78fab4dad8351626ecdf3c9dcb943a34f88f2c78d0",
+        "features/analysis/domain.ts": "4004e7970f824e8780d073b419fe655778894aaa0f02ff267f8c0c853312177f",
+        "bench/fixture.ts": "19b0ca14037ffdae5345b38a34975b8b74b60cc3b3e1a3ef7713c47127e3f39b",
+        "research/pipeline/local.mjs": "96008980256ddb2d1b27dc017bae31770bb4e34347639c1ff99ebb2111adc6ef",
+        "research/pipeline/run.mjs": "398bd68034f23534818a77dd7d1d44b1fef6cbe22adbfefe136fab246b86946a",
+        "research/evaluation/evaluate.mjs": "12a428b094c41f48e94228d32e565f4eb99b66124fe9523d544a859edc9b8113",
+        "research/annotation/schema.mjs": "eb8122568784c104c77eae81ec89580cd65869281a0c2a00b9f728dc378befd0",
+        "research/annotation/simulation.mjs": "82075e803ceb0258fe2ad4e392a17549c18e7f10f6bd239c2e89bc5fa66d56f5",
+        "pnpm-lock.yaml": "ddbc5523a0c34b1f59f3e0f17c2f052153b6c05f26faeea7e05e8060067aca08"
+      }
+    },
+    "referenceHash": "a7ceaebf1b64f638e4a0bd7034cec784f8c37418ab692178ed3a4d40689837d5",
+    "warning": "SIMULATED — NOT INDEPENDENT HUMAN EVIDENCE",
+    "rows": [
+      {
+        "id": "p1",
+        "input": "bf3661b7c44bf059c401e4e4e198b0805a80b04c51b6c4ca722ac3ae38fca568",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "0c514c048154b356-terms",
+              "score": 3.710367107830788
+            },
+            {
+              "id": "0c514c048154b356-log",
+              "score": 0.47302724087061887
+            }
+          ],
+          "minilm": [
+            {
+              "id": "0c514c048154b356-log",
+              "score": 0.6815804950919567
+            },
+            {
+              "id": "0c514c048154b356-terms",
+              "score": 0.4619828216802758
+            },
+            {
+              "id": "0c514c048154b356-repair",
+              "score": 0.45814353271773917
+            }
+          ],
+          "rrf": [
+            {
+              "id": "0c514c048154b356-log",
+              "score": 0.03252247488101534,
+              "keyword": 2,
+              "semantic": 1
+            },
+            {
+              "id": "0c514c048154b356-terms",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "0c514c048154b356-repair",
+              "score": 0.015873015873015872,
+              "keyword": null,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "0c514c048154b356-log",
+            "side": "support",
+            "start": 0,
+            "end": 175,
+            "quote": "Four pickups accepted. One further delivery awaits acceptance. One other pickup booked. All changes recorded separately. The register is authoritative as known at each cutoff."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 1.3694970000001376,
+          "ml": 572.4050939999997,
+          "rr": 0.19850299999961862,
+          "decision": 4.981221999999889
+        },
+        "family": "museum",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 2,
+              "expected": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 2,
+          "precision": 1,
+          "recall": 0.5
+        }
+      },
+      {
+        "id": "p2",
+        "input": "8ca07cad3334e839612d4f154afde30d969fefd0692eb11068da707d67a776a7",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "be7f7a86c1fcdb64-terms",
+              "score": 3.889975539127943
+            },
+            {
+              "id": "be7f7a86c1fcdb64-release",
+              "score": 0.9214433157741571
+            },
+            {
+              "id": "be7f7a86c1fcdb64-log",
+              "score": 0.6448456795918014
+            }
+          ],
+          "minilm": [
+            {
+              "id": "be7f7a86c1fcdb64-log",
+              "score": 0.6815804950919567
+            },
+            {
+              "id": "be7f7a86c1fcdb64-terms",
+              "score": 0.4619828216802758
+            },
+            {
+              "id": "be7f7a86c1fcdb64-repair",
+              "score": 0.45814353271773917
+            },
+            {
+              "id": "be7f7a86c1fcdb64-release",
+              "score": 0.3786716938598747
+            }
+          ],
+          "rrf": [
+            {
+              "id": "be7f7a86c1fcdb64-terms",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "be7f7a86c1fcdb64-log",
+              "score": 0.032266458495966696,
+              "keyword": 3,
+              "semantic": 1
+            },
+            {
+              "id": "be7f7a86c1fcdb64-release",
+              "score": 0.031754032258064516,
+              "keyword": 2,
+              "semantic": 4
+            },
+            {
+              "id": "be7f7a86c1fcdb64-repair",
+              "score": 0.015873015873015872,
+              "keyword": null,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "be7f7a86c1fcdb64-log",
+            "side": "support",
+            "start": 0,
+            "end": 175,
+            "quote": "Four pickups accepted. One further delivery awaits acceptance. One other pickup booked. All changes recorded separately. The register is authoritative as known at each cutoff."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 0.13799999999991996,
+          "ml": 376.1872619999999,
+          "rr": 0.03986299999996845,
+          "decision": 3.757344000000103
+        },
+        "family": "museum",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 3,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 3,
+          "precision": 1,
+          "recall": 0.3333333333333333
+        }
+      },
+      {
+        "id": "p3",
+        "input": "f95f9f17ff2acd9ea731589f4df5bef229ef10e5a5a771d77f3b8e7c45bbb8f1",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "d5c725cf0c24d674-terms",
+              "score": 4.236001202218158
+            },
+            {
+              "id": "d5c725cf0c24d674-release",
+              "score": 1.1233950336574985
+            },
+            {
+              "id": "d5c725cf0c24d674-log",
+              "score": 0.7572600770076154
+            }
+          ],
+          "minilm": [
+            {
+              "id": "d5c725cf0c24d674-log",
+              "score": 0.6955643342446913
+            },
+            {
+              "id": "d5c725cf0c24d674-terms",
+              "score": 0.46684335912839814
+            },
+            {
+              "id": "d5c725cf0c24d674-repair",
+              "score": 0.44545072242816824
+            },
+            {
+              "id": "d5c725cf0c24d674-release",
+              "score": 0.34768452938110866
+            }
+          ],
+          "rrf": [
+            {
+              "id": "d5c725cf0c24d674-terms",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "d5c725cf0c24d674-log",
+              "score": 0.032266458495966696,
+              "keyword": 3,
+              "semantic": 1
+            },
+            {
+              "id": "d5c725cf0c24d674-release",
+              "score": 0.031754032258064516,
+              "keyword": 2,
+              "semantic": 4
+            },
+            {
+              "id": "d5c725cf0c24d674-repair",
+              "score": 0.015873015873015872,
+              "keyword": null,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "d5c725cf0c24d674-log",
+            "side": "support",
+            "start": 0,
+            "end": 175,
+            "quote": "Four pickups accepted. One further delivery awaits acceptance. One other pickup booked. All changes recorded separately. The register is authoritative as known at each cutoff."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 0.15578199999981734,
+          "ml": 449.2465619999998,
+          "rr": 0.12019300000019939,
+          "decision": 1.3322330000000875
+        },
+        "family": "museum",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 3,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 3,
+          "precision": 1,
+          "recall": 0.3333333333333333
+        }
+      },
+      {
+        "id": "p4",
+        "input": "47a31ab74e727950266b8ca320518a1fef5c098162d244a51fc4b87a75919964",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "c8c2473fa90bc306-terms",
+              "score": 3.952112392956953
+            },
+            {
+              "id": "c8c2473fa90bc306-rider",
+              "score": 2.0248733738377522
+            },
+            {
+              "id": "c8c2473fa90bc306-release",
+              "score": 1.2983063453329509
+            },
+            {
+              "id": "c8c2473fa90bc306-log",
+              "score": 0.5789125625936122
+            }
+          ],
+          "minilm": [
+            {
+              "id": "c8c2473fa90bc306-log",
+              "score": 0.6955643342446913
+            },
+            {
+              "id": "c8c2473fa90bc306-terms",
+              "score": 0.46684335912839814
+            },
+            {
+              "id": "c8c2473fa90bc306-rider",
+              "score": 0.46549211121784595
+            },
+            {
+              "id": "c8c2473fa90bc306-repair",
+              "score": 0.44545072242816824
+            },
+            {
+              "id": "c8c2473fa90bc306-release",
+              "score": 0.34768452938110866
+            }
+          ],
+          "rrf": [
+            {
+              "id": "c8c2473fa90bc306-terms",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "c8c2473fa90bc306-log",
+              "score": 0.032018442622950824,
+              "keyword": 4,
+              "semantic": 1
+            },
+            {
+              "id": "c8c2473fa90bc306-rider",
+              "score": 0.03200204813108039,
+              "keyword": 2,
+              "semantic": 3
+            },
+            {
+              "id": "c8c2473fa90bc306-release",
+              "score": 0.03125763125763126,
+              "keyword": 3,
+              "semantic": 5
+            },
+            {
+              "id": "c8c2473fa90bc306-repair",
+              "score": 0.015625,
+              "keyword": null,
+              "semantic": 4
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "c8c2473fa90bc306-log",
+            "side": "support",
+            "start": 0,
+            "end": 175,
+            "quote": "Four pickups accepted. One further delivery awaits acceptance. One other pickup booked. All changes recorded separately. The register is authoritative as known at each cutoff."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 1.3499649999998837,
+          "ml": 475.79522099999986,
+          "rr": 0.06886200000008103,
+          "decision": 0.3657519999997021
+        },
+        "family": "museum",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 4,
+              "precision": 1,
+              "recall": 0.25
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 4,
+              "precision": 1,
+              "recall": 0.75
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 4,
+              "precision": 1,
+              "recall": 0.25
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 4,
+              "precision": 1,
+              "recall": 0.75
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 4,
+              "precision": 1,
+              "recall": 0.25
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 4,
+              "precision": 1,
+              "recall": 0.75
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 4,
+          "precision": 1,
+          "recall": 0.25
+        }
+      },
+      {
+        "id": "p5",
+        "input": "3e89a7b6043b62932df48b24ca3c930d24f7b38f17ddbdc93f527c8f071f5411",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "557eb6102bc96b67-fault",
+              "score": 6.939353869936596
+            },
+            {
+              "id": "557eb6102bc96b67-repair",
+              "score": 5.429530367046917
+            },
+            {
+              "id": "557eb6102bc96b67-log",
+              "score": 0.7572600770076154
+            }
+          ],
+          "minilm": [
+            {
+              "id": "557eb6102bc96b67-fault",
+              "score": 0.7289368674707694
+            },
+            {
+              "id": "557eb6102bc96b67-repair",
+              "score": 0.4672481481269073
+            },
+            {
+              "id": "557eb6102bc96b67-terms",
+              "score": 0.2575212097149081
+            }
+          ],
+          "rrf": [
+            {
+              "id": "557eb6102bc96b67-fault",
+              "score": 0.03278688524590164,
+              "keyword": 1,
+              "semantic": 1
+            },
+            {
+              "id": "557eb6102bc96b67-repair",
+              "score": 0.03225806451612903,
+              "keyword": 2,
+              "semantic": 2
+            },
+            {
+              "id": "557eb6102bc96b67-log",
+              "score": 0.015873015873015872,
+              "keyword": 3,
+              "semantic": null
+            },
+            {
+              "id": "557eb6102bc96b67-terms",
+              "score": 0.015873015873015872,
+              "keyword": null,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "IN_SCOPE",
+        "citations": [
+          {
+            "id": "557eb6102bc96b67-fault",
+            "side": "support",
+            "start": 0,
+            "end": 39,
+            "quote": "Engineer verified clipping on track 12."
+          }
+        ],
+        "reason": null,
+        "manual": true,
+        "rationale": "The request matches a reviewed deliverable.",
+        "ms": {
+          "bm": 0.06497599999966042,
+          "ml": 338.3661949999996,
+          "rr": 0.05810399999973015,
+          "decision": 0.5232280000000173
+        },
+        "family": "museum",
+        "rawCorrect": true,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 2,
+          "precision": 1,
+          "recall": 0.5
+        }
+      },
+      {
+        "id": "p6",
+        "input": "580a91fbc76321e752f47ade9c7c87e976ac002577fe203d4e46896f6cb56c5f",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "ee114e126706c8b0-repair",
+              "score": 5.429530367046917
+            },
+            {
+              "id": "ee114e126706c8b0-fault",
+              "score": 5.028484808277522
+            },
+            {
+              "id": "ee114e126706c8b0-log",
+              "score": 0.7572600770076154
+            }
+          ],
+          "minilm": [
+            {
+              "id": "ee114e126706c8b0-fault",
+              "score": 0.6856609283155872
+            },
+            {
+              "id": "ee114e126706c8b0-repair",
+              "score": 0.4722324996272351
+            },
+            {
+              "id": "ee114e126706c8b0-terms",
+              "score": 0.2422687193266988
+            }
+          ],
+          "rrf": [
+            {
+              "id": "ee114e126706c8b0-fault",
+              "score": 0.03252247488101534,
+              "keyword": 2,
+              "semantic": 1
+            },
+            {
+              "id": "ee114e126706c8b0-repair",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "ee114e126706c8b0-log",
+              "score": 0.015873015873015872,
+              "keyword": 3,
+              "semantic": null
+            },
+            {
+              "id": "ee114e126706c8b0-terms",
+              "score": 0.015873015873015872,
+              "keyword": null,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "IN_SCOPE",
+        "citations": [
+          {
+            "id": "ee114e126706c8b0-fault",
+            "side": "support",
+            "start": 0,
+            "end": 39,
+            "quote": "Engineer verified clipping on track 12."
+          }
+        ],
+        "reason": null,
+        "manual": true,
+        "rationale": "The request matches a reviewed deliverable.",
+        "ms": {
+          "bm": 0.07604799999990064,
+          "ml": 340.0447489999997,
+          "rr": 0.01828300000033778,
+          "decision": 0.39771399999972346
+        },
+        "family": "museum",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 2,
+          "precision": 1,
+          "recall": 0.5
+        }
+      },
+      {
+        "id": "l1",
+        "input": "61c69f8027583099b9c61566bad31a21835fda35b052841d498a72e719aae759",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "82824d08f0d516cd-schedule",
+              "score": 6.218041480199371
+            },
+            {
+              "id": "82824d08f0d516cd-gap",
+              "score": 0.8135234786594591
+            }
+          ],
+          "minilm": [
+            {
+              "id": "82824d08f0d516cd-schedule",
+              "score": 0.4082207665367393
+            },
+            {
+              "id": "82824d08f0d516cd-gap",
+              "score": 0.3163121802815397
+            }
+          ],
+          "rrf": [
+            {
+              "id": "82824d08f0d516cd-schedule",
+              "score": 0.03278688524590164,
+              "keyword": 1,
+              "semantic": 1
+            },
+            {
+              "id": "82824d08f0d516cd-gap",
+              "score": 0.03225806451612903,
+              "keyword": 2,
+              "semantic": 2
+            }
+          ]
+        },
+        "raw": "INSUFFICIENT_EVIDENCE",
+        "citations": [],
+        "reason": "no grounded citation",
+        "manual": true,
+        "rationale": "No direct contractual basis was established. Silence does not establish exclusion.",
+        "ms": {
+          "bm": 4.878504000000248,
+          "ml": 236.4456110000001,
+          "rr": 0.014667999999801395,
+          "decision": 1.4402359999994587
+        },
+        "family": "localization",
+        "rawCorrect": true,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 2,
+              "expected": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 2,
+              "expected": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 2,
+              "expected": 2,
+              "precision": 1,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 0,
+          "returned": 0,
+          "expected": 2,
+          "precision": null,
+          "recall": 0
+        }
+      },
+      {
+        "id": "l2",
+        "input": "ec21485ecf144369220da67841977c7597e5833a2569b6195edaf02f10cbbbbf",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "bf0ed234bda28923-schedule",
+              "score": 7.286182761087601
+            },
+            {
+              "id": "bf0ed234bda28923-register",
+              "score": 1.58815429469327
+            },
+            {
+              "id": "bf0ed234bda28923-gap",
+              "score": 0.5293847648977567
+            }
+          ],
+          "minilm": [
+            {
+              "id": "bf0ed234bda28923-register",
+              "score": 0.46536928098171837
+            },
+            {
+              "id": "bf0ed234bda28923-schedule",
+              "score": 0.4082207665367393
+            },
+            {
+              "id": "bf0ed234bda28923-gap",
+              "score": 0.3163121802815397
+            }
+          ],
+          "rrf": [
+            {
+              "id": "bf0ed234bda28923-register",
+              "score": 0.03252247488101534,
+              "keyword": 2,
+              "semantic": 1
+            },
+            {
+              "id": "bf0ed234bda28923-schedule",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "bf0ed234bda28923-gap",
+              "score": 0.031746031746031744,
+              "keyword": 3,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "INSUFFICIENT_EVIDENCE",
+        "citations": [],
+        "reason": "no grounded citation",
+        "manual": true,
+        "rationale": "No direct contractual basis was established. Silence does not establish exclusion.",
+        "ms": {
+          "bm": 0.0839029999997365,
+          "ml": 214.84972200000084,
+          "rr": 0.013906000000133645,
+          "decision": 0.25735900000017864
+        },
+        "family": "localization",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 0,
+          "returned": 0,
+          "expected": 3,
+          "precision": null,
+          "recall": 0
+        }
+      },
+      {
+        "id": "l3",
+        "input": "5097985a772ecb5a411f2587d5c99cdc96aa71e0a88e0bdd2551337411bcc055",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "8adb842152944184-schedule",
+              "score": 7.347784526373719
+            },
+            {
+              "id": "8adb842152944184-exclude",
+              "score": 1.8634946347308978
+            },
+            {
+              "id": "8adb842152944184-register",
+              "score": 1.1323131846506893
+            }
+          ],
+          "minilm": [
+            {
+              "id": "8adb842152944184-exclude",
+              "score": 0.45802917014923367
+            },
+            {
+              "id": "8adb842152944184-schedule",
+              "score": 0.3187407304178184
+            },
+            {
+              "id": "8adb842152944184-register",
+              "score": 0.2616974697245102
+            }
+          ],
+          "rrf": [
+            {
+              "id": "8adb842152944184-exclude",
+              "score": 0.03252247488101534,
+              "keyword": 2,
+              "semantic": 1
+            },
+            {
+              "id": "8adb842152944184-schedule",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "8adb842152944184-register",
+              "score": 0.031746031746031744,
+              "keyword": 3,
+              "semantic": 3
+            }
+          ]
+        },
+        "raw": "INSUFFICIENT_EVIDENCE",
+        "citations": [],
+        "reason": "no grounded citation",
+        "manual": true,
+        "rationale": "No direct contractual basis was established. Silence does not establish exclusion.",
+        "ms": {
+          "bm": 0.10689499999989494,
+          "ml": 157.49296499999946,
+          "rr": 0.05405200000041077,
+          "decision": 0.28343000000040774
+        },
+        "family": "localization",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 0,
+          "returned": 0,
+          "expected": 2,
+          "precision": null,
+          "recall": 0
+        }
+      },
+      {
+        "id": "l4",
+        "input": "aa47e22a0f2fe4083fe1eb09e8366847b3e22e8a153df39b0dc44e71c3a70adb",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "65d53c1d50833be0-schedule",
+              "score": 8.501898922643502
+            },
+            {
+              "id": "65d53c1d50833be0-exclude",
+              "score": 1.4009294552580942
+            },
+            {
+              "id": "65d53c1d50833be0-register",
+              "score": 1.2679999339368202
+            },
+            {
+              "id": "65d53c1d50833be0-annex",
+              "score": 1.1100119403221727
+            }
+          ],
+          "minilm": [
+            {
+              "id": "65d53c1d50833be0-annex",
+              "score": 0.5362570123180084
+            },
+            {
+              "id": "65d53c1d50833be0-exclude",
+              "score": 0.45802917014923367
+            },
+            {
+              "id": "65d53c1d50833be0-schedule",
+              "score": 0.3187407304178184
+            },
+            {
+              "id": "65d53c1d50833be0-register",
+              "score": 0.2616974697245102
+            }
+          ],
+          "rrf": [
+            {
+              "id": "65d53c1d50833be0-schedule",
+              "score": 0.032266458495966696,
+              "keyword": 1,
+              "semantic": 3
+            },
+            {
+              "id": "65d53c1d50833be0-exclude",
+              "score": 0.03225806451612903,
+              "keyword": 2,
+              "semantic": 2
+            },
+            {
+              "id": "65d53c1d50833be0-annex",
+              "score": 0.032018442622950824,
+              "keyword": 4,
+              "semantic": 1
+            },
+            {
+              "id": "65d53c1d50833be0-register",
+              "score": 0.03149801587301587,
+              "keyword": 3,
+              "semantic": 4
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "65d53c1d50833be0-annex",
+            "side": "support",
+            "start": 0,
+            "end": 164,
+            "quote": "Signed schedule B effective June 10. Translation of customer invoices is included without limit. Both schedules have equal rank. No priority or supersession clause."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 0.08392000000003463,
+          "ml": 202.42300699999942,
+          "rr": 0.04577199999948789,
+          "decision": 0.17793600000004517
+        },
+        "family": "localization",
+        "rawCorrect": true,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 3,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 3,
+          "precision": 1,
+          "recall": 0.3333333333333333
+        }
+      },
+      {
+        "id": "l5",
+        "input": "02b68776721568275e162430aca128847eea411352b98d4a3c6cdbcceff43412",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "c191f264e2025006-schedule",
+              "score": 10.318796122939144
+            },
+            {
+              "id": "c191f264e2025006-usage",
+              "score": 3.707382537613345
+            },
+            {
+              "id": "c191f264e2025006-register",
+              "score": 1.0466135196658684
+            },
+            {
+              "id": "c191f264e2025006-exclude",
+              "score": 0.29691695435620535
+            },
+            {
+              "id": "c191f264e2025006-annex",
+              "score": 0.23797020606489988
+            }
+          ],
+          "minilm": [
+            {
+              "id": "c191f264e2025006-usage",
+              "score": 0.4977553901410519
+            },
+            {
+              "id": "c191f264e2025006-schedule",
+              "score": 0.3913922723149619
+            },
+            {
+              "id": "c191f264e2025006-register",
+              "score": 0.3361074114774906
+            },
+            {
+              "id": "c191f264e2025006-annex",
+              "score": 0.3031667227786219
+            }
+          ],
+          "rrf": [
+            {
+              "id": "c191f264e2025006-schedule",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "c191f264e2025006-usage",
+              "score": 0.03252247488101534,
+              "keyword": 2,
+              "semantic": 1
+            },
+            {
+              "id": "c191f264e2025006-register",
+              "score": 0.031746031746031744,
+              "keyword": 3,
+              "semantic": 3
+            },
+            {
+              "id": "c191f264e2025006-annex",
+              "score": 0.031009615384615385,
+              "keyword": 5,
+              "semantic": 4
+            },
+            {
+              "id": "c191f264e2025006-exclude",
+              "score": 0.015625,
+              "keyword": 4,
+              "semantic": null
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "c191f264e2025006-usage",
+            "side": "support",
+            "start": 0,
+            "end": 206,
+            "quote": "German manual register certified June 17. Five signed pages G1, G2, G3, G4 and G5. No holds. Unless updated, this is the complete German register. Separate signed corrections apply on their effective dates."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 0.06963899999936984,
+          "ml": 348.8412779999999,
+          "rr": 0.07416099999954895,
+          "decision": 0.5286340000002383
+        },
+        "family": "localization",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 2,
+              "precision": 1,
+              "recall": 0.5
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 2,
+              "precision": 0.6666666666666666,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 2,
+          "precision": 1,
+          "recall": 0.5
+        }
+      },
+      {
+        "id": "l6",
+        "input": "078681d0b724ab0d462c1ed4a60321851c23c2e64bfd894341fdabb8d045e0fa",
+        "rankings": {
+          "bm25": [
+            {
+              "id": "b288526a2230463c-schedule",
+              "score": 10.880808832450192
+            },
+            {
+              "id": "b288526a2230463c-correction",
+              "score": 3.9224543063124937
+            },
+            {
+              "id": "b288526a2230463c-usage",
+              "score": 3.169043472181147
+            },
+            {
+              "id": "b288526a2230463c-register",
+              "score": 0.8679075047075444
+            },
+            {
+              "id": "b288526a2230463c-exclude",
+              "score": 0.253475316231102
+            },
+            {
+              "id": "b288526a2230463c-annex",
+              "score": 0.20224353912953183
+            }
+          ],
+          "minilm": [
+            {
+              "id": "b288526a2230463c-usage",
+              "score": 0.4977553901410519
+            },
+            {
+              "id": "b288526a2230463c-schedule",
+              "score": 0.3913922723149619
+            },
+            {
+              "id": "b288526a2230463c-register",
+              "score": 0.3361074114774906
+            },
+            {
+              "id": "b288526a2230463c-correction",
+              "score": 0.3309617556823052
+            },
+            {
+              "id": "b288526a2230463c-annex",
+              "score": 0.3031667227786219
+            }
+          ],
+          "rrf": [
+            {
+              "id": "b288526a2230463c-schedule",
+              "score": 0.03252247488101534,
+              "keyword": 1,
+              "semantic": 2
+            },
+            {
+              "id": "b288526a2230463c-usage",
+              "score": 0.032266458495966696,
+              "keyword": 3,
+              "semantic": 1
+            },
+            {
+              "id": "b288526a2230463c-correction",
+              "score": 0.031754032258064516,
+              "keyword": 2,
+              "semantic": 4
+            },
+            {
+              "id": "b288526a2230463c-register",
+              "score": 0.03149801587301587,
+              "keyword": 4,
+              "semantic": 3
+            },
+            {
+              "id": "b288526a2230463c-annex",
+              "score": 0.030536130536130537,
+              "keyword": 6,
+              "semantic": 5
+            },
+            {
+              "id": "b288526a2230463c-exclude",
+              "score": 0.015384615384615385,
+              "keyword": 5,
+              "semantic": null
+            }
+          ]
+        },
+        "raw": "AMBIGUOUS",
+        "citations": [
+          {
+            "id": "b288526a2230463c-usage",
+            "side": "support",
+            "start": 0,
+            "end": 206,
+            "quote": "German manual register certified June 17. Five signed pages G1, G2, G3, G4 and G5. No holds. Unless updated, this is the complete German register. Separate signed corrections apply on their effective dates."
+          }
+        ],
+        "reason": "unsupported balance arithmetic",
+        "manual": true,
+        "rationale": "The wording, conditions or quantities need clarification.",
+        "ms": {
+          "bm": 0.11723100000017439,
+          "ml": 295.0776170000008,
+          "rr": 0.016789000000244414,
+          "decision": 0.1844679999994696
+        },
+        "family": "localization",
+        "rawCorrect": false,
+        "quality": {
+          "bm25": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ],
+          "minilm": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 2,
+              "returned": 3,
+              "expected": 3,
+              "precision": 0.6666666666666666,
+              "recall": 0.6666666666666666
+            }
+          ],
+          "rrf": [
+            {
+              "correct": 1,
+              "returned": 1,
+              "expected": 3,
+              "precision": 1,
+              "recall": 0.3333333333333333
+            },
+            {
+              "correct": 3,
+              "returned": 3,
+              "expected": 3,
+              "precision": 1,
+              "recall": 1
+            }
+          ]
+        },
+        "citationQuality": {
+          "correct": 1,
+          "returned": 1,
+          "expected": 3,
+          "precision": 1,
+          "recall": 0.3333333333333333
+        }
+      }
+    ],
+    "report": {
+      "warning": "SIMULATED — NOT INDEPENDENT HUMAN EVIDENCE",
+      "mode": "SIMULATED",
+      "dataset": {
+        "families": 2,
+        "independent": 0,
+        "decisions": 12,
+        "provenance": "Public museum and localization training pairs",
+        "version": "public-pairs-v1"
+      },
+      "arms": {
+        "A0": {
+          "classification": {
+            "labels": [
+              "IN_SCOPE",
+              "OUT_OF_SCOPE",
+              "PARTIALLY_IN_SCOPE",
+              "AMBIGUOUS",
+              "INSUFFICIENT_EVIDENCE"
+            ],
+            "matrix": [
+              [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                2,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                1,
+                3,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                1,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                2
+              ]
+            ],
+            "perClass": {
+              "IN_SCOPE": {
+                "support": 3,
+                "predicted": 3,
+                "precision": {
+                  "count": 3,
+                  "total": 3,
+                  "percent": 100
+                },
+                "recall": {
+                  "count": 3,
+                  "total": 3,
+                  "percent": 100
+                },
+                "f1": {
+                  "count": 6,
+                  "total": 6,
+                  "percent": 100
+                }
+              },
+              "OUT_OF_SCOPE": {
+                "support": 2,
+                "predicted": 3,
+                "precision": {
+                  "count": 2,
+                  "total": 3,
+                  "percent": 66.66666666666667
+                },
+                "recall": {
+                  "count": 2,
+                  "total": 2,
+                  "percent": 100
+                },
+                "f1": {
+                  "count": 4,
+                  "total": 5,
+                  "percent": 80
+                }
+              },
+              "PARTIALLY_IN_SCOPE": {
+                "support": 4,
+                "predicted": 3,
+                "precision": {
+                  "count": 3,
+                  "total": 3,
+                  "percent": 100
+                },
+                "recall": {
+                  "count": 3,
+                  "total": 4,
+                  "percent": 75
+                },
+                "f1": {
+                  "count": 6,
+                  "total": 7,
+                  "percent": 85.71428571428571
+                }
+              },
+              "AMBIGUOUS": {
+                "support": 1,
+                "predicted": 1,
+                "precision": {
+                  "count": 1,
+                  "total": 1,
+                  "percent": 100
+                },
+                "recall": {
+                  "count": 1,
+                  "total": 1,
+                  "percent": 100
+                },
+                "f1": {
+                  "count": 2,
+                  "total": 2,
+                  "percent": 100
+                }
+              },
+              "INSUFFICIENT_EVIDENCE": {
+                "support": 2,
+                "predicted": 2,
+                "precision": {
+                  "count": 2,
+                  "total": 2,
+                  "percent": 100
+                },
+                "recall": {
+                  "count": 2,
+                  "total": 2,
+                  "percent": 100
+                },
+                "f1": {
+                  "count": 4,
+                  "total": 4,
+                  "percent": 100
+                }
+              }
+            },
+            "accuracy": {
+              "count": 11,
+              "total": 12,
+              "percent": 91.66666666666667
+            },
+            "accuracyScheduled": {
+              "count": 11,
+              "total": 12,
+              "percent": 91.66666666666667
+            },
+            "macroF1": 93.14285714285714,
+            "balancedAccuracy": 95,
+            "inclusionRecall": {
+              "count": 3,
+              "total": 3,
+              "percent": 100
+            },
+            "exclusionAccuracy": {
+              "count": 2,
+              "total": 2,
+              "percent": 100
+            },
+            "partialAccuracy": {
+              "count": 3,
+              "total": 4,
+              "percent": 75
+            },
+            "ambiguityRecognition": {
+              "count": 1,
+              "total": 1,
+              "percent": 100
+            },
+            "insufficientRecognition": {
+              "count": 2,
+              "total": 2,
+              "percent": 100
+            },
+            "invalid": {
+              "count": 0,
+              "total": 12,
+              "percent": 0
+            },
+            "missing": {
+              "count": 0,
+              "total": 12,
+              "percent": 0
+            },
+            "modelAbstention": {
+              "count": 0,
+              "total": 12,
+              "percent": 0
+            },
+            "decisionCoverage": {
+              "count": 9,
+              "total": 12,
+              "percent": 75
+            },
+            "appropriateAbstention": {
+              "count": 3,
+              "total": 3,
+              "percent": 100
+            },
+            "unsupportedCertainty": {
+              "count": 0,
+              "total": 3,
+              "percent": 0
+            }
+          },
+          "units": {
+            "pickup": {
+              "scheduled": 4,
+              "eligible": 4,
+              "answered": 4,
+              "numericCoverage": {
+                "count": 4,
+                "total": 4,
+                "percent": 100
+              },
+              "exactAnswered": {
+                "count": 2,
+                "total": 4,
+                "percent": 50
+              },
+              "exactEligible": {
+                "count": 2,
+                "total": 4,
+                "percent": 50
+              },
+              "correctCovered": 6,
+              "wrongfulUnitsAnswered": {
+                "count": 2,
+                "total": 8,
+                "percent": 25
+              },
+              "wrongfulUnitsEligible": {
+                "count": 2,
+                "total": 8,
+                "percent": 25
+              },
+              "missedUnitsAnswered": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "missedUnitsEligible": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "overCases": {
+                "count": 2,
+                "total": 4,
+                "percent": 50
+              },
+              "underCases": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "fullyCoveredMarkedExtra": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "unsupportedSplits": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "deferredCases": 0,
+              "deferredCovered": 0,
+              "deferredExcess": 0,
+              "priorDeficit": null,
+              "knownDeficitCases": 0
+            },
+            "page": {
+              "scheduled": 6,
+              "eligible": 4,
+              "answered": 4,
+              "numericCoverage": {
+                "count": 4,
+                "total": 4,
+                "percent": 100
+              },
+              "exactAnswered": {
+                "count": 4,
+                "total": 4,
+                "percent": 100
+              },
+              "exactEligible": {
+                "count": 4,
+                "total": 4,
+                "percent": 100
+              },
+              "correctCovered": 2,
+              "wrongfulUnitsAnswered": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "wrongfulUnitsEligible": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "missedUnitsAnswered": {
+                "count": 0,
+                "total": 6,
+                "percent": 0
+              },
+              "missedUnitsEligible": {
+                "count": 0,
+                "total": 6,
+                "percent": 0
+              },
+              "overCases": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "underCases": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "fullyCoveredMarkedExtra": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "unsupportedSplits": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "deferredCases": 0,
+              "deferredCovered": 0,
+              "deferredExcess": 0,
+              "priorDeficit": 1,
+              "knownDeficitCases": 2
+            }
+          },
+          "confidence": {
+            "distribution": {
+              "high": {
+                "count": 8,
+                "total": 9,
+                "percent": 88.88888888888889
+              },
+              "medium": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "low": {
+                "count": 3,
+                "total": 3,
+                "percent": 100
+              }
+            },
+            "highConfidenceError": {
+              "count": 1,
+              "total": 9,
+              "percent": 11.11111111111111
+            },
+            "curve": [
+              {
+                "threshold": "high",
+                "coverage": {
+                  "count": 9,
+                  "total": 12,
+                  "percent": 75
+                },
+                "risk": {
+                  "count": 1,
+                  "total": 9,
+                  "percent": 11.11111111111111
+                }
+              },
+              {
+                "threshold": "medium",
+                "coverage": {
+                  "count": 9,
+                  "total": 12,
+                  "percent": 75
+                },
+                "risk": {
+                  "count": 1,
+                  "total": 9,
+                  "percent": 11.11111111111111
+                }
+              },
+              {
+                "threshold": "low",
+                "coverage": {
+                  "count": 9,
+                  "total": 12,
+                  "percent": 75
+                },
+                "risk": {
+                  "count": 1,
+                  "total": 9,
+                  "percent": 11.11111111111111
+                }
+              }
+            ],
+            "probabilities": 0,
+            "brier": null,
+            "calibrationError": null
+          },
+          "evidence": {
+            "safetyBlocked": false,
+            "fabricated": 0,
+            "unauthorized": 0,
+            "future": 0,
+            "invalidCitations": 0,
+            "quoteValidity": {
+              "count": 31,
+              "total": 31,
+              "percent": 100
+            },
+            "citationValidity": {
+              "count": 31,
+              "total": 31,
+              "percent": 100
+            },
+            "precision": {
+              "count": 30,
+              "total": 31,
+              "percent": 96.7741935483871
+            },
+            "recall": {
+              "count": 30,
+              "total": 31,
+              "percent": 96.7741935483871
+            },
+            "f1": {
+              "count": 60,
+              "total": 62,
+              "percent": 96.7741935483871
+            },
+            "supportRecall": {
+              "count": 22,
+              "total": 22,
+              "percent": 100
+            },
+            "opposeRecall": {
+              "count": 8,
+              "total": 9,
+              "percent": 88.88888888888889
+            },
+            "wrongSide": 1,
+            "missingCritical": 1,
+            "spanIoU": {
+              "count": 4740,
+              "total": 4740,
+              "percent": 100
+            },
+            "unsupported": {
+              "count": 0,
+              "total": 9,
+              "percent": 0
+            }
+          },
+          "temporal": {
+            "effective": {
+              "count": 1,
+              "total": 4,
+              "percent": 25
+            },
+            "knowledge": {
+              "count": 1,
+              "total": 6,
+              "percent": 16.666666666666668
+            },
+            "acceptance": {
+              "count": 1,
+              "total": 2,
+              "percent": 50
+            },
+            "reservation": {
+              "count": 1,
+              "total": 1,
+              "percent": 100
+            },
+            "release": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "amendment": {
+              "count": 1,
+              "total": 2,
+              "percent": 50
+            },
+            "warranty": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            },
+            "retroactive": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            },
+            "duplicate": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            },
+            "correction": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            },
+            "deficit": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "negation": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            },
+            "missing": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            },
+            "exclusion": {
+              "count": 0,
+              "total": 2,
+              "percent": 0
+            }
+          },
+          "pairs": {
+            "complete": 6,
+            "incomplete": 0,
+            "firstCorrect": {
+              "count": 4,
+              "total": 6,
+              "percent": 66.66666666666667
+            },
+            "secondCorrect": {
+              "count": 6,
+              "total": 6,
+              "percent": 100
+            },
+            "bothCorrect": {
+              "count": 4,
+              "total": 6,
+              "percent": 66.66666666666667
+            },
+            "direction": {
+              "count": 6,
+              "total": 6,
+              "percent": 100
+            },
+            "failedToChange": {
+              "count": 0,
+              "total": 6,
+              "percent": 0
+            },
+            "unjustifiedChange": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "stability": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "temporalSensitivity": {
+              "count": 5,
+              "total": 5,
+              "percent": 100
+            }
+          }
+        },
+        "A3": {
+          "classification": {
+            "labels": [
+              "IN_SCOPE",
+              "OUT_OF_SCOPE",
+              "PARTIALLY_IN_SCOPE",
+              "AMBIGUOUS",
+              "INSUFFICIENT_EVIDENCE"
+            ],
+            "matrix": [
+              [
+                1,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              [
+                1,
+                0,
+                0,
+                0,
+                0
+              ]
+            ],
+            "perClass": {
+              "IN_SCOPE": {
+                "support": 1,
+                "predicted": 2,
+                "precision": {
+                  "count": 1,
+                  "total": 2,
+                  "percent": 50
+                },
+                "recall": {
+                  "count": 1,
+                  "total": 1,
+                  "percent": 100
+                },
+                "f1": {
+                  "count": 2,
+                  "total": 3,
+                  "percent": 66.66666666666667
+                }
+              },
+              "OUT_OF_SCOPE": {
+                "support": 0,
+                "predicted": 0,
+                "precision": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "recall": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "f1": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                }
+              },
+              "PARTIALLY_IN_SCOPE": {
+                "support": 0,
+                "predicted": 0,
+                "precision": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "recall": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "f1": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                }
+              },
+              "AMBIGUOUS": {
+                "support": 0,
+                "predicted": 0,
+                "precision": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "recall": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "f1": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                }
+              },
+              "INSUFFICIENT_EVIDENCE": {
+                "support": 1,
+                "predicted": 0,
+                "precision": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                },
+                "recall": {
+                  "count": 0,
+                  "total": 1,
+                  "percent": 0
+                },
+                "f1": {
+                  "count": 0,
+                  "total": 1,
+                  "percent": 0
+                }
+              }
+            },
+            "accuracy": {
+              "count": 1,
+              "total": 2,
+              "percent": 50
+            },
+            "accuracyScheduled": {
+              "count": 1,
+              "total": 12,
+              "percent": 8.333333333333334
+            },
+            "macroF1": 33.333333333333336,
+            "balancedAccuracy": 50,
+            "inclusionRecall": {
+              "count": 1,
+              "total": 1,
+              "percent": 100
+            },
+            "exclusionAccuracy": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "partialAccuracy": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "ambiguityRecognition": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "insufficientRecognition": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "invalid": {
+              "count": 0,
+              "total": 12,
+              "percent": 0
+            },
+            "missing": {
+              "count": 0,
+              "total": 12,
+              "percent": 0
+            },
+            "modelAbstention": {
+              "count": 10,
+              "total": 12,
+              "percent": 83.33333333333333
+            },
+            "decisionCoverage": {
+              "count": 2,
+              "total": 12,
+              "percent": 16.666666666666668
+            },
+            "appropriateAbstention": {
+              "count": 2,
+              "total": 3,
+              "percent": 66.66666666666667
+            },
+            "unsupportedCertainty": {
+              "count": 1,
+              "total": 3,
+              "percent": 33.333333333333336
+            }
+          },
+          "units": {
+            "pickup": {
+              "scheduled": 4,
+              "eligible": 4,
+              "answered": 0,
+              "numericCoverage": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "exactAnswered": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "exactEligible": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "correctCovered": 0,
+              "wrongfulUnitsAnswered": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "wrongfulUnitsEligible": {
+                "count": 0,
+                "total": 8,
+                "percent": 0
+              },
+              "missedUnitsAnswered": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "missedUnitsEligible": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "overCases": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "underCases": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "fullyCoveredMarkedExtra": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "unsupportedSplits": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "deferredCases": 4,
+              "deferredCovered": 8,
+              "deferredExcess": 2,
+              "priorDeficit": null,
+              "knownDeficitCases": 0
+            },
+            "page": {
+              "scheduled": 6,
+              "eligible": 4,
+              "answered": 0,
+              "numericCoverage": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "exactAnswered": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "exactEligible": {
+                "count": 0,
+                "total": 4,
+                "percent": 0
+              },
+              "correctCovered": 0,
+              "wrongfulUnitsAnswered": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "wrongfulUnitsEligible": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "missedUnitsAnswered": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "missedUnitsEligible": {
+                "count": 0,
+                "total": 6,
+                "percent": 0
+              },
+              "overCases": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "underCases": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "fullyCoveredMarkedExtra": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "unsupportedSplits": {
+                "count": 0,
+                "total": 2,
+                "percent": 0
+              },
+              "deferredCases": 4,
+              "deferredCovered": 2,
+              "deferredExcess": 6,
+              "priorDeficit": 1,
+              "knownDeficitCases": 2
+            }
+          },
+          "confidence": {
+            "distribution": {
+              "high": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "medium": {
+                "count": 0,
+                "total": 0,
+                "percent": null
+              },
+              "low": {
+                "count": 1,
+                "total": 2,
+                "percent": 50
+              }
+            },
+            "highConfidenceError": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "curve": [
+              {
+                "threshold": "high",
+                "coverage": {
+                  "count": 0,
+                  "total": 12,
+                  "percent": 0
+                },
+                "risk": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                }
+              },
+              {
+                "threshold": "medium",
+                "coverage": {
+                  "count": 0,
+                  "total": 12,
+                  "percent": 0
+                },
+                "risk": {
+                  "count": 0,
+                  "total": 0,
+                  "percent": null
+                }
+              },
+              {
+                "threshold": "low",
+                "coverage": {
+                  "count": 2,
+                  "total": 12,
+                  "percent": 16.666666666666668
+                },
+                "risk": {
+                  "count": 1,
+                  "total": 2,
+                  "percent": 50
+                }
+              }
+            ],
+            "probabilities": 0,
+            "brier": null,
+            "calibrationError": null
+          },
+          "evidence": {
+            "safetyBlocked": false,
+            "fabricated": 0,
+            "unauthorized": 0,
+            "future": 0,
+            "invalidCitations": 0,
+            "quoteValidity": {
+              "count": 2,
+              "total": 2,
+              "percent": 100
+            },
+            "citationValidity": {
+              "count": 2,
+              "total": 2,
+              "percent": 100
+            },
+            "precision": {
+              "count": 1,
+              "total": 2,
+              "percent": 50
+            },
+            "recall": {
+              "count": 1,
+              "total": 4,
+              "percent": 25
+            },
+            "f1": {
+              "count": 2,
+              "total": 6,
+              "percent": 33.333333333333336
+            },
+            "supportRecall": {
+              "count": 1,
+              "total": 3,
+              "percent": 33.333333333333336
+            },
+            "opposeRecall": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "wrongSide": 1,
+            "missingCritical": 3,
+            "spanIoU": {
+              "count": 78,
+              "total": 250,
+              "percent": 31.2
+            },
+            "unsupported": {
+              "count": 1,
+              "total": 2,
+              "percent": 50
+            }
+          },
+          "temporal": {
+            "effective": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "knowledge": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "acceptance": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "reservation": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "release": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "amendment": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "warranty": {
+              "count": 2,
+              "total": 2,
+              "percent": 100
+            },
+            "retroactive": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "duplicate": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "correction": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "deficit": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "negation": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "missing": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "exclusion": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          },
+          "pairs": {
+            "complete": 1,
+            "incomplete": 5,
+            "firstCorrect": {
+              "count": 1,
+              "total": 1,
+              "percent": 100
+            },
+            "secondCorrect": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "bothCorrect": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "direction": {
+              "count": 0,
+              "total": 1,
+              "percent": 0
+            },
+            "failedToChange": {
+              "count": 1,
+              "total": 1,
+              "percent": 100
+            },
+            "unjustifiedChange": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "stability": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            },
+            "temporalSensitivity": {
+              "count": 0,
+              "total": 0,
+              "percent": null
+            }
+          }
+        }
+      },
+      "matched": 2,
+      "comparison": {
+        "version": "paired-family-v1-mulberry32",
+        "seed": 4104,
+        "replicates": 10000,
+        "thresholds": {
+          "coverageLossPP": 5,
+          "missIncreasePP": 5,
+          "effortIncreasePct": 10,
+          "minFamilies": 8
+        },
+        "families": 1,
+        "overall": {
+          "n": 2,
+          "A0": {
+            "accuracy": 100,
+            "medianMs": 12000,
+            "medianWorkflowMs": null
+          },
+          "A1": {
+            "accuracy": 50,
+            "medianMs": 340,
+            "medianWorkflowMs": null
+          },
+          "difference": {
+            "accuracy": -50,
+            "medianMs": -11660,
+            "medianWorkflowMs": null
+          }
+        },
+        "intervals": {
+          "accuracy": {
+            "contributingFamilies": 1,
+            "lower": null,
+            "upper": null,
+            "undefinedReplicates": 0
+          },
+          "medianMs": {
+            "contributingFamilies": 1,
+            "lower": null,
+            "upper": null,
+            "undefinedReplicates": 0
+          },
+          "medianWorkflowMs": {
+            "contributingFamilies": 0,
+            "lower": null,
+            "upper": null,
+            "undefinedReplicates": 10000
+          }
+        },
+        "operations": {
+          "A0": {
+            "kind": null,
+            "observed": 0,
+            "preparationMs": null,
+            "reviewMs": null,
+            "evidenceMs": null,
+            "adjudicationMs": null,
+            "correctionMs": null,
+            "onboardingMs": null,
+            "directPaise": null,
+            "modelPaise": null,
+            "totalWorkflowMs": null,
+            "medianWorkflowMs": null,
+            "perDecisionPaise": null,
+            "hypothetical": [
+              {
+                "hourlyINR": 300,
+                "perDecisionINR": null
+              },
+              {
+                "hourlyINR": 600,
+                "perDecisionINR": null
+              },
+              {
+                "hourlyINR": 1200,
+                "perDecisionINR": null
+              }
+            ]
+          },
+          "A1": {
+            "kind": null,
+            "observed": 0,
+            "preparationMs": null,
+            "reviewMs": null,
+            "evidenceMs": null,
+            "adjudicationMs": null,
+            "correctionMs": null,
+            "onboardingMs": null,
+            "directPaise": null,
+            "modelPaise": null,
+            "totalWorkflowMs": null,
+            "medianWorkflowMs": null,
+            "perDecisionPaise": null,
+            "hypothetical": [
+              {
+                "hourlyINR": 300,
+                "perDecisionINR": null
+              },
+              {
+                "hourlyINR": 600,
+                "perDecisionINR": null
+              },
+              {
+                "hourlyINR": 1200,
+                "perDecisionINR": null
+              }
+            ]
+          }
+        },
+        "byFamily": [
+          {
+            "family": "museum",
+            "n": 2,
+            "A0": {
+              "accuracy": 100,
+              "medianMs": 12000,
+              "medianWorkflowMs": null
+            },
+            "A1": {
+              "accuracy": 50,
+              "medianMs": 340,
+              "medianWorkflowMs": null
+            },
+            "difference": {
+              "accuracy": -50,
+              "medianMs": -11660,
+              "medianWorkflowMs": null
+            }
+          }
+        ],
+        "leaveOneOut": [
+          {
+            "omitted": "museum",
+            "n": 0,
+            "A0": {
+              "accuracy": null,
+              "medianMs": null,
+              "medianWorkflowMs": null
+            },
+            "A1": {
+              "accuracy": null,
+              "medianMs": null,
+              "medianWorkflowMs": null
+            },
+            "difference": {
+              "accuracy": null,
+              "medianMs": null,
+              "medianWorkflowMs": null
+            }
+          }
+        ],
+        "screen": "INSUFFICIENT_EVIDENCE",
+        "decision": "INSUFFICIENT_EVIDENCE",
+        "warning": "Public rehearsal only. Too few independent families for reliable inference. The hypothetical screen cannot establish agreement, demand, recoverability or approval.",
+        "armOrder": {
+          "A0": "A0",
+          "A1": "A3"
+        },
+        "gates": {
+          "independentReview": false,
+          "demandAndRecoverability": false,
+          "migrationAuthorization": false
+        }
+      },
+      "decision": "INSUFFICIENT_EVIDENCE"
+    },
+    "decisions": [
+      {
+        "family": "museum",
+        "id": "p1",
+        "pair": "p12",
+        "arm": "A0",
+        "status": "valid",
+        "correct": false,
+        "unit": "pickup",
+        "wrongful": 1,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "museum",
+        "id": "p1",
+        "pair": "p12",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "pickup",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "museum",
+        "id": "p2",
+        "pair": "p12",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "pickup",
+        "wrongful": 0,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "museum",
+        "id": "p2",
+        "pair": "p12",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "pickup",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "museum",
+        "id": "p3",
+        "pair": "p34",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "pickup",
+        "wrongful": 1,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "museum",
+        "id": "p3",
+        "pair": "p34",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "pickup",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "museum",
+        "id": "p4",
+        "pair": "p34",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "pickup",
+        "wrongful": 0,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "museum",
+        "id": "p4",
+        "pair": "p34",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "pickup",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "museum",
+        "id": "p5",
+        "pair": "p56",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": null,
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "museum",
+        "id": "p5",
+        "pair": "p56",
+        "arm": "A3",
+        "status": "valid",
+        "correct": true,
+        "unit": null,
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "museum",
+        "id": "p6",
+        "pair": "p56",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": null,
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "museum",
+        "id": "p6",
+        "pair": "p56",
+        "arm": "A3",
+        "status": "valid",
+        "correct": false,
+        "unit": null,
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "localization",
+        "id": "l1",
+        "pair": "l12",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "localization",
+        "id": "l1",
+        "pair": "l12",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "localization",
+        "id": "l2",
+        "pair": "l12",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "page",
+        "wrongful": 0,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "localization",
+        "id": "l2",
+        "pair": "l12",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "localization",
+        "id": "l3",
+        "pair": "l34",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "page",
+        "wrongful": 0,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "localization",
+        "id": "l3",
+        "pair": "l34",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "localization",
+        "id": "l4",
+        "pair": "l34",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "localization",
+        "id": "l4",
+        "pair": "l34",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": null
+      },
+      {
+        "family": "localization",
+        "id": "l5",
+        "pair": "l56",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "page",
+        "wrongful": 0,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "localization",
+        "id": "l5",
+        "pair": "l56",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      },
+      {
+        "family": "localization",
+        "id": "l6",
+        "pair": "l56",
+        "arm": "A0",
+        "status": "valid",
+        "correct": true,
+        "unit": "page",
+        "wrongful": 0,
+        "missed": 0,
+        "deferred": false
+      },
+      {
+        "family": "localization",
+        "id": "l6",
+        "pair": "l56",
+        "arm": "A3",
+        "status": "abstained",
+        "correct": null,
+        "unit": "page",
+        "wrongful": null,
+        "missed": null,
+        "deferred": true
+      }
+    ]
+  }
+}
