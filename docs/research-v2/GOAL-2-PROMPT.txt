@@ -1,0 +1,17 @@
+ScopeLedger AI • Account 2 • Goal 2 only
+
+Build the offline scorer and reviewer agreement report for the existing Goal 1 toolkit.
+
+Repository https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Goal 1 implementation 181472c59d6c8b094032af1e57429d095e91a4a8
+
+Fetch the branch and preserve newer work. Read docs/research-v2/GOAL-1.md, OFFLINE-HISTORY.md, reconstructed/06 and 07, research/reviewer/ and the reviewer tests. The historical March fixture assumes completed batches were accepted. Flag disagreements with that assumption rather than declaring human reviewers wrong. No genuine human submissions exist in the repository.
+
+Reuse the existing packet generator and strict response validator. Add an offline command to read accepted responses from a private directory without modifying them. Pair A and B by stable scenario mapping from schedule(), never by sequence position or reviewer-specific ID. Check for duplicate, missing, foreign and stale assignments. Report invalid rows separately. Never infer zero from an abstention or treat an unsubmitted case as a deliberate unknown.
+
+Compute raw completeness agreement with confusion counts, Cohen's kappa where defined, numeric split agreement among jointly answered items, one-sided abstention and missingness, decision coverage, confidence distribution and median elapsed time by reviewer. Separately compare with fictional reference outcomes. Count unsupported numeric decisions on unknown cases, wrongly proposed extra rounds and missed extras among answered cases with numeric references. Report deferred units separately. Define denominators, give worked examples and show unavailable for zero denominators or undefined kappa. Keep time-paired cases linked. Do not imply twelve independent families.
+
+Generate a local summary and an adjudication worksheet that retains both first responses and records resolution separately. Use only clearly labeled SIMULATED fixtures for automated tests. Cover perfect agreement, constant categories, contradictory splits, unknowns, missing pairs, stale versions, wrong reviewer and reversed order. Test a complete generated-packet to collect to report rehearsal. Do not expose keys or prior responses in reviewer HTML. No real data in Git.
+
+Run the Goal 1 tests and relevant regression checks, TypeScript and production build. Update documentation, commit and push authorized changes, verify the remote SHA and prepare a short handoff for Goal 3 (spreadsheet baseline and feasibility analysis). Stop after Goal 2. No real participant recruitment, database migrations, persistent customer entitlement records, production changes, paid calls or deployment. Simulated agreement does not satisfy any human gate.

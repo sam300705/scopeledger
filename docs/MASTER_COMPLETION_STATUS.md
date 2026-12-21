@@ -162,3 +162,7 @@ Two targeted Chromium workflows failed on a fresh portable demo. The activity fi
 ## V2 phase 1 from a831e3d
 
 1172f72 adds a deterministic two-cutoff preview and acceptance tests. f4898c3 adds the owner/reviewer endpoint and scope review panel with verified pinned clauses and a separate fictional exercise. Real usage remains unknown until reviewed histories exist. No schema, money ledger, client authorization, historical experiments or benchmark labels changed. See [verification](TEST_REPORT.md), [the walkthrough](research-v2/READ-ONLY-PREVIEW.md) and [the pending research inputs](research-v2/RECONCILIATION.md). Hosted verification, independent evaluation, agency permissions and bilingual adjudication remain outstanding.
+
+## Goal 1 • Offline independent reviewer toolkit
+
+Implementation 181472c follows 6b91fb4. [Rehearsal and verification](research-v2/GOAL-1.md) covers 12 fictional scenarios per reviewer, isolated forms and validated local collection. The benchmark replay also passed scripts/check-study.mjs. No participant evidence, storage permission or real project balances were added. The [Goal 2 handoff](research-v2/GOAL-2-PROMPT.txt) assigns scoring and agreement analysis to the next account.
