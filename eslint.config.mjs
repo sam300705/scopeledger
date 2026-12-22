@@ -10,9 +10,25 @@ const eslintConfig = defineConfig([
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",
-    "build/**",
+    "!build/",
+    "!build/sites-vite-plugin.ts",
+    "dist/**",
+    ".wrangler/**",
+    ".vinext/**",
+    ".sites-runtime/**",
+    "outputs/**",
+    "public/retrieval-v1/**",
     "next-env.d.ts",
   ]),
+  {
+    files: ["tests/**/*.cjs"],
+    rules: {"@typescript-eslint/no-require-imports": "off"},
+  },
+  {
+    // Frozen projections discard identity, timing or privileged fields via rest.
+    files: ["research/**/*.mjs","tests/**/*.mjs","tests/fixtures/trusted-history.ts"],
+    rules: {"@typescript-eslint/no-unused-vars": ["warn",{ignoreRestSiblings:true}]},
+  },
   {
     files: ["components/ui/**/*.{ts,tsx}", "hooks/use-mobile.ts"],
     rules: {

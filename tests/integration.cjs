@@ -406,7 +406,13 @@ test('independent OIDC, organization membership and invitation lifecycle',async 
   sessionCookie=guest;
   assert.equal((await decide(expired,'accept')).status,404);
   assert.equal((await get(org)).status,404);
-  assert.equal((await logout.POST(req('auth/logout','POST',{}, {Cookie:guest}))).status,303);
+  for(const Origin of ['null','https://foreign.invalid']){
+    assert.equal((await logout.POST(req('auth/logout','POST',{}, {Cookie:guest,Origin}))).status,403);
+    assert.equal((await get()).status,200);
+  }
+  const revoked=await logout.POST(req('auth/logout','POST',{}, {Cookie:guest}));
+  assert.equal(revoked.status,303);
+  assert.equal(revoked.headers.get('location'),'/');
   assert.equal((await get()).status,401);
   sessionCookie=owner;
   const renamed=await signIn('one','new-address@example.com');

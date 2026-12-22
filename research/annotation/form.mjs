@@ -58,7 +58,7 @@ function review(p,prior,check){
     }
   }
 
-  const sources=p.evidence.map((e,i)=>{
+  const sources=p.evidence.map(e=>{
     const block=text("fieldset","");
     block.className="record";
     block.append(text("legend",e.id),text("small","Effective "+e.effective+" · Recorded "+e.recorded),

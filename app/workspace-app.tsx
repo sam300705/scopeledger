@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import {Guide} from "@/features/onboarding/guide";
 import {UsagePanel} from "@/features/analysis/usage-panel";
 import { AnalysisPanel } from "@/features/analysis/panel";
@@ -22,7 +23,7 @@ import { RequestRegister } from "@/features/requests/register";
 import { dashboardTotals } from "@/features/requests/summary";
 import { ActivityLog } from "@/features/activity/activity-log";
 import { useCallback,useEffect,useRef,useState,type FormEvent,type ReactNode } from "react";
-import { ArrowUpRight,ArrowRight,Plus,Layers,LayoutDashboard,GitPullRequest,FolderKanban,History,Users,BookOpen,Search,Download,Check,Clock,ShieldCheck,RefreshCw,Copy,FileText,Building2,ChevronRight,LogOut,AlertTriangle,Wallet } from "lucide-react";
+import { ArrowUpRight,ArrowRight,Plus,Layers,LayoutDashboard,GitPullRequest,FolderKanban,History,Users,BookOpen,Search,Download,Check,Clock,ShieldCheck,RefreshCw,Copy,FileText,Building2,ChevronRight,LogOut,AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -43,15 +44,60 @@ function Badge({status}:{status:string}){return <span className={`status ${statu
 function Field({label,children,hint}:{label:string;children:ReactNode;hint?:string}){return <label className="field"><span>{label}</span>{children}{hint&&<small>{hint}</small>}</label>;}
 function Choice({value,onChange,options,label}:{value:string;onChange:(v:string)=>void;options:{value:string;label:string}[];label:string}){return <Select value={value} onValueChange={onChange}><SelectTrigger aria-label={label} className="w-full"><SelectValue placeholder={label}/></SelectTrigger><SelectContent>{options.map(o=><SelectItem value={o.value} key={o.value}>{o.label}</SelectItem>)}</SelectContent></Select>;}
 function Empty({title,children,action}:{title:string;children:ReactNode;action?:ReactNode}){return <div className="empty"><div className="empty-icon"><Layers size={26}/></div><h3>{title}</h3><p>{children}</p>{action}</div>;}
-async function request<T = {id?:string}>(url:string,method="GET",payload?:unknown){const response=await fetch(url,{method,headers:payload?{"Content-Type":"application/json"}:undefined,body:payload?JSON.stringify(payload):undefined,cache:"no-store"});let result;try{result=await response.json();}catch{throw new Error("The server did not respond. Please try again.");}if(!response.ok)throw Object.assign(new Error((result as {error?:string}).error||"Request failed"),{status:response.status});return result as T;}
+async function request<T = {id?:string}>(url:string,method="GET",payload?:unknown,signal?:AbortSignal){const response=await fetch(url,{method,signal,headers:payload?{"Content-Type":"application/json"}:undefined,body:payload?JSON.stringify(payload):undefined,cache:"no-store"});let result;try{result=await response.json();}catch{throw new Error("The server did not respond. Please try again.");}if(!response.ok)throw Object.assign(new Error((result as {error?:string}).error||"Request failed"),{status:response.status});return result as T;}
 export default function WorkspaceApp(){
  const [baselineLink,setBaselineLink]=useState<string>();
  const [revision,setRevision]=useState(0);
  const [data,setData]=useState<WorkspaceData|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(""),[unauthorized,setUnauthorized]=useState(false),[view,setView]=useState("overview"),[filter,setFilter]=useState("all"),[search,setSearch]=useState(""),[projectFilter,setProjectFilter]=useState("all"),[modal,setModal]=useState(""),[current,setSelected]=useState<Change|null>(null),[scopeProject,setScopeProject]=useState<Project|null>(null),[busy,setBusy]=useState(false),[formError,setFormError]=useState(""),[decision,setDecision]=useState(""),[removeEmail,setRemoveEmail]=useState("");
  const [currency,setCurrency]=useState("INR"),[projectId,setProjectId]=useState(""),[hours,setHours]=useState(""),[memberRole,setMemberRole]=useState("editor");
  const loadSerial=useRef(0),writeLock=useRef(false);
- const load=useCallback(async(id?:string)=>{const serial=++loadSerial.current;setLoading(true);setError("");try{const d=await request<WorkspaceData>("/api/workspace?mode=dashboard"+(id?"&id="+encodeURIComponent(id):""));if(serial===loadSerial.current){setSelected(null);setData(d);setRevision(serial);setUnauthorized(false);}}catch(e){if(serial===loadSerial.current){setError(new URLSearchParams(window.location.search).get("signin")==="failed"?"Sign-in failed. Use an account with a verified email and try again.":(e as Error).message);setUnauthorized((e as {status?:number}).status===401);}}finally{if(serial===loadSerial.current)setLoading(false);}},[]);
- useEffect(()=>{void load();},[load]);
+ const pendingLoad=useRef<AbortController|null>(null);
+ const load=useCallback(async(id?:string)=>{
+   const serial=++loadSerial.current;
+   pendingLoad.current?.abort();
+   const controller=new AbortController();
+   pendingLoad.current=controller;
+   setLoading(true);
+   setError("");
+   try{
+     const url="/api/workspace?mode=dashboard"+(id?"&id="+encodeURIComponent(id):"");
+     const d=await request<WorkspaceData>(url,"GET",undefined,controller.signal);
+     if(serial!==loadSerial.current)return;
+     setSelected(null);
+     setData(d);
+     setRevision(serial);
+     setUnauthorized(false);
+   }catch(e){
+     if(serial!==loadSerial.current)return;
+     setError(new URLSearchParams(window.location.search).get("signin")==="failed"?
+       "Sign-in failed. Use an account with a verified email and try again.":(e as Error).message);
+     setUnauthorized((e as {status?:number}).status===401);
+   }finally{
+     if(serial===loadSerial.current){
+       pendingLoad.current=null;
+       setLoading(false);
+     }
+   }
+ },[]);
+ useEffect(()=>{
+   const serial=loadSerial, pending=pendingLoad;
+   let active=true;
+   queueMicrotask(()=>{if(active)void load()});
+   return ()=>{
+     active=false;
+     serial.current++;
+     pending.current?.abort();
+   };
+ },[load]);
+ async function signOut(){
+   try{
+     // Native form posts under no-referrer can send a null Origin.
+     const result=await fetch("/api/auth/logout",{method:"POST",mode:"same-origin",redirect:"manual"});
+     if(result.type!=="opaqueredirect")throw Error();
+     const destination=data?.user.mode==="sites"?"/signout-with-chatgpt?return_to=%2F":"/";
+     (window.top??window).location.href=new URL(destination,window.location.origin).href;
+   }catch{toast.error("Could not sign out. Please try again.")}
+ }
  const w=data?.workspace,role=w?.role||"viewer",canEdit=role==="owner"||role==="editor",projects=data?.projects||[],changes=data?.changes||[];
  const intake=projects.filter(p=>!p.archived_at);
  const money=(amount:number)=>new Intl.NumberFormat(w?.currency==="INR"?"en-IN":"en-US",{style:"currency",currency:w?.currency||"INR",maximumFractionDigits:2}).format(amount/100);
@@ -68,8 +114,8 @@ export default function WorkspaceApp(){
  useEffect(()=>{const context=(document as unknown as {modelContext?:{registerTool:(t:unknown,o:unknown)=>Promise<void>}}).modelContext;if(!context)return;const controller=new AbortController();const tool={name:"filter_change_requests",title:"Filter change requests",description:"Filter the visible request list in the current workspace. Does not change saved records.",inputSchema:{type:"object",properties:{status:{type:"string",enum:["all","pending","approved","delivered","rejected","withdrawn","overdue"]},search:{type:"string",maxLength:160}},required:["status"],additionalProperties:false},annotations:{readOnlyHint:true,untrustedContentHint:true},execute:async(input:unknown)=>{const v=input as {status:string;search?:string};if(!v||!['all','pending','approved','delivered','rejected','withdrawn','overdue'].includes(v.status)||v.search!==undefined&&(typeof v.search!=="string"||v.search.length>160)||Object.keys(v).some(k=>!['status','search'].includes(k)))throw new Error("Invalid request filter");setView("requests");setFilter(v.status);setSearch(v.search||"");setProjectFilter("all");await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));return {status:v.status,search:v.search||""};}};try{void Promise.resolve(context.registerTool(tool,{signal:controller.signal})).catch(()=>{});}catch{}return()=>controller.abort();},[]);
  const requestTable=(items:Change[])=><Table className="change-table"><TableHeader><TableRow><TableHead>Request / client</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Value</TableHead><TableHead>Decision due</TableHead><TableHead><span className="sr-only">Open</span></TableHead></TableRow></TableHeader><TableBody>{items.map(c=>{const p=projects.find(p=>p.id===c.project_id);return <TableRow key={c.id}><TableCell><button className="request-title" onClick={()=>{setSelected(c);setDecision("");setFormError("");}}>{c.title}</button><div className="subline">{p?.client} <span>·</span> {c.minutes/60}h additional work</div></TableCell><TableCell><Badge status={c.status}/></TableCell><TableCell className="text-right amount">{money(c.amount)}</TableCell><TableCell className={c.status==="pending"&&c.due_date<today?"late":""}>{day(c.due_date)}{c.status==="pending"&&c.due_date<today&&<div className="subline late">Overdue</div>}</TableCell><TableCell><Button variant="ghost" size="icon" aria-label={`Open ${c.title}`} onClick={()=>{setSelected(c);setDecision("");setFormError("");}}><ChevronRight size={16}/></Button></TableCell></TableRow>;})}</TableBody></Table>;
  if(unauthorized)return <Landing failure={error.startsWith("Sign-in failed")?error:undefined}/>;
- return <SidebarProvider style={{"--sidebar-width":"15.5rem"} as React.CSSProperties}><Toaster richColors position="bottom-right"/><Sidebar><SidebarHeader className="brand-header"><a href="/" className="brand"><span className="brand-icon"><Layers size={23}/></span>ScopeLedger<span className="brand-period">.</span></a></SidebarHeader><SidebarContent><SidebarGroup><div className="workspace-picker"><span className="eyebrow">ORGANIZATION</span>{w?<Choice label="Switch organization" value={w.id} onChange={id=>{setSelected(null);setScopeProject(null);navigate("overview");void load(id);}} options={(data?.workspaces||[]).map(x=>({value:x.id,label:x.name}))}/>:<div className="workspace-label"><Building2 size={17}/> Your company</div>}</div><SidebarGroupLabel>Manage delivery</SidebarGroupLabel><SidebarMenu>{nav.filter(n=>n.id!=="clients"||canEdit).map(n=><SidebarMenuItem key={n.id}><SidebarMenuButton isActive={view===n.id} onClick={()=>navigate(n.id)} className="nav-item"><n.icon/><span>{n.label}</span>{n.id==="requests"&&metrics.pendingCount>0&&<b className="nav-count">{metrics.pendingCount}</b>}</SidebarMenuButton></SidebarMenuItem>)}</SidebarMenu></SidebarGroup><div className="sidebar-note"><ShieldCheck size={21}/><h4>A little clarity.<br/>A healthier margin.</h4><p>Agree on the extra work before the work begins.</p><button onClick={()=>navigate("guide")}>Read the workflow <ArrowUpRight size={15}/></button></div>{data&&<Archives key={revision} onChange={id=>{navigate("overview");setScopeProject(null);void load(id);}}/>}
- {data?.user.mode==="oidc"&&<><ProfileSettings onChange={()=>void load(w?.id)}/><SessionControls/></>}</SidebarContent><SidebarFooter className="account"><div className="avatar">{data?.user.displayName?.slice(0,2).toUpperCase()||"SL"}</div><div><b>{data?.user.displayName||"Your workspace"}</b><small>{w?`${role} · Pilot edition`:"Scope control for service teams"}</small></div>{data&&<form action="/api/auth/logout" method="post" target="_top"><button type="submit" aria-label="Sign out"><LogOut size={16}/></button></form>}</SidebarFooter></Sidebar>
+ return <SidebarProvider style={{"--sidebar-width":"15.5rem"} as React.CSSProperties}><Toaster richColors position="bottom-right"/><Sidebar><SidebarHeader className="brand-header"><Link href="/" className="brand"><span className="brand-icon"><Layers size={23}/></span>ScopeLedger<span className="brand-period">.</span></Link></SidebarHeader><SidebarContent><SidebarGroup><div className="workspace-picker"><span className="eyebrow">ORGANIZATION</span>{w?<Choice label="Switch organization" value={w.id} onChange={id=>{setSelected(null);setScopeProject(null);navigate("overview");void load(id);}} options={(data?.workspaces||[]).map(x=>({value:x.id,label:x.name}))}/>:<div className="workspace-label"><Building2 size={17}/> Your company</div>}</div><SidebarGroupLabel>Manage delivery</SidebarGroupLabel><SidebarMenu>{nav.filter(n=>n.id!=="clients"||canEdit).map(n=><SidebarMenuItem key={n.id}><SidebarMenuButton isActive={view===n.id} onClick={()=>navigate(n.id)} className="nav-item"><n.icon/><span>{n.label}</span>{n.id==="requests"&&metrics.pendingCount>0&&<b className="nav-count">{metrics.pendingCount}</b>}</SidebarMenuButton></SidebarMenuItem>)}</SidebarMenu></SidebarGroup><div className="sidebar-note"><ShieldCheck size={21}/><h4>A little clarity.<br/>A healthier margin.</h4><p>Agree on the extra work before the work begins.</p><button onClick={()=>navigate("guide")}>Read the workflow <ArrowUpRight size={15}/></button></div>{data&&<Archives key={revision} onChange={id=>{navigate("overview");setScopeProject(null);void load(id);}}/>}
+ {data?.user.mode==="oidc"&&<><ProfileSettings onChange={()=>void load(w?.id)}/><SessionControls/></>}</SidebarContent><SidebarFooter className="account"><div className="avatar">{data?.user.displayName?.slice(0,2).toUpperCase()||"SL"}</div><div><b>{data?.user.displayName||"Your workspace"}</b><small>{w?`${role} · Pilot edition`:"Scope control for service teams"}</small></div>{data&&<button type="button" onClick={signOut} aria-label="Sign out"><LogOut size={16}/></button>}</SidebarFooter></Sidebar>
  <SidebarInset className="min-w-0"><header className="topbar"><div className="breadcrumb"><SidebarTrigger/><span>Workspace</span><ChevronRight size={14}/><strong>{nav.find(n=>n.id===view)?.label}</strong></div><div className="top-actions"><span className="pilot-tag">PILOT EDITION</span><Button variant="ghost" size="icon" aria-label="Refresh records" onClick={()=>void load(w?.id)} disabled={loading||busy}><RefreshCw size={17} className={loading?"animate-spin":""}/></Button>{data&&<Button variant="outline" size="sm" onClick={()=>open("workspace")}><Plus size={15}/> Organization</Button>}</div></header>
  <main className="content">
  {data&&!error&&<Invitations key={"inbox:"+revision} onChange={id=>{if(id){navigate("overview");setScopeProject(null);}void load(id??w?.id);}}/>}

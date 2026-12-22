@@ -1,4 +1,4 @@
-// Optional local check. Requires Playwright, Chromium and a selected sample workspace.
+// Optional local check. Requires Playwright, Chromium and a disposable local database.
 const { chromium } = require("playwright");
 const assert = require("node:assert/strict");
 const { test } = require("node:test");
@@ -13,9 +13,32 @@ test("sample history supports keyboard navigation and a narrow viewport", async 
     page.waitForResponse(r => new URL(r.url()).pathname === "/api/workspace"),
     page.goto("/signin-with-chatgpt"),
   ]);
-  const snapshot = await response.json();
+  let snapshot = await response.json();
+  if(!snapshot.workspace){
+    const [demo]=await Promise.all([
+      page.waitForResponse(r=>r.url().includes('/api/workspace?mode=dashboard')&&r.ok()),
+      page.getByRole('button',{name:'Explore sample data'}).click()
+    ]);
+    snapshot=await demo.json();
+  }
   assert.equal(snapshot.workspace?.demo, 1, "Select a fictional workspace first");
   assert.equal(snapshot.events.length, 4);
+  const name='Hold fixture '+crypto.randomUUID().slice(0,8);
+  await page.getByRole('button',{name:'Projects & scope'}).click();
+  await page.getByRole('button',{name:'New project',exact:true}).first().click();
+  const dialog=page.getByRole('dialog');
+  for(const [key,value] of Object.entries({name,client:'Synthetic',client_email:'test@example.test',
+    scope:'Two original pages.',budget:'200',rate:'10',due_date:'2027-02-01'})){
+    await dialog.locator('[name="'+key+'"]').fill(value);
+  }
+  const [created]=await Promise.all([
+    page.waitForResponse(r=>r.request().method()==='POST'&&r.url().includes('/api/projects?')),
+    page.getByRole('button',{name:'Save baseline'}).click()
+  ]);
+  assert.equal(created.status(),201);
+  const {id}=await created.json();
+  await dialog.waitFor({state:'hidden'});
+  await page.getByText(name,{exact:true}).first().waitFor();
   // Exercise UI boundaries against actual local D1 with smaller pages.
   await page.route("**/api/events?*", route => {
     const url = new URL(route.request().url());
@@ -36,19 +59,15 @@ test("sample history supports keyboard navigation and a narrow viewport", async 
   await page.getByRole("button", { name: "Newer events" }).press("Enter");
   await page.getByText("Page 1 · 2 events").waitFor();
   assert.deepEqual(await rows.allTextContents(), first);
-  await page.getByLabel('Search evidence').fill('Project created');
+  await page.getByLabel('Search evidence').fill(name);
   await page.getByRole('button',{name:'Apply filters'}).click();
-  await rows.first().getByText('Project created',{exact:true}).waitFor({timeout:10000});
+  await rows.filter({hasText:name}).first().getByText('Project created',{exact:true}).waitFor({timeout:10000});
   const [download]=await Promise.all([page.waitForEvent('download'),page.getByText('Filtered JSON').click()]);
   const records=JSON.parse(require('node:fs').readFileSync(await download.path(),'utf8'));
-  assert.ok(records.length&&records.every(r=>r.action==='Project created'));
-  const name='Hold fixture '+crypto.randomUUID().slice(0,8);
-  const created=await page.request.post('/api/projects?workspace='+snapshot.workspace.id,{
-    headers:{Origin:'http://localhost:5173'},
-    data:{name,client:'Synthetic',client_email:'test@example.test',scope:'Two original pages.',budget:20000,rate:1000,due_date:'2027-02-01'},
-  });
-  assert.equal(created.status(),201);
-  const {id}=await created.json();
+  assert.equal(records.length,1);
+  assert.equal(records[0].action,'Project created');
+  assert.equal(records[0].entity_id,id);
+  assert.ok(records[0].detail.includes(name));
   await page.setViewportSize({width:1280,height:800});
   await page.reload();
   await page.getByRole("heading",{name:"Your scope, under control."}).waitFor();
@@ -76,7 +95,14 @@ test("request pages, client search and details use the same sample workspace", a
     page.waitForResponse(r => new URL(r.url()).pathname === "/api/workspace"),
     page.goto("/signin-with-chatgpt"),
   ]);
-  const snapshot = await response.json();
+  let snapshot = await response.json();
+  if(!snapshot.workspace){
+    const [demo]=await Promise.all([
+      page.waitForResponse(r=>r.url().includes('/api/workspace?mode=dashboard')&&r.ok()),
+      page.getByRole('button',{name:'Explore sample data'}).click()
+    ]);
+    snapshot=await demo.json();
+  }
   assert.equal(snapshot.workspace?.demo,1);
   assert.ok(snapshot.metrics.length);
   const download = await page.request.get("/api/export?workspace="+snapshot.workspace.id);
@@ -172,8 +198,21 @@ test("local owner signs in, invites and revokes, then signs out",async t=>{
     await page.getByText("Organization settings",{exact:true}).click();
     assert.equal(await logo.inputValue(),initials);
   }
-  await page.getByRole("button",{name:"Sign out"}).click();
+  for(const origin of ['null','https://other.invalid']){
+    const blocked=await page.request.post('/api/auth/logout',{headers:{Origin:origin},maxRedirects:0});
+    assert.equal(blocked.status(),403);
+  }
+  const [logout]=await Promise.all([
+    page.waitForResponse(r=>r.url().endsWith('/api/auth/logout')),
+    page.getByRole("button",{name:"Sign out"}).click()
+  ]);
+  assert.equal(await logout.request().headerValue('origin'),'http://localhost:5173');
+  assert.equal(logout.status(),303);
   await login.waitFor();
+  assert.equal((await page.request.get('/api/workspace')).status(),401);
+  await page.reload();
+  await login.waitFor();
+  assert.equal((await page.request.get('/api/workspace')).status(),401);
 });
 
 test("client directory links a fictional project and retains contact permissions",async t=>{
