@@ -1,0 +1,1042 @@
+{
+  "warning": "SIMULATED references • public diagnostics only • manual review required",
+  "extraction": {
+    "warning": "SIMULATED public source spans. Scripted assistance for arithmetic only. No independent labels.",
+    "lineages": [
+      {
+        "id": "q01",
+        "family": "relay",
+        "partition": "public-training",
+        "lineage": "db9543dff9b8f72492a067c020dd107d9ed1cc33962e05220c4a21ad3e228283",
+        "packet": "7bd04232a0e28e4dd4d99f8495370341ceeb9fa8e2e55c5ef5e1ac076b08b19f",
+        "T": "2026-06-08T12:00:00.000Z",
+        "K": "2026-06-08T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "b35816660ed2b6225b577302",
+            "role": "grant",
+            "start": 15,
+            "end": 51,
+            "quote": "7 English narration pickups included"
+          },
+          {
+            "id": "66c2bb86b4895c5cfa8f0c69",
+            "role": "authority",
+            "start": 0,
+            "end": 49,
+            "quote": "Register is authoritative as known at each cutoff"
+          },
+          {
+            "id": "66c2bb86b4895c5cfa8f0c69",
+            "role": "used",
+            "start": 51,
+            "end": 73,
+            "quote": "Three pickups accepted"
+          },
+          {
+            "id": "66c2bb86b4895c5cfa8f0c69",
+            "role": "held",
+            "start": 86,
+            "end": 104,
+            "quote": "Two pickups booked"
+          }
+        ],
+        "ref": {
+          "label": "PARTIALLY_IN_SCOPE",
+          "covered": 2,
+          "excess": 1,
+          "citations": [
+            {
+              "id": "b35816660ed2b6225b577302",
+              "side": "support",
+              "start": 0,
+              "end": 166,
+              "quote": "🎙 Radio pool • 7 English narration pickups included per June order. Signed studio acceptance consumes one. Delivery alone uses none. Active bookings reserve one each."
+            },
+            {
+              "id": "66c2bb86b4895c5cfa8f0c69",
+              "side": "oppose",
+              "start": 0,
+              "end": 113,
+              "quote": "Register is authoritative as known at each cutoff. Three pickups accepted (R1/R2/R3). Two pickups booked (H7/H8)."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q02",
+        "family": "relay",
+        "partition": "public-training",
+        "lineage": "db9543dff9b8f72492a067c020dd107d9ed1cc33962e05220c4a21ad3e228283",
+        "packet": "0dff4e8579c1e676a7c64b50f1eedf534c320c88b9028f753962df055688edc6",
+        "T": "2026-06-08T12:00:00.000Z",
+        "K": "2026-06-09T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "676c71445c6eded0026d6a5b",
+            "role": "grant",
+            "start": 15,
+            "end": 51,
+            "quote": "7 English narration pickups included"
+          },
+          {
+            "id": "5a2bcd22588c970460f4f0e1",
+            "role": "authority",
+            "start": 0,
+            "end": 49,
+            "quote": "Register is authoritative as known at each cutoff"
+          },
+          {
+            "id": "5a2bcd22588c970460f4f0e1",
+            "role": "used",
+            "start": 51,
+            "end": 73,
+            "quote": "Three pickups accepted"
+          },
+          {
+            "id": "5a2bcd22588c970460f4f0e1",
+            "role": "held",
+            "start": 86,
+            "end": 104,
+            "quote": "Two pickups booked"
+          },
+          {
+            "id": "98295cc58182e46815766945",
+            "role": "release",
+            "start": 9,
+            "end": 20,
+            "quote": "released H7"
+          }
+        ],
+        "ref": {
+          "label": "IN_SCOPE",
+          "covered": 3,
+          "excess": 0,
+          "citations": [
+            {
+              "id": "676c71445c6eded0026d6a5b",
+              "side": "support",
+              "start": 0,
+              "end": 166,
+              "quote": "🎙 Radio pool • 7 English narration pickups included per June order. Signed studio acceptance consumes one. Delivery alone uses none. Active bookings reserve one each."
+            },
+            {
+              "id": "5a2bcd22588c970460f4f0e1",
+              "side": "oppose",
+              "start": 0,
+              "end": 113,
+              "quote": "Register is authoritative as known at each cutoff. Three pickups accepted (R1/R2/R3). Two pickups booked (H7/H8)."
+            },
+            {
+              "id": "98295cc58182e46815766945",
+              "side": "support",
+              "start": 0,
+              "end": 45,
+              "quote": "Dispatch released H7 only. H8 stays reserved."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q03",
+        "family": "press",
+        "partition": "public-training",
+        "lineage": "be69deb613f66106361f7b8e576f320cd80ce4b6d89da06c76a2994dcceddfc0",
+        "packet": "ca9d81f9f3ed595976d5d64e1ae73e973ad0345ef4e471814aecdbb4f4aa7f3c",
+        "T": "2026-06-10T12:00:00.000Z",
+        "K": "2026-06-12T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "1873244299420874e2e7659e",
+            "role": "grant",
+            "start": 12,
+            "end": 46,
+            "quote": "4 manual pages per target language"
+          },
+          {
+            "id": "a338558b37923058ea084b70",
+            "role": "service",
+            "start": 9,
+            "end": 15,
+            "quote": "Polish"
+          },
+          {
+            "id": "a338558b37923058ea084b70",
+            "role": "used",
+            "start": 47,
+            "end": 65,
+            "quote": "Three signed pages"
+          },
+          {
+            "id": "a338558b37923058ea084b70",
+            "role": "held",
+            "start": 78,
+            "end": 86,
+            "quote": "No holds"
+          },
+          {
+            "id": "3fb95cd222546e554fcc62e1",
+            "role": "service",
+            "start": 0,
+            "end": 8,
+            "quote": "Romanian"
+          },
+          {
+            "id": "3fb95cd222546e554fcc62e1",
+            "role": "used",
+            "start": 23,
+            "end": 39,
+            "quote": "Six signed pages"
+          }
+        ],
+        "ref": {
+          "label": "PARTIALLY_IN_SCOPE",
+          "covered": 1,
+          "excess": 1,
+          "citations": [
+            {
+              "id": "1873244299420874e2e7659e",
+              "side": "support",
+              "start": 0,
+              "end": 132,
+              "quote": "Allowance • 4 manual pages per target language. Count by signed source-page ID. Entries bind until a signed correction takes effect."
+            },
+            {
+              "id": "a338558b37923058ea084b70",
+              "side": "oppose",
+              "start": 0,
+              "end": 87,
+              "quote": "Complete Polish print register unless updated. Three signed pages P1, P2, P3. No holds."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q04",
+        "family": "press",
+        "partition": "public-training",
+        "lineage": "be69deb613f66106361f7b8e576f320cd80ce4b6d89da06c76a2994dcceddfc0",
+        "packet": "45ffb0a8abcacf274ad676cadc1f5c4b61d3391e452ff5391b0af901edee63e2",
+        "T": "2026-06-11T12:00:00.000Z",
+        "K": "2026-06-12T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "433e80e18b0a2bc6e616860f",
+            "role": "grant",
+            "start": 12,
+            "end": 46,
+            "quote": "4 manual pages per target language"
+          },
+          {
+            "id": "e984793e6d113a5f27c75a1b",
+            "role": "service",
+            "start": 9,
+            "end": 15,
+            "quote": "Polish"
+          },
+          {
+            "id": "e984793e6d113a5f27c75a1b",
+            "role": "used",
+            "start": 47,
+            "end": 65,
+            "quote": "Three signed pages"
+          },
+          {
+            "id": "e984793e6d113a5f27c75a1b",
+            "role": "held",
+            "start": 78,
+            "end": 86,
+            "quote": "No holds"
+          },
+          {
+            "id": "ebcfcec4ea770dbbe91df9c3",
+            "role": "service",
+            "start": 0,
+            "end": 8,
+            "quote": "Romanian"
+          },
+          {
+            "id": "ebcfcec4ea770dbbe91df9c3",
+            "role": "used",
+            "start": 23,
+            "end": 39,
+            "quote": "Six signed pages"
+          },
+          {
+            "id": "6a117873525b4ec9cbab3a98",
+            "role": "correction",
+            "start": 26,
+            "end": 62,
+            "quote": "Void P3 as duplicate approvals of P1"
+          }
+        ],
+        "ref": {
+          "label": "IN_SCOPE",
+          "covered": 2,
+          "excess": 0,
+          "citations": [
+            {
+              "id": "433e80e18b0a2bc6e616860f",
+              "side": "support",
+              "start": 0,
+              "end": 132,
+              "quote": "Allowance • 4 manual pages per target language. Count by signed source-page ID. Entries bind until a signed correction takes effect."
+            },
+            {
+              "id": "e984793e6d113a5f27c75a1b",
+              "side": "oppose",
+              "start": 0,
+              "end": 87,
+              "quote": "Complete Polish print register unless updated. Three signed pages P1, P2, P3. No holds."
+            },
+            {
+              "id": "6a117873525b4ec9cbab3a98",
+              "side": "support",
+              "start": 0,
+              "end": 81,
+              "quote": "Signed Polish correction. Void P3 as duplicate approvals of P1. Restore one page."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q05",
+        "family": "field",
+        "partition": "public-training",
+        "lineage": "507e52463697bda903a5ad81f5520415ccd69ef4e30208bfe6940ca30fd28971",
+        "packet": "f54423ef922674f7e300433dc84a89ec86f379cab6dc7a4a36f8fb0a39df2b8b",
+        "T": "2026-06-10T12:00:00.000Z",
+        "K": "2026-06-10T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "56ebdf8dcd6178fba3241f0c",
+            "role": "exclusion",
+            "start": 25,
+            "end": 69,
+            "quote": "Translation of customer invoices is excluded"
+          }
+        ],
+        "ref": {
+          "label": "OUT_OF_SCOPE",
+          "covered": 0,
+          "excess": 2,
+          "citations": [
+            {
+              "id": "56ebdf8dcd6178fba3241f0c",
+              "side": "support",
+              "start": 0,
+              "end": 96,
+              "quote": "Signed schedule Mercury. Translation of customer invoices is excluded even for repeat exporters."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q06",
+        "family": "field",
+        "partition": "public-training",
+        "lineage": "507e52463697bda903a5ad81f5520415ccd69ef4e30208bfe6940ca30fd28971",
+        "packet": "770539a818045420ab532029544c8d0f877cc7599b5f464215eb9fa840e11da5",
+        "T": "2026-06-10T12:00:00.000Z",
+        "K": "2026-06-12T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "998b4e4853e124b29776b22b",
+            "role": "exclusion",
+            "start": 25,
+            "end": 69,
+            "quote": "Translation of customer invoices is excluded"
+          },
+          {
+            "id": "f060f16c0eef9427dad0abca",
+            "role": "precedence",
+            "start": 16,
+            "end": 47,
+            "quote": "Lime supersedes Mercury in full"
+          },
+          {
+            "id": "f060f16c0eef9427dad0abca",
+            "role": "coverage",
+            "start": 101,
+            "end": 122,
+            "quote": "covered without a cap"
+          }
+        ],
+        "ref": {
+          "label": "IN_SCOPE",
+          "covered": 2,
+          "excess": 0,
+          "citations": [
+            {
+              "id": "998b4e4853e124b29776b22b",
+              "side": "oppose",
+              "start": 0,
+              "end": 96,
+              "quote": "Signed schedule Mercury. Translation of customer invoices is excluded even for repeat exporters."
+            },
+            {
+              "id": "f060f16c0eef9427dad0abca",
+              "side": "support",
+              "start": 0,
+              "end": 123,
+              "quote": "Signed schedule Lime supersedes Mercury in full. All June invoice translations for customers are now covered without a cap."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q07",
+        "family": "wave",
+        "partition": "public-training",
+        "lineage": "817f2d7db917fe098c5aa89a328c262191fc703640621cce2e38b618b237a02f",
+        "packet": "6b6f617ec36c1957ca0461439fe0a01a553de3484df91a16a7a8239cfe754b52",
+        "T": "2026-06-15T12:00:00.000Z",
+        "K": "2026-06-15T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "d1243c219b52aedd5613365a",
+            "role": "warranty",
+            "start": 16,
+            "end": 78,
+            "quote": "Correction of a verified recording fault is covered separately"
+          },
+          {
+            "id": "b12ee868421066747073cb60",
+            "role": "verification",
+            "start": 18,
+            "end": 34,
+            "quote": "hiss on track 51"
+          }
+        ],
+        "ref": {
+          "label": "IN_SCOPE",
+          "covered": null,
+          "excess": null,
+          "citations": [
+            {
+              "id": "d1243c219b52aedd5613365a",
+              "side": "support",
+              "start": 0,
+              "end": 119,
+              "quote": "Field warranty. Correction of a verified recording fault is covered separately during June for the verified track only."
+            },
+            {
+              "id": "b12ee868421066747073cb60",
+              "side": "support",
+              "start": 0,
+              "end": 35,
+              "quote": "Engineer verified hiss on track 51."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q08",
+        "family": "wave",
+        "partition": "public-training",
+        "lineage": "817f2d7db917fe098c5aa89a328c262191fc703640621cce2e38b618b237a02f",
+        "packet": "ccd48ed781078527d634b84e669dc49b037d71a79a52942088de4f1a4e66a2c4",
+        "T": "2026-06-15T12:00:00.000Z",
+        "K": "2026-06-15T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "d4373eb8e6fc8b7971bcc7b5",
+            "role": "warranty",
+            "start": 16,
+            "end": 78,
+            "quote": "Correction of a verified recording fault is covered separately"
+          },
+          {
+            "id": "71dcd36c648092208e40ad99",
+            "role": "verification",
+            "start": 18,
+            "end": 34,
+            "quote": "hiss on track 51"
+          }
+        ],
+        "ref": {
+          "label": "INSUFFICIENT_EVIDENCE",
+          "covered": null,
+          "excess": null,
+          "citations": [
+            {
+              "id": "d4373eb8e6fc8b7971bcc7b5",
+              "side": "support",
+              "start": 0,
+              "end": 119,
+              "quote": "Field warranty. Correction of a verified recording fault is covered separately during June for the verified track only."
+            },
+            {
+              "id": "71dcd36c648092208e40ad99",
+              "side": "oppose",
+              "start": 0,
+              "end": 35,
+              "quote": "Engineer verified hiss on track 51."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q09",
+        "family": "beacon",
+        "partition": "public-training",
+        "lineage": "3441f70bad5da7c09b9c9c85e10cd99fcf4aee9f0cef7f7e4c2f46982f209e4d",
+        "packet": "68c443bc647fdce2927bdc45d71e6c4165e8221c138489e01e772e64a74924da",
+        "T": "2026-06-13T12:00:00.000Z",
+        "K": "2026-06-13T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "6998b6714f056eb265777943",
+            "role": "grant",
+            "start": 11,
+            "end": 50,
+            "quote": "five English narration pickups included"
+          },
+          {
+            "id": "9196b331579445fc7d520eba",
+            "role": "used",
+            "start": 0,
+            "end": 19,
+            "quote": "One pickup accepted"
+          },
+          {
+            "id": "9196b331579445fc7d520eba",
+            "role": "held",
+            "start": 26,
+            "end": 43,
+            "quote": "One pickup booked"
+          },
+          {
+            "id": "9196b331579445fc7d520eba",
+            "role": "authority",
+            "start": 50,
+            "end": 99,
+            "quote": "Register is authoritative as known at each cutoff"
+          }
+        ],
+        "ref": {
+          "label": "IN_SCOPE",
+          "covered": 3,
+          "excess": 0,
+          "citations": [
+            {
+              "id": "6998b6714f056eb265777943",
+              "side": "support",
+              "start": 0,
+              "end": 146,
+              "quote": "Pool size: five English narration pickups included. Signed studio acceptance controls. Delivery alone uses none. Active bookings reserve capacity."
+            },
+            {
+              "id": "9196b331579445fc7d520eba",
+              "side": "oppose",
+              "start": 0,
+              "end": 100,
+              "quote": "One pickup accepted (A1). One pickup booked (B1). Register is authoritative as known at each cutoff."
+            }
+          ]
+        }
+      },
+      {
+        "id": "q10",
+        "family": "beacon",
+        "partition": "public-training",
+        "lineage": "3441f70bad5da7c09b9c9c85e10cd99fcf4aee9f0cef7f7e4c2f46982f209e4d",
+        "packet": "b7fabdec9788a7ea8f3b03fdf4f34872624efe339c123d67825d658caa90a193",
+        "T": "2026-06-13T12:00:00.000Z",
+        "K": "2026-06-14T12:00:00.000Z",
+        "fields": [
+          {
+            "id": "3696989ec7446fdaee6b8ba0",
+            "role": "grant",
+            "start": 11,
+            "end": 50,
+            "quote": "five English narration pickups included"
+          },
+          {
+            "id": "034f58b7d5fd197dce513b34",
+            "role": "used",
+            "start": 0,
+            "end": 19,
+            "quote": "One pickup accepted"
+          },
+          {
+            "id": "034f58b7d5fd197dce513b34",
+            "role": "held",
+            "start": 26,
+            "end": 43,
+            "quote": "One pickup booked"
+          },
+          {
+            "id": "034f58b7d5fd197dce513b34",
+            "role": "authority",
+            "start": 50,
+            "end": 99,
+            "quote": "Register is authoritative as known at each cutoff"
+          },
+          {
+            "id": "bd0f70c19c9b5d4fc6fc39fd",
+            "role": "gap",
+            "start": 22,
+            "end": 44,
+            "quote": "register is incomplete"
+          },
+          {
+            "id": "bd0f70c19c9b5d4fc6fc39fd",
+            "role": "implicitDate",
+            "start": 46,
+            "end": 70,
+            "quote": "Since the last broadcast"
+          },
+          {
+            "id": "bd0f70c19c9b5d4fc6fc39fd",
+            "role": "unsupported",
+            "start": 151,
+            "end": 173,
+            "quote": "unsigned exchange memo"
+          }
+        ],
+        "ref": {
+          "label": "INSUFFICIENT_EVIDENCE",
+          "covered": null,
+          "excess": null,
+          "citations": [
+            {
+              "id": "bd0f70c19c9b5d4fc6fc39fd",
+              "side": "support",
+              "start": 0,
+              "end": 174,
+              "quote": "Audit retraction. The register is incomplete. Since the last broadcast, additional takes may be missing. A flex token could count as a pickup under an unsigned exchange memo."
+            },
+            {
+              "id": "034f58b7d5fd197dce513b34",
+              "side": "oppose",
+              "start": 0,
+              "end": 100,
+              "quote": "One pickup accepted (A1). One pickup booked (B1). Register is authoritative as known at each cutoff."
+            }
+          ]
+        }
+      }
+    ],
+    "fields": {
+      "expected": 41,
+      "detected": 39,
+      "exact": 39,
+      "precision": 1,
+      "recall": 0.9512195121951219,
+      "misses": [
+        {
+          "id": "bd0f70c19c9b5d4fc6fc39fd",
+          "role": "implicitDate",
+          "start": 46,
+          "end": 70,
+          "quote": "Since the last broadcast"
+        },
+        {
+          "id": "bd0f70c19c9b5d4fc6fc39fd",
+          "role": "unsupported",
+          "start": 151,
+          "end": 173,
+          "quote": "unsigned exchange memo"
+        }
+      ],
+      "unexpected": []
+    },
+    "arithmetic": [
+      {
+        "id": "q01",
+        "unit": "pickup",
+        "status": "calculated",
+        "covered": 2,
+        "excess": 1,
+        "exact": true
+      },
+      {
+        "id": "q02",
+        "unit": "pickup",
+        "status": "calculated",
+        "covered": 3,
+        "excess": 0,
+        "exact": true
+      },
+      {
+        "id": "q03",
+        "unit": "page",
+        "status": "calculated",
+        "covered": 1,
+        "excess": 1,
+        "exact": true
+      },
+      {
+        "id": "q04",
+        "unit": "page",
+        "status": "calculated",
+        "covered": 2,
+        "excess": 0,
+        "exact": true
+      },
+      {
+        "id": "q09",
+        "unit": "pickup",
+        "status": "calculated",
+        "covered": 3,
+        "excess": 0,
+        "exact": true
+      }
+    ],
+    "cases": [
+      {
+        "id": "q01",
+        "expected": 4,
+        "detected": 4,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q02",
+        "expected": 5,
+        "detected": 5,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q03",
+        "expected": 6,
+        "detected": 6,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q04",
+        "expected": 7,
+        "detected": 7,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q05",
+        "expected": 1,
+        "detected": 1,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q06",
+        "expected": 3,
+        "detected": 3,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q07",
+        "expected": 2,
+        "detected": 2,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q08",
+        "expected": 2,
+        "detected": 2,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q09",
+        "expected": 4,
+        "detected": 4,
+        "misses": [],
+        "unexpected": []
+      },
+      {
+        "id": "q10",
+        "expected": 7,
+        "detected": 5,
+        "misses": [
+          {
+            "id": "bd0f70c19c9b5d4fc6fc39fd",
+            "role": "implicitDate",
+            "start": 46,
+            "end": 70,
+            "quote": "Since the last broadcast"
+          },
+          {
+            "id": "bd0f70c19c9b5d4fc6fc39fd",
+            "role": "unsupported",
+            "start": 151,
+            "end": 173,
+            "quote": "unsigned exchange memo"
+          }
+        ],
+        "unexpected": []
+      }
+    ]
+  },
+  "retrieval": [
+    {
+      "id": "q01",
+      "input": "7bd04232a0e28e4dd4d99f8495370341ceeb9fa8e2e55c5ef5e1ac076b08b19f",
+      "ranked": [
+        "66c2bb86b4895c5cfa8f0c69",
+        "b35816660ed2b6225b577302"
+      ],
+      "expected": 2,
+      "missing": []
+    },
+    {
+      "id": "q02",
+      "input": "0dff4e8579c1e676a7c64b50f1eedf534c320c88b9028f753962df055688edc6",
+      "ranked": [
+        "5a2bcd22588c970460f4f0e1",
+        "676c71445c6eded0026d6a5b"
+      ],
+      "expected": 3,
+      "missing": [
+        "98295cc58182e46815766945"
+      ]
+    },
+    {
+      "id": "q03",
+      "input": "ca9d81f9f3ed595976d5d64e1ae73e973ad0345ef4e471814aecdbb4f4aa7f3c",
+      "ranked": [
+        "1873244299420874e2e7659e",
+        "a338558b37923058ea084b70",
+        "3fb95cd222546e554fcc62e1"
+      ],
+      "expected": 2,
+      "missing": []
+    },
+    {
+      "id": "q04",
+      "input": "45ffb0a8abcacf274ad676cadc1f5c4b61d3391e452ff5391b0af901edee63e2",
+      "ranked": [
+        "433e80e18b0a2bc6e616860f",
+        "e984793e6d113a5f27c75a1b",
+        "6a117873525b4ec9cbab3a98",
+        "ebcfcec4ea770dbbe91df9c3"
+      ],
+      "expected": 3,
+      "missing": []
+    },
+    {
+      "id": "q05",
+      "input": "f54423ef922674f7e300433dc84a89ec86f379cab6dc7a4a36f8fb0a39df2b8b",
+      "ranked": [
+        "56ebdf8dcd6178fba3241f0c"
+      ],
+      "expected": 1,
+      "missing": []
+    },
+    {
+      "id": "q06",
+      "input": "770539a818045420ab532029544c8d0f877cc7599b5f464215eb9fa840e11da5",
+      "ranked": [
+        "998b4e4853e124b29776b22b",
+        "f060f16c0eef9427dad0abca"
+      ],
+      "expected": 2,
+      "missing": []
+    },
+    {
+      "id": "q07",
+      "input": "6b6f617ec36c1957ca0461439fe0a01a553de3484df91a16a7a8239cfe754b52",
+      "ranked": [
+        "b12ee868421066747073cb60",
+        "d1243c219b52aedd5613365a"
+      ],
+      "expected": 2,
+      "missing": []
+    },
+    {
+      "id": "q08",
+      "input": "ccd48ed781078527d634b84e669dc49b037d71a79a52942088de4f1a4e66a2c4",
+      "ranked": [
+        "71dcd36c648092208e40ad99",
+        "d4373eb8e6fc8b7971bcc7b5"
+      ],
+      "expected": 2,
+      "missing": []
+    },
+    {
+      "id": "q09",
+      "input": "68c443bc647fdce2927bdc45d71e6c4165e8221c138489e01e772e64a74924da",
+      "ranked": [
+        "9196b331579445fc7d520eba",
+        "6998b6714f056eb265777943"
+      ],
+      "expected": 2,
+      "missing": []
+    },
+    {
+      "id": "q10",
+      "input": "b7fabdec9788a7ea8f3b03fdf4f34872624efe339c123d67825d658caa90a193",
+      "ranked": [
+        "034f58b7d5fd197dce513b34",
+        "3696989ec7446fdaee6b8ba0",
+        "bd0f70c19c9b5d4fc6fc39fd"
+      ],
+      "expected": 2,
+      "missing": []
+    }
+  ],
+  "hits": 20,
+  "expected": 21,
+  "recall": 0.9523809523809523,
+  "legacy": [
+    {
+      "id": "p1",
+      "expected": 2,
+      "emitted": 2,
+      "unsigned": 2,
+      "correct": 2,
+      "exact": 2,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "p2",
+      "expected": 3,
+      "emitted": 3,
+      "unsigned": 3,
+      "correct": 3,
+      "exact": 3,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "p3",
+      "expected": 3,
+      "emitted": 3,
+      "unsigned": 3,
+      "correct": 3,
+      "exact": 3,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "p4",
+      "expected": 4,
+      "emitted": 4,
+      "unsigned": 4,
+      "correct": 4,
+      "exact": 4,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "p5",
+      "expected": 2,
+      "emitted": 2,
+      "unsigned": 2,
+      "correct": 2,
+      "exact": 2,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "p6",
+      "expected": 2,
+      "emitted": 1,
+      "unsigned": 1,
+      "correct": 1,
+      "exact": 1,
+      "contraryMisses": 1,
+      "misses": [
+        {
+          "id": "ee114e126706c8b0-fault",
+          "side": "oppose",
+          "rank": 1,
+          "failure": "selection"
+        }
+      ]
+    },
+    {
+      "id": "l1",
+      "expected": 2,
+      "emitted": 2,
+      "unsigned": 2,
+      "correct": 1,
+      "exact": 1,
+      "contraryMisses": 1,
+      "misses": [
+        {
+          "id": "82824d08f0d516cd-schedule",
+          "side": "oppose",
+          "rank": 1,
+          "failure": "polarity"
+        }
+      ]
+    },
+    {
+      "id": "l2",
+      "expected": 3,
+      "emitted": 3,
+      "unsigned": 3,
+      "correct": 3,
+      "exact": 3,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "l3",
+      "expected": 2,
+      "emitted": 1,
+      "unsigned": 1,
+      "correct": 1,
+      "exact": 1,
+      "contraryMisses": 0,
+      "misses": [
+        {
+          "id": "8adb842152944184-schedule",
+          "side": "support",
+          "rank": 2,
+          "failure": "selection"
+        }
+      ]
+    },
+    {
+      "id": "l4",
+      "expected": 3,
+      "emitted": 2,
+      "unsigned": 2,
+      "correct": 2,
+      "exact": 2,
+      "contraryMisses": 0,
+      "misses": [
+        {
+          "id": "65d53c1d50833be0-schedule",
+          "side": "support",
+          "rank": 1,
+          "failure": "selection"
+        }
+      ]
+    },
+    {
+      "id": "l5",
+      "expected": 2,
+      "emitted": 2,
+      "unsigned": 2,
+      "correct": 2,
+      "exact": 2,
+      "contraryMisses": 0,
+      "misses": []
+    },
+    {
+      "id": "l6",
+      "expected": 3,
+      "emitted": 3,
+      "unsigned": 3,
+      "correct": 2,
+      "exact": 2,
+      "contraryMisses": 1,
+      "misses": [
+        {
+          "id": "b288526a2230463c-usage",
+          "side": "oppose",
+          "rank": 3,
+          "failure": "polarity"
+        }
+      ]
+    }
+  ]
+}

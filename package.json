@@ -6,6 +6,8 @@
     "node": ">=22.13.0"
   },
   "scripts": {
+    "challenge:audit": "tsx research/challenge/goal11.mjs",
+    "test:challenge": "tsx --test tests/challenge-*.test.mjs",
     "pipeline:local": "tsx research/pipeline/run.mjs",
     "pipeline:experiments": "tsx research/pipeline/experiments.mjs",
     "test:pipeline": "tsx --test tests/pipeline-*.test.mjs",
