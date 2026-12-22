@@ -41,7 +41,7 @@ try{
     const item=await execute(id,neutral(packet(id,'B')),old.input);
     for(const code of ['A3','A11']){
       const {audit,...frozen}=old[code];
-      assert.deepEqual(item.arms[code],frozen);
+      assert.deepEqual(JSON.parse(JSON.stringify(item.arms[code])),frozen);
     }
     assert.deepEqual(item.second,old.A9.rankings.rrf);
     items.legacy.push(item);
