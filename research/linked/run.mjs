@@ -44,7 +44,7 @@ function report(inputs,runs){
       const harm=x=>x?.excess!=null&&ref.excess!=null?Math.max(0,x.excess-ref.excess):null;
       return {...row,family,next:out.next??'Manual review',question:out.question??null,
         rationale:out.rationale??null,arithmetic:out.arithmetic??out.account?.arithmetic??null,
-        deficit:out.deficit??out.account?.deficit??null,trace:out.trace??null,
+        observedDeficit:out.deficit??out.account?.deficit??null,trace:out.trace??null,
         newWrongful:Math.max(0,(harm(row.pred)??0)-(harm(prior?.pred??(code==='A11'?row.pred:null))??0))};
     });
     const families={};

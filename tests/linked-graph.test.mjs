@@ -33,7 +33,8 @@ test('conversion counts once, reversal only restores one, indexed order independ
   const {r,g}=evaluate(p,[p.evidence[0]]);
   assert.deepEqual(r.arithmetic,{allowance:4,used:2,held:0,net:2});
   const rev={...p,evidence:[...p.evidence].reverse()};
-  assert.deepEqual(evaluate(rev,[p.evidence[0]]),{g,r});
+  assert.notEqual(g.input,hash(rev));
+  assert.deepEqual(evaluate(rev,[p.evidence[0]]),{g:{...g,input:hash(rev)},r});
   for(const opt of [{depth:1},{limit:2}]){
     const x=evaluate(p,[p.evidence[0]],opt);
     assert(x.g.truncated&&x.r.reason);
