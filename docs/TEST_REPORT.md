@@ -98,3 +98,7 @@ Based on a831e3d. The existing offline entitlement suite passed three tests befo
 - f4898c3 adds authorization, pinning, read-only and workflow checks. The six-file extended command in study/README.md passed 74 checks after local Worker bundling. Playwright and system Chromium were supplied by the test environment.
 - Seven serial browser tests passed across contracts, onboarding, portal, portfolio, privacy and responsive views on the disposable portable server. The contract test also passed on a fresh demo. This was a targeted run, not every browser test in the repository.
 - Frozen dependency installation, TypeScript, targeted ESLint for the TypeScript changes and production build passed. Vinext reported its route classification advisory. No live deployment or agency evidence.
+
+## Goal 15A • local stability at 2cf72da
+
+[Stability report](GOAL-15A-STABILITY-REPORT.md) from a636a3c. Package and tracked lint each went from 72 errors to zero errors and warnings. TypeScript and production build passed. 71 Node tests and 5 distinct Chromium tests passed. Both fresh and reused demo runs verified history/export and logout through refresh. Local fixtures only. Hosted identity and production readiness remain open. See [next-account instructions](../handoff/After-Goal-15A.txt).

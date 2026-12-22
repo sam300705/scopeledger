@@ -86,3 +86,7 @@ Numbers match the master completion goal. Each section status applies to its req
 |Highlight wording and compare simple quantities|VERIFIED|Chromium checked two to three pages, integration tests covered incompatible units|
 |Conflict detection and commercial impact|PARTIALLY IMPLEMENTED|English pattern overlap and single currency figures. Complex clauses require manual review|
 |Proposal baseline binding|NOT STARTED|Requires versioned proposal implementation|
+
+## Goal 15A • local stability at 2cf72da
+
+[Stability report](GOAL-15A-STABILITY-REPORT.md) from a636a3c. Package and tracked lint each went from 72 errors to zero errors and warnings. TypeScript and production build passed. 71 Node tests and 5 distinct Chromium tests passed. Both fresh and reused demo runs verified history/export and logout through refresh. Local fixtures only. Hosted identity and production readiness remain open. See [next-account instructions](../handoff/After-Goal-15A.txt).

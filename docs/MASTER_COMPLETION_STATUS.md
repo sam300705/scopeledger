@@ -200,3 +200,7 @@ Starting checkpoint 80b6bf5. [Goal 11](research-v2/GOAL-11.md) froze five linked
 ## Goals 13 and 14 • Linked records and governing terms
 
 [Goal 13](research-v2/GOAL-13.md) found a previously missing booking release but lacked authority to apply it. [Goal 14](research-v2/GOAL-14.md) resolved the superseding invoice schedule, preserved active sibling requests and held back two unsafe controls. Integrated correct labels / scheduled on exposed cohorts were 12/12, 8/10 and 14/16. In the latter cohort the remaining two were expected refusals. All 183 tests passed, along with G19, TypeScript, production build and deterministic replay. No independent study or production changes. [Proposed Goals 15–16](research-v2/GOALS-15-16-PROMPT.txt) cover delegated authority and evidence-preserving clarification.
+
+## Goal 15A • local stability at 2cf72da
+
+[Stability report](GOAL-15A-STABILITY-REPORT.md) from a636a3c. Package and tracked lint each went from 72 errors to zero errors and warnings. TypeScript and production build passed. 71 Node tests and 5 distinct Chromium tests passed. Both fresh and reused demo runs verified history/export and logout through refresh. Local fixtures only. Hosted identity and production readiness remain open. See [next-account instructions](../handoff/After-Goal-15A.txt).
