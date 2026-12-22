@@ -1,0 +1,107 @@
+ScopeLedger AI | Next account assignment
+
+My goal is to make the existing application reliable on a clean checkout and then complete offline research Goals 15 and 16. Implement, test and document the work. Stop before Goal 17. The 49-section master brief remains the long-term roadmap. This assignment has two separate milestones. Keep application fixes separate from the offline experiments. These instructions take priority over older handoffs, including any instruction to publish or push.
+
+1. Recover the latest work
+
+Repository https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Last observed GitHub tip 906b25b4e3ce06841dd536059a9dce2767bce31e
+
+Inspect git status, remotes, branch history and AGENTS.md. Fetch the branch and confirm ancestry. Use the latest compatible descendant. If history diverged, preserve both copies and explain the divergence. Never reset, force push, merge main or overwrite local edits. Use an isolated checkout if needed. Do not assume access to the previous account's workspace. If the repo is inaccessible, request access or a current source archive. Never ask for pasted credentials.
+
+Read README.md, the latest entries in docs/MASTER_COMPLETION_STATUS.md, the repository's ScopeLedger-Continuation.txt, docs/ENVIRONMENT_SETUP.md, docs/ACCEPTANCE_MATRIX.md, docs/TEST_REPORT.md, docs/SECURITY_AUDIT.md, docs/DEPLOYMENT_GUIDE.md, package.json and .github/workflows/ci.yml. Reconcile those records with current code. If later work already meets a requirement, verify it and preserve it.
+
+2. Establish the baseline
+
+The earlier local review tested 9a68cdf, 53 commits behind the observed GitHub tip. On that older snapshot 64 integration, 3 retrieval and 1 document Worker tests passed. TypeScript, the production build and staging web and jobs dry runs passed. The newer tracker reports 183 tests passed through Goal 14. These are historical results. Rerun the current checks and record exact versions, commands, counts and failures for the actual SHA.
+
+Use Node 24.22.3 and pnpm 11.25.0 if still pinned. Run pnpm install --frozen-lockfile. Use fictional data, disposable local databases and loopback services. Begin with the current CI commands and capture each failing check before changing code. Distinguish unavailable prerequisites from application failures.
+
+3. Reliability milestone
+
+A. Reproduce the activity history failure in tests/activity-browser.cjs. The demo seed may lack a Project created event. Create a unique project through the UI before searching, wait for the successful write, verify that specific event and its export, and test a fresh and reused demo. Preserve keyboard, pagination, role, hold and mobile coverage.
+
+B. Reproduce the logout timeout. The previous run reported a null origin on POST /api/auth/logout. Trace the form in app/workspace-app.tsx, referrer policy, local dispatcher, framework checks and session revocation. Prove the cause. Verify same-origin logout returns to sign-in and the old session loses access. Confirm cross-origin and null-origin submissions remain rejected. Keep CSRF protection and privacy headers intact. Test OIDC and Sites separately where available. Do not mask failures with sleeps.
+
+C. Reconcile lint results. The older local package lint reported 56 errors and 341 warnings. There were 53 CommonJS import errors, two application errors and a generated Worker parsing failure. A separate tracker run reported 57 tracked-source errors and two warnings. Counts vary with the revision and generated files. Run both checks before and after building.
+
+pnpm run lint
+git ls-files -z '*.ts' '*.tsx' '*.mjs' '*.cjs' | xargs -0 pnpm exec eslint
+
+Address synchronous state updates in the workspace loading effect and internal navigation to / in app/workspace-app.tsx. Preserve loading, cancellation, error recovery and navigation behavior. Scope any CommonJS exception to genuine CommonJS tests or migrate them. Exclude generated artifacts precisely. Include authored build/sites-vite-plugin.ts. Resolve real warnings and document anything remaining. Aim for zero source errors and a repeatable CI gate.
+
+D. Verify release readiness against the newer code. It already calls scannerReady() in app/api/ready/route.ts. Verify required scanner missing or malformed returns 503 and valid bindings return 200. Test storage, schema, queue fallback and safe status responses. Keep NOTICE_MODE in preview. Document what remains for live delivery. Do not send mail.
+
+Run the production build, current CI and browser suites, isolated migrations, restore, document Worker emulator, HTTP and header checks. Generate local, test, staging and production example configurations and run all eight web and jobs Wrangler dry runs. Verify binding isolation and secret exclusion. Resolve Worker bundle paths relative to the generated config and set WORKER_PATH to the real bundle. Never provision or deploy.
+
+Save a separate local reliability commit with regression tests and tracker updates. If a live dependency is unavailable, document it and continue independent offline work.
+
+4. Research milestone
+
+Use the detailed protocol below for Goals 15 and 16. Freeze experiments before measuring. Goal 15 must distinguish valid delegated authority from unsupported changes. Goal 16 must preserve signed evidence when clarification is needed. Keep earlier results immutable, report both improvements and harms, and label all fictional evidence as simulated. Do not claim independent validation.
+
+5. Deliverables and permissions
+
+Return a concise table showing each defect, reproduction evidence, cause, changed files, regression test and final status. Include the starting and ending SHAs, actual test outcomes, remaining blockers, local archive links and checksums, and separate local, academic and production readiness assessments. Update docs/MASTER_COMPLETION_STATUS.md and the acceptance matrix. Leave a suggested Goal 17 handoff only.
+
+Keep all commits and packages local unless I explicitly authorize pushing or publishing in this account. This overrides any remote upload, push or publication directions below. Do not incur costs, contact people, access customer records, change production, or invent evidence. Continue all independent authorized work without waiting for repeated prompts.
+
+Detailed research protocol copied from the observed GitHub checkpoint follows. Apply its offline-only restrictions to the research milestone.
+ScopeLedger AI • Proposed next session • Goals 15 and 16 together
+
+When I authorize these goals, implement both in order, test, document, save each separately and prepare a subsequent handoff. Stop before Goal 17. The current assignment is offline research with fictional data only.
+
+1. Recover the correct repository
+
+GitHub https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Goal 13 implementation report 7e7d68b. Goal 14 comparison report be0f806. The packaging commit follows. Fetch the actual branch and inspect status, remotes, history, divergence, applicable AGENTS.md and package scripts. Preserve newer work and local edits. Fast-forward only when compatible. Never reset, force push, overwrite historical reports or silently change the branch.
+
+Read docs/MASTER_COMPLETION_STATUS.md, docs/research-v2/GOAL-1.md through GOAL-14.md, SIMULATED reports, reconstructed research 05–09, GOALS-11-12-GAPS.md, docs/study/README.md and research/linked/{PROTOCOL.md,SCOPE.md,inventory.json}. Trace research/linked, challenge, reasoning, evaluation, annotation, pipeline, benchmark-v2, the production retrieval and analysis code, revision-only preview and relevant tests. Old research reconstructions are provisional. Treat old prompts as context only.
+
+Run from the repository root with Node 24 and pnpm 11 plus the locked dependencies and offline model assets.
+sha256sum -c research/reasoning/FROZEN research/reasoning/RULES research/challenge/FREEZE research/challenge/EXPERIMENT research/linked/FROZEN research/linked/G13 research/linked/G14
+(cd docs/research-v2 && sha256sum -c GOALS-*-SHA256SUMS)
+pnpm run linked:run
+pnpm run linked:scope
+pnpm run test:linked
+Compare each new report.json byte for byte with the corresponding GOAL-13-SIMULATED.json or GOAL-14-SIMULATED.json. Timing is separate. Preserve all existing hashes. Add versioned offline modules and tests outside frozen paths.
+
+2. Known findings
+
+Three public cohorts contain 12 earlier examples, 10 challenges and 16 additional controls. They share structure with implemented rules. There are zero genuinely admitted study families. Legacy integrated labels matched 12/12, signed evidence only 26/31. Challenge integrated matched 8/10 scheduled labels, answered eight and refused two. Priority fixed the two-page exclusion in Field q06. In Relay q02 linking retrieved the release of H7 while H8 remained active. The record was unsigned. The integrated rules refused and deferred three covered pickups. Beacon q10 has an incomplete register and an unclear relative date and exchange memo. Fresh controls produced 14 matching labels plus two expected refusals. Do not claim 100% external accuracy.
+
+All eight fresh directed links matched scripted expectations, but all seven fresh views requiring links already contained the complete critical records. The only new critical retrieval in the challenge cohort was unsigned. No incremental decision gain from linking alone has been demonstrated. Integrated signed recall on the challenge was 13/21 versus 15/21 for priority alone. Some evidence disappears on refusal. Prior experiments produced confident-looking outcomes with improper polarity. These are the reasons for the next two proposals.
+
+3. Research boundaries and preregistration
+
+No customer documents, private contacts, participant recruitment, external model calls, deployment, migration, persistent entitlement operations, automatic invoices or approvals. No real signatures, credentials or personal data. Do not modify production behavior or bypass human review. Real balances stay unknown. Independent review, actual recoverable demand and migration approval remain open. No public examples, derivatives or linked family members may enter genuine study partitions.
+
+Before new scores, commit a protocol and inventory with purpose, eligibility, expected outcomes, critical source roles, exact code point spans, T and K, claim types, fixed seeds, source hashes, family lineages, ranking settings, context budgets, comparisons and error definitions. Independent authorship is not participant validation. Keep all new examples exposed and separate. Freeze experimental code before scoring. Never pass keys, family IDs, hidden facts, expected citations, role slots, answer tags or assisted annotations to inference. Match all visible packet digests. Stop on drift or fabricated citations. Report negative results without retuning to scores.
+
+4. Goal 15 • Authority and completeness for linked changes
+
+Build an isolated, typed, versioned authority resolver. Represent an explicitly supplied fictional policy defining which role can release, convert, supersede or correct each obligation, applicable service, issuer, term, project, period and limits. Distinguish an unauthenticated claim in text from a permitted reviewer assertion bound to a particular source revision. Do not infer authenticity from words such as signed. Maintain a separate assisted track when authority manifests or reviewer assertions add information. Keep original inputs untouched. Returning unknown is correct when authority is absent.
+
+Test identical release text with and without a valid delegation, expired and revoked authority, wrong project, incorrect service or language, conflicting policy versions, an amendment known after K, and a future-effective policy already recorded. Reject circular delegation and double spending. Account for partial releases, a second lawful adjustment on a remaining quantity, subsequent conversion and partial reversal without inventing unit identities. Handle ambiguous overlap conservatively. Retain a complete trace of active balances, parent links, rejections and applicable source spans. Preserve safe integer checks and signed reductions. Explicitly support pending delivery versus accepted consumption. Show how to request the missing proof.
+
+Create new blinded fictional controls where an eligible signed adjustment has little lexical overlap and could fall outside the candidate set. Freeze the controls before measuring whether it actually falls outside. Include distractors, expired grants, wrong currency or unit and identifier reuse across projects. Compare original retrieval, links only, authority only and both using identical visible data. Compare a supplied ledger separately. Use the original six-hit, depth-two, 64-source and 4096-code-point budgets as the baseline. Report marginal hits, truncation, false links, coverage and harm. Never override a cutoff or claim that unresolved conditions authorize a charge.
+
+Commit and verify Goal 15 before starting Goal 16.
+
+5. Goal 16 • Evidence-preserving clarification
+
+Implement an offline review object separating the submitted classification from evidence available for clarification. A refusal must never silently become an answered label or a numeric zero. Preserve the original scoring contract. Use an auxiliary, independently validated review trace for permitted counterevidence, unconfirmed facts, unresolved authority, actionable questions, and source-bound reasons. Require precise Unicode code point spans and both effective and knowledge times. Validate ownership and exact text before rendering. Never disclose omitted or privileged records.
+
+Design a readable offline reviewer display showing what is known, which fact blocks an answer, the smallest clarifying question, and why a prior provision may no longer govern. Escape untrusted content. Keep review suggestions separate from blinded first passes. Use no real reviewers. Rehearse scripted follow-ups in new immutable packet revisions. A later response to a clarification cannot rewrite earlier evidence or an already locked review.
+
+Compare frozen integrated, role-only, clarification-only, Goal 15, and combined variants. Report submitted signed recall using the original denominator, separate diagnostic trace recall on refusals, unsupported assertions and contradictory polarity. Never mix auxiliary trace citations into committed prediction accuracy. Include cases where asking does not help, authority remains unavailable, or the new material arrives after K. Evaluate whether evidence remains safe under changed hidden sources, stale form versions, Unicode and cross-project records.
+
+6. Deliverables and verification
+
+Give per-family and per-case results, exact split accuracy, scheduled and submitted labels, definitive coverage, uncertainty, invalid, missing and explicit refusal counts, both endpoints correct, invariant controls, lost answers, corrected mistakes, precision and recall of links and citations, false authority acceptance and unsafe disclosure. Use Goal 6 denominators for wrongful and missed amounts, plus deferred reference covered and excess separately by contractual unit. Keep absent rates null. Use real local timing and no invented costs or statistical certainty.
+
+Use the full commands in GOAL-10.md plus pnpm run test:challenge, pnpm run test:linked and both new suites. Run G19, TypeScript, production build and browser checks with local dry runs only. Previous baseline is 183 tests. Verify comparisons twice with deterministic JSON and separate timing and runtime records. Recheck earlier hashes after all work.
+
+Update the master tracker. Write GOAL-15.md, GOAL-16.md, simulated JSON, readable comparisons, checksums, verified ZIP packages and a proposed Goals 17–18 handoff based on observed results. Exclude credentials, responses, private data and build caches. When the owner authorizes publication, inspect diffs, fetch again, push to the same branch without force, verify remote SHA and freshly downloaded archive bytes. Return direct immutable links, actual counts, remaining blockers and limitations. Stop after Goal 16.
