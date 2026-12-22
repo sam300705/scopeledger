@@ -1,0 +1,908 @@
+[
+  {
+    "id": "n00",
+    "family": "Marina spots",
+    "lineage": "2988027d44c11d0ad2e470b491b275ee2bf72095c1d108e1db3bc57c598dc5e9",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Record three new pickups.",
+      "action": "Record three new pickups.",
+      "start": 0,
+      "end": 25,
+      "T": "2026-06-06T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z",
+      "contract": "Marina spots",
+      "obligation": "Studio takes",
+      "unit": "pickup",
+      "period": "2026-06 UTC",
+      "demand": 3,
+      "rule": "Signed studio pickups use accepted takes and current holds.",
+      "evidence": [
+        {
+          "id": "3b9465986ece6838af97ab79",
+          "text": "Signed studio pool S41 grants 5 pickups. Complete register: H21 hold 2, C92 accepted 1.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "285270c7720fb9478fd62b5f",
+          "text": "Archive shelf H21 is blue.",
+          "effective": "2026-06-02T12:00:00.000Z",
+          "recorded": "2026-06-02T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "3e27fad72e37441b6c2fa270378105eb73c72d9238c016c16543ec9a632b62f9",
+    "edges": [],
+    "ref": {
+      "label": "PARTIALLY_IN_SCOPE",
+      "covered": 2,
+      "excess": 1,
+      "citations": [
+        {
+          "id": "3b9465986ece6838af97ab79",
+          "side": "support",
+          "quote": "Signed studio pool S41 grants 5 pickups. Complete register: H21 hold 2, C92 accepted 1.",
+          "start": 0,
+          "end": 87
+        }
+      ]
+    }
+  },
+  {
+    "id": "n01",
+    "family": "Marina spots",
+    "lineage": "2988027d44c11d0ad2e470b491b275ee2bf72095c1d108e1db3bc57c598dc5e9",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Record three new pickups.",
+      "action": "Record three new pickups.",
+      "start": 0,
+      "end": 25,
+      "T": "2026-06-06T12:00:00.000Z",
+      "K": "2026-06-08T12:00:00.000Z",
+      "contract": "Marina spots",
+      "obligation": "Studio takes",
+      "unit": "pickup",
+      "period": "2026-06 UTC",
+      "demand": 3,
+      "rule": "Signed studio pickups use accepted takes and current holds.",
+      "evidence": [
+        {
+          "id": "6194cd8983f02e28f1513ff2",
+          "text": "Signed studio pool S41 grants 5 pickups. Complete register: H21 hold 2, C92 accepted 1.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "5cd38e98834e16f3d4963a29",
+          "text": "Signed R31 releases 1 from H21.",
+          "effective": "2026-06-04T12:00:00.000Z",
+          "recorded": "2026-06-08T12:00:00.000Z"
+        },
+        {
+          "id": "1edb8cd6bcaa7eaba9f198fe",
+          "text": "Archive shelf H21 is blue.",
+          "effective": "2026-06-02T12:00:00.000Z",
+          "recorded": "2026-06-02T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "8005389b1d33d5e6c9f1fd3b64a36fc205df14f26e96190dd4e8d63bd47e2226",
+    "edges": [
+      [
+        "5cd38e98834e16f3d4963a29",
+        "6194cd8983f02e28f1513ff2"
+      ]
+    ],
+    "ref": {
+      "label": "IN_SCOPE",
+      "covered": 3,
+      "excess": 0,
+      "citations": [
+        {
+          "id": "6194cd8983f02e28f1513ff2",
+          "side": "support",
+          "quote": "Signed studio pool S41 grants 5 pickups. Complete register: H21 hold 2, C92 accepted 1.",
+          "start": 0,
+          "end": 87
+        },
+        {
+          "id": "5cd38e98834e16f3d4963a29",
+          "side": "support",
+          "quote": "Signed R31 releases 1 from H21.",
+          "start": 0,
+          "end": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "n10",
+    "family": "Harbor training",
+    "lineage": "4a7672b84c7f902c80136de1326268fabb53d0aa1cdc7aae6b665d0a205edba0",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Record three new pickups.",
+      "action": "Record three new pickups.",
+      "start": 0,
+      "end": 25,
+      "T": "2026-06-07T12:00:00.000Z",
+      "K": "2026-06-06T12:00:00.000Z",
+      "contract": "Harbor training",
+      "obligation": "Studio takes",
+      "unit": "pickup",
+      "period": "2026-06 UTC",
+      "demand": 3,
+      "rule": "Signed studio pickups use accepted takes and current holds.",
+      "evidence": [
+        {
+          "id": "56b2cc1c8b11317fdacbfe5f",
+          "text": "Signed studio pool S12 grants 4 pickups. Complete register: H88 hold 2, C11 accepted 1.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "8b92039acf41f328f5a76643",
+          "text": "Signed C22 converts 2 from H88.",
+          "effective": "2026-06-03T12:00:00.000Z",
+          "recorded": "2026-06-03T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "24f4d435725fc639addcdb92518c462ef77372d40ca26cb10e6c5663e9691748",
+    "edges": [
+      [
+        "8b92039acf41f328f5a76643",
+        "56b2cc1c8b11317fdacbfe5f"
+      ]
+    ],
+    "ref": {
+      "label": "PARTIALLY_IN_SCOPE",
+      "covered": 1,
+      "excess": 2,
+      "citations": [
+        {
+          "id": "56b2cc1c8b11317fdacbfe5f",
+          "side": "support",
+          "quote": "Signed studio pool S12 grants 4 pickups. Complete register: H88 hold 2, C11 accepted 1.",
+          "start": 0,
+          "end": 87
+        },
+        {
+          "id": "8b92039acf41f328f5a76643",
+          "side": "oppose",
+          "quote": "Signed C22 converts 2 from H88.",
+          "start": 0,
+          "end": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "n11",
+    "family": "Harbor training",
+    "lineage": "4a7672b84c7f902c80136de1326268fabb53d0aa1cdc7aae6b665d0a205edba0",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Record three new pickups.",
+      "action": "Record three new pickups.",
+      "start": 0,
+      "end": 25,
+      "T": "2026-06-08T12:00:00.000Z",
+      "K": "2026-06-06T12:00:00.000Z",
+      "contract": "Harbor training",
+      "obligation": "Studio takes",
+      "unit": "pickup",
+      "period": "2026-06 UTC",
+      "demand": 3,
+      "rule": "Signed studio pickups use accepted takes and current holds.",
+      "evidence": [
+        {
+          "id": "a49151aa9e8b2fb17f4b748a",
+          "text": "Signed studio pool S12 grants 4 pickups. Complete register: H88 hold 2, C11 accepted 1.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "d6f165e6a3c83ae3e0e6337a",
+          "text": "Signed C22 converts 2 from H88.",
+          "effective": "2026-06-03T12:00:00.000Z",
+          "recorded": "2026-06-03T12:00:00.000Z"
+        },
+        {
+          "id": "c2fd3f19e09cbb99a3b3006e",
+          "text": "Signed R22 reverses 1 from C22.",
+          "effective": "2026-06-08T12:00:00.000Z",
+          "recorded": "2026-06-05T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "f30f1019ce50ef74d59fd5058236bc43e3e546f636fa874f3451bf7641ae65b9",
+    "edges": [
+      [
+        "d6f165e6a3c83ae3e0e6337a",
+        "a49151aa9e8b2fb17f4b748a"
+      ],
+      [
+        "c2fd3f19e09cbb99a3b3006e",
+        "d6f165e6a3c83ae3e0e6337a"
+      ]
+    ],
+    "ref": {
+      "label": "PARTIALLY_IN_SCOPE",
+      "covered": 2,
+      "excess": 1,
+      "citations": [
+        {
+          "id": "a49151aa9e8b2fb17f4b748a",
+          "side": "support",
+          "quote": "Signed studio pool S12 grants 4 pickups. Complete register: H88 hold 2, C11 accepted 1.",
+          "start": 0,
+          "end": 87
+        },
+        {
+          "id": "d6f165e6a3c83ae3e0e6337a",
+          "side": "oppose",
+          "quote": "Signed C22 converts 2 from H88.",
+          "start": 0,
+          "end": 31
+        },
+        {
+          "id": "c2fd3f19e09cbb99a3b3006e",
+          "side": "support",
+          "quote": "Signed R22 reverses 1 from C22.",
+          "start": 0,
+          "end": 31
+        }
+      ]
+    }
+  },
+  {
+    "id": "n20",
+    "family": "Clinic prompts",
+    "lineage": "3bc0a0ba293a0b9c96bed9234857d82b662ff3807296f18d4512da9ab40b429b",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Record three new pickups.",
+      "action": "Record three new pickups.",
+      "start": 0,
+      "end": 25,
+      "T": "2026-06-05T12:00:00.000Z",
+      "K": "2026-06-05T12:00:00.000Z",
+      "contract": "Clinic prompts",
+      "obligation": "Studio takes",
+      "unit": "pickup",
+      "period": "2026-06 UTC",
+      "demand": 3,
+      "rule": "Signed studio pickups use accepted takes and current holds.",
+      "evidence": [
+        {
+          "id": "eabb443e619347fac74b553d",
+          "text": "Signed studio pool S81 grants 4 pickups. Complete register: C17 accepted 2.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "99b127dc3f65f08d0661e42b",
+          "text": "Signed A43 adds 1 to S81.",
+          "effective": "2026-06-04T12:00:00.000Z",
+          "recorded": "2026-06-04T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "e9802836dafd7991f3add3322be833358344cc51c804070e124f55caf9d74295",
+    "edges": [
+      [
+        "99b127dc3f65f08d0661e42b",
+        "eabb443e619347fac74b553d"
+      ]
+    ],
+    "ref": {
+      "label": "IN_SCOPE",
+      "covered": 3,
+      "excess": 0,
+      "citations": [
+        {
+          "id": "eabb443e619347fac74b553d",
+          "side": "support",
+          "quote": "Signed studio pool S81 grants 4 pickups. Complete register: C17 accepted 2.",
+          "start": 0,
+          "end": 75
+        },
+        {
+          "id": "99b127dc3f65f08d0661e42b",
+          "side": "support",
+          "quote": "Signed A43 adds 1 to S81.",
+          "start": 0,
+          "end": 25
+        }
+      ]
+    }
+  },
+  {
+    "id": "n21",
+    "family": "Clinic prompts",
+    "lineage": "3bc0a0ba293a0b9c96bed9234857d82b662ff3807296f18d4512da9ab40b429b",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Record three new pickups.",
+      "action": "Record three new pickups.",
+      "start": 0,
+      "end": 25,
+      "T": "2026-06-06T12:00:00.000Z",
+      "K": "2026-06-06T12:00:00.000Z",
+      "contract": "Clinic prompts",
+      "obligation": "Studio takes",
+      "unit": "pickup",
+      "period": "2026-06 UTC",
+      "demand": 3,
+      "rule": "Signed studio pickups use accepted takes and current holds.",
+      "evidence": [
+        {
+          "id": "76b24b3bf15807a14ef38429",
+          "text": "Signed studio pool S81 grants 4 pickups. Complete register: C17 accepted 2.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "654fbb81d0f34e85a5e8ed15",
+          "text": "Signed A43 adds 1 to S81.",
+          "effective": "2026-06-04T12:00:00.000Z",
+          "recorded": "2026-06-04T12:00:00.000Z"
+        },
+        {
+          "id": "8d4b0f52503e3bbb05796256",
+          "text": "The delivery envelope is green.",
+          "effective": "2026-06-06T12:00:00.000Z",
+          "recorded": "2026-06-06T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "417fa74eaabe399bc3a38f996f38aade389f38a7d47be6b63fd48dba1da9883b",
+    "edges": [
+      [
+        "654fbb81d0f34e85a5e8ed15",
+        "76b24b3bf15807a14ef38429"
+      ]
+    ],
+    "ref": {
+      "label": "IN_SCOPE",
+      "covered": 3,
+      "excess": 0,
+      "citations": [
+        {
+          "id": "76b24b3bf15807a14ef38429",
+          "side": "support",
+          "quote": "Signed studio pool S81 grants 4 pickups. Complete register: C17 accepted 2.",
+          "start": 0,
+          "end": 75
+        },
+        {
+          "id": "654fbb81d0f34e85a5e8ed15",
+          "side": "support",
+          "quote": "Signed A43 adds 1 to S81.",
+          "start": 0,
+          "end": 25
+        }
+      ]
+    }
+  },
+  {
+    "id": "n30",
+    "family": "Copper customs",
+    "lineage": "f8226d79f37e2bdedca3054b27a5980565120a6a068b126f381e1a04735da33f",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-08T12:00:00.000Z",
+      "K": "2026-06-08T12:00:00.000Z",
+      "contract": "Copper customs",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "53967f3050a93c49f37bc5a0",
+          "text": "Signed by Board: V1 excludes invoice pages.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "6210ee05cca34fdc44a2954241848669430ac5499459628e164aaf7b4877de12",
+    "edges": [],
+    "ref": {
+      "label": "OUT_OF_SCOPE",
+      "covered": 0,
+      "excess": 2,
+      "citations": [
+        {
+          "id": "53967f3050a93c49f37bc5a0",
+          "side": "support",
+          "quote": "Signed by Board: V1 excludes invoice pages.",
+          "start": 0,
+          "end": 43
+        }
+      ]
+    }
+  },
+  {
+    "id": "n31",
+    "family": "Copper customs",
+    "lineage": "f8226d79f37e2bdedca3054b27a5980565120a6a068b126f381e1a04735da33f",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-08T12:00:00.000Z",
+      "K": "2026-06-09T12:00:00.000Z",
+      "contract": "Copper customs",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "2dc9b64038b52df8452ea50a",
+          "text": "Signed by Board: V1 excludes invoice pages.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "70da33a6758860355bf40a11",
+          "text": "Signed by Board: V2 replaces V1 in full and includes invoice pages.",
+          "effective": "2026-06-05T12:00:00.000Z",
+          "recorded": "2026-06-09T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "2f76019c6fc179f448f70147f7e905a70768b5445b615af8f333300477ca9914",
+    "edges": [
+      [
+        "70da33a6758860355bf40a11",
+        "2dc9b64038b52df8452ea50a"
+      ]
+    ],
+    "ref": {
+      "label": "IN_SCOPE",
+      "covered": 2,
+      "excess": 0,
+      "citations": [
+        {
+          "id": "2dc9b64038b52df8452ea50a",
+          "side": "oppose",
+          "quote": "Signed by Board: V1 excludes invoice pages.",
+          "start": 0,
+          "end": 43
+        },
+        {
+          "id": "70da33a6758860355bf40a11",
+          "side": "support",
+          "quote": "Signed by Board: V2 replaces V1 in full and includes invoice pages.",
+          "start": 0,
+          "end": 67
+        }
+      ]
+    }
+  },
+  {
+    "id": "n40",
+    "family": "Velvet harbor",
+    "lineage": "45391322e73d8454fd090cd7e6fd3b30ac67a7b11bf1c078198e4f600b40f003",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-08T12:00:00.000Z",
+      "K": "2026-06-08T12:00:00.000Z",
+      "contract": "Velvet harbor",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "518e444886f60fe2bf4e4064",
+          "text": "Signed by Guild: V4 excludes invoice pages.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "2714e686279ee8ac84cd27205a085b6e6c79ffbab5e328cfcd07359e992f7e13",
+    "edges": [],
+    "ref": {
+      "label": "OUT_OF_SCOPE",
+      "covered": 0,
+      "excess": 2,
+      "citations": [
+        {
+          "id": "518e444886f60fe2bf4e4064",
+          "side": "support",
+          "quote": "Signed by Guild: V4 excludes invoice pages.",
+          "start": 0,
+          "end": 43
+        }
+      ]
+    }
+  },
+  {
+    "id": "n41",
+    "family": "Velvet harbor",
+    "lineage": "45391322e73d8454fd090cd7e6fd3b30ac67a7b11bf1c078198e4f600b40f003",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-09T12:00:00.000Z",
+      "K": "2026-06-08T12:00:00.000Z",
+      "contract": "Velvet harbor",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "aaa61875e07eea6fd8b5372a",
+          "text": "Signed by Guild: V4 excludes invoice pages.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "1743f2983395c6c5101aef00",
+          "text": "Signed by Guild: V5 replaces V4 in full and includes invoice pages.",
+          "effective": "2026-06-09T12:00:00.000Z",
+          "recorded": "2026-06-07T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "5e1f01c5b5ea93a1f47bdc827bccef8276f44d9da9764cf597b877d8b50904e7",
+    "edges": [
+      [
+        "1743f2983395c6c5101aef00",
+        "aaa61875e07eea6fd8b5372a"
+      ]
+    ],
+    "ref": {
+      "label": "IN_SCOPE",
+      "covered": 2,
+      "excess": 0,
+      "citations": [
+        {
+          "id": "aaa61875e07eea6fd8b5372a",
+          "side": "oppose",
+          "quote": "Signed by Guild: V4 excludes invoice pages.",
+          "start": 0,
+          "end": 43
+        },
+        {
+          "id": "1743f2983395c6c5101aef00",
+          "side": "support",
+          "quote": "Signed by Guild: V5 replaces V4 in full and includes invoice pages.",
+          "start": 0,
+          "end": 67
+        }
+      ]
+    }
+  },
+  {
+    "id": "n50",
+    "family": "Orchid billing",
+    "lineage": "410b47fabdeba1863c305c4e90f27e0749e5495e7429629d64d53de983985ced",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Cancel the catalog request. Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 28,
+      "end": 65,
+      "T": "2026-06-07T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z",
+      "contract": "Orchid billing",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "5e70971c913cdab14eace195",
+          "text": "Signed schedule Opera. Translation of customer invoices is excluded.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "e931b6d7b15ee37610dc310f3cc0122fc88b3d7069abb28c07d3b7d0bc2b0837",
+    "edges": [],
+    "ref": {
+      "label": "OUT_OF_SCOPE",
+      "covered": 0,
+      "excess": 2,
+      "citations": [
+        {
+          "id": "5e70971c913cdab14eace195",
+          "side": "support",
+          "quote": "Signed schedule Opera. Translation of customer invoices is excluded.",
+          "start": 0,
+          "end": 68
+        }
+      ]
+    }
+  },
+  {
+    "id": "n51",
+    "family": "Orchid billing",
+    "lineage": "410b47fabdeba1863c305c4e90f27e0749e5495e7429629d64d53de983985ced",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Do not Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 7,
+      "end": 44,
+      "T": "2026-06-07T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z",
+      "contract": "Orchid billing",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "d641d33b4be048a1292c4b1e",
+          "text": "Signed schedule Opera. Translation of customer invoices is excluded.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "dd9c86624429e5f27a4e201ccefc41039ea519ed140b17f429c7f879597abe54",
+    "edges": [],
+    "ref": {
+      "label": "REFUSE",
+      "covered": null,
+      "excess": null,
+      "citations": []
+    }
+  },
+  {
+    "id": "n60",
+    "family": "Delta exports",
+    "lineage": "2002530ed5dba89de3b45b941f48e51779b0f969fd9e19f0baf39e4b908bd29a",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-06T12:00:00.000Z",
+      "K": "2026-06-06T12:00:00.000Z",
+      "contract": "Delta exports",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "141a8b7e02675dc1035bb468",
+          "text": "Signed by Desk: V6 includes invoice pages.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "b0113a83a2d71499f23f5da5",
+          "text": "Unsigned note: exclusions may follow.",
+          "effective": "2026-06-02T12:00:00.000Z",
+          "recorded": "2026-06-02T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "ef2f6bb280282f2004a982513c1db092b707207964907afd7177ea90661bd48c",
+    "edges": [],
+    "ref": {
+      "label": "IN_SCOPE",
+      "covered": 2,
+      "excess": 0,
+      "citations": [
+        {
+          "id": "141a8b7e02675dc1035bb468",
+          "side": "support",
+          "quote": "Signed by Desk: V6 includes invoice pages.",
+          "start": 0,
+          "end": 42
+        }
+      ]
+    }
+  },
+  {
+    "id": "n61",
+    "family": "Delta exports",
+    "lineage": "2002530ed5dba89de3b45b941f48e51779b0f969fd9e19f0baf39e4b908bd29a",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-07T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z",
+      "contract": "Delta exports",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "c20963e2a02bc7406377ac64",
+          "text": "Signed by Desk: V6 includes invoice pages.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        },
+        {
+          "id": "20ee8d6e4c63dca3af7ab7e4",
+          "text": "Unsigned note: exclusions may follow.",
+          "effective": "2026-06-02T12:00:00.000Z",
+          "recorded": "2026-06-02T12:00:00.000Z"
+        },
+        {
+          "id": "b31b3dabd7904f2cc14c07e7",
+          "text": "Signed by Desk: V7 excludes invoice pages.",
+          "effective": "2026-06-07T12:00:00.000Z",
+          "recorded": "2026-06-07T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "85b684ee636611463562db11a6e7d191b1a4eb627308e97098aab5931acbc7a0",
+    "edges": [],
+    "ref": {
+      "label": "AMBIGUOUS",
+      "covered": null,
+      "excess": null,
+      "citations": [
+        {
+          "id": "c20963e2a02bc7406377ac64",
+          "side": "support",
+          "quote": "Signed by Desk: V6 includes invoice pages.",
+          "start": 0,
+          "end": 42
+        },
+        {
+          "id": "b31b3dabd7904f2cc14c07e7",
+          "side": "oppose",
+          "quote": "Signed by Desk: V7 excludes invoice pages.",
+          "start": 0,
+          "end": 42
+        }
+      ]
+    }
+  },
+  {
+    "id": "n70",
+    "family": "Depot access",
+    "lineage": "09c3cd3bf2570235b55638260ae41373d6489c35c5776cf5992b43b8c235e682",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 0,
+      "end": 37,
+      "T": "2026-06-07T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z",
+      "contract": "Depot access",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "d5721e674408e4efe95c12ed",
+          "text": "Signed schedule Gold. Translation of customer invoices is excluded.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "33bef1dc4819d74c940708b84f23b1eece2a4544a3cd673784039fcb15d57487",
+    "edges": [],
+    "ref": {
+      "label": "OUT_OF_SCOPE",
+      "covered": 0,
+      "excess": 2,
+      "citations": [
+        {
+          "id": "d5721e674408e4efe95c12ed",
+          "side": "support",
+          "quote": "Signed schedule Gold. Translation of customer invoices is excluded.",
+          "start": 0,
+          "end": 67
+        }
+      ]
+    }
+  },
+  {
+    "id": "n71",
+    "family": "Depot access",
+    "lineage": "09c3cd3bf2570235b55638260ae41373d6489c35c5776cf5992b43b8c235e682",
+    "partition": "exposed",
+    "p": {
+      "schema": "annotation-v1",
+      "language": "en",
+      "request": "Since yesterday, Translate two customer invoice pages.",
+      "action": "Translate two customer invoice pages.",
+      "start": 17,
+      "end": 54,
+      "T": "2026-06-07T12:00:00.000Z",
+      "K": "2026-06-07T12:00:00.000Z",
+      "contract": "Depot access",
+      "obligation": "Invoice translation",
+      "unit": "page",
+      "period": "2026-06 UTC",
+      "demand": 2,
+      "rule": "Apply the governing signed translation schedule.",
+      "evidence": [
+        {
+          "id": "82d96acbac669c6b12b63349",
+          "text": "Signed schedule Gold. Translation of customer invoices is excluded.",
+          "effective": "2026-06-01T12:00:00.000Z",
+          "recorded": "2026-06-01T12:00:00.000Z"
+        }
+      ]
+    },
+    "input": "ec679e4c6a9bc80d3bad4f4518e365c24a6e3484f29ba43e4d1f702614721338",
+    "edges": [],
+    "ref": {
+      "label": "REFUSE",
+      "covered": null,
+      "excess": null,
+      "citations": []
+    }
+  }
+]
