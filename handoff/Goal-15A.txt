@@ -1,0 +1,407 @@
+PROJECT: ScopeLedger AI
+MILESTONE: Goal 15A — Application Stability and Reliability
+
+You are continuing my existing ScopeLedger AI project.
+
+I have approximately 55% account usage remaining. Manage
+your available resources carefully and prioritize completing
+this specific milestone. Do not attempt the entire remaining
+project in this session.
+
+==================================================
+1. RECOVER THE EXISTING PROJECT
+==================================================
+
+GitHub repository:
+https://github.com/sam300705/scopeledger
+
+Branch:
+feature/scopeledger-ai-foundation
+
+Last verified commit:
+3813e866b39e97c9ce5e29dae0ed9624a3f7c9ec
+
+Fetch the latest compatible version of this branch.
+
+Read these files first:
+
+- README.md
+- handoff/ScopeLedger-Next-Account.txt
+- docs/MASTER_COMPLETION_STATUS.md
+- docs/ACCEPTANCE_MATRIX.md
+- docs/TEST_REPORT.md
+- docs/ENVIRONMENT_SETUP.md
+- package.json
+- .github/workflows/ci.yml
+
+Use ScopeLedger-Continuation.txt as the master roadmap.
+Read relevant sections as needed.
+
+This prompt defines the current assignment and takes
+priority over older instructions to complete larger goals.
+
+Do not restart the project.
+Do not overwrite previous research.
+Do not downgrade to an older checkpoint.
+Preserve all existing functionality and local changes.
+
+==================================================
+2. UNDERSTAND CURRENT PROGRESS
+==================================================
+
+The project already includes substantial implementation of:
+
+- Authentication and organization management
+- Workspace management
+- Contract document processing
+- Scope change detection
+- Approval workflows
+- Invoice and payment tracking
+- AI retrieval and contractual reasoning
+- Research Goals 1 through 14
+- Cloudflare deployment preparation
+- Automated testing
+
+The latest previously reviewed tracker reported 183
+passing tests, successful TypeScript validation and a
+successful production build.
+
+Treat these as historical results. Verify the current
+repository before making conclusions.
+
+==================================================
+3. PRIMARY OBJECTIVE — FIX ESLINT ERRORS
+==================================================
+
+Previous reviews identified multiple lint errors.
+
+An older snapshot reported:
+
+- 56 errors
+- 341 warnings
+- 53 CommonJS import errors
+- Two application-level React/Next.js errors
+- One generated Worker parsing error
+
+Another tracked-source audit reported 57 errors and
+two warnings.
+
+Reproduce the current results independently.
+
+Run:
+
+pnpm install --frozen-lockfile
+pnpm run lint
+pnpm exec tsc --noEmit
+
+Also inspect tracked-source lint using:
+
+git ls-files -z '*.ts' '*.tsx' '*.mjs' '*.cjs' |
+xargs -0 pnpm exec eslint
+
+Investigate the following files and areas:
+
+- app/workspace-app.tsx
+- eslint.config.mjs
+- tests/*.cjs
+- build/sites-vite-plugin.ts
+- Generated Worker and build artifacts
+
+Fix:
+
+A. React state updates inside effects.
+
+Ensure correct loading behavior, request cancellation,
+error handling and prevention of stale responses.
+
+B. Internal navigation errors.
+
+Use appropriate Next.js navigation while preserving
+authentication and existing user flows.
+
+C. CommonJS test import errors.
+
+Apply a narrowly scoped configuration for legitimate
+CommonJS tests or migrate them safely.
+
+D. Generated artifact lint errors.
+
+Exclude generated build outputs precisely while keeping
+authored source code included.
+
+E. Unused variables and genuine warnings.
+
+Do not disable ESLint globally.
+Do not hide genuine errors.
+Do not remove tests to achieve passing results.
+
+Acceptance criteria:
+
+- Zero genuine ESLint source errors.
+- TypeScript validation passes.
+- Existing behavior remains functional.
+- Remaining warnings are explained.
+- Lint remains consistent after building.
+
+==================================================
+4. SECOND OBJECTIVE — FIX ACTIVITY HISTORY
+==================================================
+
+Previous browser testing identified a failure in:
+
+tests/activity-browser.cjs
+
+The test timed out while searching for the
+"Project created" event.
+
+Investigate:
+
+- Demo workspace initialization
+- Project creation
+- Activity event recording
+- Activity search
+- History filtering
+- API response timing
+- Browser test fixture setup
+
+The existing demo may create projects directly without
+generating the expected project creation event.
+
+Determine the actual root cause.
+
+Implement a reliable test that:
+
+1. Creates a unique project through the application.
+2. Confirms successful creation.
+3. Opens activity history.
+4. Searches for that project's event.
+5. Verifies the exact event.
+6. Verifies the related export.
+
+Test both fresh and previously initialized demo data.
+
+Preserve existing pagination, keyboard navigation,
+mobile responsiveness and permissions.
+
+Do not solve failures by adding arbitrary delays.
+
+==================================================
+5. THIRD OBJECTIVE — FIX LOGOUT
+==================================================
+
+Previous testing identified a logout failure in:
+
+tests/activity-browser.cjs
+
+The application timed out waiting for the sign-in
+link after logout.
+
+A previous framework log reported:
+
+Origin "null" was blocked on /api/auth/logout.
+
+Investigate:
+
+- app/workspace-app.tsx
+- app/api/auth/logout
+- features/auth/oidc.ts
+- next.config.ts
+- build/sites-vite-plugin.ts
+- Session cookies
+- Referrer policy
+- Origin validation
+- Authentication middleware
+
+Identify and fix the actual cause.
+
+Verify:
+
+1. Authenticated users can successfully log out.
+2. Users return to the appropriate sign-in screen.
+3. Previous sessions cannot access protected resources.
+4. Refreshing does not restore revoked sessions.
+5. Invalid cross-origin requests remain rejected.
+6. Existing CSRF protection remains effective.
+
+Do not accept arbitrary or null origins.
+Do not weaken global security headers.
+Do not bypass authentication checks.
+
+Use local fixtures and isolated environments.
+
+==================================================
+6. FOURTH OBJECTIVE — REGRESSION TESTING
+==================================================
+
+After completing the fixes, run relevant existing tests.
+
+Prioritize:
+
+- ESLint
+- TypeScript
+- Integration tests
+- Activity browser tests
+- Authentication tests
+- Relevant regression tests
+- Production build
+
+Use the project's actual test scripts and CI commands.
+
+Run additional inexpensive checks when available.
+
+Avoid repeatedly executing expensive AI benchmarks or
+unrelated experiments.
+
+Compare before-and-after results.
+
+For every failure, record:
+
+- File or module
+- Root cause
+- Fix implemented
+- Test performed
+- Final result
+
+Do not report a test as passed unless actually executed.
+
+==================================================
+7. RESOURCE AND USAGE MANAGEMENT
+==================================================
+
+This account has approximately 55% usage remaining.
+
+Use the following suggested allocation of the remaining
+session resources:
+
+- 10% repository recovery and diagnosis
+- 25% lint fixes
+- 20% activity history fixes
+- 20% authentication and logout fixes
+- 15% regression testing
+- 10% documentation, backup and handoff
+
+These are planning guidelines. Do not assume you can
+measure account usage unless that information is available.
+
+Avoid unnecessary full-repository scans, repeated reading
+of large documents and expensive unrelated operations.
+
+Save verified progress incrementally.
+
+If sufficient resources are unavailable for everything,
+complete the highest-priority fixes first and reserve
+enough capacity to save and document the work.
+
+==================================================
+8. WHAT YOU MUST NOT START
+==================================================
+
+Do not begin any of the following during this milestone:
+
+- Research Goal 15 — Delegated authority
+- Research Goal 16 — Evidence-preserving clarification
+- New AI model development
+- Complete UI redesign
+- Additional advanced features
+- Dissertation writing
+- Research paper preparation
+- PowerPoint preparation
+- Live cloud deployment
+- Commercial pilot execution
+
+These remain separate future milestones.
+
+Do not incur costs, provision live infrastructure,
+send external emails or modify production data.
+
+==================================================
+9. DOCUMENTATION AND GITHUB BACKUP
+==================================================
+
+After completing the milestone, create:
+
+docs/GOAL-15A-STABILITY-REPORT.md
+
+Include:
+
+- Starting commit
+- Original errors
+- Root causes
+- Files changed
+- Fixes implemented
+- Before-and-after lint results
+- Actual test results
+- Build status
+- Remaining issues
+- Recommended next milestone
+
+Update:
+
+- docs/MASTER_COMPLETION_STATUS.md
+- docs/TEST_REPORT.md
+- docs/ACCEPTANCE_MATRIX.md
+
+Preserve existing historical records.
+
+Create a clean source ZIP excluding dependencies,
+generated builds, secrets and local databases.
+
+Create a SHA-256 checksum and verify the ZIP.
+
+You are authorized to commit and push the verified
+milestone, its documentation and backup to:
+
+feature/scopeledger-ai-foundation
+
+Do not force push.
+Do not merge into main.
+Do not overwrite newer remote work.
+
+Verify the remote commit SHA after pushing.
+
+If GitHub write access is unavailable, preserve all
+changes locally and provide downloadable source and
+handoff files.
+
+==================================================
+10. REQUIRED FINAL RESPONSE
+==================================================
+
+Provide a clear completion report containing:
+
+1. Goal 15A completion status.
+2. Total errors before and after.
+3. Bugs actually fixed.
+4. Remaining bugs.
+5. Tests passed and failed.
+6. Production build status.
+7. GitHub branch and commit SHA.
+8. Downloadable project ZIP.
+9. Updated project readiness assessment.
+10. A detailed continuation prompt for the next account.
+
+The next proposed milestone should be Research Goal 15
+if application stability is verified. Otherwise, identify
+the remaining reliability work first.
+
+Clearly separate verified implementation, unverified
+behavior and external dependencies.
+
+==================================================
+11. FINAL EXECUTION INSTRUCTION
+==================================================
+
+Start implementing immediately.
+
+Work autonomously through Goal 15A without repeatedly
+asking me to type "next" or "continue".
+
+Do not stop after providing a plan.
+
+Keep the assignment focused, complete the fixes,
+verify them, save progress and prepare the handoff.
+
+Stop after completing Goal 15A.
+
+Quality and verified completion are more important
+than attempting additional features.
