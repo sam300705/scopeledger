@@ -7,6 +7,7 @@
   },
   "scripts": {
     "linked:run": "tsx research/linked/run.mjs",
+    "linked:scope": "tsx research/linked/scope-run.mjs",
     "test:linked": "tsx --test tests/linked-*.test.mjs",
     "challenge:compare": "tsx research/challenge/goal12.mjs",
     "challenge:audit": "tsx research/challenge/goal11.mjs",
