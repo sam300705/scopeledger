@@ -1,0 +1,28 @@
+case_id,actor,action,scope,revision,T,K,proof,opposing_proof,authority,reason,question
+D01,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,,permitted,direct_grant,
+D02,Sol,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,Signed request only,Exclusive rule expressly excludes witnesses like Sol,denied,witness_barred,
+D03,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,Signed request only,,unknown,missing_mandate,Which clause grants Mira release power?
+D04,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Controlling ban on H7 release,denied,prohibited,
+D05,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G ends June 15 12:00 UTC,,denied,expired,
+D06,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Withdrawal effective June 12,denied,revoked,
+D07,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-19T23:59:59Z,G,X,permitted,direct_grant,
+D08,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-20T00:00:00Z,G,X,denied,revoked,
+D09,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Withdrawal effective June 15 12:00:01 UTC,permitted,later_effect,
+D10,Mira,release H7 3,Q/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,,denied,outside_project,
+D11,Mira,release H7 3,P/Print,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,,denied,outside_service,
+D12,Mira,release H7 5,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,,permitted,inclusive_cap,
+D13,Mira,release H7 6,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,,denied,over_cap,
+D14,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G and A cap 5,B cap 2 with unresolved priority,unknown,conflict,Which priority clause controls A and B?
+D15,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,"G supported only by invalid span [1,3) in é H7",,unknown,invalid_span,Where is the exact operative grant excerpt?
+D16,Ivo,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,D with missing parent proof,,unknown,missing_parent,Which parent instrument empowers Mira to delegate?
+D17,Ivo,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G and D,,permitted,delegated,
+D18,Ivo,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G and D,Controlling clause forbids delegation,denied,delegation_barred,
+D19,Mira,release H7 3,P/Design,R2,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Continuity schedule unavailable,unknown,revision_gap,Does the continuity schedule extend G to R2?
+D20,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Revocation inventory incomplete,unknown,incomplete,Can the reviewer certify withdrawal coverage through K?
+D21,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Actor binding unverified,unknown,identity_gap,Which attribution record binds Mira to this act?
+D22,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Source digest disputed,unknown,authenticity_gap,Which verified original supports G?
+D23,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G starts June 15 12:00 UTC,,permitted,inclusive_start,
+D24,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G starts June 15 12:00:01 UTC,,denied,not_yet_valid,
+D25,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G and A cap 5 expressly supersedes B for H7,B cap 2,permitted,priority_proved,
+D26,Mira,release H7 3,P/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G,Withdrawal depends on unverified notice,unknown,notice_gap,When did the required notice take effect?
+D27,Mira,release H7 3,Q/Design,R1,2026-06-18T00:00:00Z,2026-06-25T00:00:00Z,G without exclusive root,,unknown,alternative_unknown,What other mandate covers Q?
