@@ -1,0 +1,1 @@
+Use the numbered ZIP for your role. Read PASTE-ME.txt inside it. Start work from dispatch commit cc5ad3594a250a887ac328a66af65e3cd5bbc618, never from this package branch. ScopeLedger-dispatch-v1.zip contains the full set. Older instructions in archive are superseded. Results are for owner review only.
