@@ -1,0 +1,48 @@
+# Proposed authority policy for B1 review
+
+The decision concerns a single act under a supplied contractual rule. It confers no access, legal conclusion, payment right or approval. All examples are public fiction excluded from evaluation.
+
+## What the current paths establish
+
+At cc5ad3594a250a887ac328a66af65e3cd5bbc618, research/linked/links.mjs lines 16–40 derive flags from templates and default signed to true. Lines 74–89 check structure, issuer and parent order. The adjusted set rejects a second non-amendment adjustment against a target even if two distinct releases were separately authorized. That rejection establishes neither a prohibition nor lack of power. Conversely, two signed records can give an authorized edge with no actor mandate. Lines 120–132 impose a size guard, synthesize signed-v1 and version 1, and supply a simulated complete register. None supplies a contractual limit, amendment history or independent inventory.
+
+features/entitlements/preview.ts lines 3–20 and 35–64 give a useful exact T/K review, scope checks, visible-event filtering and conflict handling. Its source/anchor/text and event types lack verified byte ranges, actor, client, separate service and delegated powers. Identifier tie-breaking cannot settle competing instruments. Preserve these baselines. Treat links as candidate references only.
+
+## Minimum versioned inputs
+
+| Record | Fields and trust requirement |
+|---|---|
+| Envelope | schemaVersion, packetId, policyVersion, manifestVersion, inputDigest of visible records, T, K, scope, reviewed rule and precedence refs. B1 checks reader access before retrieval. |
+| Principal | actorId, partyId, identity issuer, verification method, verifiedAt, binding interval, event attribution ref. A login identifies a session. Independently bind the act to the principal. |
+| Source | sourceId, revision, digest of original bytes, custodian, issuer, capture method, recordedAt, verification status, verifier and verification time. Keep superseded originals. Authenticity concerns origin and integrity. |
+| EvidenceRef | sourceId, revision, startByte, endByte, quote. Bind each claim and exception to its own span. Verify against the pinned digest. |
+| Event | eventId, idempotencyKey, actorId, represented party, action, targetId and version where required, sourceRevision, scope, quantity and unit, applicable declared amount in minor units and currency, effectiveAt, recordedAt, trusted sequence and refs. |
+| Scope | tenant, client, project, baseline, obligation, service, period [start,end), unit, currency or explicit nonmonetary value. Require explicit coverage of each dimension. |
+| Mandate | grantId, issuerId, principalId, root instrument or parentGrantId, effect allow/forbid, actions, scope, covered revisions, target constraints, conditions, required co-actors, limit value/unit/basis/comparator or explicit unrestricted, mayDelegate, depth, survival rule, issuedAt, validFrom, validUntil or explicit open end, recordedAt and refs. |
+| Change | changeId, authorized issuer and power ref, affected IDs and clauses, replacement or withdrawal extent, revision continuity, effectiveAt, recordedAt, notice evidence, precedence and any retrospective rule refs. |
+| Completeness | reviewer identity and mandate, reviewedAt, scope, revision, T, K, manifest and inventory digest, repositories checked, gaps, disputes, completeness status and refs. Cover grants, exceptions, delegation, withdrawals and adverse records. Never manufacture this from retrieved matches. |
+
+Offsets are zero-based [startByte,endByte) on unmodified UTF-8. Require safe integers, nonempty in-bounds ranges, character boundaries, strict decoding and exact quote equality without normalization. In “é H7” bytes [3,5) yield H7. [1,3) starts inside é. A valid token span still needs surrounding operative language. Missing or invalid material evidence yields unknown. Preserve a diagnostic ID for rejected spans without citing them as proof.
+
+## Decision order
+
+1. B1 isolates authorized records before attribution. Reject unauthorized access outside this classifier. For every record first filter recordedAt ≤ K, including supporting documents and verification records. For events require effectiveAt ≤ T. Excluded events receive no authority verdict. Unknown essential timestamps prevent reliance. No future hints, IDs, counts or quotes in output.
+2. Validate identity, source provenance and completeness for the visible snapshot. A review performed later may certify a reconstruction only if B1 explicitly separates review metadata from historical facts and verifies the frozen inventory. Never reuse a present-day completeness flag. A complete inventory can still contain an unresolved claim.
+3. Establish the root from independently reviewed party authority. Validate amendments and withdrawals under the power in force for their issuance, without self-authorization. Apply only explicit supersession within the named scope and clauses. Preserve unaffected terms only under documented continuity. A controlling prohibition defeats a general grant where the rule says so. Without controlling priority, conflicting material instruments mean unknown. Never prefer upload order, newest date, title or signature count.
+4. At the act instant check each path separately. Require matching action, scope, revision, target, conditions, co-approvals and limits. No permission transfer between reserve, release, convert, consume, reverse, amend or delegate. No pooling partial grants. An aggregate limit needs a trusted remaining-cap assertion for that instant from outside B2. Missing basis or incompatible units means unknown. No implicit conversion.
+5. For delegated paths validate every link back to the root, including authority to issue that link at issuance. Require child powers within the parent, explicit onward authority, depth and termination rules. Recheck ancestors at use unless an explicit survival clause governs. A missing link or unresolved cycle cannot establish permission. An expressly barred delegation defeats that path. Check independent alternatives.
+6. Return **denied** if a verified controlling prohibition applies or an exhaustive exclusive rule conclusively excludes every route. A mismatch, expiry or excess alone defeats only that route. Silence, even in an inventory, supplies no exclusive rule. Return **permitted** if one complete route satisfies all requirements and no material opposition remains. Return **unknown** if a missing or contested fact could change either determination. Never infer denial from failed authentication or a broken excerpt.
+7. Return eventId, authority, reason codes, winning rule and path IDs, evidenceRefs, counterevidenceRefs, unresolvedFacts, one targeted question if unknown, T, K, policy and manifest versions and visible digest. Keep adverse evidence even when resolved. Ask first for the narrowest missing fact that can settle the issue. B1 refuses a material denial and clarifies material uncertainty with null quantities. Never silently omit a disputed event. P1 owns all replay.
+
+## Reading MATRIX.csv
+
+Each independent row concerns release of H7 by the named party representative on 2026-06-15T12:00:00Z. The action suffix is requested revision rounds. P/Design means tenant L, client C, project P, baseline B, obligation O, Design service, June 2026 UTC, nonmonetary revision rounds. Q and Print change only the indicated dimension. Assume authenticated actors, verified instruments, satisfied form and complete cutoff-specific review except as stated. The event is recorded at the act instant. Instruments default to June 1 at 00:00 UTC unless specified. Changes to G govern from June 10 unless specified. All June dates are in 2026 UTC. The synthetic root expressly makes G the sole route for H7 except for valid delegation, and defines the applicable period and cap. G empowers Mira on P/Design R1 for [June 1, July 1) UTC up to and including 5 rounds per release. The root alone never proves G exists. Where the root or its exclusivity is missing, do not infer it.
+
+Proof columns describe fictional case inputs, not runtime citations. D means Mira delegates the same power to Ivo on June 5 under express authority unless qualified. A and B are otherwise valid amendments addressing the same cap. X needs no separate notice under the example rule and is an authorized explicit withdrawal effective at the act instant, recorded June 20 at 00:00 UTC. The paired rows use the same scenario inventory. Filter X before constructing the early context or explanation. The initial review covers only what was known then. At K equal to recording time X is visible. Keep both decisions. A withdrawal effective one second after the act leaves the act intact even when known. A claimed earlier effect requiring disputed notice or retroactivity remains unknown until the governing clause and notice are verified.
+
+## Decisions requested from B1
+
+- Which reviewers and registries can establish root identity, authenticity, completeness and exclusivity? How should historical snapshot reviews be represented?
+- Will the schema carry per-action targets, amount basis, nonmonetary markers, co-approval and separately timestamped verification? Which authority supplies aggregate-limit evidence?
+- Which contract clauses establish priority, revision continuity, delegation survival, notice and retroactivity? Absent a decisive clause, preserve unknown.
+- Confirm denial versus clarification when unrelated events return mixed outcomes, and require both evidence sets in either trace. Keep the populated B2 development matrix separate from blank study worksheets.

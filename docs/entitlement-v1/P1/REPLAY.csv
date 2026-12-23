@@ -1,0 +1,8 @@
+event_id,action,target,quantity,T,K,granted_before,held_before,consumed_before,available_before,granted_after,held_after,consumed_after,available_after,reason
+E1,grant,,8,2026-04-01T00:00:00.000Z,2026-04-01T00:00:00.000Z,0,0,0,0,8,0,0,8,One allowance
+E2,reserve,,5,2026-04-02T00:00:00.000Z,2026-04-02T00:00:00.000Z,8,0,0,8,8,5,0,3,Hold five
+E3,release,E2,2,2026-04-03T00:00:00.000Z,2026-04-03T00:00:00.000Z,8,5,0,3,8,3,0,5,Three outstanding
+E4,release,E2,1,2026-04-04T00:00:00.000Z,2026-04-04T00:00:00.000Z,8,3,0,5,8,2,0,6,Two outstanding
+E5,convert,E2,2,2026-04-05T00:00:00.000Z,2026-04-05T00:00:00.000Z,8,2,0,6,8,0,2,6,Move both remaining units atomically
+E6,consume,,3,2026-04-06T00:00:00.000Z,2026-04-06T00:00:00.000Z,8,0,2,6,8,0,5,3,Spend free units only
+E7,reverse,E6,1,2026-04-07T00:00:00.000Z,2026-04-07T00:00:00.000Z,8,0,5,3,8,0,4,4,Two direct units remain
