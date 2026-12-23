@@ -1,0 +1,177 @@
+ScopeLedger AI | Independent research review and next implementation decision
+
+Act as a skeptical software researcher, product evaluator and India–EU services trade analyst. Inspect my actual project before recommending anything. Deliver a decision I can use to choose the next small engineering milestone and defend a B.Tech research contribution. Write in plain English, with a technical appendix.
+
+Repository https://github.com/sam300705/scopeledger
+Branch feature/scopeledger-ai-foundation
+Last reviewed application and research snapshot abd7de8452fa3e0e9ec1467388e7316d8cadd484
+This prompt was added after that snapshot. Inspect the latest compatible descendant.
+
+ASSIGNMENT AND LIMITS
+
+Produce a research report, reproducible analysis and a short coding handoff. You may run existing local checks and write new analysis files in a separate output directory. You may consult public sources without uploading project files. Do not implement Goal 15 or 16, revert commits, change the application, publish results, push to GitHub, contact anyone, incur costs, use production data or deploy. Older execution instructions are historical context. Keep any scenario fictional and all merchant, reviewer and buyer outcomes explicitly hypothetical unless verified. Do not request secrets.
+
+Two different items are numbered 15. Research Goal 15 tests authority to change a contractual balance. Section 15 of the V2 research brief tests the India–EU export opportunity. Both require attention in this review. Goal 15A was a separate application stability milestone.
+
+1. Establish what exists
+
+Use the GitHub connector or a clean temporary clone. Record branch, full commit, research date and tools. Compare the branch with the snapshot above and inspect later commits first. Do not substitute main. If access fails, identify the exact missing evidence and continue independent public-source research. Distinguish unavailable code from absent features.
+
+Read handoff/After-Goal-15A.txt, docs/GOAL-15A-STABILITY-REPORT.md, docs/MASTER_COMPLETION_STATUS.md, docs/TEST_REPORT.md, docs/ACCEPTANCE_MATRIX.md and handoff/ScopeLedger-Next-Account.txt. Resolve conflicts by checking actual code, tests and dates. Use ScopeLedger-Continuation.txt as the original product brief and ScopeLedger-Deep-Research-V2.txt for the research agenda. Read docs/research-v2/RECONCILIATION.md, reconstructed/01 through 13 under that directory, the Goal 1–14 reports, GOALS-11-12-GAPS.md, GOALS-15-16-PROMPT.txt, docs/study/README.md and research/linked/{PROTOCOL.md,SCOPE.md,inventory.json}. Separate reconstructed summaries from original observations. Trace claims to the underlying data.
+
+Look for offline checkpoint c14dee6 in supplied files, refs and bundles. The previous account could not retrieve it. If found, isolate it, establish its merge base, compare source, fixture identities, frozen protocols and results, and identify overlap before proposing any new experiment. Do not import or run unreviewed code. If absent, state what is unknown and make any proposed implementation conditional on reconciliation. Do not claim the work was lost or never done.
+
+Application history to verify
+- 2cf72da repaired loading and cancellation, sign-out, history fixtures and lint. 86cc270 documented the checks. abd7de8 packaged the source. The earlier ESLint failures and logout timeouts predate those repairs.
+- Goal 15A recorded zero lint warnings/errors, TypeScript and build success, 71 Node and five distinct browser tests. The same five ran twice on fresh and reused data. The 183-test research run and later 88-test audit overlap. Never add these totals or present them as current hosted validation.
+- Appendix A preserves the local audit from b8596365cd0bacb37108f3df045b206611add991. That commit was local. Use its commands where possible. Verify archive checksum, report hashes and deterministic replays. Record actual commands, versions, skips, elapsed time and discrepancies. Prioritize the linked tests and report comparison. Avoid unnecessary paid or duplicate model runs.
+
+2. Decide what to keep, change, remove or restore
+
+Create a table with one row per significant capability. Include the original requirement, user need, exact file and line permalink at the inspected SHA, relevant tests, observed behavior, missing proof, failure consequence, proposed decision, cost and confidence. Distinguish shipped UI, reachable API, isolated experiment, fixture, documentation and proposal.
+
+Trace a single fixed-price project across tenant permissions, agreement versions, extraction and OCR, contract search, classification, reviewer evidence and counterevidence, pricing, client proposal and approval, delivery, invoice, partial collection, correction, export, privacy and recovery. Inspect actual application paths under app, features, lib, db, drizzle and workers separately from research. Check authorization on each transition, including stale approval, duplicate request and access revocation. Identify which actions are manual, server-enforced or merely simulated. Check whether a document can alter an allowance without a verified actor and whether production even stores that allowance.
+
+For each disputed design choose keep, repair, isolate, simplify, replace, revert or defer. Preserve the working baseline by default. Only recommend a revert if you can name the introducing change, reproduce a regression or demonstrate unacceptable cost, identify dependent commits/data, compare a smaller repair, and specify rollback and recovery checks. Separate removing an experiment from the live decision path from deleting its historical evidence. Never weaken tenant isolation, privacy, origin checks or human approval to improve a metric. Include one explicit conclusion on whether any reversal is warranted.
+
+3. Test the research claim against simpler alternatives
+
+Start with this question. When a client requests another revision, can a reviewer determine what was still included at quotation time, identify the evidence for and against charging, and know when to ask for clarification? Test the competing explanation that disputes mostly concern quality or ambiguous wording rather than recoverable unit balances.
+
+Compare a paper checklist or spreadsheet, a conventional project/change-order tool, contract lifecycle software, the existing ScopeLedger workflow, retrieval alone, linked evidence, and a policy-assisted balance calculation. Locate at least three close real products and relevant primary papers, public implementations or patents. Search both supporting and contradicting evidence. Record search terms, dates, inclusion decisions, quoted feature evidence and unverified claims. Identify the closest prior art and the smallest defensible novelty claim. Vendor descriptions cannot establish tested accuracy. Do not assume an LLM, vector database or permanent graph is necessary.
+
+Run the scenario in Appendix B as a desk exercise for each credible option. For each outcome show included, reserved, consumed and excess quantities, sources and counterevidence, uncertainty, next reviewer action and what the buyer sees. Separate the effective date T from the knowledge cutoff K. A late record can change the corrected view without rewriting a historical quote. Two excess rounds at EUR 150 yield a proposed EUR 300 only when the rate applies. No collection follows from the calculation.
+
+4. Design a falsifiable next experiment
+
+Use Appendix C as the hypothesis and constraints for a protocol only. Inspect research/linked/links.mjs, scope.mjs, both runners, the saved simulated JSON, annotation schema, retrieval, reasoning and scoring code. Check whether flags inferred from fixture wording are being mistaken for actual authority. Verify the Relay, Beacon and Field cases and the denominators in the prior reports. Explain why new retrieval, valid evidence, an authorized decision and a correct monetary outcome are distinct.
+
+Compare an evidence checklist, the unchanged baseline, links only, authority only and both. Put a supplied ledger or reviewer assertions in separate assisted arms. Equalize visible information and budgets. Define authority unknown, denied and permitted separately. Show how an assertion binds to a specific revision and how withdrawal or contradictory grants affect a historical decision. Include a minimal typed schema, pseudocode, invariants and a test table. Give a conservative alternative if permission or balance cannot be established.
+
+Specify preregistration, family-level splits, blinding and duplicate checks. Keep exposed controls out of independent testing. State who supplies labels, adjudication and disagreements, how ambiguous and missing evidence are counted, and what access or consent is absent. No synthetic reviewer counts as a human. Predefine paired comparisons, family-level uncertainty and limits due to small samples. Report counts and denominators for correct decisions, safe refusals, unnecessary refusals, wrong charges, missed entitlements, signed evidence recall, coverage, retrieval gains, review minutes, cost and latency. Show failures where linking increases risk. Define stop criteria before new data. Any unauthorized charge should block automatic action. Recommend whether to pursue delegation first, a simpler checklist, better evidence preservation or no further build.
+
+5. India–EU opportunity is mandatory
+
+Execute the full research brief in Appendix D. Recheck every legal date against sources current on the actual research date. The reconstructed report and original lead contain different dated statements. Do not repeat a future date or assume legal effect. Label proposals, signed texts and operative rules distinctly. Note any inability to access official texts. If no applicable change is established, analyze the business case assuming no treaty benefit.
+
+Start with Ireland and Germany against India. Explain any substitution. Compare a fictional Jharkhand supplier serving a remote fixed-price website buyer and a student near Noida seeking a first pilot. Identify the payer, buyer objection, route to market, substitute, onboarding friction and lowest-cost test. Use separate sources for services statistics and legal obligations. Start with EU Council treaties, EUR-Lex, European Parliament Legislative Observatory, European Commission DG Trade, Eurostat, India's Commerce Ministry, RBI, CBIC and MeitY. Record document ID, article or table, jurisdiction, effective date, access date, URL and uncertainty. Do not send enquiries.
+
+Produce a redacted one-page example with separate supplier and client views. Explain why a contested translation or missing authority pauses a quote. Compare its incremental benefit against an ordinary bilingual change order and spreadsheet. For goods, scope only a later purchase-order change example and define a demand gate.
+
+Audit reconstructed/13_Economic_Impact_Model.csv before replacing any assumptions. Show the arithmetic for each scenario. In constant INR per firm per year, net incremental receipts equal additional collections relative to the counterfactual less incremental refunds and displaced receipts. Supplier benefit subtracts additional labor and tool costs. Show buyer outcomes separately. Multiply per-firm benefit by active firms once. Avoid double-counting costs, refunds and currency movements. Include break-even, zero and loss cases and sensitivity to adoption, review time, collection probability and exchange rates. Explain why positive firm benefit cannot establish GDP impact, market demand or FTA causality.
+
+6. Return a usable decision package
+
+Save the following in a fresh folder without overwriting older reports. If file creation is unavailable, return equivalent clearly labeled sections and CSV content.
+
+01_Decision.md — one-page recommendation, strongest counterargument, evidence that would reverse it, five prioritized findings and explicit exclusions.
+02_Implementation_Audit.csv — keep/change/revert decisions, dependencies, evidence links and regression checks.
+03_Prior_Art_and_Sources.csv — claim, source, date, direct URL, pinpoint, evidence quality, contradictory evidence and remaining gap.
+04_Authority_Protocol.md — prior results audit, scenario traces, assisted versus unassisted comparison, sample design, safety gates and reproducible commands.
+12_India_EU_Opportunity.md and 13_Economic_Impact_Model.csv — fresh dated analysis with assumptions, formulas, units, independent arithmetic checks and a fictional evidence pack.
+14_Next_Account.txt — exactly one feasible coding or validation milestone, files, tests, acceptance criteria, backup and rollback plan. Include an inexpensive first-week test and conditional 12-week roadmap. If evidence favors stopping, propose the smallest validation step instead of more features.
+
+Include a manifest of files and checksums if possible. End with one decision and a plain-language explanation of what remains uncertain. If time is limited, finish the repository evidence table, proposed falsification test, treaty status, no-treaty case and economic example first. State any missing work. Never use invented completion percentages.
+
+APPENDIX A | Previous local audit
+# Research Goal 15 baseline audit
+
+The GitHub feature branch and clean local checkout both resolved to abd7de8452fa3e0e9ec1467388e7316d8cadd484. The Goal 15A archive passed its sibling checksum and ZIP integrity check. All 514 included files matched Git blobs from 86cc2709f7cc6d0a91eb52f15d00ec90cdd0ebdc. A branch bundle restored to the exact starting SHA in an independent clone.
+
+## Missing history
+
+The Goal 15A report records divergent work at c14dee6. GitHub returned no matching commit. Available workspace repositories, bundle searches and Drive filename searches found no copy. This does not establish what work was done offline. No merge or new experiment was attempted. If supplied, inspect the bundle in an isolated clone, verify ancestry and manifests, compare protocols and fixtures, then reproduce any existing reports before deciding which work remains.
+
+## Local evidence
+
+Node 24.22.3 and pnpm 11.25.0 with frozen dependencies. From the repository root run the following.
+
+~~~sh
+pnpm install --frozen-lockfile
+sha256sum -c handoff/*86cc270.zip.sha256
+sha256sum -c research/reasoning/{FROZEN,RULES} research/challenge/{FREEZE,EXPERIMENT} research/linked/{FROZEN,G13,G14}
+(cd docs/research-v2 && sha256sum -c GOALS-*-SHA256SUMS)
+node --test tests/integration.cjs tests/restore.cjs tests/annotation-store.test.mjs tests/release-config.mjs
+pnpm run test:linked
+pnpm run linked:run
+pnpm run linked:scope
+~~~
+
+54 frozen entries and 34 report manifest entries passed. All 71 regression and 17 linked tests passed without skips. Compare each printed directory's report.json with docs/research-v2/GOAL-13-SIMULATED.json and GOAL-14-SIMULATED.json respectively using cmp. Both were byte-identical. Timing is excluded. The simulations use exposed fictional cohorts. No new browser, build, independent study or production checks were performed.
+
+## Boundary for the next decision
+
+The linked graph still assigns authorized from two signed flags after graph checks and rejects repeated adjustments to the same target (research/linked/links.mjs). This cannot establish delegated authority or resolve successive valid partial releases. Preserve these frozen comparisons. If authorized after reconciliation, isolate the policy-assisted experiment from text-only inference and test identical release wording with valid, absent and revoked delegation first.
+
+APPENDIX B | Original comparison scenario
+10. Run the same difficult scenario through every proposed design
+
+Fictional case. An agency promised five revision rounds. A signed amendment adds two effective 1 March. Four were consumed and one reserved. On 5 March the client asks for four more rounds and reports a broken checkout button. Assume all quantities refer to the same reviewed unit.
+
+Show the event ledger, retrieved clauses, reviewer view, client explanation and proposed commercial treatment for each variant:
+1. The amendment was already recorded. Expect two covered and two excess rounds.
+2. The reservation is cancelled before approval. Expect three covered and one excess. Reject the old proposal.
+3. The amendment first arrives on 10 March. Compare the original and corrected views without rewriting history.
+4. Someone forwards the same request through another channel. Avoid duplicate commitments.
+5. Two reviewers reserve the final allowance concurrently. Show exactly which writes succeed.
+6. The agreement conflicts with an appendix or lacks the counting rule. Show uncertainty and a targeted clarification.
+7. Checkout is a covered defect in one variant and a new payment method in another. Require evidence for each.
+8. The client submits counterevidence after a quote. Show changed line items and the new approval requirement.
+9. The model is unavailable. Complete the authorized manual path.
+Case 10. Another tenant or a revoked user attempts to read the evidence. No private information may be disclosed.
+
+Label a desk simulation, inspected code path and executed test differently. Never attribute untested outputs to competitors.
+
+
+APPENDIX C | Existing findings and Goal 15 design constraints. Research design only. Do not execute the implementation or commit instructions.
+2. Known findings
+
+Three public cohorts contain 12 earlier examples, 10 challenges and 16 additional controls. They share structure with implemented rules. There are zero genuinely admitted study families. Legacy integrated labels matched 12/12, signed evidence only 26/31. Challenge integrated matched 8/10 scheduled labels, answered eight and refused two. Priority fixed the two-page exclusion in Field q06. In Relay q02 linking retrieved the release of H7 while H8 remained active. The record was unsigned. The integrated rules refused and deferred three covered pickups. Beacon q10 has an incomplete register and an unclear relative date and exchange memo. Fresh controls produced 14 matching labels plus two expected refusals. Do not claim 100% external accuracy.
+
+All eight fresh directed links matched scripted expectations, but all seven fresh views requiring links already contained the complete critical records. The only new critical retrieval in the challenge cohort was unsigned. No incremental decision gain from linking alone has been demonstrated. Integrated signed recall on the challenge was 13/21 versus 15/21 for priority alone. Some evidence disappears on refusal. Prior experiments produced confident-looking outcomes with improper polarity. These are the reasons for the next two proposals.
+
+3. Research boundaries and preregistration
+
+No customer documents, private contacts, participant recruitment, external model calls, deployment, migration, persistent entitlement operations, automatic invoices or approvals. No real signatures, credentials or personal data. Do not modify production behavior or bypass human review. Real balances stay unknown. Independent review, actual recoverable demand and migration approval remain open. No public examples, derivatives or linked family members may enter genuine study partitions.
+
+Before new scores, commit a protocol and inventory with purpose, eligibility, expected outcomes, critical source roles, exact code point spans, T and K, claim types, fixed seeds, source hashes, family lineages, ranking settings, context budgets, comparisons and error definitions. Independent authorship is not participant validation. Keep all new examples exposed and separate. Freeze experimental code before scoring. Never pass keys, family IDs, hidden facts, expected citations, role slots, answer tags or assisted annotations to inference. Match all visible packet digests. Stop on drift or fabricated citations. Report negative results without retuning to scores.
+
+4. Goal 15 • Authority and completeness for linked changes
+
+Build an isolated, typed, versioned authority resolver. Represent an explicitly supplied fictional policy defining which role can release, convert, supersede or correct each obligation, applicable service, issuer, term, project, period and limits. Distinguish an unauthenticated claim in text from a permitted reviewer assertion bound to a particular source revision. Do not infer authenticity from words such as signed. Maintain a separate assisted track when authority manifests or reviewer assertions add information. Keep original inputs untouched. Returning unknown is correct when authority is absent.
+
+Test identical release text with and without a valid delegation, expired and revoked authority, wrong project, incorrect service or language, conflicting policy versions, an amendment known after K, and a future-effective policy already recorded. Reject circular delegation and double spending. Account for partial releases, a second lawful adjustment on a remaining quantity, subsequent conversion and partial reversal without inventing unit identities. Handle ambiguous overlap conservatively. Retain a complete trace of active balances, parent links, rejections and applicable source spans. Preserve safe integer checks and signed reductions. Explicitly support pending delivery versus accepted consumption. Show how to request the missing proof.
+
+Create new blinded fictional controls where an eligible signed adjustment has little lexical overlap and could fall outside the candidate set. Freeze the controls before measuring whether it actually falls outside. Include distractors, expired grants, wrong currency or unit and identifier reuse across projects. Compare original retrieval, links only, authority only and both using identical visible data. Compare a supplied ledger separately. Use the original six-hit, depth-two, 64-source and 4096-code-point budgets as the baseline. Report marginal hits, truncation, false links, coverage and harm. Never override a cutoff or claim that unresolved conditions authorize a charge.
+
+
+APPENDIX D | Original India–EU brief and source standards. All historical legal claims are leads to verify.
+15. India–EU trade opportunity and measurable economic impact
+
+Treat this as a required research track. Can ScopeLedger help Indian small firms export software services and obtain fair payment while reducing misunderstandings for EU buyers? Compare the opportunity with domestic sales and evaluate whether the trade agreement changes the business case at all.
+
+If available, consult the user-supplied India–EU Free Trade Agreement 2026 opportunity report, especially pages 1–3, 21, 23 and 27–30. Treat it as an unverified lead. It described the deal as signed but not operational as of 18 December 2026 and proposed trade workflow software. Verify the current position independently. If the PDF is absent, proceed using primary public sources.
+
+a. Establish the legal timeline on the date of research. Check the EU Council treaty database, European Parliament procedure, Official Journal, European Commission trade portal, India's Department of Commerce and applicable official notifications. Distinguish negotiation, signature, consent, provisional application and entry into force. Cite actual articles, schedules, reservations, dates and applicable member states. Flag contradictions. Do not rely on a projected implementation date.
+
+b. Separate remote software delivery from temporary travel, local establishment and goods exports. For remote software services supplied from India, identify any binding change versus the previous regime. Investigate electronic contracting, authentication, source code, consumer versus B2B rules, procurement and SME information access. Do not infer lower customs duties on software services, automatic recognition of approvals, blanket data transfer permission, tax relief or work visas. Show what is useful even if no FTA provision becomes operational.
+
+c. Compare two possible first markets among Germany, Netherlands, Ireland and France against a domestic control. Use official Indian and EU services trade data where possible. Separate IT services, SaaS and goods figures. Date the data and reconcile definitions. Select a specific buyer, Indian supplier and project size. Evaluate language, trust, invoicing friction and access to agencies. Identify a plausible path for a student near Noida and for smaller firms outside major technology hubs, without assuming any established partnerships.
+
+d. Design a small cross-border change record. Include agreed deliverables, client-supplied prerequisites, original and translated request, exact included and excess quantities, counterevidence, reviewed acceptance criteria, authorized approver, currency, agreed exchange-rate policy if applicable, deadline and time zone, client approval, invoice reference and payment reconciliation. Keep one governing language and surface disputed translations. Assess IP and data processing changes separately. Specify an exportable evidence pack with redaction, role filters and retention. No legal certification.
+
+e. Examine GDPR applicability, controller/processor roles, transfers to India, applicable safeguards, Indian privacy rules, GST treatment of exported services, invoicing, foreign exchange and payment-record requirements using current official sources. Explain what a software tool may assist with, what needs regulated providers or professional review, and what belongs outside the product. Distinguish a ScopeLedger subscription sold to an EU buyer from an Indian agency's own services invoice.
+
+f. Evaluate a second, later use case for Indian manufacturers or Jharkhand suppliers. Can a European buyer's change to packaging, samples, testing, quantities or delivery dates be compared to a purchase order without building an entire customs platform? Compare this with a standalone tariff eligibility product. Require evidence of demand before expanding. Do not infer origin, eligibility or conformity from a purchase order alone.
+
+g. Design a small consent-based pilot comparing matched Indian agency projects with and without the tool. Track actual incremental export receipts net of refunds and displaced work, unapproved hours, time to decision, buyer corrections, disputes, time to payment and repeat orders. Count non-adopters and rejected quotes. Separate estimated exposure, approved value, invoice, collection, supplier margin and domestic value added. Use constant currency and a defensible counterfactual. Never count the full invoice as incremental GDP. Show low/base/high scenarios for 10, 100 and 1,000 active firms using explicit assumptions and a sensitivity analysis. Separate product impact from treaty impact. State what data would allow credible causal attribution and what cannot be inferred from a small pilot.
+
+h. Produce 12_India_EU_Opportunity.md and 13_Economic_Impact_Model.csv with formulas, units, sources, uncertainties and an example that could show zero or negative benefit. End with a decision on whether this track deserves the first 12 weeks. Distinguish the academic contribution from the export market opportunity.
+
+16. Research integrity
+
+Use dated, clickable primary citations next to material claims. For code, link to the inspected commit and relevant lines wherever possible. For pricing, laws, papers and patents, verify the original source. Record inaccessible sources, conflicts, limitations and corrections to my assumptions. Cite prior reports only as leads. Never invent product capabilities, studies, quotations, experiments, users, signatures or legal conclusions.
+
+If time or context is limited, prioritize repository truth, closest competing implementations, the principal research question, the falsification experiment and the first engineering slice. Preserve a progress record of completed work and outstanding evidence. Do not stop at a generic feature list.
+
+Finish with one clear decision: proceed, narrow, pivot, integrate or stop. Give the strongest argument against your own recommendation and identify the evidence that would change your mind.
