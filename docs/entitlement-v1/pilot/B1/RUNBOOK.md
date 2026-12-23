@@ -1,0 +1,25 @@
+# B1 operator instructions | Private execution only
+
+## Preparation and separation
+
+1. Owner privately names two independent human authors X/Y, two expert labelers, an adjudicator, two trained practitioners R1/R2, a custodian and safety monitor. Check conflicts. No author reviews their own work. These are human roles outside the four implementation accounts. Without independent personnel, limit work to public rehearsal.
+2. Custodian gives authors only their private brief. Each writes a distinct fictional fixed-price agreement, source documents with revisions and UTC recording times, one request, unit, demand, scope and two cutoffs. Do not reuse public examples or templates. Use separate language, actors, terms and dependencies. No solutions, hints or scenario titles in visible IDs. Screen lineage, duplicate text and event structure. Replace relatives before random assignment. BRIEFS.csv is a commissioning plan, never the study key.
+3. Two experts independently label each eligible packet with disposition, acceptable reasons, coverage if justified, minimum proof spans on both sides and party harms. Adjudicate blind to outputs. Replace unscorable families before assignment and log exclusions. A genuine contractual ambiguity can itself have a scorable disposition. Keep unredacted history, labels, ID mapping, timing logs and predictions in separate private access-controlled storage. Lock each version with date and checksum.
+4. Before exposure, test with synthetic canaries. A different tenant, revoked user and unassigned reviewer must see no private content or existence hint. Reviewers cannot retrieve keys or prior answers. Hide a later record and compare with a packet omitting it completely, including citations, metadata and counts. Save private pass/fail evidence. Stop on any leak. No actual storage isolation has been verified here.
+5. Randomly assign approved families to the F slots using a privately recorded permutation, independent of brief numbers. Keep a private link to a new opaque display ID per exposure. Never distribute the master schedule or these instructions to reviewers.
+
+## Matched views
+
+Run both arms with the same authorized source bytes, order, metadata, T, K, request and demand. Use UTC end-of-day cutoffs at 23:59:59.999Z for both. Keep only sources known by K and eligible acts effective by T. Preflight at most 20 records and 12,000 UTF-8 bytes. Do not truncate opposing evidence. Maximum eight highlights totaling 2,000 bytes with four per side where available and 1,000 bytes of derived summary. No privileged event table, gold, annotations or assistance.
+
+A gets the B2 and P1 blank manual aids. B gets the unchanged local Analyze scope → Revision round preview → This request capture plus the same neutral source viewer. No fictional March mode or injected history. Use identical neutral response fields in both. Record native Unknown separately from the human response. Never give B the A worksheets.
+
+Before locking, a custodian must test the unchanged UI locally on public material, pin build and capture hashes, verify dates and clauses, check all cap limits and exclude uncontrolled writes or network. Reject unsupported inputs before sampling. Log unsupported outputs during trials without fabricating coverage. Source inspection confirms the date conversion in features/entitlements/panel.tsx in calculate(). B1 found no app, features, lib or db diff from 29853b3 and ran node_modules/.bin/tsx --test tests/entitlement-preview.test.ts (7 passed). This does not verify capture fidelity.
+
+## Rehearsal and sessions
+
+Dry-run scheduling and recording only on the public architecture example. Confirm 4 free and 2 excess for review at demand 6, then withhold material authority evidence and check null amounts. This is an operator check, never a pilot observation or injected baseline answer.
+
+Use SESSIONS.csv privately. Equal training, no assistance. Three blocks of four per reviewer per period. Start the 600-second clock at request opening including loading and submission. Separately time nonoverlapping active reconciliation intervals. Lock responses before recording recognition. Do not give feedback. Wait at least seven days between periods. No previous notes. Total ceiling eight timed reviewer hours plus administration. First exposures only are primary, paired by family across reviewers. Report period two separately.
+
+Freeze outputs before revealing labels. Apply ../P2/CODEBOOK.md. Stop immediately on automated commercial action, unsupported excess under denied/unknown authority, leakage, unauthorized access or overspend. Preserve private incident evidence and pause affected collection. Never resume compromised families. If safe, consider design review only for two independent first-period B families with the same consequential failure or two families with at least 480 active seconds in both first-period arms. Retain A if it safely resolves all flagged cases correctly in under 300 seconds each. Missing evidence or ambiguous timing means inconclusive. Owner separately decides whether to progress. No performance claim from screening.

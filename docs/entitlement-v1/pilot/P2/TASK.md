@@ -1,0 +1,6 @@
+Read ../../P2/{PROTOCOL.md,CODEBOOK.md,SCHEDULE.csv,RESULTS.csv} and ../B1/{RUNBOOK.md,SESSIONS.csv,BRIEFS.csv}. Create exactly:
+- REVIEWER.md — neutral instructions for both views, maximum 180 words. No arm labels, allocation, hypotheses, thresholds, checklist hints or answer key. Include timer, independent response and recognition after lock.
+- RESPONSE.csv — minimal blank common form with opaque display ID, disposition, answer, source references, rationale and question. Do not expose gold, strata or internal metrics.
+- OPERATIONS.csv — header only for private timing intervals, load, status, native output, lock, recognition, incidents and custody. No data.
+- QA.md — audit all assignments, counterbalancing, workload, carryover, timer definitions, agreement and missingness. Map raw forms to the codebook, separate human and native results. Give a dummy access-control test plan with expected outcomes, preflight rejection rules and stop/retain/consider decision table including 300/480/600-second boundaries. State which controls still require human verification. Never generate or score hidden cases.
+Validate both CSV headers, reviewer word count and schedule with reproducible commands.

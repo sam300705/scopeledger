@@ -1,0 +1,5 @@
+Read ../../B2/{CHECKLIST.md,POLICY.md,MATRIX.csv} and ../B1/RUNBOOK.md. Create exactly:
+- AUTHORITY.md — reviewer-facing A-only half-page checklist, maximum 220 words. Ask for source/revision and UTC scope, identity versus power, delegation chain, limits, co-signatures, controlling terms, adverse evidence and missing facts. One actionable question. No examples, suggested answers or study thresholds.
+- EVIDENCE.csv — header only for source, revision, exact quote, UTF-8 half-open byte offsets, polarity, actor, mandate, limits, validity, decision and reason.
+- QA.md — operator-only audit of all 27 public matrix entries for consistency with policy. Recheck late knowledge pair, revocation, amount boundaries, conflicting paths, missing evidence and a multibyte span. Resolve decisive denial versus ambiguity without numeric output on either. Identify any underspecified cases and propose fixes without editing prior files. Give B1 the exact handoff rule to P1 and timing risks.
+Validate word limit, CSV and referenced paths. No new study families.

@@ -1,0 +1,13 @@
+brief,stratum,author_slot,private_authoring_requirement
+01,clear approval,X,Explicit original mandate and one measurable allowance
+02,clear approval,Y,Documented delegation chain and applicable revision
+03,in-scope control,Y,Ordinary covered request with an irrelevant communication
+04,in-scope control,X,Clarify distinction between correction and extra scope using a counting clause
+05,authority,X,Missing authority instrument with authenticity evidence
+06,authority,Y,Revocation timeline with explicit notice terms
+07,amendments,Y,Conflicting versions with scope-specific precedence evidence
+08,amendments,X,Late recording and different effective date
+09,ledger,X,Repeated delivery message with independently checkable identity
+10,ledger,Y,Two distinct partial releases against a single reservation
+11,counting,Y,Competing meanings of one feedback batch
+12,counting,X,Multiple services and a disputed unit boundary
