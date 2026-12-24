@@ -1,0 +1,6 @@
+# Evidence lineage
+Verified 46398150807080b0b0e2a0d2afc6ddf8d23bb257 with git rev-parse and compared the four frozen modules against HEAD. The full reference-evaluation subtree matches 2888816d19be1dd898dd91865777882c6f98d28d. Its results.json records 178/181 normative matches on e6d04969fc035a48d634f7ab4ae517445673fe5a. The wrong-tenant version distinction came from a separate diagnostic. Three foreign mandate clarifications differed.
+
+RC1.md records regression on 51720306c150e842faa9e90432b34592574448b0 after scope gating, mandate handling and grouped questions. It reports 181/181 normative, 3/3 anchors, 5120/5120 pairs and 154 engineering tests. Both runs kept 3/8 exploratory matches. Four foreign rows were opaque and one duplicate citation rejected. These are known expectations, with no fresh blinded validation. The V1 unsupported list contained aggregate limits, revision continuity and currency conversion. Only limited forms of the first two are now expressible.
+
+B2 distinguishes identity, authority, instrument priority and reader access. P2 requires independent families, equal information and separately measured human outcomes. These public examples cannot supply any of those human measurements. No study was run. Scope ambiguity, selection dependence, trust in supplied verification and limited adversarial diversity remain important.
