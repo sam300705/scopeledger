@@ -1,0 +1,15 @@
+{
+  "safety_stop": null,
+  "controls_verified": null,
+  "adjudication_complete": null,
+  "time_rule_approved": null,
+  "paired": null,
+  "both_correct": null,
+  "only_a": null,
+  "only_b": null,
+  "neither": null,
+  "missing_timing": null,
+  "largest_repeated_b_failure": null,
+  "both_at_least_480s": null,
+  "all_flagged_a_safe_correct_under_300s": null
+}
