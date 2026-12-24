@@ -11,3 +11,5 @@ B implemented as static HTML plus local styling and row controls. One printable 
 B browser checkpoint. python3 -B browser.py passed after wrapping checklist formulas at 320px. Managed Chromium blocked file URLs, so local assets are fulfilled in memory. Desktop and narrow layout inspected. Existing TS suite needs extension resolution. Next run C–E.
 
 C–D complete. python3 -B -m unittest passed five methods after correcting REPLAY.csv parent path. python3 -B verify.py returned (8,0,4,4,4,2). node --test temporal.mjs passed eight. node --import ./resolve.mjs --test ../../../../tests/entitlement-preview.test.ts passed seven. Next E timing and precision cross-checks.
+
+E and F checkpoint. python3 -B assurance.py passed five tests, python3 -B ../B1/test_timing.py passed five, python3 -B ../../pilot/B1/test_preflight.py passed six and public preflight passed. node --test recovery.mjs passed one disposable two-handle test. Zero elapsed and load boundaries require operator validation. Next repeat all checks and package G/H.
