@@ -55,3 +55,11 @@ test('zero grant or amendment rejected even at the isolated projection port',()=
   for(const rows of [[{...g,units:0}],[g,{...g,id:'zero',action:'amend',units:0,sequence:1}]])
     assert.deepEqual(project(rows),{ok:false,reason:'INVALID_UNITS'});
 });
+
+test('P1 TIE-1 ordering ambiguity precedes attempted debit',()=>{
+  const [grant,reserve]=fixture().events;
+  Object.assign(reserve,{effectiveAt:grant.effectiveAt,sequence:grant.sequence,units:1});
+  grant.units=1;
+  for(const rows of [[grant,reserve],[reserve,grant]])
+    assert.deepEqual(project(rows),{ok:false,reason:'ORDER_UNKNOWN'});
+});

@@ -86,3 +86,29 @@ test('proof substitution and scope mismatch',()=>{
   x.clauses[0].scope={...x.packet.scope,project:'other'};
   assert.deepEqual(run(x),{outcome:'unavailable'});
 });
+test('an insufficient priority winner cannot clear another path',()=>{
+  const x=example('priority');
+  const winner=x.packet.mandates.find(m=>m.id==='m-release');
+  x.packet.mandates.push({...winner,id:'independent'});
+  winner.maxPerAct=1;
+  assert.equal(run(x).reason,'PRIORITY_CONFLICT');
+});
+test('delegated rights cannot grow at any depth',()=>{
+  const x=example('survival');
+  const child=x.packet.mandates.at(-1);
+  child.actor='intermediate';
+  child.mayDelegate=true;
+  child.maxPerAct=3;
+  const leaf={...child,id:'leaf',actor:'R',issuer:'intermediate',parent:child.id,maxPerAct:2};
+  x.packet.mandates.push(leaf);
+  assert.equal(run(x).outcome,'review');
+  leaf.maxPerAct=4;
+  assert.equal(run(x).amounts,null);
+});
+test('bridge cannot broaden scope or change prior revision',()=>{
+  const x=example('continuity');
+  x.clauses[0].priorRevision='other';
+  assert.equal(run(x).reason,'REVISION_GAP');
+  x.packet.mandates.find(m=>m.action==='release').scope.service='other';
+  assert.deepEqual(run(x),{outcome:'unavailable'});
+});

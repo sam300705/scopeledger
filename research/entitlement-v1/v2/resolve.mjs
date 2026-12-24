@@ -75,7 +75,8 @@ export const resolveV2=(access,load)=>{
           const winner=mandates.find(m=>m.id===c.controlling);
           const old=mandates.find(m=>m.id===c.displaced);
           if(!winner || !old || removed.has(old.id) || active.some(x=>x.kind==='priority' && x.displaced===winner.id) ||
-            winner.untilExclusive<=e.effectiveAt || p.withdrawals.some(w=>w.mandate===winner.id && w.effectiveAt<=e.effectiveAt))
+            winner.untilExclusive<=e.effectiveAt || Math.abs(e.units)>winner.maxPerAct ||
+            !winner.coSigners.every(s=>e.coSigners.includes(s)) || p.withdrawals.some(w=>w.mandate===winner.id && w.effectiveAt<=e.effectiveAt))
             check(false,'PRIORITY_CONFLICT');
           if(old) adverse.push(...old.proof);
           removed.add(c.displaced);

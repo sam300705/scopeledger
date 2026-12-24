@@ -11,6 +11,8 @@ export const project = (events) => {
     const prev = ordered[i-1];
     if (prev && prev.effectiveAt === e.effectiveAt && prev.sequence === e.sequence)
       return fail('ORDER_UNKNOWN');
+  }
+  for (const e of ordered) {
     const u = e.units;
     if (!Number.isSafeInteger(u) || u===0 || (u<0 && e.action!=="amend")) return fail("INVALID_UNITS");
     switch (e.action) {

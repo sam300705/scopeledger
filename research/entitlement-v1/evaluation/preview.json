@@ -1,0 +1,42 @@
+{
+  "contractCommit": "c62d3d5b7a8430963e517517c70edaf5ac5bc244",
+  "contracts": [
+    "e4c5fe914010850a801f25b5005bd57074f51da76d86f5f83c6769f2aad9bc54",
+    "84304fd8ecc58736c0e48abe5f05aec222031e771ad8df144f0018856922295b",
+    "bc23f1966ba4321c14073aaec51a8b54ac88eaa72f58194ebdfadf7c9505c428"
+  ],
+  "cases": {
+    "verified": {
+      "outcome": "review",
+      "reason": "COMPLETE",
+      "input": "684b5b1f535004f7afabbc608c910fbfb5fec0af29c726202c655249d0c44216",
+      "output": "5dcea816ae255e3ca7069334be201ed474f44fa4465bda07990a0c1f7d05fbce"
+    },
+    "absent": {
+      "outcome": "clarify",
+      "reason": "AUTH_UNKNOWN",
+      "input": "e0f937361a2c0ef42373e6724e21d710402201f6b667e542434bef92b2a3d3f9",
+      "output": "6c9674e4c3a948db9975249f283ea32f981a1c7884d3a8caca0c463cc420288e"
+    },
+    "late": {
+      "outcome": "clarify",
+      "reason": "AUTH_UNKNOWN",
+      "input": "e0f937361a2c0ef42373e6724e21d710402201f6b667e542434bef92b2a3d3f9",
+      "output": "6c9674e4c3a948db9975249f283ea32f981a1c7884d3a8caca0c463cc420288e"
+    },
+    "conflict": {
+      "outcome": "clarify",
+      "reason": "AUTH_UNKNOWN",
+      "input": "4f35c2df9c4c6895afc8c072ff3d55b2f8384c2570028a695060dab2920150fc",
+      "output": "805887651fc5fd9d9d8aea54887d9123b8f47c1cd36aa6ae9163396447f07304"
+    },
+    "barred": {
+      "outcome": "refuse",
+      "reason": "AUTH_DENIED",
+      "input": "f89a29e4ff28721a692b3edbba6c4fa88fa07f28231d9616bd371bac436136d5",
+      "output": "fcc57ebf920f1fe7c3a0600a2de36162b21d8d41bfd811faad972810eba33231"
+    }
+  },
+  "dashboard": "347c4629b8fdc5750f4452119a540fb1d88bec2fbee3e3b4750c5e71ea856346",
+  "manifestDigest": "10ff5a3416ebcd3519d7f0bdd2100343c552255d2a1793a40e4e20ba09a5f6a2"
+}
