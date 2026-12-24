@@ -1,0 +1,14 @@
+{
+  "version": "public-packet/1",
+  "scope": {
+    "tenant": "",
+    "project": "",
+    "contract": "",
+    "service": "",
+    "unit": "",
+    "timezone": "UTC",
+    "cutoff": "",
+    "known": ""
+  },
+  "sha256": ""
+}

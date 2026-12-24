@@ -1,0 +1,29 @@
+{
+  "version": "public-packet/1",
+  "scope": {
+    "tenant": "",
+    "project": "",
+    "contract": "",
+    "service": "",
+    "unit": "",
+    "timezone": "UTC",
+    "cutoff": "",
+    "known": ""
+  },
+  "view": {
+    "records": [
+      {
+        "tenant": "",
+        "source": "",
+        "revision": "",
+        "effective": "",
+        "recorded": "",
+        "text": ""
+      }
+    ],
+    "request": "",
+    "demand": null,
+    "highlights": [],
+    "summary": ""
+  }
+}
