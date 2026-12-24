@@ -92,6 +92,10 @@ for(let i=0;i<50000;i++){
       counts.checkpoints++;
     }
   }
-  if(!r.ok && rows.length>2) compare(p,rows.slice(0,-1),at(2));
+  if(!r.ok){
+    for(let j=rows.length;j>0;j--){
+      if(compare(p,rows.slice(0,j),rows[j-1].at).ok) break;
+    }
+  }
 }
 console.log(counts);

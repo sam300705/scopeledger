@@ -10,6 +10,7 @@ test('WAL read, busy contender, stale version, overspend and duplicate',()=>sand
     if(stage!=='during') return;
     assert.equal(b.read(at(1)).projection.totals.A,8);
     assert.throws(()=>b.append('two',2,second),/locked/);
+    assert.throws(()=>b.append('two',0,second),/locked/);
   });
   assert.throws(()=>b.append('two',2,second),/STALE/);
   assert.throws(()=>b.append('two',3,second),/CAPACITY/);

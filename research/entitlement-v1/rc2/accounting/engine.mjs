@@ -195,7 +195,11 @@ function base(p,T,token){
 }
 function extend(p,suffix,T,token,state){
   check(!suffix.length || suffix[0].at>token.T,'STALE');
-  return result(run(p,structuredClone(state),suffix,T));
+  // Input events stay private and read-only. Copy mutable indexes, graph and public steps.
+  const {ids,keys,steps,last,...graph}=state;
+  const next={...structuredClone(graph),ids:new Map(ids),keys:new Set(keys),last,
+    steps:steps.map(e=>e.lots?{...e,lots:e.lots.map(l=>({...l}))}:{...e})};
+  return result(run(p,next,suffix,T));
 }
 // Trusted append stream only. For replaceable evidence use resume.
 export function incremental(p,token,append,T){

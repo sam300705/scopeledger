@@ -55,3 +55,18 @@ test('resume, reuse, interrupted rebuild and provenance',()=>{
   assert.equal(resume(p,later,rows,at(5)).reason,'STALE');
   assert.equal(allocate(p,rows,at(5)).totals.H,1);
 });
+test('checkpoint contains live lots, private indexes and carry children',()=>{
+  const config={...p,expiry:'capped',undo:true};
+  const prefix=[carry(),event(2,'reserve',4),event(3,'convert',2,{target:'e2'})];
+  const suffix=[event(4,'undoConversion',1,{at:at(6),target:'e3'}),
+    event(5,'release',3,{at:at(6),target:'e2'}),event(6,'consume',3,{at:at(7)})];
+  const {token}=checkpoint(config,prefix,at(5));
+  const r=incremental(config,token,suffix,at(8));
+  assert.deepEqual(r.totals,{G:4,A:0,H:0,C:4,X:4});
+  r.steps[1].lots[0].n=0;
+  r.positions[0].parts[0].n=999;
+  prefix[0].n=99;
+  assert.equal(resume(config,token,prefix,at(8)).reason,'STALE');
+  prefix[0].n=8;
+  assert.deepEqual(incremental(config,token,suffix,at(8)),allocate(config,prefix.concat(suffix),at(8)));
+});
