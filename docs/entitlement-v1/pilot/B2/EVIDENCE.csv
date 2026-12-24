@@ -1,0 +1,1 @@
+event_id,T_utc,K_utc,source_id,revision,exact_quote,utf8_start_byte_inclusive,utf8_end_byte_exclusive,polarity,actor,represented_party,mandate,limits,valid_from_utc_inclusive,valid_until_utc_exclusive,decision,reason,missing_facts,question
