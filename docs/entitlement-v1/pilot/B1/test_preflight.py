@@ -1,4 +1,4 @@
-"""Mutation tests use temporary stand-ins, never real study files."""
+"""Mutation tests use temporary copies of public templates."""
 import shutil
 import tempfile
 import unittest
@@ -13,13 +13,16 @@ class PilotChecks(unittest.TestCase):
         self.root = Path(temp.name) / "pilot"
         for name in ("B1", "B2", "P1", "P2", "../P2"):
             shutil.copytree(ROOT / name, self.root / name)
-        for name in ("AUTHORITY.md", "QA.md", "EVIDENCE.csv"):
-            (self.root / "B2" / name).write_text("placeholder\n")
         self.assertEqual(check(self.root), [])
 
     def test_missing_aid(self):
         (self.root / "B2/AUTHORITY.md").unlink()
         self.assertTrue(check(self.root))
+
+    def test_missing_evidence_field(self):
+        path = self.root / "B2/EVIDENCE.csv"
+        path.write_text(path.read_text().replace("polarity,", ""))
+        self.assertIn("evidence fields missing", check(self.root))
 
     def test_changed_arm(self):
         path = self.root / "B1/SESSIONS.csv"

@@ -71,6 +71,11 @@ def check(root=ROOT):
                 continue
             header, rows = table(name)
             require(not rows, name + " must be empty")
+            if form == "EVIDENCE":
+                required = {"event_id", "source_id", "revision", "exact_quote",
+                            "utf8_start_byte_inclusive", "utf8_end_byte_exclusive",
+                            "polarity", "decision", "reason", "T_utc", "K_utc"}
+                require(required.issubset(header), "evidence fields missing")
             if form == "RESPONSE":
                 require(header == "display_id disposition answer source_references rationale clarification_question".split(),
                         "response fields changed")
