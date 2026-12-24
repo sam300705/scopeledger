@@ -1,0 +1,9 @@
+const groups={
+  access:['ACCESS','unavailable'],
+  authority:['AUTH_UNKNOWN','AUTH_DENIED','INVALID_SURVIVAL','PRIORITY_CONFLICT','REVISION_GAP','PARTY_UNKNOWN','INVALID_CLAUSE','INVALID_QUORUM','INVALID_BINDING','INVALID_PARTY_TERM'],
+  evidence:['BAD_SPAN','BAD_SOURCE','MISSING_PROOF','INCOMPLETE'],
+  replay:['TARGET_INVALID','ORDER_UNKNOWN','BALANCE_CONFLICT','MISSING_GRANT','KEY_CONFLICT','ID_CONFLICT','INVALID_UNITS','UNSUPPORTED_ACTION'],
+  input:['INVALID_INPUT','UNSUPPORTED_VERSION','MANDATE_SCOPE'],
+  complete:['COMPLETE']
+};
+export const reasons=Object.freeze(Object.fromEntries(Object.entries(groups).flatMap(([k,v])=>v.map(x=>[x,k]))));
