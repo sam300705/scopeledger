@@ -17,3 +17,9 @@ Checkpoint 4538f95079fc98802520e02640f6ff27e80c7a38 verified. Implemented exact 
 ## CAP-R2-36–44
 
 Checkpoint 5526293fe6c061312b6fdb28489bda6e3e651348 verified. Built offline dashboard from 24 public cases. Timeline, selected actor and delegation paths, exact highlights, knowledge comparisons, follow-up questions and searchable scenarios. python dashboard/check.py passed across four widths including keyboard selection and suppression of balances on blocked cases. These are functional checks only. No accessibility certification or human testing.
+
+## CAP-R2-45–47
+
+Dashboard verified at be86d667c33a99b90c0e5211c711087119ccfec4. Imported Plus 1 snapshot 5316f24287cd1445fa5ba7d882efb4d5332e2709 and Plus 2 submission a8c03d24491fff5f4153153a8792d95f3364507c without editing either directory. Plus 1 passed 22 tests and 50,000 comparisons. Compared all 99 approved-for-review steps from 14 public histories with both reference and advanced FIFO allocation, including snapshot resumption. Ten blocked scenarios emitted no steps. Plus 2 historical reproduction passed. Its original V2 freeze e922cd26b09a2da029422c0b41734611c0e1e65f remains unchanged.
+
+The first captain rerun flagged 5 normative and 6 exploratory cases. Required notice now precedes survival, controlling prohibitions remain operative, displacement checks the old root and interval, and a trusted within-contract applicability mismatch gives redacted clarification. The frozen rerun passed 350/351 normative and 37/40 exploratory with no P0, plus 20,000 pairs. Separate erratum and alternate-root probe passed. See release/assessment.json. Await final Plus 1 packaging review.

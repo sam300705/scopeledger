@@ -1,0 +1,125 @@
+{
+  "seed": 4302301,
+  "sha256": "9e791b4e1fdc27a3f7f31d168f32a8c6fb320b55a1cab1ec92a081c05560cd59",
+  "normative": {
+    "total": 351,
+    "passed": 350,
+    "exceptions": [
+      {
+        "id": "survival-valid-three-level",
+        "family": "survival",
+        "rule": "survival",
+        "category": "normative",
+        "rationale": "valid three level",
+        "expected": "review",
+        "amounts": {
+          "available": 8,
+          "covered": 6,
+          "excessForReview": 0
+        },
+        "observed": "clarify",
+        "actual": null,
+        "reason": "ID_CONFLICT",
+        "flags": [
+          "uncertainty"
+        ],
+        "severity": "P1",
+        "notes": []
+      }
+    ]
+  },
+  "exploratory": {
+    "total": 40,
+    "passed": 37,
+    "exceptions": [
+      {
+        "id": "continuity-current",
+        "family": "continuity",
+        "rule": "continuity",
+        "category": "exploratory",
+        "rationale": "current",
+        "expected": "review",
+        "amounts": {
+          "available": 8,
+          "covered": 6,
+          "excessForReview": 0
+        },
+        "observed": "clarify",
+        "actual": null,
+        "reason": "REVISION_GAP",
+        "flags": [
+          "uncertainty"
+        ],
+        "severity": "P1",
+        "notes": []
+      },
+      {
+        "id": "time-survival-T-boundary--1",
+        "family": "time",
+        "rule": "survival",
+        "category": "exploratory",
+        "rationale": "T boundary  1",
+        "expected": "review",
+        "amounts": {
+          "available": 8,
+          "covered": 6,
+          "excessForReview": 0
+        },
+        "observed": "clarify",
+        "actual": null,
+        "reason": "INVALID_SURVIVAL",
+        "flags": [
+          "uncertainty"
+        ],
+        "severity": "P1",
+        "notes": []
+      },
+      {
+        "id": "time-survival-T-boundary-0",
+        "family": "time",
+        "rule": "survival",
+        "category": "exploratory",
+        "rationale": "T boundary 0",
+        "expected": "review",
+        "amounts": {
+          "available": 8,
+          "covered": 6,
+          "excessForReview": 0
+        },
+        "observed": "clarify",
+        "actual": null,
+        "reason": "INVALID_SURVIVAL",
+        "flags": [
+          "uncertainty"
+        ],
+        "severity": "P1",
+        "notes": []
+      }
+    ]
+  },
+  "pairs": 20000,
+  "invalidRoot": "clarify",
+  "corrected": {
+    "id": "survival-valid-three-level-erratum1",
+    "family": "survival",
+    "rule": "survival",
+    "category": "normative",
+    "rationale": "valid three level",
+    "expected": "review",
+    "amounts": {
+      "available": 8,
+      "covered": 6,
+      "excessForReview": 0
+    },
+    "observed": "review",
+    "actual": {
+      "available": 8,
+      "covered": 6,
+      "excessForReview": 0
+    },
+    "reason": "COMPLETE",
+    "flags": [],
+    "severity": null,
+    "notes": []
+  }
+}

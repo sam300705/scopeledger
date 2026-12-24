@@ -45,3 +45,18 @@ test('combined cap ignores retry',()=>{
   x.packet.events.push(structuredClone(x.packet.events[2]));
   assert.equal(run(x).outcome,'review');
 });
+for(const [label,scenario,change,expected] of [
+  ['survival needs receipt','survival',x=>x.packet.withdrawals[0].notice='required','clarify'],
+  ['priority cannot remove controlling denial','priority',x=>x.packet.mandates.at(-1).controlling=true,'refuse'],
+  ['displaced term expired','priority',x=>x.packet.mandates.at(-1).untilExclusive=march(2),'clarify'],
+  ['displaced term unverified','priority',x=>x.packet.mandates.at(-1).verified=false,'clarify'],
+  ['foreign revision project','bridge',x=>x.packet.mandates.find(m=>m.scope.revision==='r0').scope.project='other','clarify'],
+  ['foreign revision tenant','bridge',x=>x.packet.mandates.find(m=>m.scope.revision==='r0').scope.tenant='other','unavailable']
+]) test(label,()=>{
+  const x=build(scenario);
+  change(x);
+  const r=run(x);
+  assert.equal(r.outcome,expected);
+  assert.ok(!r.amounts && !r.steps);
+  if(expected==='unavailable') assert.deepEqual(r,{outcome:'unavailable'});
+});

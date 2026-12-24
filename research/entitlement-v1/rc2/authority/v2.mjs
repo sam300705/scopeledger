@@ -24,7 +24,7 @@ export function prepare(envelope,scope) {
   // A past revision is eligible only with an explicit bridge to the current scope.
   const mandates = packet.mandates.map(m=>{
     if (m.recordedAt>packet.K || m.effectiveAt>packet.T || m.scope.revision===scope.revision) return m;
-    check(validScope(m.scope) && canonical({...m.scope,revision:scope.revision})===canonical(scope),'ACCESS');
+    check(validScope(m.scope) && canonical({...m.scope,revision:scope.revision})===canonical(scope),'REVISION_GAP');
     carried.set(m.id,m.scope.revision);
     return {...m,scope};
   });
@@ -50,11 +50,11 @@ export function prepare(envelope,scope) {
     } else if(c.kind==='priority'){
       const old=byId.get(c.displaced), next=byId.get(c.controlling);
       check(old && next && old.id!==next.id && old.actor===next.actor && old.action===next.action &&
-        old.target===next.target && old.parent===null && next.parent===null && next.issuer==='ROOT' && next.verified &&
+        old.target===next.target && old.parent===null && next.parent===null && old.issuer==='ROOT' && old.verified && next.issuer==='ROOT' && next.verified &&
         next.effectiveAt<=c.effectiveAt,'PRIORITY_CONFLICT');
     } else if(c.kind==='survival'){
       const child=byId.get(c.child), w=p.withdrawals.find(v=>v.id===c.withdrawal);
-      check(child && w && w.verified && child.parent===w.mandate && child.effectiveAt<w.effectiveAt &&
+      check(child && w && w.verified && (w.notice==='none' || w.receivedAt!==null) && child.parent===w.mandate && child.effectiveAt<w.effectiveAt &&
         c.effectiveAt<=child.effectiveAt,'INVALID_SURVIVAL');
     }
     return true;
@@ -86,11 +86,13 @@ export const resolveV2=(access,load)=>{
           const winner=mandates.find(m=>m.id===c.controlling);
           const old=mandates.find(m=>m.id===c.displaced);
           if(!winner || !old || removed.has(old.id) || active.some(x=>x.kind==='priority' && x.displaced===winner.id) ||
-            winner.untilExclusive<=e.effectiveAt || Math.abs(e.units)>winner.maxPerAct ||
+            old.effectiveAt>e.effectiveAt || old.untilExclusive<=e.effectiveAt || winner.untilExclusive<=e.effectiveAt || Math.abs(e.units)>winner.maxPerAct ||
             !winner.coSigners.every(s=>e.coSigners.includes(s)) || p.withdrawals.some(w=>w.mandate===winner.id && w.effectiveAt<=e.effectiveAt &&
               (!w.verified || !w.receivedAt || w.receivedAt<=e.effectiveAt)))
-            check(false,'PRIORITY_CONFLICT');
-          if(old) adverse.push(...old.proof);
+            throw new InputError('PRIORITY_CONFLICT');
+          // An applicable controlling denial remains subject to ordinary path and withdrawal checks.
+          if(old.controlling && old.effect==='deny'){adverse.push(...c.proof);continue;}
+          adverse.push(...old.proof);
           removed.add(c.displaced);
           evidence.push(...c.proof);
         }
