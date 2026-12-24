@@ -30,3 +30,9 @@ Reused V1 proof and decision checks. Run node --test evaluation/*.test.mjs (76 p
 Pass 1 verified ea7bd6ef37b243cbac0263000bb048da020f9952. Added in-process evaluation, separately reviewed snapshot comparison, diagnostic digests, lexical retrieval and citation-only suggestion validation. No HTTP intake or model execution. 85 lead tests passed.
 
 CAP-18 interim reference 68fcff388a3e55dfdaf003b0e1c78e27e4338a52 descended from frozen contract, scoped to reference-balance. 27 reference tests passed. Compared four locked timelines, 21 rejection vectors and 10,100 generated conversion/release boundaries. Two initial classification differences (zero grant and zero amendment) were invalid inputs rejected upstream but accepted by the isolated lead projector. Added projector guard and regression. Recheck matched all 10,125 classifications and successful steps. Failure code wording is not compared. Keep Plus work separate pending final review. CAP-19 awaiting P2 branch. CAP-20 remains open for later independent findings.
+
+## Captain pass 3 · CAP-21 through CAP-27
+
+Pass 2 verified bab604a82c4b46d918aa807813cd8f1e809aa993. Rebuilt offline dashboard with selectable balance bars, six scenarios, delegation links, verified excerpts, missing proof and a fixed-T knowledge comparison. Chromium 156 passed 24 viewport/scenario combinations, keyboard focus, comparison switching and event navigation offline. Reviewed desktop render. Browser checks do not establish assistive technology conformance.
+
+P1 interim 87a4cbf8ef304c646fef28edaa13f02de0e1e2d7 public snapshot passed 36 tests. Crosscheck --seeded additionally compared 10,000 P1 histories starting at seed 1374494758 with zero classification or successful step mismatches. P2 40d111cef205434bccbc9e32f7a6a2ad5110e497 contains only protocol and status. It does not yet provide the independent harness.

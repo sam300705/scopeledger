@@ -31,3 +31,16 @@ for(let n=1;n<=100;n++){
 }
 console.log({total,differences});
 assert.deepEqual(differences,[]);
+if(process.argv.includes('--seeded')){
+  const {generate,SEED}=await load('generate');
+  let mismatches=0;
+  for(let i=0;i<10000;i++){
+    const rows=generate(i);
+    const a=project(rows), b=reference(rows);
+    if(a.ok!==b.ok){
+      if(mismatches++===0) console.log('First divergent seed',SEED+i);
+    } else if(a.ok) assert.deepEqual(a.steps,b.steps);
+  }
+  console.log({seed:SEED,histories:10000,mismatches});
+  assert.equal(mismatches,0);
+}

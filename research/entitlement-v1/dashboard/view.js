@@ -10,6 +10,24 @@ const label = word => word[0].toUpperCase()+word.slice(1);
 const time = value => value.slice(5,10).replace('03-','Mar ')+' '+value.slice(11,16);
 function render() {
   const {result:r,events,request} = cases[el('scenario').value];
+  const mode=el('scenario').value;
+  el('early').setAttribute('aria-pressed',String(mode==='absent'));
+  el('late').setAttribute('aria-pressed',String(mode==='rechecked'));
+  el('delta').textContent=mode==='rechecked' ?
+    'Release authority is now visible for events '+changes.join(' and ')+'. The earlier review had no numeric balance to compare.' :
+    mode==='absent' ? 'The March 20 review has no verified release path. Quantities are withheld.' : '';
+  el('chart').replaceChildren();
+  if(r.amounts){
+    add(el('chart'),'small','AVAILABLE AFTER EACH EVENT');
+    const plot=add(el('chart'),'div','','plot');
+    const max=Math.max(...r.steps.map(s=>s.granted));
+    for(const step of r.steps){
+      const bar=add(plot,'button',String(step.available));
+      bar.style.setProperty('--height', (step.available/max*68)+'%');
+      bar.setAttribute('aria-label','Inspect '+step.event+', '+step.available+' available');
+      bar.onclick=()=>el('timeline').querySelector('[data-event="'+step.event+'"]').click();
+    }
+  }
   const decision = el('decision'), list = el('timeline');
   decision.replaceChildren();
   list.replaceChildren();
@@ -50,6 +68,15 @@ function render() {
       panel.replaceChildren();
       add(panel,'h3',label(event.action)+' · '+label(finding.verdict));
       add(panel,'p',finding.reason.toLowerCase().replaceAll('_',' '));
+      if(event.target) add(panel,'p','Applies to event '+event.target);
+      if(!event.links.length) add(panel,'p','No matching mandate in this snapshot.','gap');
+      for(const link of event.links){
+        const line=add(panel,'div','',link.effect==='deny'?'chain blocked':'chain');
+        add(line,'b',link.issuer==='ROOT'?'Root':link.issuer);
+        add(line,'span',link.effect==='deny'?'prohibits →':link.issuer==='ROOT'?'grants →':'delegates →');
+        add(line,'b',link.actor);
+        add(line,'small',link.source);
+      }
       for (const [heading,refs] of [['Event and mandate',finding.supporting],['Adverse evidence',finding.opposing]]) {
         if (!refs.length) continue;
         add(panel,'h3',heading);
@@ -61,6 +88,9 @@ function render() {
     };
   }
   list.querySelector('[data-event="a"]').click();
+}
+for(const [id,mode] of [['early','absent'],['late','rechecked']]){
+  el(id).onclick=()=>{el('scenario').value=mode;render();};
 }
 el('scenario').onchange = render;
 render();

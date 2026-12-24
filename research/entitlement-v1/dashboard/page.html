@@ -15,6 +15,7 @@
 <label>Evidence scenario
 <select id="scenario">
 <option value="verified">Verified authority</option>
+<option value="delegated">Delegated authority</option>
 <option value="absent">Missing release authority</option>
 <option value="rechecked">Later knowledge snapshot</option>
 <option value="conflict">Conflicting mandates</option>
@@ -22,10 +23,16 @@
 </select></label>
 </div>
 <section id="decision" aria-live="polite" aria-atomic="true"></section>
+<section class="compare" aria-label="Knowledge comparison">
+<div><h2>Same request, different knowledge</h2>
+<p>Effective cutoff stays at March 20, 12:00 UTC. Compare independent reviews.</p></div>
+<div class="switch"><button id="early">Mar 20 · 12:00 UTC</button><button id="late">Mar 21 · 09:00 UTC</button></div>
+<p id="delta" aria-live="polite"></p>
+</section>
 <div class="panels">
-<section><h2>Event history</h2><p id="dates"></p>
-<div id="timeline"></div></section>
-<section><h2>Source inspection</h2><p>Select an event to inspect the recorded proof.</p><div id="proof" aria-live="polite"></div></section>
+<section><h2>Event timeline</h2><p id="dates"></p>
+<div id="chart"></div><div id="timeline"></div></section>
+<section><h2>Authority &amp; sources</h2><p>Select an event to inspect the recorded proof.</p><div id="proof" aria-live="polite"></div></section>
 </div>
 <details><summary>Snapshot identity</summary><p>SHA-256 of the visible synthetic input</p><code id="digest"></code></details>
 <footer>Illustrative decisions only. No billing, approval or changes to an account.</footer>
