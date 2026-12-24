@@ -1,0 +1,5 @@
+# Private author instructions
+
+Write six unrelated fictional fixed-price project requests using only your assigned briefs. Use your own wording and different event structures. Do not use AI, real contracts, public rehearsal cases or one template with changed numbers. For each packet include a short request, its unit and quantity, project and service, effective date and known-by date (both UTC end of day), and relevant fictional records. Give every document its own source ID, revision, effective date and recorded date. Keep a separate private chronology if records arrive late. The custodian prepares the visible version. No answer hints, category labels, real names or author comments in visible files.
+
+Use at most 20 visible records and 12,000 UTF-8 source bytes per packet. Revise rather than cutting contrary evidence. Cover the assigned issue without telling the reviewer what to decide. Do not submit a solution or discuss your case with reviewers. Send drafts only through the private channel assigned by the coordinator.
