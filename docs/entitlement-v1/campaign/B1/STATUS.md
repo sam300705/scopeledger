@@ -17,3 +17,11 @@ Repository root checks passed:
 - pnpm run build (dynamic route classification warning)
 
 Next verify completed B2 and P1 deliverables against the shared base. At inspection P1 had only its initial audit and B2 had no flight branch. No private session, human trial, hosted test or production release performed. No implementation contract released.
+
+## Integration checkpoint 1 · research/sl-flight-review-v1
+
+- B1 f9c6a8e5bdd58960ae51719756729bbf9281b5fe with matched-view and load checks added here. 21 tests passed. Operator index links manual authority and P1 worksheet separately from the neutral form.
+- B2 f831231326b28bbd776b91baa53f1efdd431f1c5 public audit only. Two tests passed, 27 matrix labels matched. Interactive evidence materials pending.
+- P1 c7301837972581b9a6f271a996770f4e4a1d3b25. Five verifier tests, eight temporal tests, five assurance tests, one disposable recovery test and browser/print checks passed. Identified zero-duration risk addressed upstream in screening, preserving raw measure API.
+- Reproduce from campaign directory with (cd B1 && python3 -B -m unittest discover), (cd B2 && python3 -B audit.py && python3 -B -m unittest), (cd P1 && python3 -B -m unittest && node --test temporal.mjs recovery.mjs && python3 -B assurance.py && python3 -B browser.py).
+- Next recheck remote owner commits, integrate remaining work and run the combined rehearsal. Keep hidden evidence and identities outside the repository.

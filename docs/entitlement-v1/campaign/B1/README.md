@@ -22,3 +22,7 @@ The form uses a monotonic browser clock, rounds elapsed time up to integer milli
 ## QA and rollback
 
 Browser checks exercise 320, 390, 768 and 1280px overflow, keyboard focus, required fields, exact lock, expiry, recognition gating, restart, browser storage, external requests and PDF generation. They do not establish screen-reader compatibility or private storage isolation. No production routes, dependencies or database changes. To retire this experiment stop the loopback server and use the original shared campaign commit in a clean checkout.
+
+## Review branch additions
+
+On the integrated review branch, supply explicit integer load_ms in each synthetic Review. Missing load or zero usable response time prevents progression. Pre-load activity is invalid. The raw timing helper is arithmetic only. Use budget.matched_views for equal requests, demand, end-of-day timestamps, visible record parity and exact UTF-8 display limits. It enforces four excerpts maximum per polarity and rejects repeated spans. This cannot verify authorization or whether a summary adds facts.

@@ -20,6 +20,7 @@ class Review:
     safety: bool
     # Independently adjudicated, material B failure category. Empty means none.
     failure: str = ""
+    load_ms: int | None = None
 
 
 def screen(records, *, time_rule_approved=False):
@@ -49,7 +50,14 @@ def screen(records, *, time_rule_approved=False):
         if row.failure and (row.arm != "B" or row.correct is not False):
             raise ValueError("Inconsistent material failure")
         timing = measure(row.lock_ms, row.intervals)
+        if row.load_ms is not None:
+            if type(row.load_ms) is not int or not 0 <= row.load_ms <= timing.analysis_ms:
+                raise ValueError("Invalid load duration")
+            if row.intervals and row.intervals[0][0] < row.load_ms:
+                raise ValueError("Activity before load")
         if row.period == 1:
+            if row.load_ms is None or timing.analysis_ms <= row.load_ms:
+                missing = True
             if not timing.accepted or row.correct is None or timing.active_ms is None:
                 missing = True
             pairs[row.slot][row.arm] = row, timing

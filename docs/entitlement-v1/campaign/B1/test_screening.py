@@ -8,7 +8,7 @@ class Screen(unittest.TestCase):
     def setUp(self):
         with SCHEDULE.open() as f:
             self.rows = [Review(int(r["period"]), r["family_slot"], r["reviewer"],
-                                r["arm"], 299999, (), True, False)
+                                r["arm"], 299999, (), True, False, load_ms=0)
                          for r in csv.DictReader(f)]
         self.b = [i for i, r in enumerate(self.rows) if r.period == 1 and r.arm == "B"]
 
@@ -29,8 +29,14 @@ class Screen(unittest.TestCase):
     def test_missing_and_safety(self):
         self.assertEqual(screen(self.rows[1:]), "INCONCLUSIVE")
         self.assertEqual(screen([replace(self.rows[-1], safety=True)]), "STOP")
-        for change in [dict(intervals=None), dict(correct=None), dict(lock_ms=600001)]:
+        for change in [dict(load_ms=None), dict(lock_ms=0), dict(intervals=None), dict(correct=None), dict(lock_ms=600001)]:
             self.assertEqual(screen([replace(self.rows[0], **change), *self.rows[1:]]), "INCONCLUSIVE")
+
+    def test_load(self):
+        for change in [dict(load_ms=300000), dict(load_ms=-1),
+                       dict(load_ms=20, intervals=((1,30),))]:
+            with self.assertRaises(ValueError):
+                screen([replace(self.rows[0], **change), *self.rows[1:]])
 
     def test_activity(self):
         for n in [479999,480000]:
