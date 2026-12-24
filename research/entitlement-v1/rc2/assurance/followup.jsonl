@@ -1,0 +1,8 @@
+{"name":"control","outcome":"review","amounts":{"available":8,"covered":6,"excessForReview":0},"reason":"COMPLETE","findings":["VALID_PATH"]}
+{"name":"invalid-root","outcome":"review","amounts":{"available":8,"covered":6,"excessForReview":0},"reason":"COMPLETE","findings":["VALID_PATH"]}
+{"name":"no-priority","outcome":"clarify","amounts":null,"reason":"AUTH_UNKNOWN","findings":["RULE_CONFLICT"]}
+{"name":"missing-notice","outcome":"review","amounts":{"available":8,"covered":6,"excessForReview":0},"reason":"COMPLETE","findings":["VALID_PATH"]}
+{"name":"received-later","outcome":"review","amounts":{"available":8,"covered":6,"excessForReview":0},"reason":"COMPLETE","findings":["VALID_PATH"]}
+{"name":"cap-only","outcome":"clarify","amounts":null,"reason":"AUTH_UNKNOWN","findings":["AGGREGATE_LIMIT"]}
+{"name":"cap-opposition","outcome":"refuse","amounts":null,"reason":"AUTH_DENIED","findings":["CONTROLLING_BAR"]}
+{"name":"approval-opposition","outcome":"refuse","amounts":null,"reason":"AUTH_DENIED","findings":["CONTROLLING_BAR"]}

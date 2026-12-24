@@ -1,0 +1,9 @@
+# Boundaries of inference
+
+The unit is a structured public synthetic call. IDs are distinct but the same authors, event vocabulary, March calendar and heavily shared templates create dependence. The catalog intentionally overrepresents boundary conditions. Dividing matches by rows describes this catalog only. Repeating a public comparison after a fix measures regression. It cannot estimate independent future performance.
+
+Both the evaluator and resolver depend on common policy. The benchmark author knew V1 implementation details and public status descriptions. The harness reuses independent V1 arithmetic and construction utilities. Stubs target known predicates. The grant and reservation property generator does not exhaust graphs, arbitrary mixed corrections, overlapping precedence, temporal combinations or unlimited input sizes. Properties can all pass while ordinary scenarios expose defects.
+
+Integrity checks cover exact returned excerpts and eligibility. Matching bytes do not establish legal meaning or the authenticity of actor or source. Scoring checks some required provenance, without proving optimal relevance or full coverage. Reason spelling and natural language utility remain manual questions. Serialized input checks miss restored transient writes. Output comparisons cannot rule out logging or timing differences. Loader restrictions still depend on the caller. Browser automation is limited to offline interaction.
+
+The V2 types cannot directly express currency conversion, indirect survival bypass, pooled multi-actor budgets, quorum alternatives or automatic chained priority policy. No evidence here justifies implicit defaults. Preserve fresh independent family authorship, separate expert adjudication, masked material, consent, matched evidence budgets, preregistered first-exposure outcomes and harm tracking under separate authorization for any human study. No customer, private study, commercial or production activity was performed.
