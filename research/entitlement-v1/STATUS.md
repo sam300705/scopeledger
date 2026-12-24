@@ -1,0 +1,20 @@
+# Integration lead record
+
+The owner explicitly approved synthetic implementation before human research after considering Independent Deep Research Review 2.0. Adopt its sequencing recommendation while preserving human validation for claims about usability, accuracy in real work and comparative benefit. No production changes or study authorization.
+
+| Snapshot | Commit |
+|---|---|
+| Application comparison | 29853b3e3f2614f7e40ec3795efff7dc54ea59b4 |
+| Flight review | 416b86f12ee20e8bef9aff519e4f55782e491a8a |
+| Pilot operations common parent | e3878ac1b46a8f3f61618572750176cdb1049dbc |
+| B1 | 9069ef69ca83c34aad1297f414797a74f66655b8 |
+| B2 | bb35d74fa4fc2fde16f9c7859f46bac328c3866a |
+| P1 | 1644549643e1305bc1176afe575dbd771117d073 |
+| Consolidated public research tree | e2c3cc438cb7789dd370dfd7ac9b9c19ba8a0b5f |
+| Frozen research/sl-engine-v1 | c62d3d5b7a8430963e517517c70edaf5ac5bc244 |
+
+All pilot branches have the same parent and disjoint campaign paths. B2 and P1 subtrees copied unchanged alongside B1. B1 preflight passed, B1 11, B2 27 and P1 31 pilot operations tests passed, roster 48. Human readiness is still unverified.
+
+Lead branch research/sl-engine-lead. Node 24.22.3 passed 63 tests including the seeded sweep. Strict JS checking against TypeScript ports passed with TypeScript 5.9.3 and @types/node 22.19.19. Chromium exercised five scenarios at widths 320, 390, 768 and 1280. No network requests. Reproduction commands in README.md.
+
+Open work for the next independent review includes the Plus 1 reference projector and concurrency simulation, Plus 2 evaluation vectors, reconciliation of mismatches and agreement on remaining aggregate limits, continuity and expiry policies. No independent submission assumed. Freeze a candidate only after this review. Preserve the old manual and application baselines, separate blinded materials and require owner approval for any human or product work.
