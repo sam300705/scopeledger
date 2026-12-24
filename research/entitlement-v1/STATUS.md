@@ -46,3 +46,7 @@ Lead preview target: 89 Node tests, two strict resolver entry points, browser su
 ## CAP-18, CAP-19 and CAP-20 · integrated
 
 Independent packages imported unchanged at f96be7a7e4e62b817ebcb9041c0f1ab0e6c9adce. Verified P1 691eee981fc87423ce52eb7857a43d25517aba85 and P2 2888816d19be1dd898dd91865777882c6f98d28d against the shared base. P2 scorer and vectors unchanged since 46398150807080b0b0e2a0d2afc6ddf8d23bb257. Pinned original result reproduced byte for byte. Fixed scope-order leak, grouped clarification, loader error handling and mixed-query comparison. Current gate covers 95 lead tests, both independent suites and evaluation/acceptance.mjs. Original evaluations retained. CAP-30 pending clean integrated export.
+
+## CAP-30 · synthetic RC1 accepted
+
+The pending clean check above is resolved. Completed CAP-18 through CAP-20 and CAP-30 for public synthetic scope. See RC1.md for the pinned evidence, decisions, exceptions and rollback. Run sh accept.sh for the combined gate. No real-world signoff or deployment.

@@ -1,5 +1,7 @@
 # ScopeLedger · Synthetic resolver preview
 
+**Current status** · [Synthetic RC1 accepted](RC1.md). Run `sh accept.sh` for integrated verification. The earlier independent reports describe the original lead.
+
 This is the research lead's implementation against the frozen [v1 contract](contracts/README.md). It never connects to the application, takes a commercial action or reads participant material. The review question is whether a single verified scope can cover a request at effective time T given knowledge at K.
 
 ## Run locally
