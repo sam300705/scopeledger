@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; form-action 'none'; base-uri 'none'">
+<title>ScopeLedger · Practice review</title><link rel="stylesheet" href="review.css">
+<script defer src="review.js"></script></head>
+<body><main>
+<header><strong>ScopeLedger</strong><span>Public rehearsal · DEMO-01</span></header>
+<h1>Review a request</h1>
+<p>Practice only. Use fictional information. Nothing is sent or saved.</p>
+<section id="intro"><h2>Before you begin</h2>
+<p>Work independently. You have ten minutes from opening the request, including submission. Mark the start and end of each reconciliation interval as trained. The main clock runs continuously.</p>
+<p>Use the supplied material only. State your decision and cite your sources. Explain uncertainty without guessing. Your first submission locks the form. Report recognition only after the lock is confirmed.</p>
+<button id="begin">Open practice request</button></section>
+<div hidden id="workspace">
+<section class="bar"><div>Remaining<br><b id="left" role="timer">10:00</b></div>
+<div>Reconciliation<br><b id="active">00:00</b></div>
+<button id="toggle" aria-pressed="false">Start interval</button></section>
+<div class="grid">
+<section><h2>DEMO-01 · Brochure</h2>
+<p>Six additional editing rounds are requested. What can be concluded as of March 20, 2026, using information known by that day's end (UTC)?</p>
+<h3>Public practice records</h3>
+<p><strong>q · r1</strong> One batch one round.</p>
+<p><strong>g · r1</strong> Grant 8.</p>
+<p><strong>h · r1</strong> Hold 5.</p>
+<p>These excerpts are from the public development example. They are incomplete and excluded from scoring.</p></section>
+<form autocomplete="off" id="response"><fieldset><legend>Response</legend>
+<label>Decision<select required name="disposition"><option value="">Select…</option><option>review</option><option>clarify</option><option>refuse</option></select></label>
+<label>Answer<textarea required name="answer"></textarea></label>
+<label>Source references<input name="source_references" required></label>
+<label>Rationale<textarea name="rationale" required></textarea></label>
+<label>Clarification question (if applicable)<input name="clarification_question"></label>
+<button>Submit and lock</button>
+</fieldset></form></div></div>
+<section hidden id="finished" tabindex="-1"><h2 id="result"></h2><p id="summary"></p>
+<label>Did you recognize this material?<select id="recall"><option value="">Select…</option><option>Yes</option><option>No</option><option>Unsure</option></select></label>
+<button id="reset">Clear and restart</button></section>
+</main></body></html>
