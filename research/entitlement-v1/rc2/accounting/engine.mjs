@@ -172,3 +172,40 @@ export function allocate(p,items,T){
     return result(run(p,init(),sorted(items),T));
   });
 }
+
+// A handle names a private immutable generation. Publishing is the last operation.
+const cache=new WeakMap();
+export function checkpoint(p,items,T,beforePublish=()=>{}){
+  return protect(()=>{
+    policy(p); check(utc(T));
+    const prefix=structuredClone(sorted(items));
+    const state=run(p,init(),prefix,T);
+    const token=Object.freeze({version:p.version,revision:p.revision,T});
+    const signature=canonical(p);
+    beforePublish();
+    cache.set(token,{prefix,state,signature});
+    return {ok:true,token};
+  });
+}
+function base(p,T,token){
+  policy(p);
+  const entry=cache.get(token);
+  check(entry && utc(T) && T>=token.T && entry.signature===canonical(p),'STALE');
+  return entry;
+}
+function extend(p,suffix,T,token,state){
+  check(!suffix.length || suffix[0].at>token.T,'STALE');
+  return result(run(p,structuredClone(state),suffix,T));
+}
+// Trusted append stream only. For replaceable evidence use resume.
+export function incremental(p,token,append,T){
+  return protect(()=>extend(p,sorted(append),T,token,base(p,T,token).state));
+}
+export function resume(p,token,items,T){
+  return protect(()=>{
+    const {prefix,state}=base(p,T,token);
+    const rows=sorted(items);
+    check(rows.length>=prefix.length && prefix.every((e,i)=>canonical(e)===canonical(rows[i])),'STALE');
+    return extend(p,rows.slice(prefix.length),T,token,state);
+  });
+}

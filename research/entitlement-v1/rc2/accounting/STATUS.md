@@ -5,3 +5,5 @@ Verified base 430b9d32007844572cfa287bf565610125328b5e, research/sl-rc2-p1. Only
 01–02 and compatibility foundation complete. node compatibility.mjs passed 20,125 corrected comparisons, two old zero-unit differences and TIE-1 reproduced. node --test ../../evaluation/*.test.mjs ../../reference-balance/*.test.mjs passed 136. See MODEL-V2.md for explicit experimental assumptions. Next implement buckets, corrections, expiry and precision, then history, snapshots, storage, independent assurance, visualization and final integration review. No captain contract acceptance assumed.
 
 03–05 and 10 implemented. node --test accounting.test.mjs passed 10. Two heaps manage open capacity and expiries. Conversion undo is separately gated. Precision requires explicit scale and exact time ratios. Next add snapshot and historical reconstruction with stale-prefix rejection.
+
+06–07 and 15 complete. node --test *.test.mjs passed 14. Reviews must bind both cutoffs and source revisions. Incremental assumes a trusted suffix. Use resume for replaceable evidence. Next exercise local transaction failures.
