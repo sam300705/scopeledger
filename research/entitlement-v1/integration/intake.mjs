@@ -43,11 +43,32 @@ function requireThat(ok, code = 'INVALID_INPUT') {
   if (!ok) throw new InputError(code);
 }
 
+/** Check the trusted inventory boundary before disclosing any diagnostic.
+ * @param {import('../contracts/index.js').Packet} p
+ * @param {import('../contracts/index.js').Scope} scope */
+export function bindScope(p,scope) {
+  requireThat(validScope(p?.scope) && canonical(p.scope) === canonical(scope),'ACCESS');
+  for (const group of Object.keys(fields)) {
+    const rows = Reflect.get(p,group);
+    if (!Array.isArray(rows)) continue;
+    for (const row of rows) {
+      if (utc(p.K) && utc(row?.recordedAt) && row.recordedAt > p.K) continue;
+      if (utc(p.T) && utc(row?.effectiveAt) && row.effectiveAt > p.T) continue;
+      requireThat(validScope(row?.scope),'ACCESS');
+      const s=row.scope;
+      // Only mandate applicability can vary within the trusted contract and period.
+      const bound=group==='mandates' ? {...s,project:scope.project,service:scope.service,
+        obligation:scope.obligation,revision:scope.revision} : s;
+      requireThat(canonical(bound)===canonical(scope),'ACCESS');
+    }
+  }
+}
+
 /** @param {import('../contracts/index.js').Packet} p @param {import('../contracts/index.js').Scope} scope */
 export function intake(p, scope) {
+  bindScope(p,scope);
   requireThat(shape(p,'version policy scope T K demand sources events mandates withdrawals review'));
   requireThat(p.version === 1 && p.policy === 'synthetic-v1', 'UNSUPPORTED_VERSION');
-  requireThat(validScope(p.scope) && canonical(p.scope) === canonical(scope),'ACCESS');
   requireThat(utc(p.T) && utc(p.K) && scope.start <= p.T && p.T < scope.endExclusive && positive(p.demand));
   const r = p.review;
   requireThat(shape(r,'complete T K recordedAt rule precedence inventory') && r.complete === true &&
@@ -62,7 +83,7 @@ export function intake(p, scope) {
       if (row.recordedAt > p.K) continue;
       requireThat(utc(row.effectiveAt));
       if (row.effectiveAt > p.T) continue;
-      requireThat(validScope(row.scope) && canonical(row.scope) === canonical(scope), 'ACCESS');
+      requireThat(canonical(row.scope) === canonical(scope), 'MANDATE_SCOPE');
       requireThat(shape(row, common + extra) && id(row.id));
       if (byId.has(row.id)) {
         requireThat(group === 'events' && canonical(byId.get(row.id)) === canonical(row), 'ID_CONFLICT');

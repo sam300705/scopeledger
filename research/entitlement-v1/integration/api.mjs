@@ -22,10 +22,14 @@ export function evaluate(access,load){
 
 // Callers provide two complete independently reviewed snapshots, never a forged review.
 export function compare(access,before,after){
-  const left=evaluate(access,before);
+  let original, revised;
+  const left=evaluate(access,()=>original=structuredClone(before()));
   if(!left.decision?.visibleDigest) return unavailable();
-  const right=evaluate(access,after);
+  const right=evaluate(access,()=>revised=structuredClone(after()));
   if(!right.decision?.visibleDigest) return unavailable();
+  const base=p=>p.version===2?p.packet:p;
+  if(original.version!==revised.version || base(original).demand!==base(revised).demand)
+    return unavailable();
   const a=left.decision,b=right.decision;
   const ids=new Set([...a.findings,...b.findings].map(f=>f.event));
   const map=r=>new Map(r.findings.map(f=>[f.event,canonical(f)]));

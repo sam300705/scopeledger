@@ -1,0 +1,92 @@
+{
+  "seed": 20260320,
+  "counts": {
+    "normative": 181,
+    "anchor": 3,
+    "exploratory": 8,
+    "unsupported": 3
+  },
+  "normative": {
+    "passed": 181
+  },
+  "anchors": 3,
+  "properties": {
+    "permutation": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "retry": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "future": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "remove": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "tenant": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "usage": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "ban": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "repeat": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    }
+  },
+  "exploratoryDifferences": [
+    {
+      "id": "evidence-repeated",
+      "expected": "review",
+      "observed": "clarify",
+      "reason": "BAD_SPAN"
+    },
+    {
+      "id": "access-source",
+      "expected": "clarify",
+      "observed": "unavailable",
+      "reason": null
+    },
+    {
+      "id": "access-event",
+      "expected": "clarify",
+      "observed": "unavailable",
+      "reason": null
+    },
+    {
+      "id": "access-power",
+      "expected": "clarify",
+      "observed": "unavailable",
+      "reason": null
+    },
+    {
+      "id": "access-notice",
+      "expected": "clarify",
+      "observed": "unavailable",
+      "reason": null
+    }
+  ],
+  "unsupported": [
+    "identity-aggregateLimit",
+    "identity-currencyConversion",
+    "identity-revisionContinuity"
+  ]
+}

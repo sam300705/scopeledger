@@ -1,6 +1,6 @@
 import {authorize} from '../authority/index.mjs';
 import {decide} from '../integration/resolve.mjs';
-import {intake,canonical,hash,validScope,InputError,proofChecker,shape,utc,id,positive,requireThat as check} from '../integration/intake.mjs';
+import {bindScope,intake,canonical,hash,validScope,InputError,proofChecker,shape,utc,id,positive,requireThat as check} from '../integration/intake.mjs';
 
 const fields = new Map([
   ['cap','actor action maximum'], ['approval','actor action signer threshold'],
@@ -11,6 +11,12 @@ const fields = new Map([
 /** @param {import('./index.js').Envelope} envelope
  * @param {import('../contracts/index.js').Scope} scope */
 function prepare(envelope,scope) {
+  bindScope(envelope?.packet,scope);
+  if(Array.isArray(envelope.clauses)) for(const c of envelope.clauses){
+    if(utc(c?.recordedAt) && c.recordedAt>envelope.packet.K) continue;
+    if(utc(c?.effectiveAt) && c.effectiveAt>envelope.packet.T) continue;
+    check(validScope(c?.scope) && canonical(c.scope)===canonical(scope),'ACCESS');
+  }
   check(shape(envelope,'version packet clauses') && envelope.version===2 && Array.isArray(envelope.clauses));
   const {packet}=envelope;
   const carried = new Map();
@@ -59,8 +65,10 @@ function prepare(envelope,scope) {
 /** @type {import('./index.js').ResolveV2} */
 export const resolveV2=(access,load)=>{
   if(access?.allowed!==true || !validScope(access.scope)) return {outcome:'unavailable'};
+  let input;
+  try { input=load(); } catch { return {outcome:'unavailable'}; }
   try {
-    const {p,clauses,carried}=prepare(load(),access.scope);
+    const {p,clauses,carried}=prepare(input,access.scope);
     const findings=p.events.map(e=>{
       const active=clauses.filter(c=>c.effectiveAt<=e.effectiveAt);
       const evidence=[...e.evidence];
