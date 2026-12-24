@@ -21,7 +21,7 @@ class Browser(unittest.TestCase):
         self.addCleanup(driver.stop)
         browser = driver.chromium.launch(executable_path="/usr/bin/chromium")
         self.addCleanup(browser.close)
-        self.page = p = browser.new_page()
+        self.page = p = browser.new_context().new_page()
         self.errors = []
         base = f"http://127.0.0.1:{server.server_port}/"
         p.on("pageerror", lambda e: self.errors.append(str(e)))

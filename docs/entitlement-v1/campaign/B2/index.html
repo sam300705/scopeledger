@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'">
+<title>Evidence review · ScopeLedger</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="review.js"></script>
+</head>
+<body>
+<a class="skip" href="#request_id">Skip to worksheet</a>
+<header><div class="wrap"><strong><b aria-hidden="true">▤</b> ScopeLedger</strong><span>Public rehearsal &nbsp; / &nbsp; A only</span></div></header>
+<main class="wrap">
+<div class="intro"><div><h1>Evidence review</h1>
+<p>One act and one reference per sheet. Public text only. Entries are temporary.</p></div>
+<div class="actions" hidden><button id="print" type="button">Print blank</button><button id="clear" type="button">Reset sheet</button></div></div>
+<div class="layout">
+<aside><h2>Authority check · A only</h2><p>For each material act, use EVIDENCE.csv to record the following checks.</p><ul><li>Confirm access before retrieval. Record UTC effective cutoff T and knowledge cutoff K. Use only records known by K and acts effective by T.</li><li>Match tenant, client, project, baseline, obligation, service, period, target, revision, unit and currency. Verify source ID, revision, issuer and digest. Quote operative text and exceptions using zero-based UTF-8 byte ranges [start,end).</li><li>Bind the act to the actor and represented party. Independently verify power for this action under the controlling terms.</li><li>Trace each delegation to its root. Check authority at issuance, depth, scope, validity at use, withdrawal, notice and survival.</li><li>Check required form, co-signatures, conditions, amount, limit basis and inclusive or exclusive boundaries. Keep paths separate.</li><li>Confirm inventory completeness. Record adverse evidence, amendments, revision continuity, precedence and missing facts.</li><li>Record decision and reason. Permit only a complete valid path without unresolved material opposition. Deny only for a controlling bar or proven exclusion of every route. Otherwise mark unknown and ask one actionable question for the first decisive missing fact.</li></ul><p>Withhold all derived amounts unless every material act is permitted and history is complete.</p></aside>
+<form autocomplete="off" spellcheck="false" novalidate>
+<p id="format">Enter UTC times as YYYY-MM-DDTHH:MM:SSZ. Optional fractional seconds may use three digits.</p>
+<fieldset><legend><span>01</span>Request and scope</legend><div class="fields">
+<div><label for="request_id">Request ID</label><input id="request_id" name="request_id"></div>
+<div><label for="event_id">Event ID</label><input id="event_id" name="event_id"></div>
+<div><label for="project">Project</label><input id="project" name="project"></div>
+<div><label for="service">Service</label><input id="service" name="service"></div>
+<div><label for="contract">Contract revision</label><input id="contract" name="contract"></div>
+<div><label for="target">Target</label><input id="target" name="target"></div>
+<div><label for="T_utc">Effective cutoff T</label><input id="T_utc" name="T_utc" aria-describedby="format"></div>
+<div><label for="K_utc">Knowledge cutoff K</label><input id="K_utc" name="K_utc" aria-describedby="format"></div>
+</div></fieldset>
+<fieldset><legend><span>02</span>Actor and authority</legend><div class="fields">
+<div><label for="actor">Actor</label><input id="actor" name="actor"></div>
+<div><label for="represented_party">Represented party</label><input id="represented_party" name="represented_party"></div>
+<div><label for="valid_from_utc_inclusive">Valid from · inclusive</label><input id="valid_from_utc_inclusive" name="valid_from_utc_inclusive" aria-describedby="format"></div>
+<div><label for="valid_until_utc_exclusive">Valid until · exclusive</label><input id="valid_until_utc_exclusive" name="valid_until_utc_exclusive" aria-describedby="format"></div>
+<div class="wide"><label for="mandate">Mandate</label><textarea id="mandate" name="mandate" rows="2"></textarea></div>
+<div class="wide"><label for="chain">Delegation chain</label><textarea id="chain" name="chain" rows="2"></textarea></div>
+<div class="wide"><label for="limits">Authority limits</label><textarea id="limits" name="limits" rows="2"></textarea></div>
+</div></fieldset>
+<fieldset><legend><span>03</span>Evidence record</legend><div class="fields">
+<div><label for="source_id">Source ID</label><input id="source_id" name="source_id"></div>
+<div><label for="revision">Source revision</label><input id="revision" name="revision"></div>
+<div><label for="utf8_start_byte_inclusive">Start byte · inclusive</label><input id="utf8_start_byte_inclusive" name="utf8_start_byte_inclusive" inputmode="numeric"></div>
+<div><label for="utf8_end_byte_exclusive">End byte · exclusive</label><input id="utf8_end_byte_exclusive" name="utf8_end_byte_exclusive" inputmode="numeric"></div>
+<div class="wide"><label for="exact_quote">Exact quote</label><textarea id="exact_quote" name="exact_quote" rows="4"></textarea></div>
+<div><label for="polarity">Evidence polarity</label><input id="polarity" name="polarity"></div>
+<div><label for="issuer">Issuer and digest</label><input id="issuer" name="issuer"></div>
+<div class="wide"><label for="support">Supporting evidence</label><textarea id="support" name="support" rows="2"></textarea></div>
+<div class="wide"><label for="adverse">Counterevidence</label><textarea id="adverse" name="adverse" rows="2"></textarea></div>
+</div></fieldset>
+<fieldset><legend><span>04</span>Reviewer assessment</legend><div class="fields">
+<div class="wide"><label for="missing_facts">Missing facts</label><textarea id="missing_facts" name="missing_facts" rows="2"></textarea></div>
+<div class="wide"><label for="question">Clarification question</label><textarea id="question" name="question" rows="2"></textarea></div>
+<div><label for="decision">Manual disposition</label><input id="decision" name="decision"></div>
+<div class="wide"><label for="reason">Reason</label><textarea id="reason" name="reason" rows="2"></textarea></div>
+</div></fieldset>
+<button hidden id="check" type="button">Check formats</button>
+<p role="status" id="result"></p>
+</form></div></main>
+<dialog aria-labelledby="confirm"><h2 id="confirm">Clear all entries?</h2>
+<p>This cannot be undone.</p><button id="keep" autofocus>Keep editing</button> <button id="erase">Clear entries</button></dialog>
+</body></html>

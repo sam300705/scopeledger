@@ -26,3 +26,17 @@ Browser checks exercise 320, 390, 768 and 1280px overflow, keyboard focus, requi
 ## Review branch additions
 
 On the integrated review branch, supply explicit integer load_ms in each synthetic Review. Missing load or zero usable response time prevents progression. Pre-load activity is invalid. The raw timing helper is arithmetic only. Use budget.matched_views for equal requests, demand, end-of-day timestamps, visible record parity and exact UTF-8 display limits. It enforces four excerpts maximum per polarity and rejects repeated spans. This cannot verify authorization or whether a summary adds facts.
+
+## Reproduce the separated rehearsal packages
+
+From B1 run `python3 -B bundle.py /tmp/scopeledger-new` with a fresh output directory. It prints each ZIP checksum and refuses overwrites. Extract each ZIP separately. From its extracted root serve with `python3 -m http.server 8775 --bind 127.0.0.1`. Use one archive at a time, or separate ports. No internet or credentials are needed.
+
+| Package | Entry point | For |
+|---|---|---|
+| operator | campaign/B1/index.html | Facilitator only. Includes schedule and links to both tools. |
+| practice | campaign/B1/rehearsal.html | Neutral public exercise only, no worksheet or operator files. |
+| checklist | campaign/B2/index.html then campaign/P1/index.html | Manual aids only. Use the same opaque example ID. Never infer permission or copy an outcome automatically. |
+
+The rehearsal is deliberately incomplete. It is not a capture of the unchanged application. Practice the unknown path without reporting balances. For a second, separate arithmetic rehearsal use the permitted public example from the architecture. Do not make up a permission grant for the first request. Follow the runbook for a timed human check and use independent, private materials only after approval. Do not serve an operator package to reviewers.
+
+The preview echoes trusted conflict strings. For public rehearsal, budget.conflict_excerpts derives text exclusively from validated, visible opposing spans. Do not pass arbitrary review conflict prose or infer a clean history from absent spans. This check does not modify application behavior.

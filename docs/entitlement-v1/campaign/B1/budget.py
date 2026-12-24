@@ -88,3 +88,9 @@ def matched_views(left, right, *, tenant, cutoff, known):
                 raise ValueError("Highlight budget exceeded")
             counts[side] += 1
     return result
+
+
+def conflict_excerpts(view, **context):
+    """Rebuild practice conflict text only from verified opposing highlights."""
+    matched_views(view, view, **context)
+    return tuple(quote for _, _, _, _, quote, side in view["highlights"] if side == "oppose")

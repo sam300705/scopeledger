@@ -74,6 +74,7 @@ with sync_playwright() as pw:
     assert page.locator('fieldset').count() == 2
     assert page.locator('fieldset:last-child [name=record_id]:focus').count()
     page.keyboard.type('SECOND')
+    assert page.locator("fieldset").last.locator("[name=quantity]").input_value() == ""
     page.locator('textarea').first.fill('quote '*80+'ENDMARK')
     output = print_text(page)
     assert output.count('\f') >= 2 and all(x in output for x in ['SECOND','ENDMARK','NULL','<b>public</b>'])
@@ -90,6 +91,7 @@ with sync_playwright() as pw:
         page.click('#reset')
         assert page.input_value('[name=project]') == ('' if accept else '<b>public</b>')
     page.fill('[name=review_id]', 'scratch')
+    assert page.evaluate("async()=> !(localStorage.length || sessionStorage.length || document.cookie || (await indexedDB.databases()).length || (await caches.keys()).length)")
     page.reload()
     assert not page.input_value('[name=review_id]')
     assert page.evaluate('async()=> !(localStorage.length || sessionStorage.length || document.cookie || (await indexedDB.databases()).length || (await caches.keys()).length)')

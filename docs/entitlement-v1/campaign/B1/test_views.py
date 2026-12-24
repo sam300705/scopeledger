@@ -40,3 +40,13 @@ class Views(unittest.TestCase):
         self.context["known"] = "2026-03-21T00:00:00.000Z"
         with self.assertRaises(ValueError):
             self.check()
+
+    def test_conflicts_use_only_visible_citations(self):
+        from budget import conflict_excerpts
+        view = dict(self.view, highlights=[("g","r1",0,2,"é","oppose")])
+        self.assertEqual(conflict_excerpts(view, **self.context), ("é",))
+        for patch in [dict(conflicts=["later text"]),
+                      dict(highlights=[("later","r2",0,2,"é","oppose")]),
+                      dict(highlights=[("g","r1",0,2,"other","oppose")])]:
+            with self.assertRaises(ValueError):
+                conflict_excerpts(dict(view, **patch), **self.context)
