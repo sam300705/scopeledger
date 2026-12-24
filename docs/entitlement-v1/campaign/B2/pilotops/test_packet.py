@@ -8,21 +8,7 @@ from pathlib import Path
 
 import packet as p
 
-DAY = '2026-03-20T23:59:59.999Z'
-NEXT = '2026-03-21T00:00:00.000Z'
-
-
-def example():
-    # B1/test_views.py public Editing vector with dummy scope IDs.
-    scope = dict(tenant='demo', project='P', contract='C', service='Editing',
-                 unit='round', timezone='UTC', cutoff=DAY, known=DAY)
-    base = dict(version=p.VERSION, scope=scope)
-    record = dict(tenant='demo', source='g', revision='r1', recorded=DAY,
-                  effective=DAY, text='é'*1001)
-    view = dict(records=[record], demand=6, request='Editing', summary='', highlights=[])
-    packet = dict(base, view=view)
-    return (copy.deepcopy(dict(base, sha256=p.digest(packet))),
-            copy.deepcopy(dict(base, records=[record])), packet)
+from practice import DAY, NEXT, example
 
 
 class Packet(unittest.TestCase):
@@ -73,6 +59,8 @@ class Packet(unittest.TestCase):
         self.rows.append(amendment)
         self.pin['sha256'] = p.digest(self.packet)
         self.assertEqual(self.run_check()['records'], 2)
+        self.rows.reverse()
+        self.bad('reordered')
 
     def test_ids_and_revisions(self):
         for rev in ('r1', 'r2'):
@@ -199,3 +187,67 @@ class Packet(unittest.TestCase):
                 self.assertEqual(result.stdout, b'')
                 self.assertNotIn(b'CANARY', result.stderr)
                 self.assertNotIn(b'Traceback', result.stderr)
+
+    def test_two_independent_views(self):
+        other = copy.deepcopy(self.packet)
+        other['view']['highlights'] = [['g', 'r1', 0, 2, 'é', 'oppose']]
+        other_pin = dict(self.pin, sha256=p.digest(other))
+        result = p.compare(self.pin, self.history, self.packet, other_pin, other)
+        self.assertEqual(result['source_digest'], self.run_check()['source_digest'])
+        for field, value in [('demand', 1), ('request', 'CANARY')]:
+            other['view'][field] = value
+            other_pin['sha256'] = p.digest(other)
+            with self.assertRaisesRegex(p.Invalid, 'paired request'):
+                p.compare(self.pin, self.history, self.packet, other_pin, other)
+            other['view'][field] = self.view[field]
+
+    def test_bad_shapes(self):
+        for field in ('records', 'summary', 'request', 'highlights'):
+            original = self.view[field]
+            for value in (False, None, {}, 42):
+                self.view[field] = value
+                self.bad('records|summary|request|highlight')
+            self.view[field] = original
+        self.view['highlights'] = [['g', 'r1']]
+        self.bad('highlight fields')
+        self.packet['version'] = 'other'
+        self.bad('version')
+
+    def test_redacted_json_and_history(self):
+        with tempfile.TemporaryDirectory() as folder:
+            paths = [Path(folder)/str(i) for i in range(3)]
+            for path, item in zip(paths, (self.pin, self.history, self.packet)):
+                path.write_text(json.dumps(item))
+            def cli():
+                return subprocess.run([sys.executable, '-B', p.__file__, *paths, paths[0], paths[2]],
+                                      capture_output=True)
+            result = cli()
+            self.assertEqual(result.returncode, 0)
+            self.history['records'].append(dict(self.rows[0], source='CANARY', text='CANARY', recorded=NEXT))
+            paths[1].write_text(json.dumps(self.history))
+            self.assertEqual(cli().stdout, result.stdout)
+            self.history['records'][1]['recorded'] = 'CANARY'
+            paths[1].write_text(json.dumps(self.history))
+            failed = cli()
+            self.assertEqual(failed.returncode, 1)
+            self.assertEqual(failed.stdout, b'')
+            self.assertNotIn(b'CANARY', failed.stderr)
+
+    def test_canonical_day_end(self):
+        self.assertEqual(p.utc_end('2026-03-20'), DAY)
+        self.assertEqual(p.utc_end('2024-02-29'), '2024-02-29T23:59:59.999Z')
+        for bad in ('2026-02-29', '2026-3-20', DAY, '2026-03-20+05:30', False):
+            with self.assertRaises(p.Invalid):
+                p.utc_end(bad)
+        self.pin['scope']['known'] = DAY.replace('999Z', '998Z')
+        self.bad('day end')
+
+    def test_history_scope_and_visibility(self):
+        late = dict(self.rows[0], source='late', recorded=NEXT, text='x'*12001)
+        self.history['records'].append(late)
+        self.assertEqual(self.run_check()['source_bytes'], 2002)
+        late['tenant'] = 'other'
+        self.bad('tenant')
+        late['tenant'] = 'demo'
+        late['revision'] = None
+        self.bad('revision')

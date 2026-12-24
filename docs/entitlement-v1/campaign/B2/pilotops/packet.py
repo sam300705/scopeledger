@@ -58,6 +58,12 @@ def identifier(value, where):
     require(type(value) is str and re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,63}', value), where)
 
 
+def utc_end(date):
+    require(type(date) is str and re.fullmatch(r'[0-9]{4}-[0-9]{2}-[0-9]{2}', date),
+            'UTC calendar date')
+    return time(date + 'T23:59:59.999Z', 'calendar date')
+
+
 def time(value, field, day=False):
     try:
         budget.instant(value)
@@ -84,16 +90,16 @@ def visible(records, scope, history=False):
     for row in records:
         shape(row, RECORD, 'record')
         require(row['tenant'] == scope['tenant'], 'record tenant')
+        for field in ('source', 'revision'):
+            identifier(row[field], 'record ' + field)
+        encoded(row['text'], 'record text')
         recorded = time(row['recorded'], 'recorded')
         effective = time(row['effective'], 'effective')
         if recorded > scope['known'] or effective > scope['cutoff']:
             require(history, 'record outside visible cutoffs')
             continue
-        for field in ('source', 'revision'):
-            identifier(row[field], 'record ' + field)
         require(row['source'] not in sources, 'duplicate source or conflicting revision')
         sources.add(row['source'])
-        encoded(row['text'], 'record text')
         result.append(row)
     require(1 <= len(result) <= 20, 'visible record count')
     require(sum(len(r['text'].encode()) for r in result) <= 12000, 'source byte budget')
@@ -163,12 +169,25 @@ def validate(pin, history, packet):
                 packet_digest=pin['sha256'], explanation='Visible snapshot matches the public rehearsal pin.')
 
 
+def compare(pin, history, packet, other_pin, other_packet):
+    left = validate(pin, history, packet)
+    validate(other_pin, history, other_packet)
+    context = {key: pin['scope'][key] for key in ('tenant', 'cutoff', 'known')}
+    try:
+        budget.matched_views(packet['view'], other_packet['view'], **context)
+    except ValueError:
+        raise Invalid('paired request or source mismatch') from None
+    return dict(records=left['records'], source_bytes=left['source_bytes'],
+                source_digest=left['source_digest'], explanation='Both public views match the shared inputs.')
+
+
 def main(paths):
-    if len(paths) != 3:
-        print('Usage: python -B packet.py PIN HISTORY PACKET', file=sys.stderr)
+    if len(paths) not in (3, 5):
+        print('Usage: python -B packet.py PIN HISTORY PACKET [OTHER_PIN OTHER_PACKET]', file=sys.stderr)
         return 2
     try:
-        report = validate(*(load(p) for p in paths))
+        run = compare if len(paths) == 5 else validate
+        report = run(*(load(p) for p in paths))
     except Invalid as error:
         print('HOLD | ' + str(error), file=sys.stderr)
         return 1
