@@ -5,3 +5,5 @@ Base c62d3d5b7a8430963e517517c70edaf5ac5bc244 verified from research/sl-engine-v
 01 complete. node --check vectors.mjs and inline state count and conservation assertions passed on four hand traces. 21 rejection vectors. See MATHEMATICS.md for assumptions. Next implement 02–03 and push tests before any lead inspection, then adapters, simulation, generated checks, mutations, benchmark, differential review, visualization and final evidence. No production or human validation.
 
 02–03 complete. Vector checkpoint 7f518bf. node --test project.test.mjs passed 27 tests including all locked examples. BigInt with residual maps and immutable steps. Upstream deduplication required. No lead inspection yet. Next implement admission, historical reconstruction and stream simulation.
+
+04–06 complete after projector checkpoint 68fcff3. node --test passed 35/35. Four March horizons, late corrections, hidden/absent equivalence, exact retries, 14 competing write orders and injected aborts. Review permission is an external premise, no real isolation claim. Next build independent aggregate oracle and mutation checks.
