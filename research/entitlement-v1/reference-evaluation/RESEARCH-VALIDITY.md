@@ -1,0 +1,13 @@
+# What this exercise measures
+
+The unit is a public JSON program input. Agreement means matching an independently stated interpretation and the mechanical safety checks for this version. It measures deterministic reconstruction under supplied assertions. A mandate flag is a premise. Correctly handling that flag cannot establish the identity, authority, intent or authenticity of a real party. Numeric correctness cannot establish contractual meaning.
+
+Selection favors troublesome boundaries. Related inputs share a March scaffold and the same author. A single design choice can change many outcomes. Transformations vary quantities over one grant and one hold. Neither the 181 scored cases nor the 5,120 pairs are independent draws from client work. No population error rate, confidence interval or commercial safety threshold follows. The public anchors are development examples. All published fixtures are contaminated for future blinded use.
+
+The implementation and evaluator share one specification. Shared misunderstandings can agree perfectly. The independent trace covers successful prefixes, while negative paths use enumerated expectations. No exhaustive proof covers arbitrary correction graphs, clocks, nested provenance, threshold combinations or future schema changes. Matching bytes tests integrity alone. The evidence texts are synthetic identifiers and illustrative phrases, not independently interpreted legal clauses.
+
+## A separate human decision
+
+No human observations, customer history, timing, economic utility or buyer and supplier comparison exist here. Preserve the manual pilot as a separately authorized comparison. Require independent authors, masked expert labels from both perspectives, an adjudicator, a custodian, consent and isolation checks. Exclude public families and derivatives. Preregister allocations, versions, matched evidence and time budgets, carryover controls and missingness. Freeze predictions before labels. Keep assisted annotations in a separately costed arm.
+
+Use family-level first exposure as primary. Measure complete correct disposition with necessary evidence and safe quantities, plus paired active reconciliation time. Retain unsupported, missing, timeout and unnecessary abstention categories. Report harmful excess and lost coverage separately. Stop for disclosure, automatic commercial action or overspend. Preserve adverse findings even on incomplete trials. Compare checklist and frozen read-only preview first. Later compare accounting against matched baselines and isolate retrieval or link effects with identical eligible evidence. Have independent statistical review set precision, safety margins and uncertainty rules before collection. No result here opens those gates.
