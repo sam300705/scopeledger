@@ -35,3 +35,7 @@ Recheck B2 for remaining security and documentation work. Independent human timi
 ## Baseline comparison boundary
 
 Three public characterization tests passed under Node 24.22.3. Application directories app, features, lib and db have no diff against 29853b3. See OWNER-REVIEW.md for proposed UTC workspace control and pending human requirements.
+
+## Final public assembly
+
+B2 fe39c02eab4252e22ba10ed21f71bb9b4228fdc4 integrated unchanged with security and QA handoff. Five B2 tests and browser/print checks passed. All 25 B1 Python tests passed again. Three ZIPs rebuilt using final worksheet assets. P1 remains 39c40c5a752fbcbc578513c4b4d37a7adcf7315f. Treat B2/SECURITY.md as local findings only. No live identity, revocation, isolation, retention, independent accessibility or human timing signoff. No further seat handoffs required for this stage. Next dependency is owner and custodian action in OWNER-REVIEW.md.

@@ -47,7 +47,8 @@ if __name__ == '__main__':
         batch = json.loads(sys.stdin.buffer.read().decode('utf8'), object_pairs_hook=unique)
         if not isinstance(batch, dict) or set(batch) != {'source_id', 'revision', 'text', 'references'}:
             raise ValueError('expected source_id, revision, text and references')
-        print(verify(**batch), 'exact spans')
+        count = verify(**batch)
+        print(count, 'exact span' if count == 1 else 'exact spans')
     except UnicodeError:
         sys.exit('Invalid Unicode input')
     except (ValueError, RecursionError) as error:
