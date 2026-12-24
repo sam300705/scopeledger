@@ -16,7 +16,15 @@ export const resolve = (access,load) => {
       reason:error.message,question:'Can the custodian supply a complete, verified snapshot for these cutoffs?'};
   }
   const findings = p.events.map(event => authorize(event,p));
-  const base = {visibleDigest:hash(canonical(p)),T:p.T,K:p.K,findings};
+  return decide(p,findings,hash(canonical(p)));
+};
+
+/** @param {import('../contracts/index.js').Packet} p
+ * @param {import('../contracts/index.js').Finding[]} findings
+ * @param {string} digest
+ * @returns {import('../contracts/index.js').Decision} */
+export function decide(p,findings,digest) {
+  const base = {visibleDigest:digest,T:p.T,K:p.K,findings};
   /** @param {string} reason @param {string} question @param {'clarify'|'refuse'} [outcome] */
   const stop = (reason,question,outcome='clarify') => ({...base,outcome,reason,amounts:null,question});
   if (findings.some(f => f.verdict === 'denied'))

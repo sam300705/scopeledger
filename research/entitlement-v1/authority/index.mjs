@@ -1,5 +1,7 @@
-/** @type {import('../contracts/index.js').Authorize} */
-export const authorize = (act, packet) => {
+/** @param {import('../contracts/index.js').Act} act
+ * @param {import('../contracts/index.js').Packet} packet
+ * @param {{child:string,withdrawal:string,proof:import('../contracts/index.js').Ref[]}[]} [survival] */
+export const authorize = (act, packet, survival=[]) => {
   const supporting = [...act.evidence];
   /** @type {import('../contracts/index.js').Ref[]} */
   const opposing = [];
@@ -16,7 +18,7 @@ export const authorize = (act, packet) => {
     const adverse = [];
     /** @param {string} status @param {string} reason */
     const finish = (status,reason) => ({status,reason,refs,adverse});
-    let m = leaf;
+    let m = leaf, child = "";
     while (true) {
       if (seen.has(m.id)) return finish('uncertain','DELEGATION_CYCLE');
       seen.add(m.id);
@@ -27,6 +29,8 @@ export const authorize = (act, packet) => {
       for (const w of packet.withdrawals) {
         if (w.mandate !== m.id || w.effectiveAt > act.effectiveAt) continue;
         adverse.push(...w.proof);
+        const exception=survival.find(c=>c.child===child && c.withdrawal===w.id);
+        if(exception){ refs.push(...exception.proof); continue; }
         if (!w.verified || (w.notice === 'required' && !w.receivedAt))
           return finish('uncertain','NOTICE_UNRESOLVED');
         if (!w.receivedAt || w.receivedAt <= act.effectiveAt)
@@ -46,6 +50,7 @@ export const authorize = (act, packet) => {
         refs.push(...parent.proof);
         return finish('uncertain','INVALID_DELEGATION');
       }
+      child=m.id;
       m = parent;
     }
   }

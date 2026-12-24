@@ -18,3 +18,9 @@ All pilot branches have the same parent and disjoint campaign paths. B2 and P1 s
 Lead branch research/sl-engine-lead. Node 24.22.3 passed 63 tests including the seeded sweep. Strict JS checking against TypeScript ports passed with TypeScript 5.9.3 and @types/node 22.19.19. Chromium exercised five scenarios at widths 320, 390, 768 and 1280. No network requests. Reproduction commands in README.md.
 
 Open work for the next independent review includes the Plus 1 reference projector and concurrency simulation, Plus 2 evaluation vectors, reconciliation of mismatches and agreement on remaining aggregate limits, continuity and expiry policies. No independent submission assumed. Freeze a candidate only after this review. Preserve the old manual and application baselines, separate blinded materials and require owner approval for any human or product work.
+
+## Captain pass 1 · CAP-01 through CAP-10
+
+V1 remains frozen. v2/index.d.ts adds an optional experimental envelope consumed by resolveV2 only. Verified clauses are trusted public assertions, never extracted facts. Caps account for gross absolute actor/action units from the clause effective instant through each ordered act. No replenishment or cap pooling. Conditional signatures are inclusive at threshold. A prior mandate requires explicit revision continuity within otherwise identical scope. A single scope-matched root replacement can displace a conflicting root. Ambiguous precedence blocks. An explicit survival exception covers one withdrawal on a direct parent after valid issuance only. Expiry still applies. No inference of real legal rights.
+
+Reused V1 proof and decision checks. Run node --test evaluation/*.test.mjs (76 passed) and sh typecheck.sh. Next implement research API, privacy, comparison and evidence retrieval. Independent Plus branches absent at intake.

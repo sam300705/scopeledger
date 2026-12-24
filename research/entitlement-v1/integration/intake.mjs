@@ -71,28 +71,7 @@ export function intake(p, scope) {
     }
     Reflect.set(visible,group,[...byId.values()].sort((a,b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
   }
-  const sources = new Map();
-  for (const s of visible.sources) {
-    requireThat(id(s.revision) && typeof s.text === 'string' && s.text.isWellFormed() &&
-      s.text.trim() && hash(s.text) === s.sha256,'BAD_SOURCE');
-    sources.set(s.id,s);
-  }
-  /** @param {import('../contracts/index.js').Ref[]} refs */
-  function proof(refs) {
-    requireThat(Array.isArray(refs) && refs.length,'MISSING_PROOF');
-    const seen = new Set();
-    for (const ref of refs) {
-      requireThat(shape(ref,'sourceId revision startByte endByte quote'), 'BAD_SPAN');
-      const {sourceId,revision,startByte:a,endByte:b,quote} = ref;
-      const s = sources.get(sourceId);
-      requireThat(s && s.revision === revision && Number.isSafeInteger(a) && positive(b) &&
-        a >= 0 && a < b && b <= Buffer.byteLength(s.text) && typeof quote === 'string' &&
-        quote.isWellFormed() && Buffer.from(s.text).subarray(a,b).equals(Buffer.from(quote)), 'BAD_SPAN');
-      const key = canonical(ref);
-      requireThat(!seen.has(key), 'BAD_SPAN');
-      seen.add(key);
-    }
-  }
+  const proof = proofChecker(visible.sources);
   for (const ref of [r.rule,r.precedence,r.inventory]) proof([ref]);
   for (const m of [...visible.events,...visible.mandates]) {
     requireThat(id(m.actor) && flag(m.verified) && actions.includes(m.action) &&
@@ -125,3 +104,31 @@ export function intake(p, scope) {
   }
   return visible;
 }
+
+/** @param {import('../contracts/index.js').Source[]} records */
+export function proofChecker(records) {
+  const sources = new Map();
+  for (const s of records) {
+    requireThat(id(s.revision) && typeof s.text === 'string' && s.text.isWellFormed() &&
+      s.text.trim() && hash(s.text) === s.sha256,'BAD_SOURCE');
+    sources.set(s.id,s);
+  }
+  /** @param {import('../contracts/index.js').Ref[]} refs */
+  function proof(refs) {
+    requireThat(Array.isArray(refs) && refs.length,'MISSING_PROOF');
+    const seen = new Set();
+    for (const ref of refs) {
+      requireThat(shape(ref,'sourceId revision startByte endByte quote'), 'BAD_SPAN');
+      const {sourceId,revision,startByte:a,endByte:b,quote} = ref;
+      const s = sources.get(sourceId);
+      requireThat(s && s.revision === revision && Number.isSafeInteger(a) && positive(b) &&
+        a >= 0 && a < b && b <= Buffer.byteLength(s.text) && typeof quote === 'string' &&
+        quote.isWellFormed() && Buffer.from(s.text).subarray(a,b).equals(Buffer.from(quote)), 'BAD_SPAN');
+      const key = canonical(ref);
+      requireThat(!seen.has(key), 'BAD_SPAN');
+      seen.add(key);
+    }
+  }
+  return proof;
+}
+export { shape, id, utc, requireThat };
