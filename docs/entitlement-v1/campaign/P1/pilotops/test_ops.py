@@ -8,8 +8,8 @@ from contextlib import redirect_stdout, redirect_stderr
 from unittest.mock import patch
 
 import ops
-from model import (OPS, CONTROL, BASE, UTC, GAP, Invalid, read, instant, stamp,
-                   active, validate)
+from model import (OPS, CONTROL, BASE, GAP, Invalid, read, instant, stamp,
+                   validate)
 from planner import CONFIG, plan, render
 
 CONFIG_TEXT = ','.join(CONFIG)+'\n2026-03-01,09:00,America/New_York,15,10,7\n'
@@ -157,17 +157,26 @@ class Logs(unittest.TestCase):
 class Calendar(unittest.TestCase):
     def test_structure(self):
         events,zone = plan(CONFIG_TEXT)
-        self.assertEqual(len(events),62)
+        self.assertEqual(len(events),110)
         self.assertEqual(sum(t[2]=='review' for t in events),48)
         self.assertEqual(sum(t[2]=='rest' for t in events),8)
         self.assertTrue(all(x[1]<=y[0] for x,y in zip(events,events[1:])))
-        self.assertGreaterEqual(events[31][0]-events[30][1],GAP)
+        self.assertGreaterEqual(events[55][0]-events[54][1],GAP)
         self.assertEqual(events[0][0].hour,14)
-        self.assertEqual(events[31][0].hour,13)
+        self.assertEqual(events[55][0].hour,13)
         self.assertEqual(render(events,zone,'print'),render(*plan(CONFIG_TEXT),'print'))
         ics=render(events,zone,'ics')
-        self.assertEqual(ics.count('BEGIN:VEVENT'),62)
+        self.assertEqual(ics.count('BEGIN:VEVENT'),110)
         self.assertNotIn('ATTENDEE',ics)
+
+    def test_wrap_conflict(self):
+        events,_ = plan(CONFIG_TEXT)
+        wraps = [e for e in events if e[2]=='wrap']
+        self.assertEqual(len(wraps),48)
+        a,b,*_ = wraps[0]
+        self.assertEqual(b-a,timedelta(minutes=1))
+        with self.assertRaises(Invalid):
+            plan(CONFIG_TEXT,'start_utc,end_utc\n'+stamp(a)+','+stamp(b))
 
     def test_dst(self):
         for date in ('2026-03-08,02:30','2026-11-01,01:30'):
@@ -181,3 +190,72 @@ class Calendar(unittest.TestCase):
         with self.assertRaises(Invalid):
             plan(CONFIG_TEXT,'start_utc,end_utc\n'+stamp(a)+','+stamp(b))
         plan(CONFIG_TEXT,'start_utc,end_utc\n'+stamp(a-timedelta(minutes=1))+','+stamp(a))
+
+
+class OperatorCLI(unittest.TestCase):
+    def capture(self,args,inputs):
+        out = io.StringIO()
+        with patch('ops.load',side_effect=inputs),redirect_stdout(out),redirect_stderr(out):
+            code = ops.main(args)
+        return code,out.getvalue()
+
+    def test_codes(self):
+        c,r = synthetic()
+        args = ['check','a','b']
+        data = [encode(c,CONTROL), encode(r,OPS)]
+        self.assertEqual(self.capture(args,data)[0],0)
+        self.assertEqual(self.capture(args,data),self.capture(args,data))
+        self.assertEqual(self.capture(args,[data[0],encode(r[:-1],OPS)])[0],1)
+        c[0]['incident_flag']='yes'
+        self.assertEqual(self.capture(args,[encode(c,CONTROL),'"broken'])[0],3)
+        self.assertEqual(self.capture(args,[data[0],'"broken'])[0],1)
+        self.assertEqual(self.capture(['roster'],[])[0],0)
+
+    def test_kit_and_blank_forms(self):
+        self.assertEqual(CONTROL[-5:],['session_id','private_display_id','scheduled_utc',
+                                       'locked','incident_flag'])
+        self.assertEqual(read(open_text('calendar.csv'),CONFIG),[])
+        self.assertEqual(read(open_text('busy.csv'),['start_utc','end_utc']),[])
+        self.assertEqual(len(open_text('aggregate.csv').splitlines()),1)
+        for kind in ('control','print','ics'):
+            code,text = self.capture(['calendar',kind,'config'],[CONFIG_TEXT])
+            self.assertEqual(code,0)
+            if kind=='control':
+                self.assertEqual(len(read(text,CONTROL)),48)
+            else:
+                self.assertNotIn('family_slot',text)
+        for malformed in ('"secret',CONFIG_TEXT.replace('America/New_York','secret'),
+                          CONFIG_TEXT.replace('15,10','-15,10')):
+            code,text = self.capture(['calendar','print','config'],[malformed])
+            self.assertEqual(code,2)
+            self.assertNotIn('secret',text)
+
+    def test_native_missing_and_bad_clock(self):
+        c,r = synthetic()
+        r[1]['native_status']='technical_failure'
+        self.assertFalse(validate(encode(c,CONTROL),encode(r,OPS))['valid'])
+        r[1]['native_status']='unsupported'
+        for key in ['opened_utc','locked_utc','verified_utc','recognition_utc']:
+            copy = dict(r[1])
+            copy[key]='NA'
+            self.assertFalse(validate(encode(c,CONTROL),encode([r[0],copy]+r[2:],OPS))['valid'])
+
+    def test_overlapping_actual(self):
+        c,r = synthetic()
+        for field in ('opened_utc','locked_utc','recognition_utc','verified_utc'):
+            r[1][field] = r[0][field]
+        report = validate(encode(c,CONTROL),encode(r,OPS))
+        self.assertIn(['calendar',0,'overlap_or_order'],report['errors'])
+
+    def test_frozen_failure_preserves_incident(self):
+        c,r = synthetic()
+        r[-1]['access_incident_ref']='secret'
+        with patch('model.frozen',side_effect=OSError('secret')):
+            report = validate(encode(c,CONTROL),encode(r,OPS))
+        self.assertTrue(report['incident'])
+        self.assertNotIn('secret',str(report))
+
+
+def open_text(name):
+    from pathlib import Path
+    return Path(__file__).with_name(name).read_text()

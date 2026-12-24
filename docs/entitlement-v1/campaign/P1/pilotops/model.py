@@ -1,6 +1,7 @@
 """Operator metadata v1. No response, evidence or answer inputs."""
 import csv
 from datetime import datetime, timedelta, timezone
+from hashlib import sha256
 import io
 import json
 from pathlib import Path
@@ -50,6 +51,8 @@ def read(text, header, alerts=None):
 
 def frozen():
     source = BASE / 'P2/SCHEDULE.csv'
+    need(sha256(source.read_bytes()).hexdigest() ==
+         '5402961bbdb983b7fcd0a0155955912ec4f410e3e156c49d74a1aacafa9becec', 'assignment_version')
     assignments = read(source.read_text(), 'family_id reviewer_id first_arm second_arm order_index'.split())
     expected = []
     for period in '12':
@@ -69,7 +72,10 @@ def frozen():
             need(sorted(r['arm'] for r in expected[-24:] if r['family_slot']==f'F{n:02}')
                  == ['A','B'], 'pair')
     need(len(assignments)==24, 'assignments')
-    need(read((BASE/'pilot/B1/SESSIONS.csv').read_text(),SLOTS)==expected,'schedule')
+    slots = BASE/'pilot/B1/SESSIONS.csv'
+    need(sha256(slots.read_bytes()).hexdigest() ==
+         '381fa733dc0ecf5b4e248b04c888bfe4c98cabfd0569bfb30e9baa0299fb2dc3', 'schedule_version')
+    need(read(slots.read_text(),SLOTS)==expected,'schedule')
     return expected
 
 
@@ -148,6 +154,7 @@ def check_row(r, c):
          instant(r['verified_utc'])>=recognized,'custody')
     for field in ('lock_digest','manifest_digest'):
         need(re.fullmatch('[0-9a-f]{64}',r[field]), 'digest')
+    need(native not in ('technical_failure','absent','timeout'), 'native_incomplete')
     need(status=='submitted','incomplete')
     return start,end
 
@@ -169,12 +176,16 @@ def validate(control, operations):
             errors.append([label,0,str(e) if isinstance(e,Invalid) else 'csv'])
             tables.append([])
     controls, records = tables
-    schedule = frozen()
+    try:
+        schedule = frozen()
+    except (ValueError, OSError, csv.Error):
+        errors.append(['calendar',0,'frozen_source'])
+        schedule = []
     if len(controls)!=48:
         errors.append(['control',0,'count'])
     ids, seen, joined = set(), set(), {}
     for i,c in enumerate(controls,1):
-        if i>48 or any(c[k]!=schedule[i-1][k] for k in SLOTS):
+        if i>len(schedule) or any(c[k]!=schedule[i-1][k] for k in SLOTS):
             errors.append(['control',i,'assignment'])
         for key in ('session_id','private_display_id'):
             value = c[key]
@@ -189,7 +200,8 @@ def validate(control, operations):
             continue
         seen.add(sid)
         try:
-            joined[sid] = check_row(r,by_id[sid])
+            c = by_id[sid]
+            joined[sid] = check_row(r,c)
         except Invalid as e:
             errors.append(['operations',i,str(e)])
     for i,c in enumerate(controls,1):

@@ -63,6 +63,7 @@ def plan(config, busy='start_utc,end_utc\n'):
                 if s['position'] in ('5','9'):
                     reserve('rest',rest,s)
                 reserve('review',10,s)
+                reserve('wrap',1,s)
             if r=='R1':
                 reserve('handoff',rest,group[-1])
     return events,zone
