@@ -9,3 +9,5 @@ A baseline check from repository root, node --test tests/entitlements.test.mjs, 
 
 B implemented as static HTML plus local styling and row controls. One printable blank event without scripts. Next run operator checks and browser QA including long print content.
 B browser checkpoint. python3 -B browser.py passed after wrapping checklist formulas at 320px. Managed Chromium blocked file URLs, so local assets are fulfilled in memory. Desktop and narrow layout inspected. Existing TS suite needs extension resolution. Next run C–E.
+
+C–D complete. python3 -B -m unittest passed five methods after correcting REPLAY.csv parent path. python3 -B verify.py returned (8,0,4,4,4,2). node --test temporal.mjs passed eight. node --import ./resolve.mjs --test ../../../../tests/entitlement-preview.test.ts passed seven. Next E timing and precision cross-checks.
