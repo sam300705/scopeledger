@@ -49,3 +49,9 @@ test('overflow is blocked even when the final amount would fit',()=>{
     {...first,id:'second',sequence:1},{...first,action:'amend',id:'third',units:-1,sequence:2}]),
     {ok:false,reason:'BALANCE_CONFLICT'});
 });
+
+test('zero grant or amendment rejected even at the isolated projection port',()=>{
+  const g=fixture().events[0];
+  for(const rows of [[{...g,units:0}],[g,{...g,id:'zero',action:'amend',units:0,sequence:1}]])
+    assert.deepEqual(project(rows),{ok:false,reason:'INVALID_UNITS'});
+});
