@@ -9,3 +9,5 @@ Verified base 430b9d32007844572cfa287bf565610125328b5e, research/sl-rc2-p1. Only
 06–07 and 15 complete. node --test *.test.mjs passed 14. Reviews must bind both cutoffs and source revisions. Incremental assumes a trusted suffix. Use resume for replaceable evidence. Next exercise local transaction failures.
 
 08–09 passed with 22 focused tests total. Two WAL connections observed committed reads and writer lock conflict. Exceptions at four boundaries followed by reopen reproduced atomic publication and retry. Process death and power loss untested. Next build differential oracle and generated checks.
+
+11–12 complete. node properties.mjs seed 6029825 passed 50,000 comparisons (20,479 accepted, 29,521 rejected), 2,792 checkpoint checks. No mismatches. Benchmark running. Next mutation checks and documentation.
