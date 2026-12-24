@@ -7,3 +7,5 @@ Base c62d3d5b7a8430963e517517c70edaf5ac5bc244 verified from research/sl-engine-v
 02–03 complete. Vector checkpoint 7f518bf. node --test project.test.mjs passed 27 tests including all locked examples. BigInt with residual maps and immutable steps. Upstream deduplication required. No lead inspection yet. Next implement admission, historical reconstruction and stream simulation.
 
 04–06 complete after projector checkpoint 68fcff3. node --test passed 35/35. Four March horizons, late corrections, hidden/absent equivalence, exact retries, 14 competing write orders and injected aborts. Review permission is an external premise, no real isolation claim. Next build independent aggregate oracle and mutation checks.
+
+07–08 complete. node --test property.test.mjs passed 10,000 histories (seed 1374494758 plus index), 6,000 accepted, 83,983 accepted prefixes. node mutations.mjs caught 11/11 isolated changes. No mismatches. Next benchmark, then compare the pinned lead read-only. Independent vectors, projector and tests are already published.
