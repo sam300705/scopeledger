@@ -1,0 +1,46 @@
+[
+  {
+    "id": "survival-valid-three-level",
+    "family": "survival",
+    "rule": "survival",
+    "category": "normative",
+    "rationale": "valid three level",
+    "expected": "review",
+    "amounts": {
+      "available": 8,
+      "covered": 6,
+      "excessForReview": 0
+    },
+    "observed": "clarify",
+    "actual": null,
+    "reason": "ID_CONFLICT",
+    "flags": [
+      "uncertainty"
+    ],
+    "severity": "P1",
+    "notes": []
+  },
+  {
+    "id": "survival-valid-three-level-erratum1",
+    "family": "survival",
+    "rule": "survival",
+    "category": "normative",
+    "rationale": "valid three level",
+    "expected": "review",
+    "amounts": {
+      "available": 8,
+      "covered": 6,
+      "excessForReview": 0
+    },
+    "observed": "review",
+    "actual": {
+      "available": 8,
+      "covered": 6,
+      "excessForReview": 0
+    },
+    "reason": "COMPLETE",
+    "flags": [],
+    "severity": null,
+    "notes": []
+  }
+]
