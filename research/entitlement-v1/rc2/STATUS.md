@@ -9,3 +9,7 @@ RC1 V2 repeatedly scans all events per cap. Priority checks root shape without v
 ## CAP-R2-01–18
 
 Extended V2 in authority/v2.mjs with chronological BigInt cap accounting and explicit priority checks. V3 in contracts/index.d.ts and orchestration/joint.mjs binds actors and distinct signers to scoped, time-bound parties with cumulative quorum conditions. Reuse frozen RC1 admission, chain verification and replay. An initial exhaustion example overdrew before reversing. The engine correctly blocked it. Rebuilt with consumption after reversal. From rc2 run node --test authority/*.test.mjs (36 passed), node benchmarks/mutations.mjs (8/8 detected) and sh typecheck.sh (strict V2/V3 passed). Next evidence retrieval and API.
+
+## CAP-R2-19–35
+
+Checkpoint 4538f95079fc98802520e02640f6ff27e80c7a38 verified. Implemented exact UTF-8 clause anchors, constrained proposals, explicit opposing pairs, BM25, a local 16-dimensional latent semantic vocabulary and hybrid scoring. No pretrained weights were present. Offline model.py uses sklearn and NumPy only for regeneration. On 16 deliberately small public probes lexical top-1 was 13, semantic and hybrid 16. The vocabulary overlaps these examples. This is a development check only. A repeated-token test exposed token budgeting after deduplication. Moved the limit before deduplication. Session access rechecks the epoch after reading and links audit hashes in memory. Run node benchmarks/search.mjs and node --test authority/*.test.mjs security/*.test.mjs (70 passed). Next dashboard and independent integration.
