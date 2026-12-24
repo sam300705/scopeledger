@@ -1,0 +1,2 @@
+// Keep the independent frozen reference port. No RC2 policy is implicit.
+export {project} from '../../reference-balance/index.mjs';

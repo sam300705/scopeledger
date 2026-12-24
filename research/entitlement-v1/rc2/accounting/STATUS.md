@@ -1,0 +1,5 @@
+# RC2 accounting · synthetic only
+
+Verified base 430b9d32007844572cfa287bf565610125328b5e, research/sl-rc2-p1. Only research/entitlement-v1/rc2/accounting/. Verify tip, scope and clean status before resuming.
+
+01–02 and compatibility foundation complete. node compatibility.mjs passed 20,125 corrected comparisons, two old zero-unit differences and TIE-1 reproduced. node --test ../../evaluation/*.test.mjs ../../reference-balance/*.test.mjs passed 136. See MODEL-V2.md for explicit experimental assumptions. Next implement buckets, corrections, expiry and precision, then history, snapshots, storage, independent assurance, visualization and final integration review. No captain contract acceptance assumed.
