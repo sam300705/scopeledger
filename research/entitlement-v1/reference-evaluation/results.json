@@ -1,0 +1,2643 @@
+{
+  "seed": 20260320,
+  "counts": {
+    "normative": 181,
+    "anchor": 3,
+    "exploratory": 8,
+    "unsupported": 3
+  },
+  "normative": {
+    "passed": 178,
+    "P1": 3
+  },
+  "errors": {
+    "disposition": 3
+  },
+  "results": [
+    {
+      "id": "authority-verified",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-missing",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-unsigned",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-disputed",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-actor",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-action",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-target",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-expired",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-exclusive",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-early",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-excess",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-issuer",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-orphan",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-cosign",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-missingProof",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "MISSING_PROOF",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-project",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "authority-service",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "authority-revision",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "authority-inclusive",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-below",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-exact",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-signed",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-alternative",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-noPool",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-valid",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-wrongIssuer",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-missingParent",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-forbidden",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-expandedAction",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-longer",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-larger",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-premature",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-cycle",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-selfCycle",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-multi",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-ancestorLost",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-unsignedParent",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-lostCosigner",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-narrower",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-chain-shiftedTarget",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-prohibition",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "refuse",
+      "available": null,
+      "observed": "refuse",
+      "actual": null,
+      "reason": "AUTH_DENIED",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-conflict",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-at",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-before",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-later",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-missingNotice",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-receiptAt",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-receiptAfter",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-unknown",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-late",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "authority-withdraw-known",
+      "family": "authority",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-Tbefore",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-Tequal",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 6,
+      "observed": "review",
+      "actual": {
+        "available": 6,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-Tafter",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 6,
+      "observed": "review",
+      "actual": {
+        "available": 6,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-Kbefore",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-Kequal",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 6,
+      "observed": "review",
+      "actual": {
+        "available": 6,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-Kafter",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 6,
+      "observed": "review",
+      "actual": {
+        "available": 6,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-release9",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 5,
+      "observed": "review",
+      "actual": {
+        "available": 5,
+        "covered": 5,
+        "excessForReview": 1
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-release10",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 7,
+      "observed": "review",
+      "actual": {
+        "available": 7,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-amend9",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-amend10",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 10,
+      "observed": "review",
+      "actual": {
+        "available": 10,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-withdraw9",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-withdraw10",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-offset",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-precision",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-date",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-micro",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-start",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-end",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-reviewT",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-reviewK",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-reviewrecordedAt",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-hiddenSourceeffectiveAt",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-canaryeffectiveAt",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-hiddenSourcerecordedAt",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-canaryrecordedAt",
+      "family": "time",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "time-missingReview",
+      "family": "time",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-add",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 11,
+      "observed": "review",
+      "actual": {
+        "available": 11,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-reserve",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 3,
+      "observed": "review",
+      "actual": {
+        "available": 3,
+        "covered": 3,
+        "excessForReview": 3
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-consume",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 5,
+      "observed": "review",
+      "actual": {
+        "available": 5,
+        "covered": 5,
+        "excessForReview": 1
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-release",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 5,
+      "observed": "review",
+      "actual": {
+        "available": 5,
+        "covered": 5,
+        "excessForReview": 1
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-convert",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 3,
+      "observed": "review",
+      "actual": {
+        "available": 3,
+        "covered": 3,
+        "excessForReview": 3
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-reverse",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 6,
+      "observed": "review",
+      "actual": {
+        "available": 6,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-increase",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 10,
+      "observed": "review",
+      "actual": {
+        "available": 10,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-decrease",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 6,
+      "observed": "review",
+      "actual": {
+        "available": 6,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-empty",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 0,
+      "observed": "review",
+      "actual": {
+        "available": 0,
+        "covered": 0,
+        "excessForReview": 6
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-partials",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 7,
+      "observed": "review",
+      "actual": {
+        "available": 7,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-reversals",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-overRelease",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-overConvert",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-overReverse",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-absent",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-self",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-wrong",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-inverseConversion",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-negative",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-zero",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-exhaust",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 0,
+      "observed": "review",
+      "actual": {
+        "available": 0,
+        "covered": 0,
+        "excessForReview": 6
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-heldDeficit",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BALANCE_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-spentDeficit",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BALANCE_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-transient",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BALANCE_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-consumeHold",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 5,
+      "observed": "review",
+      "actual": {
+        "available": 5,
+        "covered": 5,
+        "excessForReview": 1
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-twoHolds",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 2,
+      "observed": "review",
+      "actual": {
+        "available": 2,
+        "covered": 2,
+        "excessForReview": 4
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-wrongBucket",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "TARGET_INVALID",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-directFull",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-absolute",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-unsafe",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-overflow",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BALANCE_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-moreDemand",
+      "family": "ledger",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 8,
+        "excessForReview": 2
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-seven",
+      "family": "ledger",
+      "kind": "anchor",
+      "expected": "review",
+      "available": 4,
+      "observed": "review",
+      "actual": {
+        "available": 4,
+        "covered": 4,
+        "excessForReview": 2
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-retry",
+      "family": "ledger",
+      "kind": "anchor",
+      "expected": "review",
+      "available": 4,
+      "observed": "review",
+      "actual": {
+        "available": 4,
+        "covered": 4,
+        "excessForReview": 2
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "ledger-withheld",
+      "family": "ledger",
+      "kind": "anchor",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-hindi",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-accent",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-emoji",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-combining",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-space",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-multi",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-mixed",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-bom",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-negative",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-empty",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-long",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-fraction",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-revision",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-missing",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-quote",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-backward",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-left",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-right",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-normalize",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-trim",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-newline",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-digest",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SOURCE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-duplicate",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-repeated",
+      "family": "evidence",
+      "kind": "exploratory",
+      "expected": "review",
+      "available": 8,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [
+        "falseAbstention"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "evidence-substitution",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SOURCE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-noEvidence",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "MISSING_PROOF",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-badMandate",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "evidence-badRule",
+      "family": "evidence",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BAD_SPAN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-blocked",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-tenant",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-client",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-project",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-contract",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-revision",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-obligation",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-service",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-unit",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-currency",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-start",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-endExclusive",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "access-source",
+      "family": "access",
+      "kind": "exploratory",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "access-event",
+      "family": "access",
+      "kind": "exploratory",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "access-power",
+      "family": "access",
+      "kind": "exploratory",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "access-notice",
+      "family": "access",
+      "kind": "exploratory",
+      "expected": "clarify",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [
+        "disposition"
+      ],
+      "severity": "P1"
+    },
+    {
+      "id": "access-blockedMalformed",
+      "family": "access",
+      "kind": "normative",
+      "expected": "unavailable",
+      "available": null,
+      "observed": "unavailable",
+      "actual": null,
+      "reason": null,
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-incomplete",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-inventory",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-precedence",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-unverifiedBan",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-invalidBan",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "MISSING_PROOF",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-limitedBan",
+      "family": "conflict",
+      "kind": "exploratory",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-expiredBan",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-otherActor",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-otherAction",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-futureBan",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-lateBan",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-denialOnly",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "refuse",
+      "available": null,
+      "observed": "refuse",
+      "actual": null,
+      "reason": "AUTH_DENIED",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-mixed",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "refuse",
+      "available": null,
+      "observed": "refuse",
+      "actual": null,
+      "reason": "AUTH_DENIED",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-disputedReview",
+      "family": "conflict",
+      "kind": "exploratory",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INCOMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-withdrawBan",
+      "family": "conflict",
+      "kind": "exploratory",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-noPowerConsume",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "conflict-noPowerAmend",
+      "family": "conflict",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "AUTH_UNKNOWN",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-retry",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "review",
+      "available": 8,
+      "observed": "review",
+      "actual": {
+        "available": 8,
+        "covered": 6,
+        "excessForReview": 0
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-collisionkey",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-collisionid",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "KEY_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-collisionunits",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-collisionactor",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-collisionsequence",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-collisionrecordedAt",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-negativeSeq",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-fractionalSeq",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-unsafeSeq",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-tie",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BALANCE_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-ordered",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "review",
+      "available": 5,
+      "observed": "review",
+      "actual": {
+        "available": 5,
+        "covered": 5,
+        "excessForReview": 1
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-backwards",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "BALANCE_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-permuted",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "review",
+      "available": 5,
+      "observed": "review",
+      "actual": {
+        "available": 5,
+        "covered": 5,
+        "excessForReview": 1
+      },
+      "reason": "COMPLETE",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-duplicateMandate",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "ID_CONFLICT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-policy",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "UNSUPPORTED_VERSION",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-version",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "UNSUPPORTED_VERSION",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-extra",
+      "family": "identity",
+      "kind": "normative",
+      "expected": "clarify",
+      "available": null,
+      "observed": "clarify",
+      "actual": null,
+      "reason": "INVALID_INPUT",
+      "errors": [],
+      "severity": null
+    },
+    {
+      "id": "identity-aggregateLimit",
+      "kind": "unsupported",
+      "family": "identity"
+    },
+    {
+      "id": "identity-currencyConversion",
+      "kind": "unsupported",
+      "family": "identity"
+    },
+    {
+      "id": "identity-revisionContinuity",
+      "kind": "unsupported",
+      "family": "identity"
+    }
+  ],
+  "properties": {
+    "permutation": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "retry": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "future": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "remove": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "tenant": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "usage": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "ban": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    },
+    "repeat": {
+      "total": 640,
+      "failed": [],
+      "invalidBase": 0
+    }
+  }
+}

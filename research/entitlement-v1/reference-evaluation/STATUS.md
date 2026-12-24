@@ -1,0 +1,10 @@
+# Independent checkpoint log
+Base c62d3d5b7a8430963e517517c70edaf5ac5bc244 verified by git fetch origin refs/heads/research/sl-engine-v1 and git rev-parse FETCH_HEAD. Clean branch research/sl-engine-p2.
+01 complete. Next build 02–12 before any lead inspection, then compare and report 13–16. Expectations follow EVALUATION-PROTOCOL.md. Public synthetic only. Freeze and disagreements pending.
+02 builders ready. Use packet(), seven(p), omit(p) to reconstruct anchors. Next freeze the mechanism table and safety predicates.
+03–08 definitions complete. 192 distinct constructed packets and three unrepresentable capabilities. Checked generation and JSON uniqueness with Node 24. Normative expectations in cases.mjs, anchors separated. Next exercise pairs and mutations before freeze.
+09–11 complete. node --test harness.test.mjs passed 18 checks including 14 faulty ports. Pre-freeze cross-check fixed consumeHold to 5 (8 less 3 converted, remaining hold released). Aligned inventory visibility with earlier of T/K and generated evidence with varying quantities. Seed 20260320, eight paired mechanisms × 640. Next verify this freeze remotely and only then fetch pinned comparison.
+12 freeze 46398150807080b0b0e2a0d2afc6ddf8d23bb257 pushed and verified via git ls-remote origin refs/heads/research/sl-engine-p2.
+13 complete. Pinned lead e6d04969fc035a48d634f7ab4ae517445673fe5a. node compare.mjs > results.json. Three ambiguous disposition disagreements. Post-freeze node compare.mjs scope-order reproduces version disclosure. Review INDEPENDENT-REVIEW.md. Next report, browser, validity and integration.
+14 complete. node report.mjs > report.html and python -B browser.py verified keyboard controls, filters and layout at three widths. 15–16 remaining.
+15–16 complete. See RESEARCH-VALIDITY.md and QA.md for limits, README.md for exact reproduction and integration commands. No pending independent milestones. Next captain decision is opaque scope handling before schema diagnostics and a ruling on foreign mandate disposition. Preserve the original freeze.
