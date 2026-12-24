@@ -124,3 +124,14 @@ test('rollback and receipt recovery after acknowledgement loss',()=>{
   assert.equal(s.append(2,act(3,'release',1,2),true).reason,'ABORT');
   assert.equal(s.read().version,2);
 });
+test('stale but affordable writer needs a fresh version, exact retry wins once',()=>{
+  const s=stream(scope);
+  s.append(0,act(1,'grant',5));
+  const h=act(2,'reserve',1), d=act(3,'consume',1);
+  const left=s.append(1,h);
+  assert.deepEqual(s.append(1,structuredClone(h)),left);
+  assert.equal(s.append(1,d).reason,'STALE');
+  assert.equal(s.read().version,2);
+  assert.equal(s.append(2,d).ok,true);
+  assert.equal(s.read().replay.steps.at(-1).available,3);
+});

@@ -4,7 +4,8 @@ import {isDeepStrictEqual} from 'node:util';
 import {generate,minimize,SEED} from './generate.mjs';
 import {project} from './index.mjs';
 import {admit} from './admission.mjs';
-import {scope} from './fixtures.mjs';
+import {reconstruct} from "./history.mjs";
+import {scope, day} from './fixtures.mjs';
 
 // Independent quadratic oracle for the generator's one-effective-instant domain.
 // Scan the full prefix for principal totals and cumulative outflows by target.
@@ -64,4 +65,25 @@ test('10000 deterministic histories against full prefix totals',()=>{
   assert.equal(accepted,6000);
   assert.ok(patterns.size>500 && longest>=100);
   console.log({seed:SEED,accepted,rejected:10000-accepted,prefixes,longest,patterns:patterns.size});
+});
+
+test('seeded earlier knowledge matches omission and independent visible oracle',()=>{
+  const T=day(5), K=day(5);
+  const query={scope,T,K,demand:6,review:{scope,T,K,complete:true,permitted:true,recordedAt:K}};
+  let resolved=0;
+  for(let i=0;i<10000;i++){
+    const rows=generate(i);
+    const clean=rows.filter(e=>e.recordedAt<=K);
+    const snapshot=reconstruct(rows,query);
+    assert.deepEqual(snapshot,reconstruct(clean,query),String(SEED+i));
+    const expected=oracle(clean);
+    assert.deepEqual(snapshot.ok?snapshot.steps:null,expected,String(SEED+i));
+    if(snapshot.ok){
+      const a=expected.at(-1).available;
+      assert.deepEqual(snapshot.amounts,{available:a,covered:Math.min(a,6),excessForReview:6-Math.min(a,6)});
+      resolved++;
+    } else assert.deepEqual(snapshot,{ok:false,reason:'UNRESOLVED'});
+  }
+  assert.ok(resolved>0 && resolved<10000);
+  console.log({earlyResolved:resolved,earlyBlocked:10000-resolved});
 });

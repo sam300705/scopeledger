@@ -28,7 +28,7 @@ test('defensive guards with no partial state',()=>{
   for(const patch of [{id:g.id},{key:g.key},{sequence:1},{sequence:-1},{sequence:1.5},
     {sequence:2**53},{units:'1'},{units:NaN},{units:Infinity},{verified:false},
     {action:'replace'},{effectiveAt:scope.endExclusive},{recordedAt:'bad'},
-    {target:g.id},{actor:''},{extra:true}]){
+    {target:g.id},{actor:''},{evidence:[]},{extra:true}]){
     blocked([g,{...h,...patch}]);
   }
   for(const key of Object.keys(scope)) blocked([g,{...h,scope:{...scope,[key]:'other'}}]);

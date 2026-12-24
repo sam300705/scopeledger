@@ -34,7 +34,7 @@ function run(change) {
     }
     const result=spawnSync(process.execPath,['--test','--test-reporter=tap','project.test.mjs','adapters.test.mjs'],
       {cwd:dir,encoding:'utf8',timeout:30000});
-    assert.match(result.stdout,/# tests 35\b/);
+    assert.match(result.stdout,/# tests 36\b/);
     if(result.status===0) return false;
     assert.equal(result.status,1);
     assert.match(result.stdout,/ERR_ASSERTION/);

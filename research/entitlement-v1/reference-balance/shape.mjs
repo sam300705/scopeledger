@@ -19,7 +19,7 @@ export function actValid(e) {
     safe(e.units) && safe(e.sequence) && e.sequence >= 0 &&
     utc(e.effectiveAt) && utc(e.recordedAt) &&
     Array.isArray(e.coSigners) && e.coSigners.every(text) &&
-    Array.isArray(e.evidence) && e.evidence.every(r => exact(r,refFields) &&
+    Array.isArray(e.evidence) && e.evidence.length>0 && e.evidence.every(r => exact(r,refFields) &&
       text(r.sourceId) && text(r.revision) && text(r.quote) && safe(r.startByte) &&
       safe(r.endByte) && r.startByte >= 0 && r.endByte > r.startByte);
 }

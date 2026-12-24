@@ -1,6 +1,7 @@
 import {actValid, scopeValid, sameScope, order} from './shape.mjs';
 
 const MAX = 9007199254740991n;
+/** @param {string} reason @returns {{ok:false, reason:string}} */
 const fail = reason => ({ok:false, reason});
 const correction = new Set(['release','convert','reverse']);
 
