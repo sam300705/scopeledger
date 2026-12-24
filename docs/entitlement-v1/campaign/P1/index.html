@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<title>Balance worksheet · ScopeLedger</title>
+<link rel="stylesheet" href="sheet.css"><script src="sheet.js" defer></script></head>
+<body>
+<header><nav aria-label="Worksheet actions"><strong><i aria-hidden="true"></i>ScopeLedger</strong>
+<button id="print">Print</button><button id="reset">Reset</button></nav></header>
+<main>
+<div class="hero"><div><small>ENTITLEMENTS &nbsp; / &nbsp; MANUAL REVIEW</small>
+<h1>Balance worksheet</h1><p>Private scratch work · Entries clear when you leave.</p></div>
+<a href="#events">Jump to events ↓</a></div>
+<details><summary>Manual balance check</summary><ol><li>Start accounting only after verified permission for every material act and complete history for this scope, T and K. Never infer authority. Use UTC day-end (23:59:59.999Z). Include events effective by T and recorded by K, evidence known by K.</li>
+<li>Match tenant, client, project, obligation, service, period, revision continuity, counting rule, unit and currency. Cite both evidence sides. Require positive safe integers for demand and units except signed nonzero amendments.</li>
+<li>Match event IDs and scoped idempotency keys. Count identical retries once. Stop on changed payloads, inconsistent IDs or overlapping work. Order by effective time, dependencies and trusted sequence. Never guess competing order.</li>
+<li>Start at zero. Apply one grant and authorized amendments to granted G. Reserve from available into held H. Consume available into consumed C. Release held units to available. Convert held to consumed atomically. Reverse direct consumption to available. Check original targets and track residuals. Stop on missing targets or cycles. Bound successive partial corrections by remaining units.</li>
+<li>After each row check available A=G−H−C and G=A+H+C. Require nonnegative safe integers throughout. Never clamp.</li>
+<li>On conflict stop, suppress all derived amounts (NULL), clarify with one question. Refuse controlling denial. Otherwise report covered=min(A,demand) and excessForReview=demand−covered. Verify both sum to demand. Zero is measured. NA means unknown.</li></ol></details>
+<noscript>Use this as a blank paper worksheet. Print another copy for additional events.</noscript>
+<form autocomplete="off" spellcheck="false">
+<section><h2><b>01</b> Review context</h2>
+<div class="grid">
+<label class="entry">Review ID<input type="text" name="review_id"><span class="paper"></span></label>
+<label class="entry">Project<input type="text" name="project"><span class="paper"></span></label>
+<label class="entry">Contract<input type="text" name="contract"><span class="paper"></span></label>
+<label class="entry">Revision<input type="text" name="revision"><span class="paper"></span></label>
+<label class="entry">Scope & obligation<input type="text" name="scope"><span class="paper"></span></label>
+<label class="entry">Service<input type="text" name="service"><span class="paper"></span></label>
+<label class="entry">Effective cutoff T · UTC<input type="text" name="effective_through_T_utc"><span class="paper"></span></label>
+<label class="entry">Knowledge cutoff K · UTC<input type="text" name="known_through_K_utc"><span class="paper"></span></label>
+<label class="entry">Period start · UTC<input type="text" name="period_start_utc"><span class="paper"></span></label>
+<label class="entry">Period end · exclusive UTC<input type="text" name="period_end_exclusive_utc"><span class="paper"></span></label>
+<label class="entry">Unit<input type="text" name="unit"><span class="paper"></span></label>
+<label class="entry">Currency or nonmonetary<input type="text" name="currency_or_nonmonetary"><span class="paper"></span></label>
+<label class="entry">Counting rule reference<input type="text" name="counting_rule_ref"><span class="paper"></span></label>
+<label class="entry">Authority status<input type="text" name="authority_status"><span class="paper"></span></label>
+<label class="entry">Evidence completeness<input type="text" name="completeness_status"><span class="paper"></span></label>
+</div></section>
+<section id="events"><h2><b>02</b> Event register</h2>
+<p id="empty" hidden>No events. Add a blank row to continue.</p>
+<div id="rows">
+<fieldset><legend>Event 1</legend>
+<div class="grid">
+<label class="entry">Record ID<input type="text" name="record_id"><span class="paper"></span></label>
+<label class="entry">Idempotency key<input type="text" name="idempotency_key"><span class="paper"></span></label>
+<label class="entry">Actor ID<input type="text" name="actor_id"><span class="paper"></span></label>
+<label class="entry">Allocation ID<input type="text" name="allocation_id"><span class="paper"></span></label>
+<label class="entry">Source ID<input type="text" name="source_id"><span class="paper"></span></label>
+<label class="entry">Source revision<input type="text" name="source_revision"><span class="paper"></span></label>
+<label class="entry">Effective at · UTC<input type="text" name="effective_at_utc"><span class="paper"></span></label>
+<label class="entry">Recorded at · UTC<input type="text" name="recorded_at_utc"><span class="paper"></span></label>
+<label class="entry">Trusted sequence<input type="text" name="trusted_sequence"><span class="paper"></span></label>
+<label class="entry">Event type<input type="text" name="event_type"><span class="paper"></span></label>
+<label class="entry">Target ID<input type="text" name="target_id"><span class="paper"></span></label>
+<label class="amount">Quantity<input type="text" name="quantity"><span class="paper"></span></label>
+</div>
+<table><caption>Balance movement</caption><thead><tr><th>Measure</th><th>Before</th><th>After</th></tr></thead>
+<tbody><tr><th scope="row">Granted</th><td><input aria-label="Granted before" name="granted_before"><span class="paper"></span></td><td><input aria-label="Granted after" name="granted_after"><span class="paper"></span></td></tr>
+<tr><th scope="row">Held</th><td><input aria-label="Held before" name="held_before"><span class="paper"></span></td><td><input aria-label="Held after" name="held_after"><span class="paper"></span></td></tr>
+<tr><th scope="row">Consumed</th><td><input aria-label="Consumed before" name="consumed_before"><span class="paper"></span></td><td><input aria-label="Consumed after" name="consumed_after"><span class="paper"></span></td></tr>
+<tr><th scope="row">Available</th><td><input aria-label="Available before" name="available_before"><span class="paper"></span></td><td><input aria-label="Available after" name="available_after"><span class="paper"></span></td></tr>
+<tr><th scope="row">Target remaining</th><td><input aria-label="Target remaining before" name="target_remaining_before"><span class="paper"></span></td><td><input aria-label="Target remaining after" name="target_remaining_after"><span class="paper"></span></td></tr>
+</tbody></table>
+<div class="grid">
+<label class="entry">Supporting references<textarea rows="2" name="supporting_evidence_refs"></textarea><span class="paper"></span></label>
+<label class="entry">Opposing references<textarea rows="2" name="opposing_evidence_refs"></textarea><span class="paper"></span></label>
+<label class="entry">Conflicts<textarea rows="2" name="conflicts"></textarea><span class="paper"></span></label>
+</div>
+<button type="button" class="remove">Remove event</button></fieldset>
+</div>
+<button type="button" id="add">＋ Add event</button>
+<span role="status"></span></section>
+<section><h2><b>03</b> Manual determination</h2>
+<div class="grid">
+<label class="amount">Demand<input type="text" name="demand"><span class="paper"></span></label>
+<label class="amount">Covered<input type="text" name="covered"><span class="paper"></span></label>
+<label class="amount">Excess for review<input type="text" name="excess_for_review"><span class="paper"></span></label>
+<label class="entry">Review status<input type="text" name="review_status"><span class="paper"></span></label>
+<label class="entry">Question or review path<textarea rows="2" name="question_or_review_path"></textarea><span class="paper"></span></label>
+</div></section>
+</form></main></body></html>
