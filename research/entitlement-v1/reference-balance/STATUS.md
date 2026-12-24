@@ -9,3 +9,5 @@ Base c62d3d5b7a8430963e517517c70edaf5ac5bc244 verified from research/sl-engine-v
 04–06 complete after projector checkpoint 68fcff3. node --test passed 35/35. Four March horizons, late corrections, hidden/absent equivalence, exact retries, 14 competing write orders and injected aborts. Review permission is an external premise, no real isolation claim. Next build independent aggregate oracle and mutation checks.
 
 07–08 complete. node --test property.test.mjs passed 10,000 histories (seed 1374494758 plus index), 6,000 accepted, 83,983 accepted prefixes. node mutations.mjs caught 11/11 isolated changes. No mismatches. Next benchmark, then compare the pinned lead read-only. Independent vectors, projector and tests are already published.
+
+09–10 complete. node --expose-gc benchmark.mjs reached 100,000 events. node differential.mjs compared 10,005 histories against pinned e6d0496. No amount or classification mismatch. Separate TIE-1 demonstrates lead diagnostic order sensitivity. See DIFFERENTIAL.md and PERFORMANCE.md. Next build the visualization projection and rerun the final package.
