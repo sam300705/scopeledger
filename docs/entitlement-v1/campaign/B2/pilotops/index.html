@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Packet check · ScopeLedger</title>
+<link rel="stylesheet" href="/review.css">
+<script defer src="/review.js"></script>
+</head>
+<body>
+<header><div><strong><i aria-hidden="true">▥</i> ScopeLedger</strong><span>Operator only</span></div></header>
+<main>
+<div class="tag">PUBLIC REHEARSAL &nbsp; / &nbsp; V1</div>
+<h1>Evidence packet check</h1>
+<p>Check fictional records before comparing the two views. Never use participant or study files.</p>
+<section aria-labelledby="input">
+<div><h2 id="input">PUBLIC_MODE</h2><p>Checks the pin, chronology and visible packet locally.</p></div>
+<div class="buttons"><button id="run">Run check</button><button id="reset" disabled>Reset</button></div>
+</section>
+<noscript>Use the Python command line to run checks without JavaScript.</noscript>
+<div role="status" aria-atomic="true">
+<div class="cards">
+<article><h3>Validation</h3><strong id="state">Ready</strong></article>
+<article><h3>Visible records</h3><strong id="count">—</strong> / 20</article>
+<article><h3>Source bytes</h3><strong id="size">—</strong> / 12,000</article>
+</div>
+<p id="note">Run the check to see the first issue or the verified visible counts.</p>
+</div>
+<details><summary>How to handle a failed check</summary>
+<p>Compare the named field with the independently frozen public copy. Check UTC dates, original UTF-8 bytes and revision IDs. Preserve opposing evidence. Do not trim text or replace the pin to obtain a pass.</p></details>
+<details><summary>What still needs human review?</summary>
+<p>Verify source access, completeness, summary neutrality and both views with a second person. This check cannot approve the study or decide contractual authority.</p></details>
+<footer>Local session · No uploads or saved reports. Reset clears this display only.</footer>
+</main>
+<dialog aria-labelledby="title"><h2 id="title">Clear this result?</h2><p>The local files will stay unchanged.</p>
+<div class="buttons"><button id="keep" autofocus>Keep result</button><button id="clear">Clear display</button></div></dialog>
+</body></html>

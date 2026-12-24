@@ -1,0 +1,41 @@
+* { box-sizing:border-box }
+body { margin:0; color:#19383d; background:#f5f7f5; font:1rem/1.55 system-ui,sans-serif }
+header { color:white; background:#12343d }
+header div,main { width:min(92%,960px); margin:auto }
+header div,section,.buttons { display:flex; justify-content:space-between; align-items:center; gap:.85rem; flex-wrap:wrap }
+header div { padding:1rem 0; font-size:.92rem }
+header strong { font-size:1.2rem; letter-spacing:-.04em }
+i { font-style:normal; color:#8ae4cb; margin-right:.45rem }
+main { padding:clamp(1.5rem,5vw,3.6rem) 0 }
+.tag { font-size:.78rem; color:#146952; letter-spacing:.14em; font-weight:750 }
+h1,h2,h3,p { margin:0 }
+h1 { font:normal clamp(2.1rem,6vw,3.5rem)/1.2 Georgia,serif; letter-spacing:-.045em; margin:.5rem 0 }
+h2 { font-size:1.13rem }
+h3,p,footer { color:#435e62 }
+h3 { font-size:.94rem; font-weight:550; margin-bottom:.4rem }
+section,.cards article,dialog { background:white; border-radius:.8rem; border:1px solid #c7d6d3; padding:1.35rem }
+section { margin-top:2rem; border-left:5px solid #12715d }
+section p,footer { font-size:.91rem }
+button { font:600 .95rem system-ui; min-height:46px; border:1px solid #637a7c; border-radius:.45rem; background:white; color:inherit; padding:.75rem 1rem; cursor:pointer }
+.buttons button:first-child { background:#116452; color:white; border-color:transparent }
+button:disabled { opacity:.6; cursor:default }
+button:enabled:hover { box-shadow:0 0 0 2px #527a76 }
+:focus-visible { outline:3px solid #214ddb; outline-offset:4px }
+.cards { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin:1rem 0 }
+.cards strong { font:600 1.85rem system-ui; font-variant-numeric:tabular-nums }
+#note { background:#e2efea; color:#1c5345; padding:1rem; border-radius:.5rem; margin-bottom:1.8rem }
+.hold #note { background:#fff0df; color:#753803 }
+.hold #state { color:#923f00 }
+details { border-top:1px solid #bccdc9; padding:.9rem .25rem }
+summary { cursor:pointer; font-weight:600 }
+details p,dialog p { margin:.65rem 0 1rem }
+footer { margin-top:1.6rem }
+dialog { color:inherit; max-width:92% }
+dialog::backdrop { background:#122b3499 }
+@media(max-width:650px) {
+ .cards { grid-template-columns:1fr; gap:.55rem }
+ .cards article { padding:.9rem; display:flex; align-items:center; gap:.4rem; flex-wrap:wrap }
+ h3 { margin:0 auto 0 0 }
+ .cards strong { font-size:1.3rem }
+ section { padding:1rem }
+}
