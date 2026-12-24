@@ -13,3 +13,7 @@ Extended V2 in authority/v2.mjs with chronological BigInt cap accounting and exp
 ## CAP-R2-19–35
 
 Checkpoint 4538f95079fc98802520e02640f6ff27e80c7a38 verified. Implemented exact UTF-8 clause anchors, constrained proposals, explicit opposing pairs, BM25, a local 16-dimensional latent semantic vocabulary and hybrid scoring. No pretrained weights were present. Offline model.py uses sklearn and NumPy only for regeneration. On 16 deliberately small public probes lexical top-1 was 13, semantic and hybrid 16. The vocabulary overlaps these examples. This is a development check only. A repeated-token test exposed token budgeting after deduplication. Moved the limit before deduplication. Session access rechecks the epoch after reading and links audit hashes in memory. Run node benchmarks/search.mjs and node --test authority/*.test.mjs security/*.test.mjs (70 passed). Next dashboard and independent integration.
+
+## CAP-R2-36–44
+
+Checkpoint 5526293fe6c061312b6fdb28489bda6e3e651348 verified. Built offline dashboard from 24 public cases. Timeline, selected actor and delegation paths, exact highlights, knowledge comparisons, follow-up questions and searchable scenarios. python dashboard/check.py passed across four widths including keyboard selection and suppression of balances on blocked cases. These are functional checks only. No accessibility certification or human testing.
