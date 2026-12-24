@@ -31,3 +31,7 @@ Next verify completed B2 and P1 deliverables against the shared base. At inspect
 Verified B2 eb1e4f91ee65b9f7135faf3423466fa961861306 and P1 39c40c5a752fbcbc578513c4b4d37a7adcf7315f. Preserved both trees. Operator index includes both interactive worksheets. B1 runs 25 tests including matched excerpts, archive separation and a Chromium handoff with the two worksheets and neutral form. B2 runs four tests and browser.py. P1 check.sh passed 42 tests including five B1 timing tests already counted above, plus its Chromium and public preflight checks. Strict root lint passed. No private study or production actions.
 
 Recheck B2 for remaining security and documentation work. Independent human timing, staffing, custody, verified unchanged-view capture and protocol approval remain necessary before study launch. No progression to a resolver without evidence and owner approval.
+
+## Baseline comparison boundary
+
+Three public characterization tests passed under Node 24.22.3. Application directories app, features, lib and db have no diff against 29853b3. See OWNER-REVIEW.md for proposed UTC workspace control and pending human requirements.
