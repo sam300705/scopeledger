@@ -54,3 +54,16 @@ test('untrusted clocks and stale completeness suppress output',()=>{
       [null,null,null,[],[]]);
   }
 });
+test('source strings in review conflicts require upstream visibility filtering',()=>{
+  const q=query(at(5),at(5)), h=example(q);
+  // Characterize the trusted-adapter assumption using public text only.
+  h.review.conflicts=[h.events[1].evidence.text];
+  const result=preview(scope,q,h);
+  assert.equal(result.balance,null);
+  assert.deepEqual(result.conflicts,h.review.conflicts);
+});
+test('held batch corrected at term end remains excluded',()=>{
+  const q=query(at(32,-1),at(32)), h=example(q);
+  h.events[4].effective=at(32);
+  assert.equal(preview(scope,q,h).balance,2);
+});
