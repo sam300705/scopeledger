@@ -3,3 +3,5 @@
 Base c62d3d5b7a8430963e517517c70edaf5ac5bc244 verified from research/sl-engine-v1. Branch research/sl-engine-p1. Only research/entitlement-v1/reference-balance/. Verify tip and scope before resuming. No lead code read before locking expected vectors.
 
 01 complete. node --check vectors.mjs and inline state count and conservation assertions passed on four hand traces. 21 rejection vectors. See MATHEMATICS.md for assumptions. Next implement 02–03 and push tests before any lead inspection, then adapters, simulation, generated checks, mutations, benchmark, differential review, visualization and final evidence. No production or human validation.
+
+02–03 complete. Vector checkpoint 7f518bf. node --test project.test.mjs passed 27 tests including all locked examples. BigInt with residual maps and immutable steps. Upstream deduplication required. No lead inspection yet. Next implement admission, historical reconstruction and stream simulation.
