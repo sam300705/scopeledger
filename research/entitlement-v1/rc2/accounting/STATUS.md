@@ -7,3 +7,5 @@ Verified base 430b9d32007844572cfa287bf565610125328b5e, research/sl-rc2-p1. Only
 03–05 and 10 implemented. node --test accounting.test.mjs passed 10. Two heaps manage open capacity and expiries. Conversion undo is separately gated. Precision requires explicit scale and exact time ratios. Next add snapshot and historical reconstruction with stale-prefix rejection.
 
 06–07 and 15 complete. node --test *.test.mjs passed 14. Reviews must bind both cutoffs and source revisions. Incremental assumes a trusted suffix. Use resume for replaceable evidence. Next exercise local transaction failures.
+
+08–09 passed with 22 focused tests total. Two WAL connections observed committed reads and writer lock conflict. Exceptions at four boundaries followed by reopen reproduced atomic publication and retry. Process death and power loss untested. Next build differential oracle and generated checks.
