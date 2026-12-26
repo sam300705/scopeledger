@@ -30,7 +30,8 @@ def cycles(g, arcs):
                 stack.append((target, iter(arcs.get(target, ()))))
 
 
-def connect(g, docs):
+def connect(g, docs, timestamp):
+    from operations import operations
     neighbors, replacements = defaultdict(set), defaultdict(list)
     first = {}
     for key, doc in docs.items():
@@ -62,6 +63,7 @@ def connect(g, docs):
             if number:
                 src = doc.clause_at.get(i, claim)
                 doc.resolve(target.labels["clause", number], src, "clauseLineage", f"{name}@{revision} clause {number}")
+    operations(docs, neighbors, timestamp)
     cycles(g, replacements)
     seen = set()
     for key in docs:

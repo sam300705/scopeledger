@@ -107,7 +107,7 @@ def compile_record(r):
         lines.append(line)
     check(lines)
     grid = {"_bytes": 0, **{k: [] for k in rc4.GROUPS}}
-    rc4.grid(lines, grid, rc4.add)
+    rc4.grid([l for l in lines if not l["quote"].strip().lower().startswith("message:")], grid, rc4.add)
     return lines, grid
 
 
@@ -135,7 +135,7 @@ def build(q):
         doc.tables(grid, citation)
         claims.extract(doc)
         docs[key] = doc
-    lineage.connect(g, docs)
+    lineage.connect(g, docs, timestamp)
     return g.response()
 
 

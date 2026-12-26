@@ -83,3 +83,26 @@ class Tests(unittest.TestCase):
         self.assertEqual(b.build(request(a))["warnings"][0]["code"], "missingDocument")
         self.assertIn("amends", kinds(b.build(request(a,late,T=3,K=6)),"edges"))
         self.assertEqual(b.build(request(record("secret", k=7), K=6)), b.build(request()))
+
+    def test_operations(self):
+        source = record("Provider: Atlas\n1. Atlas must deliver files")
+        labels = ["Statement of work","Purchase order","Change request","Invoice","Payment",
+                  "Expenditure","Delivery","Approval","Acknowledgment","Acceptance","Rejection"]
+        events = record("\n".join(x+": USD 45.10 for Atlas@r1 clause 1" for x in labels), "Ops")
+        g = b.build(request(source, events))
+        self.assertEqual(sum(e["kind"]=="concerns" for e in g["edges"]), len(labels))
+        self.assertTrue({"statementOfWork","purchaseOrder","changeRequest","invoice","payment",
+                         "expenditure","delivery","approval","acceptance","rejection","acknowledgment"} <= kinds(g))
+        self.assertEqual(next(n["attributes"]["amountLiteral"] for n in g["nodes"] if n["kind"]=="payment"), "45.10")
+        self.assertFalse(g["authority"])
+        self.assertFalse(g["warnings"])
+
+    def test_messages(self):
+        g = b.build(request(record("Message: Mira | 2026-01-01T12:00:00.000Z | Done\nMessage: bad")))
+        self.assertIn("Mira", [n["attributes"].get("sender") for n in g["nodes"]])
+        self.assertIn("messageMetadata", {w["code"] for w in g["warnings"]})
+
+    def test_ambiguous_obligation(self):
+        g = b.build(request(record("1. A must do X\n1. A must do Y"),
+                            record("Delivery: Atlas@r1 clause 1","B")))
+        self.assertNotIn("concerns", kinds(g,"edges"))

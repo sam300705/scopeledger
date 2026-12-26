@@ -9,3 +9,5 @@ Verified starting commit 2eaa9c4893111758b395d91c96e44a6f5b46fd3b, planning 2668
 11–15 — Represent exact parties, aliases, conditional duties and service limits. Focused suite passed.
 
 16–20 — Retain cited amendment lineage and independently filter effective and knowledge time. Focused suite passed.
+
+21–25 — Cite operational assertions and connect only explicit unique obligation targets. Focused suite passed.
