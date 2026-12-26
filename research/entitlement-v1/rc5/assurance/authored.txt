@@ -1,0 +1,30 @@
+@balloon
+Pilot must land before sunset.|How late may the balloon stay aloft?|Can the pilot wait until dark to touch down?
+Passengers leave glass ashore.|Are bottles made of glass welcome aboard?|What fragile material stays on the ground?
+Fog cancels the ascent without charge.|Do we pay if mist grounds the flight?|Which weather event wipes the launch fee?
+Baskets accommodate four adults.|Can five grownups ride together?|State the gondola headcount limit.
+The chase crew supplies breakfast.|Who feeds us in the morning?|What meal comes from the ground team?
+@piano
+School covers tuning twice yearly.|How many tunings come out of the school budget?|Who pays for half-yearly pitch adjustments?
+No drinks rest on the lid.|Can I park tea on the instrument?|Which objects must stay off the piano cover?
+Students book practice through reception.|Where should a pupil reserve rehearsal time?|Who manages student practice slots?
+Pedal repairs require written quotes.|Can a spoken estimate authorize pedal work?|Which repair needs pricing in writing?
+Recitals finish by nine at night.|Could a concert run to 21:30?|When must the last performance end?
+@camp
+Campers boil river water first.|Is untreated stream water drinkable under camp rules?|What preparation precedes drinking from the river?
+Only guides light fires.|Can a visitor start the campfire?|Whose privilege is ignition?
+Coyotes trigger immediate evacuation.|Which animal forces everyone out?|What happens on a coyote sighting?
+The ranger lends maps against ID.|What must I show to borrow a trail chart?|Who issues maps on identification?
+Tents stay beyond the dune fence.|May we pitch inside the dune boundary?|Where is tent placement allowed?
+@cafe
+Coffee refills cost fifty cents.|Is another cup of coffee free?|Quote the top-up price for coffee.
+Roasters deliver on Thursdays.|What weekday brings fresh beans?|Who handles the Thursday drop?
+Dogs are restricted to the patio.|Can my terrier sit indoors?|Where may canine companions wait?
+Staff share tips equally.|Do servers pool gratuities evenly?|How are customer tips allocated?
+Unused vouchers expire in March.|Can a dormant coupon survive April?|Which month ends voucher validity?
+@choir
+Altos wear green scarves.|Which section gets emerald neckwear?|What accessory distinguishes an alto?
+Choir trustees license recordings.|Whose assent permits issuing a concert tape?|Who controls rights to recorded performances?
+The conductor appoints deputies.|Can singers name a substitute leader themselves?|Who picks assistant conductors?
+Auditions waive fees for minors.|Do children pay to try out?|Which applicants audition gratis?
+Buses depart after applause ends.|When do coaches roll away from the hall?|Does the fleet leave while clapping continues?
