@@ -4,6 +4,7 @@ import hashlib
 import json
 import re
 import sys
+from formats import extract
 
 MIB = 1024 ** 2
 WIRE, RAW, EXPANDED, TEXT = 8*MIB, 5*MIB, 32*MIB, MIB
@@ -52,11 +53,27 @@ def failure(reason):
     return {"v": 1, "ok": False, "reason": reason}
 
 
+def document(q, sha, parts):
+    blocks = []
+    end = 0
+    for page, text in parts:
+        if not text.strip():
+            continue
+        start = end + int(bool(blocks))
+        end = start + len(text.encode())
+        require(end <= TEXT and len(blocks) < BLOCKS, "LIMIT")
+        blocks.append(dict(index=len(blocks), page=page, startByte=start, endByte=end, text=text))
+    require(blocks, "EMPTY")
+    text = "\n".join(b["text"] for b in blocks)
+    return dict(v=1, ok=True, id=q["id"], revision=q["revision"], rawSha256=sha,
+                textSha256=digest(text.encode()), text=text, blocks=blocks)
+
+
 def handle(wire):
     try:
         q, data, sha = decode(wire)
         require(data, "EMPTY")
-        return document(q, sha, extract(q["format"], data))
+        return document(q, sha, extract(q["format"], data, require, PAGES, EXPANDED))
     except Reject as error:
         return failure(str(error))
     except (MemoryError, RecursionError):

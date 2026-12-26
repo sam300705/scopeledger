@@ -56,3 +56,38 @@ class Intake(unittest.TestCase):
                      b'{"\\u0069d":"private",' + request()[1:]):
             self.assertEqual(cli(wire), b'{"v":1,"ok":false,"reason":"INVALID"}\n')
         self.assertEqual(json.loads(cli(request(fmt="csv"))), w.failure("UNSUPPORTED"))
+
+
+import fixtures as f
+
+
+class Formats(unittest.TestCase):
+    def test_txt(self):
+        self.assertEqual(w.handle(request(f.TXT))["text"], " A\u0301 🪐 \nRepeated\nRepeated")
+        self.assertEqual(w.handle(request(b"\xff")), w.failure("INVALID"))
+
+    def test_pdf(self):
+        blocks = w.handle(request(f.pdf(), "pdf"))["blocks"]
+        self.assertEqual([(b["page"], b["text"]) for b in blocks],
+                         [(i, t) for i, t in enumerate(f.PAGES, 1) if t])
+
+    def test_pdf_limits(self):
+        for n in (200, 201):
+            d = w.handle(request(f.pdf(["x"]*n), "pdf"))
+            if n == 200:
+                self.assertEqual(len(d["blocks"]), n)
+            else:
+                self.assertEqual(d, w.failure("LIMIT"))
+
+    def test_pdf_failures(self):
+        for data, reason in [(f.pdf([]), "EMPTY"), (f.pdf([""]), "EMPTY"),
+                             (f.pdf(protected=True), "UNSUPPORTED"),
+                             (f.pdf(active=True), "UNSUPPORTED"),
+                             (b"%PDF-1.7\n%%EOF", "INVALID"), (f.pdf()[:-10], "INVALID")]:
+            self.assertEqual(w.handle(request(data, "pdf")), w.failure(reason))
+
+    def test_docx(self):
+        d = w.handle(request(f.docx(), "docx"))
+        self.assertEqual(d["text"], " First \nRepeated\nRepeated\nEnd 🪐")
+        self.assertEqual(w.handle(request(f.docx(""), "docx")), w.failure("EMPTY"))
+        self.assertEqual(w.handle(request(b"bad", "docx")), w.failure("INVALID"))
