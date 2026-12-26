@@ -18,4 +18,4 @@ Advanced accounting runs as a differential check on single-owner examples. Comme
 
 ## Review before promotion
 
-Keep the original duplicate-source case scored as a mismatch. Its separate correction passes. Decide whether a redundant current-revision bridge and a survival instrument effective after delegation can ever be accepted. RC2 requests clarification in all three exploratory cases. Review the final Plus 1 delivery against the imported snapshot. The candidate is restricted to synthetic technical review. No human pilot, production use, payments or deployment.
+Keep the original duplicate-source case scored as a mismatch. Its separate correction passes. Decide whether a redundant current-revision bridge and a survival instrument effective after delegation can ever be accepted. RC2 requests clarification in all three exploratory cases. The final Plus 1 delivery has passed integration checks. See release/REVIEW.md. The candidate is restricted to synthetic technical review. No human pilot, production use, payments or deployment.
