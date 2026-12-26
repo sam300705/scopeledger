@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ScopeLedger · Evidence explorer</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 system-ui;color:#153745;background:#f1f5f5;margin:auto;max-width:1140px;padding:3vw}
+header{border-top:5px solid #02665f;padding:12px 0}h1{font:2.4rem Georgia;margin:.25em 0}p{margin:.3em 0}
+nav,section{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}button,select,input{font:inherit;color:inherit;background:white;border:1px solid #97b4bb;border-radius:6px;min-height:44px;padding:8px;max-width:100%}
+button{cursor:pointer}button:hover,button[aria-pressed=true]{color:white;background:#075d5a}
+:focus-visible{outline:3px solid #d2621a}label{display:grid;grid-template-columns:minmax(0,1fr);gap:3px;flex:1;min-width:min(100%,13rem)}
+main{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}article{background:white;padding:14px;min-width:0;border-left:4px solid #25867d;border-radius:6px;overflow-wrap:anywhere}
+small{color:#496276;display:block}blockquote{white-space:pre-wrap;margin:.6em 0}strong{color:#88510a}
+@media(max-width:650px){main{grid-template-columns:minmax(0,1fr)}h1{font-size:1.9rem}}
+</style>
+<header>ScopeLedger &nbsp; / &nbsp; RC5 · Offline
+<h1>Evidence explorer</h1><strong>Synthetic claims only · No authority</strong><p id="stats"></p></header>
+<nav aria-label="Review views"></nav>
+<section><label>Search sources<input id="search" type="search" placeholder="Name, quote or revision"></label>
+<label>Node type<select id="nodes"></select></label><label>Relationship<select id="rels"></select></label></section>
+<section id="paths" hidden style="display:none"><label>From<select id="start"></select></label>
+<label>To<select id="end"></select></label><button id="trace">Trace path</button></section>
+<p id="summary" role="status"></p><main></main><button id="more" hidden>More results</button>
+<script type="application/json" id="data">GRAPH_DATA</script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), g=JSON.parse($("#data").textContent);
+const ids=new Map(g.nodes.map(n=>[n.id,n])), adj=new Map(g.nodes.map(n=>[n.id,[]]));
+for(const e of g.edges){adj.get(e.from).push([e.to,e]);adj.get(e.to).push([e.from,e])}
+const name=n=>n.kind+" · "+n.citations[0].sourceId+"@"+n.citations[0].revision+" · "+n.citations[0].quote.slice(0,55);
+const put=(parent,tag,text)=>{const el=document.createElement(tag);el.textContent=text;parent.append(el);return el};
+for(const [input,items] of [["#nodes",g.nodes],["#rels",g.edges]]){
+  $(input).add(new Option("All",""));
+  for(const kind of [...new Set(items.map(i=>i.kind))].sort())$(input).add(new Option(kind,kind))
+}
+for(const n of g.nodes)for(const s of ["#start","#end"])$(s).add(new Option(name(n),n.id));
+if(g.nodes.length)$("#end").selectedIndex=g.nodes.length-1;
+$("#stats").textContent=g.nodes.length+" nodes · "+g.edges.length+" relationships · "+g.warnings.length+" review questions";
+let mode="Nodes",limit=40;
+function route(){
+ const start=$("#start").value,end=$("#end").value,seen=new Map([[start,null]]),queue=[start];
+ for(let i=0;i<queue.length;i++){
+  const cur=queue[i];
+  if(cur===end)break;
+  for(const [v,e] of adj.get(cur))if(!seen.has(v)){seen.set(v,[cur,e]);queue.push(v)}
+ }
+ if(!seen.has(end))return [];
+ const out=[];let cur=end;
+ while(cur!==start){const [v,e]=seen.get(cur);out.push(e);cur=v}
+ return out.reverse()
+}
+function draw(){
+ const display=$("main");display.replaceChildren();
+ const query=$("#search").value.toLowerCase(),node=$("#nodes").value,rel=$("#rels").value;
+ let rows=mode==="Path"?route():mode==="Conflicts"?g.edges.filter(e=>e.kind==="possibleConflict"):
+ mode==="History"?g.nodes.filter(n=>["revision","amendment","relation"].includes(n.kind)).sort((a,b)=>(a.attributes.effectiveAt||"").localeCompare(b.attributes.effectiveAt||"")):
+ mode==="Questions"?g.warnings:mode==="Links"?g.edges:g.nodes;
+ if(mode!=="Path")rows=rows.filter(x=>(!node||(x.from?[x.from,x.to].some(i=>ids.get(i).kind===node):x.kind===node))&&
+ (!rel||(x.from?x.kind===rel:adj.get(x.id)?.some(([,e])=>e.kind===rel)))&&JSON.stringify(x).toLowerCase().includes(query));
+ $("#summary").textContent=mode==="Path"&&!rows.length?($("#start").value===$("#end").value?"Same endpoint":"No connecting path"):rows.length+" results · "+mode;
+ $("#more").hidden=rows.length<=limit;
+ for(const x of rows.slice(0,limit)){
+  const card=put(display,"article","");put(card,"b",x.kind||x.code);
+  if(x.from)put(card,"p",name(ids.get(x.from))+" → "+name(ids.get(x.to)));
+  if(x.question)put(card,"p",x.question);
+  for(const [k,v] of Object.entries(x.attributes||{}))put(card,"small",k+" = "+v);
+  for(const c of x.citations){put(card,"blockquote",c.quote);put(card,"small",c.sourceId+"@"+c.revision+" · bytes ["+c.startByte+", "+c.endByte+")")}
+  if(adj.has(x.id)){const btn=put(card,"button","Trace from here");btn.onclick=()=>{$("#start").value=x.id;select("Path");$("#end").focus()}}
+ }
+}
+function select(next){
+ mode=next;limit=40;
+ for(const s of ["#nodes","#rels","#search"])$(s).value="";
+ $("#paths").hidden=mode!=="Path";$("#paths").style.display=mode==="Path"?"flex":"none";
+ for(const btn of document.querySelectorAll("nav button"))btn.setAttribute("aria-pressed",String(btn.textContent===mode));
+ draw()
+}
+for(const m of ["Nodes","Links","History","Conflicts","Questions","Path"])put($("nav"),"button",m).onclick=()=>select(m);
+$("#trace").onclick=draw;$("#more").onclick=()=>{limit+=40;draw()};
+for(const s of ["#nodes","#rels","#search","#start","#end"])$(s).oninput=()=>{limit=40;draw()};
+select("Nodes")
+</script></html>

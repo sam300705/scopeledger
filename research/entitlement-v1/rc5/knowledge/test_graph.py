@@ -130,3 +130,20 @@ class Tests(unittest.TestCase):
         for group in ["people","terms","amendments","evidence"]:
             self.assertFalse(historical(q,at(1),at(2),group))
             self.assertTrue(historical(q,at(1),at(3),group))
+
+    def test_index(self):
+        idx = b.Index()
+        x, y = record("Modifies B@r1"), record("Secret","B",k=5)
+        q = request(x, y)
+        prior = idx.snapshot(q)
+        prior["nodes"][0]["attributes"].clear()
+        self.assertEqual(idx.snapshot(q), b.build(q))
+        self.assertEqual(idx.reused, 2)
+        q["documents"][1] = record("Changed", "B",k=5)
+        self.assertEqual(idx.snapshot(q), b.build(q))
+        self.assertEqual(idx.reused, 1)
+        self.assertEqual(idx.snapshot(request(x,y,K=4)), b.build(request(x)))
+        self.assertEqual(len(idx._cache), 1)
+        with self.assertRaises(b.Fault):
+            idx.snapshot(request(x,record("bad")))
+        self.assertEqual(idx.snapshot(request(x)), b.build(request(x)))

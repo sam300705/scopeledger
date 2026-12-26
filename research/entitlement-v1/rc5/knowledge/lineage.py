@@ -62,7 +62,7 @@ def connect(g, docs, timestamp):
                 replacements[key].append((target.key, doc.cites[i]))
             if number:
                 src = doc.clause_at.get(i, claim)
-                doc.resolve(target.labels["clause", number], src, "clauseLineage", f"{name}@{revision} clause {number}")
+                doc.resolve(target.labels.get(("clause", number), []), src, "clauseLineage", f"{name}@{revision} clause {number}")
     operations(docs, neighbors, timestamp)
     cycles(g, replacements)
     seen = set()

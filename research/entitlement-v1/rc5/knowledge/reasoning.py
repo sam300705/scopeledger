@@ -54,6 +54,6 @@ def reason(g, docs, neighbors):
             doc = docs[key]
             match = re.fullmatch(r"clause\s+(\d+(?:\.\d+)*)", attrs["value"], re.I)
             if match:
-                doc.resolve(doc.labels["clause", match[1]], node["id"], "requiresReviewOf", attrs["value"])
+                doc.resolve(doc.labels.get(("clause", match[1]), []), node["id"], "requiresReviewOf", attrs["value"])
             else:
                 g.warn("conditionEvidence", "Which record establishes whether this condition applies?", c)

@@ -13,3 +13,7 @@ Verified starting commit 2eaa9c4893111758b395d91c96e44a6f5b46fd3b, planning 2668
 21–25 — Cite operational assertions and connect only explicit unique obligation targets. Focused suite passed.
 
 26–30 — Surface conflict witnesses, prerequisite paths and historical review queries. Focused suite passed.
+
+Scale checks completed at 100, 1,000 and 10,000 documents. Largest full build 5379.2 ms and peak process RSS 375584 KiB. Offline Chromium 156 passed widths 320, 768, 1280 after correcting mobile grid overflow. Used set_content because local file navigation was blocked.
+
+31–35 — Reuse revision fragments, benchmark scale and ship offline searchable explorer. Focused suite passed.

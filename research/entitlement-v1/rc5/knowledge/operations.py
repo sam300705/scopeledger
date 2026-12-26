@@ -54,7 +54,7 @@ def operations(docs, neighbors, timestamp):
                     continue
                 neighbors[key].add(target.key)
                 neighbors[target.key].add(key)
-                clauses = target.labels["clause", m[3]]
+                clauses = target.labels.get(("clause", m[3]), [])
                 matches = by_clause.get(clauses[0], []) if len(clauses)==1 else clauses
                 if len(clauses)>1:
                     doc.g.warn("ambiguous", "Which occurrence of the cited clause applies?", doc.cites[i])

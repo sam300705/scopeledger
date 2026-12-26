@@ -1,5 +1,6 @@
 """Protocol rc5.knowledge.1. Offline, preauthorized public fixtures only."""
 import hashlib
+import copy
 import json
 from datetime import datetime
 from pathlib import Path
@@ -117,28 +118,67 @@ def citation(key, line):
                 endByte=line["endByte"], quote=line["quote"])
 
 
-def build(q):
-    rows = visible(q)
+def local(key, r):
     g = Graph()
-    documents = {}
-    docs = {}
+    lines, grid = compile_record(r)
+    c = citation(key, lines[0])
+    rev = g.node("revision", c, key, sourceId=key[0], revision=key[1],
+                 effectiveAt=r["effectiveAt"], recordedAt=r["recordedAt"],
+                 rawSha256=r["document"]["rawSha256"], textSha256=r["document"]["textSha256"])
+    doc = Document(g, key, rev, lines, citation)
+    doc.structure()
+    doc.tables(grid, citation)
+    claims.extract(doc)
+    return doc
+
+
+def assemble(rows, obtain):
+    g = Graph()
+    documents, docs = {}, {}
     for key, r in rows.items():
-        lines, grid = compile_record(r)
-        c = citation(key, lines[0])
+        doc = copy.copy(obtain(key, r))
+        for name in ("nodes", "edges", "notes"):
+            for i, obj in getattr(doc.g, name).items():
+                g.insert(getattr(g, name), i, obj)
+        doc.g = g
+        c = doc.cites[0]
         if key[0] not in documents:
             documents[key[0]] = g.node("document", c, key[0], sourceId=key[0])
-        rev = g.node("revision", c, key, sourceId=key[0], revision=key[1],
-                     effectiveAt=r["effectiveAt"], recordedAt=r["recordedAt"],
-                     rawSha256=r["document"]["rawSha256"], textSha256=r["document"]["textSha256"])
-        g.edge("revisionOf", rev, documents[key[0]], c)
-        doc = Document(g, key, rev, lines, citation)
-        doc.structure()
-        doc.tables(grid, citation)
-        claims.extract(doc)
+        g.edge("revisionOf", doc.rev, documents[key[0]], c)
         docs[key] = doc
     neighbors = lineage.connect(g, docs, timestamp)
     reasoning.reason(g, docs, neighbors)
     return g.response()
+
+
+def build(q):
+    return assemble(visible(q), local)
+
+
+class Index:
+    """Private revision fragments for one trusted scope. Recompute all cross-links."""
+    def __init__(self):
+        self._cache = {}
+        self.reused = 0
+
+    def snapshot(self, q):
+        pending = {}
+        hits = 0
+
+        def obtain(key, row):
+            nonlocal hits
+            fingerprint = uid("record", row)
+            if key in self._cache and self._cache[key][0] == fingerprint:
+                hits += 1
+                fragment = self._cache[key][1]
+            else:
+                fragment = local(key, row)
+            pending[key] = fingerprint, fragment
+            return fragment
+
+        response = copy.deepcopy(assemble(visible(q), obtain))
+        self._cache, self.reused = pending, hits
+        return response
 
 
 def reply(raw):
