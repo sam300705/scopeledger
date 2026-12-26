@@ -103,7 +103,17 @@ export function grid(names) {
         `Sealing duty for ${x} destined for ${a} falls to whom?`),
         [`Prior to dispatch, ${x} bound for ${a} shall be sealed by ${b}.`],
         [`${a} seals ${x} destined for ${b}.`,`${a} receives ${y} sealed by ${b}.`])
-      // continued
+      add('twins',pick('Find '+a+'’s deductible for '+x+' under schedule L7.',
+        'L7, not L1 — what excess does '+a+' bear on '+x+'?',
+        'Schedule L7 insurance on '+x+' for '+a+': amount withheld?'),
+        ['L7 | '+a+' | '+x+' | deductible 315'],
+        ['L1 | '+a+' | '+x+' | deductible 351','L7 | '+b+' | '+x+' | deductible 135'])
+      add('chain',pick('Trace '+a+'’s '+x+' permit to its color, approver and expiry.',
+        'For '+a+' and '+x+', identify pass class, signing desk and last valid day.',
+        'Which permit covers '+a+' moving '+x+', who signs that class and when does it lapse?'),
+        [a+' uses a violet pass to move '+x+'.','Violet passes require the harbor desk signature.',
+        'Violet passes expire at close of 9 July 2033.'],
+        [b+' uses a yellow pass for '+x+'.','Yellow passes expire in May.'])
     }
   }
   return result
