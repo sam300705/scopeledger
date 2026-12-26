@@ -1,0 +1,3 @@
+{"mode":"lexical","first":[null,"s1",null,"s3","s4",null,"s6","s7",null,null,null],"positiveTop1":5,"negativeHits":0}
+{"mode":"glossary","first":[null,"s1",null,"s3","s4",null,"s6","s7",null,null,null],"positiveTop1":5,"negativeHits":0}
+{"mode":"fusion","first":["s0","s1","s2","s3","s4","s5","s6","s7",null,null,null],"positiveTop1":8,"negativeHits":0}
