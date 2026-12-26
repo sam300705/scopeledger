@@ -1,0 +1,23 @@
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#192d30;font:16px/1.5 system-ui,sans-serif}
+main,.bar{max-width:1160px;margin:auto;padding:0 4%}header{background:#122d32;color:white}
+.bar,.top,.line,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bar{min-height:68px}.bar b{font-size:21px;letter-spacing:-.6px}i{color:#94e3ba;font-size:30px;vertical-align:middle}
+.bar span,small,label,footer{font-size:13px;font-weight:600;letter-spacing:.04em}.bar span{color:#b8d3cf}
+.top{margin:36px 0 22px}h1,h2,h3,p{margin:0 0 12px}h1{font:normal clamp(36px,5vw,53px)/1.1 Georgia,serif;letter-spacing:-1.8px;margin-top:8px}
+h2{font-size:21px;letter-spacing:-.5px}h3{font-size:16px;margin-top:22px}p,footer,label,small{color:#53686a}
+nav{justify-content:flex-start;border-bottom:1px solid #ced6d2;gap:4px;margin-bottom:22px}
+button,select,input{font:inherit;max-width:100%;border:1px solid #b9cac6;background:white;color:#184d4a;padding:10px 14px;border-radius:8px}
+select,input{display:block;margin:6px 0;font:16px system-ui}input{width:100%}button{cursor:pointer;font-weight:600}
+nav button{border:0;border-radius:0;border-bottom:3px solid transparent;background:none}
+nav [aria-current]{border-color:#16665a;color:#144138}button:hover,button[aria-pressed=true]{background:#def2e8}
+:focus-visible{outline:3px solid #ca651f;outline-offset:2px}
+.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:18px}
+section,.hero{background:white;border:1px solid #dbe2db;border-radius:15px;padding:24px;min-width:0;overflow-wrap:anywhere}
+.hero{margin-bottom:18px;background:#174a43;color:white}.hero p,.hero small{color:#d3eee1}.hero h2{font:32px Georgia,serif;margin-top:8px}
+.hold{background:#663826}.hold p,.hold small{color:#ffede4}
+.stat{flex:1;border-left:1px solid #ffffff44;padding-left:15px}.stat strong{font-size:32px;display:block}
+.track{background:#eee;height:14px;display:flex;border-radius:5px;overflow:hidden;margin:15px 0}
+.tile{width:100%;display:block;text-align:left;margin:8px 0;font-size:15px}.tile small{display:block;font-weight:400}
+.note{background:#f1f5ef;padding:14px;margin:12px 0;border-radius:8px;white-space:pre-wrap}
+mark{background:#ffe598;padding:2px 0}footer{padding:27px 0}label{min-width:0;max-width:100%}
+@media(max-width:760px){.grid{grid-template-columns:1fr}section,.hero{padding:17px}.top{margin:20px 0}nav button{padding:9px 6px;font-size:14px}.bar span{font-size:11px}.stat{padding-left:6px}.stat strong{font-size:24px}.stat small{letter-spacing:0;font-size:12px}.bar{gap:3px}select{width:100%}}
