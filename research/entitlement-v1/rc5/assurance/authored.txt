@@ -28,3 +28,33 @@ Choir trustees license recordings.|Whose assent permits issuing a concert tape?|
 The conductor appoints deputies.|Can singers name a substitute leader themselves?|Who picks assistant conductors?
 Auditions waive fees for minors.|Do children pay to try out?|Which applicants audition gratis?
 Buses depart after applause ends.|When do coaches roll away from the hall?|Does the fleet leave while clapping continues?
+@aqueduct
+Farmers clear silt each spring.|Who removes sediment from the channel?|When is the farmers’ dredging round?
+Gates close during lightning.|May sluices stay open in a thunderstorm with flashes?|What weather shuts the gates?
+Engineers alone set flow limits.|Who determines allowable throughput?|Can irrigators choose the flow ceiling?
+New connections cost eighty crowns.|Price a fresh hookup.|Are additional water connections complimentary?
+The west bank receives priority in drought.|Which shore gets scarce water first?|When does the western shore take precedence?
+@bicycle
+Riders bring their own helmets.|Will headgear be provided for cyclists?|What protective kit must I supply?
+Wheel locks require a deposit.|Does borrowing an immobilizer tie up cash?|Which security accessory needs a pledge?
+Tandems stay on paved lanes.|Can a two-seater use dirt paths?|What surface is compulsory for tandem riding?
+Punctures are patched at no charge.|Who pays for fixing a flat here?|Is tire patching included?
+Hire ends when the key returns.|Does parking alone stop my rental clock?|Which handover closes the bicycle hire?
+@loom
+Dyers guarantee color for six washes.|How long should the shade last in laundry cycles?|Is fading after the fifth wash covered?
+Shuttles belong to the guild.|Who owns the loom shuttles?|Can a weaver claim title to a shuttle?
+Apprentices receive cotton only.|May trainees draw silk thread?|Which fiber goes to novices?
+Knots larger than peas fail inspection.|What size defect disqualifies a knot?|Would a walnut-sized knot pass?
+Orders above ten yards ship free.|Is freight waived on eleven yards?|At what length does free carriage begin?
+@puppets
+Strings are replaced after each tour.|How often is rigging renewed?|What servicing follows a marionette tour?
+Children sit in front.|Where are young spectators seated?|Who gets the forward rows?
+The author reserves translation rights.|Who can permit another language version?|Did the writer retain control of translations?
+Props travel in padded trunks.|How must stage objects be transported?|What cushioning is required for props?
+The puppeteer provides voices live.|Are character lines prerecorded?|Who speaks for the dolls on stage?
+@spa
+Sauna sessions last twelve minutes.|Can I steam for a quarter hour?|How long is one heat session?
+Guests collect robes at check-in.|When is bathwear handed out?|Where can arrivals pick up robes?
+Pool access excludes infants.|Can a baby enter the pool?|Who is barred from swimming by age?
+Cancellations inside one hour forfeit payment.|What happens if I cancel thirty minutes ahead?|How late a cancellation costs the full booking?
+The therapist chooses massage oil.|Who selects the treatment oil?|Is oil selection left to the practitioner?
