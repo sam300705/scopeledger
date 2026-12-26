@@ -1,1 +1,2 @@
 01–04, 09–10. Integrated 9a6ea1fcc64a7429af2d6556c9fc205511184256. Worker suite and four captain tests passed on three formats and a local double. Duplicate handling, queue and artifact storage follow.
+05–08, 11–20. SQLite v1 bootstrap with transaction rollback, retry checks, scope isolation, pending queue, T/K policy review and hash export. Seven captain tests passed after normalizing SQLite result rows to plain objects. Local trusted callbacks only.
