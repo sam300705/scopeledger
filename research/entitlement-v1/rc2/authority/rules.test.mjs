@@ -60,3 +60,24 @@ for(const [label,scenario,change,expected] of [
   assert.ok(!r.amounts && !r.steps);
   if(expected==='unavailable') assert.deepEqual(r,{outcome:'unavailable'});
 });
+
+for(const [label,change,reason,words] of [
+  ['absent proof',x=>x.clauses[0].proof=[],'MISSING_PROOF',/attestation/],
+  ['invalid span',x=>x.clauses[0].proof[0].revision='wrong','BAD_SPAN',/byte range/],
+  ['self bridge',x=>{
+    x.packet.mandates.find(m=>m.scope.revision==='r0').scope.revision='r1';
+    x.clauses[0].priorRevision='r1';
+  },'REVISION_GAP',/prior revision/],
+  ['survival at withdrawal',x=>x.clauses[0].effectiveAt=march(2),'INVALID_SURVIVAL',/delegation/],
+  ['survival after withdrawal',x=>x.clauses[0].effectiveAt=march(3),'INVALID_SURVIVAL',/delegation/]
+]) test(label+' requests specific evidence without leaking records',()=>{
+  const x=build(reason==='REVISION_GAP'?'bridge':'survival');
+  change(x);
+  const d=run(x);
+  assert.equal(d.reason,reason);
+  assert.match(d.question,words);
+  assert.equal(d.visibleDigest,null);
+  assert.deepEqual(d.findings,[]);
+  assert.equal(d.amounts,null);
+  assert.ok(!d.steps);
+});

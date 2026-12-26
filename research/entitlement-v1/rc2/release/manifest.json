@@ -1,6 +1,6 @@
 {
   "base": "430b9d32007844572cfa287bf565610125328b5e",
-  "dashboard": "b8f37a8d8749f2814c0b5a7c5e9a3be8622e8a951e260a5b4d9001afe57669b4",
+  "dashboard": "1cf0378dd11b759ac49ee5d3fd7a3a2b437bef1cd779cef1135bdad23959f507",
   "cases": [
     {
       "id": "baseline",
@@ -90,7 +90,7 @@
     {
       "id": "gap",
       "outcome": "clarify",
-      "digest": "006e230bbec301eec33f74dd557a19ca499f461bd0f30fdda825eb77caa84c68"
+      "digest": "c6edfa9b5d01c3d264a3390ebfd80806228124b643d4015eb7134ab43cd80895"
     },
     {
       "id": "party",
@@ -124,19 +124,22 @@
     }
   ],
   "files": {
-    "accounting/accounting.test.mjs": "c638fbdd4ffee01827adba4947949f5624f1b4f90aa55d68d80c659459d02503",
+    "accounting/accounting.test.mjs": "ada972e36f72e32de16ba6c28559c7f67ef8f39827506d65b885177bbb6a61da",
     "accounting/benchmark.mjs": "8d732bb9f9385dbd3d0be9f0cb817959ef45135ec5bb1256a2326c20e06d5a02",
     "accounting/compatibility.mjs": "9e3708904c1338259b52112c5793f6437349ed145572ba624cf87543b42efb3e",
     "accounting/domain.mjs": "f6ac47f342b3facfcccac372a19f69e3826a30040e2a2d361249513ee504cc2d",
-    "accounting/engine.mjs": "d33d618f67ef367c49172f38f08ca68ff0f7723869f5be97b61ce3e282c769fc",
+    "accounting/engine.mjs": "c516ae179fcf80e74101b59e49370f7304ad20f0d638fa5b595f96bf372bba68",
     "accounting/history.mjs": "a559e66d52f6a88037aa07996f642a1baed178f47de28f99369861412b3e51cd",
-    "accounting/history.test.mjs": "eb2153668253bc99515d2119c05d146592fc35a911373ee2474d6496794b2121",
+    "accounting/history.test.mjs": "eefbcef4e8fbe5fc0aa3025ce6a6d642c043a358a4e7d29f9a88619277602a7c",
     "accounting/index.mjs": "9320cad315eadfc1eaf98b4b42122ced8b94294e970b9084df862a5186a0bec2",
+    "accounting/mutation.mjs": "0b7cfec2f735641fe1d6c601bafe8a37efe84b020cbe231e3d57dd9edbfe132f",
     "accounting/oracle.mjs": "961a3ca97ae6cadc32cbb4137c272a04e0c9f6d5d417467e56e70affea002d5f",
-    "accounting/properties.mjs": "535f867cd9f1069d0a4da495b832452d01858439e930fe5185bc9436c061e582",
+    "accounting/properties.mjs": "41785cf69e584d5c16d6b2d6b768b886c211a7b3e38e262bb1fcece979e48155",
     "accounting/samples.mjs": "026c1b87b655bdfcfbe36584b50ef50ade2232cb5371a01592711e3964890f07",
     "accounting/storage.mjs": "fc13e8d61351834d1c1a63119de6985c87039e091231070f6910462c551c4848",
-    "accounting/storage.test.mjs": "729e759d20a465e5bddbfec0243f426649c17f05ef6180ad556670ecf6193dce",
+    "accounting/storage.test.mjs": "1835e351832462afb44c99a37b9e6482e30f673372979eb7f92c3dc8296a88c7",
+    "accounting/types.d.ts": "57c5579d44240ed254ddfe8afb2afaf89017f19ba00c0a8b59bf8a42c72ee8b9",
+    "accounting/verify.sh": "ea3740878fa68010f4fa897c1cd45c4c565dd33cdfd88c2499e97852e4cca400",
     "api/index.mjs": "d95aebfca32f50b3e0eb44ff74e9d78b3a7c126ec615e505a431aa341f748911",
     "assurance/audit.mjs": "c97589bd7d1c2bde04f23e1128c2142fbfc3fd34180c781054311943ca8140e8",
     "assurance/browser.py": "2b2059b6444009f10305230df1994e86de36adc7b62ecc0176dd3708c3f8637a",
@@ -156,13 +159,13 @@
     "assurance/tests.mjs": "8a4178cf73b69826c9baa51e422366800129095a47a7ddf19fe3a6aacfdf35b5",
     "assurance/verify.sh": "225162a28ad3927c74d18232e9a52bfc15a36664600ff2bb17266f604b9fa74d",
     "authority/capacity.mjs": "91386ee2ca777f831e6b7fe0eee5205a161a5de9e2608c51e85c2706acf8330d",
-    "authority/rules.test.mjs": "dcd9e68820f0c714ae446f44ad2a5673bac903bfe89cc4deb39cb98d3391e0c0",
-    "authority/v2.mjs": "cf39dcf3a640908d991c0df64f9c9b2a25814d8fe500b6f0ba2e9effcd799d58",
+    "authority/rules.test.mjs": "d2e2c1ab97db14b9d121f5c2cf18e779595d8d1a0b997265e2d1de5446632efd",
+    "authority/v2.mjs": "b97981d1e80c18e97d4a2f6e15e698cc5de72ce3e9cd0389e2db2727e280e7cc",
     "benchmarks/mutations.mjs": "9b167400d3aabdf563866b2aa42cc19c85883b2397bccd8d4b923473285f03a5",
     "benchmarks/public.mjs": "ab9b1bd2b3be03f4063b1a723c482c7cc1c03fa6f4ec89c243f6a6b98ab554e4",
     "benchmarks/search.jsonl": "8c2ef8aab7c46c7b386f177a9a2226868c774bf8fc75100d15094ee5ca6c7db4",
     "benchmarks/search.mjs": "90d0c73bf29af845700665361f12bb5ff9c90d9934081ad31a557b1bdc07ed51",
-    "check.sh": "b72c59bf2cdc768b0b984415d984cb0c3a96678378a4a11a3bbfb6fdfcc257cb",
+    "check.sh": "a69b01e5d36384db9f296d28301dd8d83bc41405d3325e1660f952a16664d7f3",
     "contracts/index.d.ts": "3169064d74933404c7b76533b5bfb793ecf8c13d00e7d048c9a5a5899bd00802",
     "contracts/reasons.mjs": "a3ffef1c235eaee311da60e85dd7443c22d455735316946c49546973a89f0b1d",
     "dashboard/build.mjs": "60498250b6af6e9046f5e43bc74b6b58c9b02bba57d31ce92a853d97122b1092",

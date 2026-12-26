@@ -3,6 +3,13 @@ import {authorize} from '../../authority/index.mjs';
 import {decide} from '../../integration/resolve.mjs';
 import {bindScope,intake,canonical,hash,validScope,InputError,proofChecker,shape,utc,id,positive,requireThat as check} from '../../integration/intake.mjs';
 
+const questions=new Map([
+  ['MISSING_PROOF','Can the custodian supply the missing verified attestation?'],
+  ['BAD_SPAN','Can the custodian verify the source revision, byte range and quoted text?'],
+  ['REVISION_GAP','Which prior revision and mandate does the verified continuity instrument carry forward?'],
+  ['INVALID_SURVIVAL','Can the reviewer verify notice and a survival provision in force when delegation began?']
+]);
+
 const fields = new Map([
   ['cap','actor action maximum'], ['approval','actor action signer threshold'],
   ['survival','child withdrawal'], ['continuity','mandate priorRevision'],
@@ -116,6 +123,6 @@ export const resolveV2=(access,load)=>{
   } catch(error) {
     if(!(error instanceof InputError) || error.message==='ACCESS') return {outcome:'unavailable'};
     return {outcome:'clarify',reason:error.message,amounts:null,T:null,K:null,visibleDigest:null,findings:[],
-      question:'Which verified instrument establishes the applicable terms for this snapshot?'};
+      question:questions.get(error.message)??'Which verified instrument establishes the applicable terms for this snapshot?'};
   }
 };

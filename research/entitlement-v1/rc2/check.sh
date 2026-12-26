@@ -14,6 +14,7 @@ node release/manifest.mjs | cmp - release/manifest.json
 if [[ ${1:-} == --full ]]; then
   node accounting/compatibility.mjs
   node accounting/properties.mjs
+  node accounting/mutation.mjs
   bash assurance/verify.sh
   sh ../accept.sh
 fi

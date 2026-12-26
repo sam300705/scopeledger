@@ -27,3 +27,7 @@ The first captain rerun flagged 5 normative and 6 exploratory cases. Required no
 ## CAP-R2-48–50
 
 Integration verified at 8f7f8f67e972e77f862b418942eddb99d13a57ae. Added combined regression runner, technical review and reproducible synthetic candidate manifest. 134 combined tests passed. Release remains restricted pending the review items in README.md. The complete --full rerun was initiated separately.
+
+## Captain 2 checkpoints 01–25
+
+Inherited 1480a23ce3bd2776c752f6d81c008e106dfde141 passed bash check.sh. Verified RC1 ancestry and unmodified Plus 2 freeze. Integrated final Plus 1 32d84dff618836bfed90cae9970bb65cd6f35bd9 after its verification passed 23 focused and 136 baseline tests, 50,000 histories, 2,792 checkpoints and 36 mutations. Plus 2 stays at a8c03d24491fff5f4153153a8792d95f3364507c. Added precise redacted evidence requests and five regressions. Full gate now includes accounting mutations. Assessment expectations unchanged.
