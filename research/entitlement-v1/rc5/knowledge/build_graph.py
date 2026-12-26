@@ -5,6 +5,7 @@ from datetime import datetime
 from pathlib import Path
 import re
 from structure_graph import Document
+import claims
 import sys
 
 sys.dont_write_bytecode = True
@@ -130,6 +131,7 @@ def build(q):
         doc = Document(g, key, rev, lines, citation)
         doc.structure()
         doc.tables(grid, citation)
+        claims.extract(doc)
     return g.response()
 
 

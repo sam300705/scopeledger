@@ -5,3 +5,5 @@ Verified starting commit 2eaa9c4893111758b395d91c96e44a6f5b46fd3b, planning 2668
 01–05 — Validate RC3 documents and build deterministic cited graph primitives. Focused suite passed.
 
 06–10 — Link nested structure, scoped terms, references and labelled table cells. Focused suite passed.
+
+11–15 — Represent exact parties, aliases, conditional duties and service limits. Focused suite passed.

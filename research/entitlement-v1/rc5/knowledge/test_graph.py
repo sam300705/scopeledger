@@ -40,3 +40,23 @@ class Tests(unittest.TestCase):
     def test_uncertain(self):
         g = b.build(request(record("Section 1\nSection 1\nSee Section 1\nA|B\nX|Y|Z")))
         self.assertTrue({"ambiguous","unsupportedLayout"} <= {w["code"] for w in g["warnings"]})
+
+    def test_people(self):
+        text = ("Provider: Orion\nClient: Oríon\nAlias: O = Orion\nRepresentative: Mira for Orion\n"
+                "O must deliver designs for Oríon by 2026-06-03 if signed except when paused")
+        g = b.build(request(record(text)))
+        self.assertTrue({"organization","person","alias","deadline","obligation","exception",
+                         "beneficiary","condition"} <= kinds(g))
+        self.assertTrue({"aliasOf","actor","represents","benefits"} <= kinds(g, "edges"))
+        self.assertFalse(g["warnings"])
+
+    def test_near_names(self):
+        g = b.build(request(record("Client: Orb\nOrbs may use X\nAlias: O = Orbs")))
+        self.assertFalse({"aliasOf","actor"} & kinds(g,"edges"))
+        self.assertEqual(len(g["warnings"]), 2)
+
+    def test_limits(self):
+        g = b.build(request(record("Limit: 3 hours\nRevisions: 2 rounds\nDeliverable: Logo\n"
+                                   "Orion must not edit logo after delivery\nAllow Orion view logo")))
+        self.assertTrue({"serviceLimit","quantity","revisionAllowance","deliverable",
+                         "dependency","prohibition","permission"} <= kinds(g))
