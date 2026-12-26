@@ -23,10 +23,23 @@ def extract(fmt, data, require, pages, expanded):
         require(not set(root).intersection(("/OpenAction", "/AA", "/Names", "/AcroForm",
                                             "/Collection", "/OCProperties")), "UNSUPPORTED")
         require(len(reader.pages) <= pages, "LIMIT")
+        image = False
+        visible = False
         for number, page in enumerate(reader.pages, 1):
             require(number <= pages, "LIMIT")
             require(not any(k in page for k in ("/AA", "/Annots")), "UNSUPPORTED")
-            yield number, normalize(page.extract_text())
+            resources = page.get("/Resources")
+            if resources:
+                objects = resources.get_object().get("/XObject")
+                if objects:
+                    for ref in objects.get_object().values():
+                        obj = ref.get_object()
+                        require(obj.get("/Subtype") == "/Image", "UNSUPPORTED")
+                        image = True
+            text = normalize(page.extract_text())
+            visible |= bool(text.strip())
+            yield number, text
+        require(not (image and visible), "UNSUPPORTED")
     else:
         for paragraph in paragraphs(data, require, expanded):
             yield None, normalize(paragraph)
@@ -36,7 +49,8 @@ REL = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 CT = "{http://schemas.openxmlformats.org/package/2006/content-types}"
 OFFICE = "http://schemas.openxmlformats.org/officeDocument/2006/relationships/"
 MAIN = "application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"
-META = {"docProps/core.xml", "docProps/app.xml", "docProps/custom.xml",
+META = {"customXml/item1.xml", "customXml/itemProps1.xml", "customXml/_rels/item1.xml.rels",
+        "docProps/core.xml", "docProps/app.xml", "docProps/custom.xml",
         "word/settings.xml", "word/styles.xml", "word/stylesWithEffects.xml",
         "word/fontTable.xml", "word/webSettings.xml", "word/numbering.xml",
         "word/theme/theme1.xml", "docProps/thumbnail.jpeg"}
@@ -51,7 +65,8 @@ def xml(data, require):
     return ET.fromstring(text)
 
 
-def relationships(root, require, main):
+def relationships(root, require, name):
+    main = name == "_rels/.rels"
     require(root.tag == REL+"Relationships")
     found = False
     ids = set()
@@ -60,6 +75,9 @@ def relationships(root, require, main):
         ids.add(rel.get("Id"))
         require(rel.get("TargetMode", "Internal") == "Internal", "UNSUPPORTED")
         target, kind = rel.attrib["Target"], rel.attrib["Type"]
+        if (name == "word/_rels/document.xml.rels" and kind == OFFICE+"customXml"
+                and target == "../customXml/item1.xml"):
+            continue
         require(target and not any(c in target for c in (":", "\\", "..", "//", "%")), "UNSUPPORTED")
         if kind == OFFICE+"officeDocument":
             require(main and not found and target.lstrip("/") == "word/document.xml")
@@ -68,7 +86,7 @@ def relationships(root, require, main):
             require(kind.split("/")[-1] in {
                 "core-properties", "extended-properties", "custom-properties", "thumbnail",
                 "settings", "styles", "stylesWithEffects", "fontTable", "webSettings",
-                "numbering", "theme"}, "UNSUPPORTED")
+                "numbering", "theme", "customXmlProps"}, "UNSUPPORTED")
     require(found == main)
 
 
@@ -99,7 +117,14 @@ def package(data, require, expanded):
                 continue
             root = xml(raw, require)
             if name.endswith(".rels"):
-                relationships(root, require, name == "_rels/.rels")
+                relationships(root, require, name)
+            elif name == "customXml/item1.xml":
+                require(root.tag == "{http://schemas.openxmlformats.org/officeDocument/2006/bibliography}Sources",
+                        "UNSUPPORTED")
+            elif name == "word/settings.xml":
+                require(all(i.tag not in (W+"documentProtection", W+"writeProtection",
+                                          W+"attachedTemplate", W+"mailMerge") for i in root.iter()),
+                        "UNSUPPORTED")
             elif name == "[Content_Types].xml":
                 require(root.tag == CT+"Types")
                 overrides = []

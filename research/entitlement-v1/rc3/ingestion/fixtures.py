@@ -13,9 +13,9 @@ TXT = " A\u0301 🪐 \r\n\t\rRepeated\nRepeated".encode()
 PAGES = ("Page one", "", "Repeated", "Page four", "Repeated")
 
 
-def pdf(pages=PAGES, protected=False, active=False):
+def pdf(pages=PAGES, protected=False, active=False, image=False):
     from pypdf import PdfWriter
-    from pypdf.generic import DictionaryObject, DecodedStreamObject, NameObject as N
+    from pypdf.generic import DictionaryObject, DecodedStreamObject, NameObject as N, NumberObject
     writer = PdfWriter()
     font = DictionaryObject({N("/Type"): N("/Font"), N("/Subtype"): N("/Type1"),
                              N("/BaseFont"): N("/Helvetica")})
@@ -27,6 +27,13 @@ def pdf(pages=PAGES, protected=False, active=False):
             stream = DecodedStreamObject()
             stream.set_data(b"BT /F1 12 Tf 20 300 Td <" + text.encode().hex().encode() + b"> Tj ET")
             page[N("/Contents")] = writer._add_object(stream)
+        if image:
+            pixel = DecodedStreamObject()
+            pixel.update({N("/Type"): N("/XObject"), N("/Subtype"): N("/Image"),
+                          N("/Width"): NumberObject(1), N("/Height"): NumberObject(1),
+                          N("/ColorSpace"): N("/DeviceGray"), N("/BitsPerComponent"): NumberObject(8)})
+            pixel.set_data(bytes(1))
+            page[N("/Resources")][N("/XObject")] = DictionaryObject({N("/Im"): writer._add_object(pixel)})
     if active:
         writer.root_object[N("/OpenAction")] = DictionaryObject({N("/S"): N("/JavaScript")})
     if protected:

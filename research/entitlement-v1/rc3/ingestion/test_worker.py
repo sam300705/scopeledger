@@ -132,3 +132,92 @@ class Mapping(unittest.TestCase):
     def test_timeout(self):
         self.assertEqual(json.loads(w.supervise(request(), timeout=0)), w.failure("LIMIT"))
         self.assertTrue(json.loads(cli(request()))["ok"])
+
+
+class Boundaries(unittest.TestCase):
+    def test_empty(self):
+        for fmt in ("txt", "pdf", "docx"):
+            self.assertEqual(json.loads(cli(request(b"", fmt))), w.failure("EMPTY"))
+        self.assertEqual(json.loads(cli(request(b"\t\r\n "))), w.failure("EMPTY"))
+
+    def test_stdin_exact(self):
+        wire = request().ljust(w.WIRE)
+        self.assertTrue(json.loads(cli(wire))["ok"])
+        self.assertEqual(json.loads(cli(wire+b" ")), w.failure("LIMIT"))
+
+    def test_decoded_exact(self):
+        raw = b"x\n"+b" "*(w.RAW-2)
+        check(cli(request(raw)), raw, [(None, "x")])
+        self.assertEqual(json.loads(cli(request(raw+b" "))), w.failure("LIMIT"))
+
+    def test_text_bytes(self):
+        raw = b"x\n"+"é".encode()*(w.TEXT//2-1)
+        check(cli(request(raw)), raw, [(None, "x"), (None, raw[2:].decode())])
+        self.assertEqual(json.loads(cli(request(raw+b"x"))), w.failure("LIMIT"))
+
+    def test_blocks(self):
+        raw = b"x\n"*w.BLOCKS
+        check(cli(request(raw)), raw, [(None, "x")]*w.BLOCKS)
+        self.assertEqual(json.loads(cli(request(raw+b"x"))), w.failure("LIMIT"))
+
+    def test_archive_expansion(self):
+        import zipfile
+        import io
+        with zipfile.ZipFile(io.BytesIO(f.docx())) as z:
+            size = sum(i.file_size for i in z.infolist())
+        for delta in (0, 1):
+            raw = f.docx(extra={"docProps/thumbnail.jpeg": bytes(w.EXPANDED-size+delta)})
+            self.assertLess(len(raw), 50000)
+            response = json.loads(cli(request(raw, "docx")))
+            if delta:
+                self.assertEqual(response, w.failure("LIMIT"))
+            else:
+                self.assertEqual(response["text"], " First \nRepeated\nRepeated\nEnd 🪐")
+
+    def test_memory_guard(self):
+        script = """import ingest as w, resource
+w.limits()
+assert resource.getrlimit(resource.RLIMIT_AS) == (384*2**20,)*2
+assert resource.getrlimit(resource.RLIMIT_CPU) == (5,5)
+try:
+    bytearray(w.MEMORY+1)
+except MemoryError:
+    print('limited')
+"""
+        self.assertEqual(subprocess.check_output([sys.executable, "-B", "-c", script]), b"limited\n")
+
+    def test_cpu_guard(self):
+        import signal
+        script = "import ingest as w; w.limits(cpu=1)\nwhile True: pass"
+        result = subprocess.run([sys.executable, "-B", "-c", script], timeout=6)
+        self.assertEqual(result.returncode, -signal.SIGKILL)
+
+    def test_determinism(self):
+        for fmt, raw in (("txt", f.TXT), ("pdf", f.pdf()), ("docx", f.docx()),
+                         ("txt", b"\xff"), ("docx", f.docx("<w:altChunk/>"))):
+            wire = request(raw, fmt)
+            self.assertEqual(len({cli(wire) for _ in range(3)}), 1)
+
+    def test_protected_settings(self):
+        settings = f'<w:settings xmlns:w="{f.W}"><w:documentProtection/></w:settings>'
+        raw = f.docx(extra={"word/settings.xml": settings})
+        self.assertEqual(json.loads(cli(request(raw, "docx"))), w.failure("UNSUPPORTED"))
+
+    def test_image_resource(self):
+        for text, reason in [("text", "UNSUPPORTED"), ("", "EMPTY")]:
+            wire = request(f.pdf([text], image=True), "pdf")
+            self.assertEqual(json.loads(cli(wire)), w.failure(reason))
+
+    def test_offline(self):
+        for event in ("socket.connect", "socket.getaddrinfo", "os.system", "subprocess.Popen"):
+            with self.assertRaises(w.Reject):
+                w.offline(event, ())
+
+    def test_bibliography_and_duplicate_content(self):
+        metadata = {"customXml/item1.xml":
+                    '<b:Sources xmlns:b="http://schemas.openxmlformats.org/officeDocument/2006/bibliography"/>'}
+        data = f.docx(extra=metadata)
+        check(cli(request(data, "docx")), data, [(None, s) for s in
+              [" First ", "Repeated", "Repeated", "End 🪐"]])
+        wire = request(data, "docx", revision="r2")
+        self.assertEqual(json.loads(cli(wire))["rawSha256"], hashlib.sha256(data).hexdigest())

@@ -94,6 +94,13 @@ CPU = 5
 WALL = 9
 
 
+def offline(event, args):
+    # Defense in depth for Python APIs. No document path needs sockets or helpers.
+    if event.startswith(("socket.", "subprocess.", "os.exec", "os.spawn",
+                         "os.posix_spawn", "os.system", "os.fork")):
+        raise Reject("UNSUPPORTED")
+
+
 def limits(memory=MEMORY, cpu=CPU):
     for kind, value in ((resource.RLIMIT_CORE, 0), (resource.RLIMIT_AS, memory),
                         (resource.RLIMIT_CPU, cpu), (resource.RLIMIT_FSIZE, 0)):
@@ -117,6 +124,7 @@ def supervise(wire, timeout=WALL):
 if __name__ == "__main__":
     if sys.argv[1:] == ["--worker"]:
         limits()
+        sys.addaudithook(offline)
         result = encode(handle(sys.stdin.buffer.read(WIRE+1)))
     else:
         result = supervise(sys.stdin.buffer.read(WIRE+1))
