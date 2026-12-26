@@ -22,3 +22,8 @@ test('prompts unique and bounded, labels in distinct passage pools',()=>{
   }
   console.log(rows.length,'cases')
 })
+import {excluded,withheld} from './canary.mjs'
+test('excluded control and fabricated scope',()=>{
+  assert(withheld({...excluded,revision:'X'}))
+  assert(!author().some(r=>JSON.stringify(r).includes(excluded.text)))
+})

@@ -9,3 +9,5 @@
 20. Added three-document chains, dual clocks, replacements and opposing evidence. 150 literal prompts.
 
 25. Added ledger reconstruction, thresholds, approval chains and 180 mixed-language questions. 200 literal questions.
+
+30. Added silent, incomplete and misleading records, near-twins, withheld control and final individual questions. 250 direct AI compositions, zero human participants.

@@ -118,3 +118,33 @@ Each walker carries two liters.|How much water per hiker?|Does one liter meet th
 The guide checks boots.|Who inspects trail footwear?|What gear does the leader examine?
 Snow closes the upper route.|What shuts the high trail?|Can the upper path be used under snowfall?
 Stragglers wait at the cairn.|Where should lagging walkers stop?|Who waits beside the stone marker?
+@ferry
+Cabins open one hour before sailing.|When may I enter my berth relative to departure?|Are rooms available two hours before we sail?
+Drivers remain with cars on boarding.|Can a motorist leave the vehicle during embarkation?|Who stays in the car while loading?
+Pets require reserved kennels.|Must I book space for a dog?|What accommodation is mandatory for animals?
+Lost luggage goes to pier seven.|Where are misplaced bags taken?|What property is sent to the seventh pier?
+The captain orders evacuations.|Who commands abandonment of ship?|Which officer can order everyone off?
+@radio
+Callers receive ninety seconds.|What is my on-air time allowance as a caller?|May a phone contribution last two minutes?
+Sponsors cannot choose guests.|Can advertisers dictate interviewees?|Which decision is withheld from sponsors?
+Traffic updates interrupt debates.|What takes priority over studio arguments?|May road news cut into discussion?
+Producers archive interviews.|Who files recorded conversations?|What material is preserved by production staff?
+Contests exclude station employees.|Can the host win a listener prize?|Who is ineligible for competitions through employment?
+@fishery
+Anglers release undersized trout.|What happens to small trout after capture?|Can a fisher keep a trout below legal length?
+Night fishing needs a special stamp.|What extra endorsement covers angling after dark?|Is the ordinary pass enough at night?
+Bait sales stop at dusk.|How late can we buy worms?|Does the bait counter trade after twilight?
+Nets must be knotless.|May I use knotted mesh?|What feature is forbidden in landing nets?
+Rangers count catches weekly.|Who tallies landed fish?|How frequent is the catch census?
+@carnival
+Tokens expire at midnight.|Do ride coins carry over to tomorrow?|What hour invalidates game tokens?
+The tallest slide excludes toddlers.|Can a two-year-old use the highest chute?|Who cannot ride the biggest slide?
+Food stalls accept cash only.|Will a card work at the snack booth?|What tender must diners bring?
+Parade marshals wear orange.|How can I spot the procession stewards by color?|Who dresses in orange for the parade?
+Rain moves concerts indoors.|Where does the band perform in wet weather?|What causes music events to relocate inside?
+@pottery
+Clay is sold by weight.|Is the raw material priced by mass or volume?|What determines the cost of a clay lump?
+Members borrow wheels on weekends.|When may subscribers take a potter’s wheel on loan?|Who has weekend wheel borrowing rights?
+The studio stamps each base.|Who marks the underside of every piece?|Where does the workshop put its seal?
+Visitors observe behind glass.|What separates observers from the work area?|Can guests stand on the working side of the window?
+Uncollected vases are donated after sixty days.|How long before forgotten vases go to charity?|What becomes of a vase left for seventy days?
