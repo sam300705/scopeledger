@@ -108,9 +108,11 @@ function render(view=0,ref){
  root.replaceChildren();
  tabs.forEach((tab,i)=>{if(i===view)tab.setAttribute('aria-current','page');else tab.removeAttribute('aria-current');});
  const m=models[choice.selectedIndex];
+ document.querySelector('#breadcrumb').textContent='STUDIO / '+m.project.toUpperCase()+' / EDITING / '+m.revision.toUpperCase();
  if(view===0)decision(m);
  if(view===1)evidence(m,ref);
  if(view===2){
+  add(root,'h2','Atlas · Original agreement and supplement');
   const grid=add(root,'div','','grid');
   for(const i of [1,2]){
     const s=models[i],panel=add(grid,'section');

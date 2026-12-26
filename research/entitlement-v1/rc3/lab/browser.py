@@ -13,9 +13,12 @@ with sync_playwright() as pw:
     assert not errors,errors
     for width in [1280,768,390,320]:
         page.set_viewport_size(dict(width=width,height=900))
-        for i in range(4):
+        for i in range(5):
             page.select_option('#choice',str(i))
             assert page.locator('.stat').count()==(0 if i==2 else 4)
+            if i in [3,4]:
+                assert page.locator('.stat strong').last.inner_text()==('5' if i==3 else '1')
+                assert ('R2' if i==3 else 'BEACON') in page.inner_text('#breadcrumb')
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'),(width,i)
         page.select_option('#choice','0')
         page.fill('input','9')
