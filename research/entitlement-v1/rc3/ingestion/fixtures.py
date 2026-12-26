@@ -28,7 +28,7 @@ def pdf(pages=PAGES, protected=False, active=False):
             stream.set_data(b"BT /F1 12 Tf 20 300 Td <" + text.encode().hex().encode() + b"> Tj ET")
             page[N("/Contents")] = writer._add_object(stream)
     if active:
-        writer.add_js("/* synthetic inert fixture */")
+        writer.root_object[N("/OpenAction")] = DictionaryObject({N("/S"): N("/JavaScript")})
     if protected:
         writer.encrypt("synthetic")
     out = io.BytesIO()

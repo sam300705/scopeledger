@@ -91,3 +91,44 @@ class Formats(unittest.TestCase):
         self.assertEqual(d["text"], " First \nRepeated\nRepeated\nEnd 🪐")
         self.assertEqual(w.handle(request(f.docx(""), "docx")), w.failure("EMPTY"))
         self.assertEqual(w.handle(request(b"bad", "docx")), w.failure("INVALID"))
+
+
+from reader import check
+
+
+class Mapping(unittest.TestCase):
+    def test_unicode(self):
+        raw = "\u2003\r\n  a\u0301 🛰️ \r\u200b\n\u00a0\r\n\tX\u2028Y\t".encode()
+        check(cli(request(raw)), raw, [(None, "  a\u0301 🛰️ "), (None, "\u200b"),
+                                      (None, "\tX\u2028Y\t")])
+
+    def test_page_reader(self):
+        raw = f.pdf()
+        check(cli(request(raw, "pdf")), raw, [(1, "Page one"), (3, "Repeated"),
+                                              (4, "Page four"), (5, "Repeated")])
+
+    def test_body_reader(self):
+        raw = f.docx(f.BODY+'<w:p><w:r><w:t>A</w:t><w:tab/><w:br/><w:t>B</w:t></w:r></w:p>')
+        check(cli(request(raw, "docx")), raw, [(None, s) for s in
+              [" First ", "Repeated", "Repeated", "End 🪐", "A\t\nB"]])
+
+    def test_unsupported_docx(self):
+        rel = (f'<Relationships xmlns="{f.REL}"><Relationship Id="x" Type="link" '
+               'TargetMode="External" Target="https://example.invalid/"/></Relationships>')
+        for data in [f.docx(f.BODY+"<w:altChunk/>"), f.docx("<w:p><w:drawing/></w:p>"),
+                     f.docx("<w:p><w:hyperlink/></w:p>"),
+                     f.docx(extra={"word/vbaProject.bin": "private"}),
+                     f.docx(extra={"word/_rels/document.xml.rels": rel}),
+                     f.docx(extra={"word/header1.xml": "private"}),
+                     f.docx(extra={"word/settings.xml": "<!DOCTYPE doc><doc/>"}),
+                     f.docx(extra={"../escape": "private"})]:
+            self.assertEqual(json.loads(cli(request(data, "docx"))), w.failure("UNSUPPORTED"))
+
+    def test_no_partial(self):
+        for fmt, data in (("txt", b"private\n\xff"), ("pdf", f.pdf()[:-5]),
+                          ("docx", f.docx(f.BODY+"<bad>"))):
+            self.assertEqual(cli(request(data, fmt)), b'{"v":1,"ok":false,"reason":"INVALID"}\n')
+
+    def test_timeout(self):
+        self.assertEqual(json.loads(w.supervise(request(), timeout=0)), w.failure("LIMIT"))
+        self.assertTrue(json.loads(cli(request()))["ok"])

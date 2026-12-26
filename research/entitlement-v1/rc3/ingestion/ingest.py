@@ -4,6 +4,9 @@ import hashlib
 import json
 import re
 import sys
+import os
+import resource
+import subprocess
 from formats import extract
 
 MIB = 1024 ** 2
@@ -86,5 +89,35 @@ def encode(value):
     return json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode() + b"\n"
 
 
+MEMORY = 384*MIB
+CPU = 5
+WALL = 9
+
+
+def limits(memory=MEMORY, cpu=CPU):
+    for kind, value in ((resource.RLIMIT_CORE, 0), (resource.RLIMIT_AS, memory),
+                        (resource.RLIMIT_CPU, cpu), (resource.RLIMIT_FSIZE, 0)):
+        resource.setrlimit(kind, (value, value))
+
+
+def supervise(wire, timeout=WALL):
+    if len(wire) > WIRE:
+        return encode(failure("LIMIT"))
+    try:
+        proc = subprocess.run([sys.executable, "-B", os.path.abspath(__file__), "--worker"],
+                              input=wire, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+                              timeout=timeout)
+        if proc.returncode == 0 and proc.stdout.endswith(b"\n"):
+            return proc.stdout
+    except (subprocess.TimeoutExpired, OSError, MemoryError):
+        pass
+    return encode(failure("LIMIT"))
+
+
 if __name__ == "__main__":
-    sys.stdout.buffer.write(encode(handle(sys.stdin.buffer.read(WIRE+1))))
+    if sys.argv[1:] == ["--worker"]:
+        limits()
+        result = encode(handle(sys.stdin.buffer.read(WIRE+1)))
+    else:
+        result = supervise(sys.stdin.buffer.read(WIRE+1))
+    sys.stdout.buffer.write(result)
