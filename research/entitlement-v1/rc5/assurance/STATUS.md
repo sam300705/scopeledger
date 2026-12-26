@@ -11,3 +11,5 @@
 25. Added ledger reconstruction, thresholds, approval chains and 180 mixed-language questions. 200 literal questions.
 
 30. Added silent, incomplete and misleading records, near-twins, withheld control and final individual questions. 250 direct AI compositions, zero human participants.
+
+35. Freeze v1. 2710 cases, 66 families, 45 domains, 373 masked forms. 40 tests and 66 mutation checks passed. No RC5 implementation or partner fixtures inspected.
