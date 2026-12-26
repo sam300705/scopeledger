@@ -35,3 +35,26 @@ class Analysis(unittest.TestCase):
     def test_gaps(self):
         r = a.analyze(document([(None, "### Detail\n2.3 Missing")]))
         self.assertTrue({"headingGap", "missingParent"} <= {x["kind"] for x in r["warnings"]})
+
+    def test_grid(self):
+        result = a.analyze(sample())
+        cells = result["tables"]
+        self.assertEqual([c["citations"][0]["quote"] for c in cells], ["Item ", " Count", "Draft ", " 2 hours"])
+        self.assertEqual(cells[3]["attributes"], dict(table=0, row=1, column=1))
+        self.assertTrue({"repeatedHeader", "repeatedFooter"} <= {x["kind"] for x in result["warnings"]})
+
+    def test_links(self):
+        links = a.analyze(sample())["references"]
+        self.assertEqual(links[0]["attributes"], dict(number="1.1", target=1))
+        self.assertEqual(links[1]["attributes"]["label"], "A2")
+
+    def test_adapter(self):
+        import subprocess, sys, base64
+        from docx_adapter import RC3, recover
+        wire = subprocess.check_output([sys.executable, "-B", str(RC3/"fixtures.py"), "docx"])
+        d = json.loads(subprocess.check_output([sys.executable, "-B", str(RC3/"ingest.py")], input=wire))
+        raw = base64.b64decode(json.loads(wire)["base64"])
+        cells = recover(d, raw)["cells"]
+        self.assertEqual([(c["column"], c["citation"]["block"]) for c in cells], [(0, 1), (1, 2)])
+        with self.assertRaises(ValueError):
+            recover(d, raw+b"x")

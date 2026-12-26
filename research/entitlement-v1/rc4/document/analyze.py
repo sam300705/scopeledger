@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from structure import structure
+from layout import margins, grid, references
 
 VERSION = "rc4.document.1"
 MAX_WIRE = 16 << 20
@@ -84,7 +85,11 @@ def analyze(d):
                source={k: d[k] for k in ("id", "revision", "rawSha256", "textSha256")},
                blocks=[cite(b, b["startByte"], b["text"]) for b in d["blocks"]],
                **{k: [] for k in GROUPS})
-    structure(out, lines(d), add)
+    rows = list(lines(d))
+    repeated = margins(rows, out, add)
+    structure(out, (r for r in rows if r["startByte"] not in repeated), add)
+    grid(rows, out, add)
+    references(rows, out, add)
     return out
 
 
