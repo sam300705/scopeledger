@@ -2,6 +2,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {check,id,shape,sha,passages} from '../../rc3/core/intake.mjs';
 import {canonical} from '../../integration/intake.mjs';
 import {instant,review,verifyDoc} from './review.mjs';
+import {analyze} from './analysis.mjs';
 import {explain} from './rank.mjs';
 const digest=x=>sha(canonical(x));
 const schema=[
@@ -77,6 +78,20 @@ export function workspace(path,scope,read){
      },true);
    },
    inspect:(T,K)=>view(T,K,'read',records=>review(records,T,K)),
+   evidence:(T,K)=>view(T,K,'read',records=>{
+     const result=review(records,T,K);
+     const analyses=records.map(({document})=>analyze(document));
+     const escalations=[];
+     for(const a of analyses){
+       for(const group of ['sections','clauses','references','proposals','tables','warnings']){
+         for(const finding of a[group])if(group==='warnings'||finding.certainty==='uncertain'){
+           escalations.push({source:a.source,group,kind:finding.kind,citations:finding.citations});
+         }
+       }
+     }
+     return {review:result,analyses,escalations,authority:false,
+       status:escalations.length?'clarify':result.status};
+   }),
    search:(T,K,query,k=3)=>view(T,K,'read',records=>explain({query,k,passages:records.flatMap(r=>passages(r.document))})),
    history:()=>tx('edit',()=>journal().map(({n,digest,previous})=>({n,digest,previous}))),
    export:(T,K)=>view(T,K,'export',records=>{

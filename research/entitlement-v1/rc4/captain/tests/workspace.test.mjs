@@ -61,3 +61,17 @@ suite('epoch and identity rechecked before commit and disclosure',(w,a,connect)=
  const b=connect(scope,()=>({...a,user:++count>=3?'other':'u'}));
  assert.throws(()=>b.inspect(early,early),/ACCESS/);
 });
+suite('uncertain analysis remains provisional and unseen content is excluded',(w,a)=>{
+ w.append(x,'base',0);
+ w.append(record('dates',['Effective 03/04/2026.'],'txt',early,late),'ambiguous',1);
+ const before=w.evidence(early,early);
+ assert.equal(before.analyses.length,1);
+ assert.ok(!JSON.stringify(before).includes('03/04/2026'));
+ const after=w.evidence(late,late);
+ assert.equal(after.status,'clarify');
+ assert.ok(after.escalations.length>0);
+ assert.equal(after.authority,false);
+ assert.equal(after.analyses.length,2);
+ a.allowed=false;
+ assert.throws(()=>w.evidence(late,late),/ACCESS/);
+});
