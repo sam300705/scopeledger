@@ -88,3 +88,33 @@ Trainers fit harnesses.|Who adjusts the puppy restraints?|Are harnesses fitted b
 Treats must be nut free.|Can biscuits contain peanuts?|Which ingredient category is excluded from rewards?
 Play groups cap at six.|Could seven puppies share a group?|What is the play cohort maximum?
 Owners attend the final lesson.|Which class requires the handler’s owner presence?|Who joins the last session besides pups?
+@vineyard
+Pickers leave green grapes untouched.|Should unripe bunches be harvested?|What stays on the vine for ripening?
+Rain postpones pruning by two days.|How far does rain push back trimming?|Can pruning resume the morning after rainfall?
+The estate provides gloves.|Who equips hands for picking?|Are protective gloves supplied by the property?
+Bins carry vineyard codes.|What identifier travels on harvest containers?|Where must the grower code appear?
+Lunch breaks last forty minutes.|Do workers have a whole hour for lunch?|State the midday rest duration.
+@skating
+Helmets mandatory for beginners.|Can a novice skate bareheaded?|Who must wear a crash helmet?
+Ice closes for resurfacing at six.|When is the rink cleared for smoothing?|What maintenance stops skating at six?
+Rental skates include laces.|Do I need to bring boot strings?|What fastening comes with hired boots?
+Spin practice uses the center circle.|Where are pirouettes practiced?|Which move belongs in the middle ring?
+Spectators pay half price.|What fraction does an observer pay?|Is watching cheaper than skating?
+@cider
+Pressing requires sound fruit.|Can rotten apples enter the press?|What condition must the fruit be in?
+Customers keep the pomace.|Who gets the crushed leftovers?|May a client take home the pulp?
+Bottles need heat sterilization.|How must containers be sanitized?|Is a cold rinse sufficient for bottles?
+Juice collection closes Friday.|Which day ends pickup of fresh juice?|Could I collect juice the following Saturday?
+The mill measures output in liters.|How is the juice yield quantified?|Are gallons the official mill measure?
+@ceremony
+Couples furnish their own rings.|Who supplies wedding bands?|Do rings come from the pair themselves?
+Witnesses must be adults.|Could a thirteen-year-old witness the vows?|What age status qualifies a witness?
+Flowers stay off the aisle.|Where are petals prohibited?|Can bouquets line the center walkway?
+The organist selects entrance music.|Who picks the processional tune?|Is the musician in charge of entry selections?
+Confetti is limited to paper.|Can we throw plastic sprinkles?|Which material is permitted for celebratory flakes?
+@hiking
+The summit party leaves at five.|What time does the climbing group set off?|Who departs at five?
+Each walker carries two liters.|How much water per hiker?|Does one liter meet the personal carry rule?
+The guide checks boots.|Who inspects trail footwear?|What gear does the leader examine?
+Snow closes the upper route.|What shuts the high trail?|Can the upper path be used under snowfall?
+Stragglers wait at the cairn.|Where should lagging walkers stop?|Who waits beside the stone marker?

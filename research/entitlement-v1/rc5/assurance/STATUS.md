@@ -7,3 +7,5 @@
 15. Added role, direction, alias, ambiguity and absence controls. 100 individual prompts total.
 
 20. Added three-document chains, dual clocks, replacements and opposing evidence. 150 literal prompts.
+
+25. Added ledger reconstruction, thresholds, approval chains and 180 mixed-language questions. 200 literal questions.
