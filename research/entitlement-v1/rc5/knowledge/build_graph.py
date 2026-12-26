@@ -1,0 +1,153 @@
+"""Protocol rc5.knowledge.1. Offline, preauthorized public fixtures only."""
+import hashlib
+import json
+from datetime import datetime
+from pathlib import Path
+import re
+import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]/"rc4"/"document"))
+import analyze as rc4
+sys.path.pop(0)
+
+V = "rc5.knowledge.1"
+WIRE = 64 << 20
+STAMP = r"[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\.[0-9]{3}Z"
+
+
+class Fault(Exception):
+    pass
+
+
+def check(ok, reason="INVALID"):
+    if not ok:
+        raise Fault(reason)
+
+
+def timestamp(value):
+    check(re.fullmatch(STAMP, value))
+    datetime.fromisoformat(value)
+    return value
+
+
+def pack(x):
+    return json.dumps(x, sort_keys=True, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+
+
+def uid(kind, *parts):
+    return kind+"_"+hashlib.sha256(pack(parts).encode()).hexdigest()
+
+
+def visible(q):
+    check(type(q) is dict and set(q) == {"version", "documents", "T", "K"} and q["version"] == V)
+    T, K = timestamp(q["T"]), timestamp(q["K"])
+    check(type(q["documents"]) is list)
+    rows = {}
+    total = 0
+    for r in q["documents"]:
+        check(type(r) is dict and set(r) == {"effectiveAt", "recordedAt", "document"})
+        e, k = timestamp(r["effectiveAt"]), timestamp(r["recordedAt"])
+        if e > T or k > K:
+            continue
+        d = r["document"]
+        rc4.validate(d)
+        key = d["id"], d["revision"]
+        if key in rows:
+            check(rows[key] == r, "CONFLICT")
+            continue
+        total += len(d["text"].encode())
+        check(len(rows) < 10000 and total <= 16 << 20, "LIMIT")
+        rows[key] = r
+    return dict(sorted(rows.items()))
+
+
+class Graph:
+    def __init__(self):
+        self.nodes, self.edges, self.notes = {}, {}, {}
+        self.bytes = 0
+
+    def insert(self, store, key, obj):
+        if key in store:
+            check(store[key] == obj, "CONFLICT")
+            return
+        self.bytes += sum(c["endByte"]-c["startByte"] for c in obj["citations"])
+        check(len(store) < 250000 and self.bytes <= 64 << 20, "LIMIT")
+        store[key] = obj
+
+    def node(self, kind, c, key=None, **attrs):
+        i = uid(kind, key if key is not None else [c, attrs])
+        self.insert(self.nodes, i, dict(id=i, kind=kind, citations=[c], attributes=attrs))
+        return i
+
+    def edge(self, kind, a, b, *cs):
+        check(a in self.nodes and b in self.nodes)
+        i = uid(kind, a, b, cs)
+        self.insert(self.edges, i, {"id": i, "kind": kind, "from": a, "to": b, "citations": list(cs)})
+
+    def warn(self, code, question, *cs):
+        item = dict(code=code, question=question, citations=list(cs))
+        self.insert(self.notes, uid("warning", item), item)
+
+    def response(self):
+        return dict(version=V, ok=True, authority=False,
+                    nodes=[self.nodes[i] for i in sorted(self.nodes)],
+                    edges=[self.edges[i] for i in sorted(self.edges)],
+                    warnings=sorted(self.notes.values(), key=pack))
+
+
+def compile_record(r):
+    d = r["document"]
+    lines = []
+    for line in rc4.lines(d):
+        check(len(lines) < 20000 and len(line["quote"]) <= 8192, "LIMIT")
+        lines.append(line)
+    check(lines)
+    return lines
+
+
+def citation(key, line):
+    return dict(sourceId=key[0], revision=key[1], startByte=line["startByte"],
+                endByte=line["endByte"], quote=line["quote"])
+
+
+def build(q):
+    rows = visible(q)
+    g = Graph()
+    documents = {}
+    for key, r in rows.items():
+        lines = compile_record(r)
+        c = citation(key, lines[0])
+        if key[0] not in documents:
+            documents[key[0]] = g.node("document", c, key[0], sourceId=key[0])
+        rev = g.node("revision", c, key, sourceId=key[0], revision=key[1],
+                     effectiveAt=r["effectiveAt"], recordedAt=r["recordedAt"],
+                     rawSha256=r["document"]["rawSha256"], textSha256=r["document"]["textSha256"])
+        g.edge("revisionOf", rev, documents[key[0]], c)
+        for line in lines:
+            c = citation(key, line)
+            ev = g.node("evidence", c, page=line["page"], block=line["block"])
+            g.edge("contains", rev, ev, c)
+            clause = re.match(r"^(?:Clause\s+)?(\d+(?:\.\d+)*)[.)]?\s+(.+)", c["quote"].strip())
+            if clause:
+                node = g.node("clause", c, number=clause[1])
+                g.edge("states", ev, node, c)
+    return g.response()
+
+
+def reply(raw):
+    try:
+        check(len(raw) <= WIRE, "LIMIT")
+        request = json.loads(raw.decode("utf8"), object_pairs_hook=rc4.unique)
+        return build(request)
+    except Fault as error:
+        reason = str(error)
+    except (MemoryError, RecursionError, rc4.Limit):
+        reason = "LIMIT"
+    except (TypeError, KeyError, ValueError, OverflowError):
+        reason = "INVALID"
+    return dict(version=V, ok=False, reason=reason)
+
+
+if __name__ == "__main__":
+    sys.stdout.buffer.write(pack(reply(sys.stdin.buffer.read(WIRE+1))).encode()+b"\n")

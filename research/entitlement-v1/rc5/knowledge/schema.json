@@ -1,0 +1,23 @@
+{
+ "$schema":"https://json-schema.org/draft/2020-12/schema",
+ "$defs":{
+  "id":{"type":"string","pattern":"^[A-Za-z]+_[0-9a-f]{64}$"},
+  "citation":{"type":"object","additionalProperties":false,"required":["sourceId","revision","quote","startByte","endByte"],"properties":{
+   "sourceId":{"type":"string"},"revision":{"type":"string"},"quote":{"type":"string","minLength":1},
+   "startByte":{"type":"integer","minimum":0},"endByte":{"type":"integer","minimum":1}}},
+  "citations":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/citation"}},
+  "warning":{"type":"object","additionalProperties":false,"required":["code","question","citations"],
+   "properties":{"code":{"type":"string"},"question":{"type":"string"},"citations":{"$ref":"#/$defs/citations"}}},
+  "node":{"type":"object","additionalProperties":false,"required":["id","kind","attributes","citations"],"properties":{
+   "id":{"$ref":"#/$defs/id"},"kind":{"type":"string"},"attributes":{"type":"object"},"citations":{"$ref":"#/$defs/citations"}}},
+  "edge":{"type":"object","additionalProperties":false,"required":["id","kind","from","to","citations"],"properties":{
+   "id":{"$ref":"#/$defs/id"},"kind":{"type":"string"},"from":{"$ref":"#/$defs/id"},"to":{"$ref":"#/$defs/id"},"citations":{"$ref":"#/$defs/citations"}}}
+ },
+ "oneOf":[
+  {"type":"object","additionalProperties":false,"required":["version","ok","reason"],"properties":{"version":{"const":"rc5.knowledge.1"},"ok":{"const":false},"reason":{"enum":["INVALID","CONFLICT","LIMIT"]}}},
+  {"type":"object","additionalProperties":false,"required":["version","ok","authority","nodes","edges","warnings"],"properties":{
+   "version":{"const":"rc5.knowledge.1"},"ok":{"const":true},"authority":{"const":false},
+   "nodes":{"type":"array","items":{"$ref":"#/$defs/node"}},"edges":{"type":"array","items":{"$ref":"#/$defs/edge"}},
+   "warnings":{"type":"array","items":{"$ref":"#/$defs/warning"}}}}
+ ]
+}
