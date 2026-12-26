@@ -136,7 +136,9 @@ class Tests(unittest.TestCase):
         x, y = record("Modifies B@r1"), record("Secret","B",k=5)
         q = request(x, y)
         prior = idx.snapshot(q)
-        prior["nodes"][0]["attributes"].clear()
+        ev = next(n for n in prior["nodes"] if n["kind"]=="evidence")
+        ev["attributes"].clear()
+        ev["citations"][0]["quote"] = "damaged"
         self.assertEqual(idx.snapshot(q), b.build(q))
         self.assertEqual(idx.reused, 2)
         q["documents"][1] = record("Changed", "B",k=5)
@@ -147,3 +149,85 @@ class Tests(unittest.TestCase):
         with self.assertRaises(b.Fault):
             idx.snapshot(request(x,record("bad")))
         self.assertEqual(idx.snapshot(request(x)), b.build(request(x)))
+
+    def test_exact_identity(self):
+        from examples import demo
+        q = demo()
+        g = b.build(q)
+        self.assertEqual(len(g["nodes"]),len({n["id"] for n in g["nodes"]}))
+        for group in ("nodes","edges"):
+            ids = [x["id"] for x in g[group]]
+            self.assertEqual(ids, sorted(set(ids)))
+            for obj in g[group]:
+                for c in obj["citations"]:
+                    rows = [r for r in q["documents"] if (r["document"]["id"],r["document"]["revision"]) ==
+                            (c["sourceId"],c["revision"])]
+                    self.assertEqual(len(rows),1)
+                    raw = rows[0]["document"]["text"].encode()
+                    self.assertEqual(raw[c["startByte"]:c["endByte"]],c["quote"].encode())
+                if group == "edges":
+                    self.assertNotEqual(obj["from"],obj["to"])
+                    self.assertEqual(obj["id"], b.uid(obj["kind"],obj["from"],obj["to"],obj["citations"]))
+                elif obj["kind"] == "revision":
+                    c = obj["citations"][0]
+                    self.assertEqual(obj["id"], b.uid("revision",[c["sourceId"],c["revision"]]))
+                    self.assertEqual(obj["attributes"]["recordedAt"],rows[0]["recordedAt"])
+
+    def test_validation_edges(self):
+        from examples import at
+        for stamp in ["2026-02-30T00:00:00.000Z", "2026-01-01T00:00:00Z",
+                      "2026-01-01T00:00:00.000+00:00", "2026-01-01T24:00:00.000Z", None]:
+            for name in ("T", "K"):
+                self.assertEqual(b.reply(b.pack(dict(request(), **{name:stamp})).encode())["reason"], "INVALID")
+        for field, value in [("rawSha256","bad"),("revision","a b"),("text","different"),("ok",1)]:
+            r = record("Café")
+            r["document"][field] = value
+            self.assertEqual(b.reply(b.pack(request(r)).encode())["reason"], "INVALID")
+        self.assertFalse(b.reply(b.pack(dict(request(),version="other")).encode())["ok"])
+        self.assertFalse(b.reply(b'{"documents":[],"T":"2026-01-01T00:00:00.000Z","K":"2026-01-01T00:00:00.000Z","version":"bad","version":"rc5.knowledge.1"}')["ok"])
+        x = record("x",e=2,k=4)
+        g = b.build(request(x,T=2,K=4))
+        rev = next(n for n in g["nodes"] if n["kind"]=="revision")
+        self.assertEqual((rev["attributes"]["effectiveAt"], rev["attributes"]["recordedAt"]), (at(2),at(4)))
+        self.assertEqual(b.build(request(x,T=2,K=3)), b.build(request()))
+        self.assertEqual(b.build(request(x,T=1,K=4)), b.build(request()))
+
+    def test_endpoint_and_resource(self):
+        with self.assertRaises(b.Fault):
+            b.Graph().edge("missing","bad","bad")
+        for n in (8192,8193):
+            response = b.reply(b.pack(request(record("a"*n))).encode())
+            if n == 8192:
+                self.assertTrue(response["ok"])
+            else:
+                self.assertEqual(response,dict(version=b.V,ok=False,reason="LIMIT"))
+        from unittest.mock import patch
+        wire = b.pack(request(record("x"))).encode()
+        with patch.object(b, "WIRE",len(wire)):
+            self.assertTrue(b.reply(wire)["ok"])
+            self.assertEqual(b.reply(wire+b" "), dict(version=b.V,ok=False,reason="LIMIT"))
+        with patch.object(b,"local",side_effect=MemoryError()):
+            self.assertEqual(b.reply(wire),dict(version=b.V,ok=False,reason="LIMIT"))
+
+    def test_isolated_revisions(self):
+        g = b.build(request(record("x","A"),record("x","B"),record("x","A","r2")))
+        for kind,n in [("document",2),("revision",3),("evidence",3)]:
+            self.assertEqual(sum(node["kind"]==kind for node in g["nodes"]),n)
+
+    def test_contract(self):
+        from jsonschema import Draft202012Validator
+        from pathlib import Path
+        import json
+        from examples import demo
+        from cases import audit
+        schema = json.loads(Path("schema.json").read_text())
+        Draft202012Validator.check_schema(schema)
+        validator = Draft202012Validator(schema)
+        for q in (demo(), request(record("Agreement: Alpha\nProvider: Mira\nClient: B\n"
+                    "Representative: Jo for Mira\nArticle I\nSection 1\n1. Mira must deliver X for B "
+                    "by 2026-03-01 if signed after clause 1 unless paused\nRevisions: 1 round\n"
+                    "Annex A\nSee Clause 1\nDeadline: invalid"))):
+            g = b.build(q)
+            validator.validate(g)
+            audit(q, g)
+        validator.validate(b.reply(b"[]"))

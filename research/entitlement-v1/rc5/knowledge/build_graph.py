@@ -196,4 +196,8 @@ def reply(raw):
 
 
 if __name__ == "__main__":
-    sys.stdout.buffer.write(pack(reply(sys.stdin.buffer.read(WIRE+1))).encode()+b"\n")
+    try:
+        output = pack(reply(sys.stdin.buffer.read(WIRE+1))).encode()+b"\n"
+    except MemoryError:
+        output = b'{"version":"rc5.knowledge.1","ok":false,"reason":"LIMIT"}\n'
+    sys.stdout.buffer.write(output)
