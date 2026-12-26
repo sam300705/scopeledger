@@ -1,6 +1,6 @@
 # ScopeLedger RC5 · Intelligent contract reasoning
 
-Research plan only. RC4 failed its independent substitution gate. Keep RC3 as the comparison baseline. The objective is a synthetic workspace that can connect agreements, amendments and operational evidence, explain supported quantities and request clarification when evidence runs out.
+[Captain handoff and reproduction guide](release/REVIEW.md). **RC5 substitution on hold.** RC4 failed its independent substitution gate. Keep RC3 as the comparison baseline. The objective is a synthetic workspace that can connect agreements, amendments and operational evidence, explain supported quantities and request clarification when evidence runs out.
 
 | Owner | Branch | Exclusive area under research/entitlement-v1/rc5 | Milestones |
 |---|---|---|---|
