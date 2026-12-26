@@ -1,0 +1,1 @@
+01–04, 09–10. Integrated 9a6ea1fcc64a7429af2d6556c9fc205511184256. Worker suite and four captain tests passed on three formats and a local double. Duplicate handling, queue and artifact storage follow.
