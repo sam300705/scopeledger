@@ -1,0 +1,1 @@
+01–10 foundation. RC4 lost identity and evidence coverage. Retain RC3 baseline and immutable contracts. Pinned MiniLM CPU model via npm data only after direct download returned HTTP 403. Semantic smoke and scope isolation passed. Cold startup plus three inputs 283 ms. Index and larger benchmark follow.
