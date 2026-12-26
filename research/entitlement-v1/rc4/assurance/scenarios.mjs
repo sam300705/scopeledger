@@ -52,6 +52,30 @@ export function grid(names) {
         `${b} awaits a document from ${a} concerning ${x}. Which one?`),
         [`${a} owes ${b} a custody receipt for ${x}.`],
         [`${b} owes ${a} a release form for ${x}.`,`${a} owes ${b} a release form for ${y}.`])
+      for (const [family,party,asset] of [['missingProduct',a,z],['missingParty',u,x]]) {
+        const near=[`${a} may insure ${x} for transit.`,`${c} pays the broker for ${x}.`,
+          `Only ${b} can repackage ${y}.`,`${a} renews the lease of ${x} monthly.`]
+        add(family,`Can ${party} buy transit insurance for ${asset}?`,[],near)
+        add(family,`Who pays the broker on ${party}’s ${asset} deal?`,[],near)
+        add(family,`Lease rollover schedule sought by ${party} for ${asset}.`,[],near)
+      }
+      add('simultaneous',pick(`List both steps ${a} owes on discovery of defective ${x}.`,
+        `${a} found faulty ${x}. What must be logged and who must hear?`,
+        `Incident checklist for ${a} on damage to ${x} — record and notification?`),
+        [`${a} must log the serials of damaged or defective ${x}.`,
+         `${a} shall alert ${b} immediately upon finding damage or defects in ${x}.`],
+        [`${b} logs defects in ${y}.`,`${a} reports missing ${x} to police.`])
+      add('partialRight',pick(`How much of the ${x} batch may ${a} retain and where does the balance go?`,
+        `${a} needs the split for ${x}, including the recipient of the residue.`,
+        `Identify ${a}’s allotted fraction of ${x} and the fate of the rest.`),
+        [`${a} may keep one quarter of the ${x} consignment.`,
+         `The remainder of ${a}’s ${x} consignment goes to the ${site} office.`],
+        [`${b} may keep half the ${y}.`,`${a} may photograph all ${x}.`])
+      add('conflict',pick(`Find both incompatible rules about ${a} sublicensing ${x}.`,
+        `Which clauses disagree over onward licensing of ${x} by ${a}?`,
+        `Show the grant and denial of sublicensing rights for ${a} on ${x}.`),
+        [`Exhibit R permits ${a} to sublicense ${x}.`,`Exhibit S bars ${a} from sublicensing ${x}.`],
+        [`${a} may sublicense ${y}.`,`${b} may license ${x} directly.`])
       // continued
     }
   }
