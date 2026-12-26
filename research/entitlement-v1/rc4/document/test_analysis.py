@@ -20,3 +20,18 @@ class Analysis(unittest.TestCase):
         schema = json.loads(Path("schema.json").read_text())
         for result in (a.analyze(sample()), a.run(b"{}")):
             jsonschema.validate(result, schema)
+
+    def test_structure(self):
+        r = a.analyze(document([(None, "# Terms\n## Service\n1. Alpha\n1.1 Beta\n1.1.1 Gamma\n1.2 Delta")]))
+        self.assertEqual([x["attributes"]["parent"] for x in r["sections"]], [None, 0])
+        self.assertEqual([x["attributes"]["parent"] for x in r["clauses"]], [None, 0, 1, 0])
+        self.assertEqual(r["clauses"][2]["attributes"]["section"], 1)
+
+    def test_definitions(self):
+        r = a.analyze(sample())
+        self.assertIn(dict(term="Round", meaning="a review cycle."),
+                      [p["attributes"] for p in r["proposals"]])
+
+    def test_gaps(self):
+        r = a.analyze(document([(None, "### Detail\n2.3 Missing")]))
+        self.assertTrue({"headingGap", "missingParent"} <= {x["kind"] for x in r["warnings"]})
