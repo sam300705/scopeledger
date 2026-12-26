@@ -76,6 +76,33 @@ export function grid(names) {
         `Show the grant and denial of sublicensing rights for ${a} on ${x}.`),
         [`Exhibit R permits ${a} to sublicense ${x}.`,`Exhibit S bars ${a} from sublicensing ${x}.`],
         [`${a} may sublicense ${y}.`,`${b} may license ${x} directly.`])
+      add('precedence',pick(`What is ${a}’s current cancellation fee on ${x}?`,
+        `Find the controlling buyout charge for ${a} cancelling ${x} after amendment.`,
+        `${a} cancels ${x} today. Which fee survives the rider?`),
+        [`Rider B supersedes clause 8 and sets ${a}’s cancellation fee on ${x} at 6%.`],
+        [`Clause 8 sets ${a}’s cancellation fee on ${x} at 8%.`,`Rider C amends only ${y} fees for ${a}.`])
+      add('window',pick(`Which access window covers ${a} viewing ${x} on 2031-06-01?`,
+        `June opens in 2031. Can ${a} view ${x} that first day?`,
+        `Find ${a}’s viewing rights for ${x} one day after May 31, 2031.`),
+        [`${a} can view ${x} from 1 June through 8 June 2031 inclusive.`],
+        [`${a} can view ${x} through 31 May 2031.`,`${a} can view ${x} starting June 2032.`])
+      add('units',pick(`Which handling tariff applies to ${a} shipping 2000 g of ${x}?`,
+        `${a} ships ${x} weighing two kilograms. Find the applicable band.`,
+        `Pick the charge for ${a}’s 2 kg lot of ${x}.`),
+        [`For ${a} moving ${x}, lots of at least 2 kg cost twelve credits.`],
+        [`For ${a} moving ${x}, lots below 2 kg cost ten credits.`,
+         `For ${b} moving ${x}, lots of 2000 lb cost twelve credits.`])
+      add('languages',pick(`¿Quién autoriza a ${a} a retirar «${x}»?`,
+        `Qui doit permettre à ${a} de retirer « ${x} » ?`,
+        `${a} が「${x}」を引き取るには誰の許可が必要ですか？`,
+        `Wer genehmigt die Abholung von „${x}“ durch ${a}?`),
+        [`${a} needs written permission from ${b} to collect ${x}.`],
+        [`${a} approves collection of ${x} by ${b}.`,`${a} can inspect ${x} freely.`])
+      add('passive',pick(`By whom must ${a}’s ${x} be sealed?`,
+        `${a} expects ${x} to arrive sealed. Identify the responsible contractor.`,
+        `Sealing duty for ${x} destined for ${a} falls to whom?`),
+        [`Prior to dispatch, ${x} bound for ${a} shall be sealed by ${b}.`],
+        [`${a} seals ${x} destined for ${b}.`,`${a} receives ${y} sealed by ${b}.`])
       // continued
     }
   }
