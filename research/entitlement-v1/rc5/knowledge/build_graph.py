@@ -4,6 +4,7 @@ import json
 from datetime import datetime
 from pathlib import Path
 import re
+from structure_graph import Document
 import sys
 
 sys.dont_write_bytecode = True
@@ -103,7 +104,9 @@ def compile_record(r):
         check(len(lines) < 20000 and len(line["quote"]) <= 8192, "LIMIT")
         lines.append(line)
     check(lines)
-    return lines
+    grid = {"_bytes": 0, **{k: [] for k in rc4.GROUPS}}
+    rc4.grid(lines, grid, rc4.add)
+    return lines, grid
 
 
 def citation(key, line):
@@ -116,7 +119,7 @@ def build(q):
     g = Graph()
     documents = {}
     for key, r in rows.items():
-        lines = compile_record(r)
+        lines, grid = compile_record(r)
         c = citation(key, lines[0])
         if key[0] not in documents:
             documents[key[0]] = g.node("document", c, key[0], sourceId=key[0])
@@ -124,14 +127,9 @@ def build(q):
                      effectiveAt=r["effectiveAt"], recordedAt=r["recordedAt"],
                      rawSha256=r["document"]["rawSha256"], textSha256=r["document"]["textSha256"])
         g.edge("revisionOf", rev, documents[key[0]], c)
-        for line in lines:
-            c = citation(key, line)
-            ev = g.node("evidence", c, page=line["page"], block=line["block"])
-            g.edge("contains", rev, ev, c)
-            clause = re.match(r"^(?:Clause\s+)?(\d+(?:\.\d+)*)[.)]?\s+(.+)", c["quote"].strip())
-            if clause:
-                node = g.node("clause", c, number=clause[1])
-                g.edge("states", ev, node, c)
+        doc = Document(g, key, rev, lines, citation)
+        doc.structure()
+        doc.tables(grid, citation)
     return g.response()
 
 

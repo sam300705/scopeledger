@@ -24,3 +24,19 @@ class Tests(unittest.TestCase):
                           (dict(request(), T="2026"), "INVALID"), (dict(request(), extra=0), "INVALID")]:
             self.assertEqual(b.reply(b.pack(q).encode()), dict(version=b.V, ok=False, reason=reason))
         self.assertFalse(b.reply(b'{"a":1,"a":2}')["ok"])
+
+    def test_scope(self):
+        g = b.build(request(record('Article 1\nSection 1\n“Item” means A\nSection 1.1\n'
+                                   'Item applies\nSection 2\nItem outside\nSee Schedule A\nSchedule A')))
+        self.assertTrue({"article","section","definition","schedule"} <= kinds(g))
+        self.assertEqual(sum(e["kind"]=="uses" for e in g["edges"]), 1)
+        self.assertIn("references", kinds(g, "edges"))
+
+    def test_grid(self):
+        g = b.build(request(record("Name|Value\n雪|3\nSee Section 9")))
+        self.assertTrue({"underHeader","rowLabel"} <= kinds(g, "edges"))
+        self.assertIn("missingTarget", [w["code"] for w in g["warnings"]])
+
+    def test_uncertain(self):
+        g = b.build(request(record("Section 1\nSection 1\nSee Section 1\nA|B\nX|Y|Z")))
+        self.assertTrue({"ambiguous","unsupportedLayout"} <= {w["code"] for w in g["warnings"]})
