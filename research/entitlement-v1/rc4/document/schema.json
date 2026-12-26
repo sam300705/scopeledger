@@ -1,0 +1,24 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "$defs":{
+    "id":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,64}$"},
+    "hash":{"type":"string","pattern":"^[0-9a-f]{64}$"},
+    "source":{"type":"object","additionalProperties":false,"required":["id","revision","rawSha256","textSha256"],"properties":{
+      "id":{"$ref":"#/$defs/id"},"revision":{"$ref":"#/$defs/id"},"rawSha256":{"$ref":"#/$defs/hash"},"textSha256":{"$ref":"#/$defs/hash"}}},
+    "cite":{"type":"object","additionalProperties":false,"required":["block","page","startByte","endByte","quote"],"properties":{
+      "block":{"type":"integer","minimum":0,"maximum":9999},"page":{"type":["integer","null"],"minimum":1,"maximum":200},
+      "startByte":{"type":"integer","minimum":0},"endByte":{"type":"integer","minimum":1,"maximum":1048576},"quote":{"type":"string","minLength":1}}},
+    "group":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["kind","certainty","attributes","citations"],"properties":{
+      "kind":{"type":"string","minLength":1},"certainty":{"enum":["candidate","uncertain","observed"]},
+      "attributes":{"type":"object","additionalProperties":{"type":["string","integer","null"]}},
+      "citations":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/cite"}}}}}
+  },
+  "oneOf":[
+    {"type":"object","additionalProperties":false,"required":["version","ok","reason"],"properties":{"version":{"const":"rc4.document.1"},"ok":{"const":false},"reason":{"enum":["INVALID","LIMIT"]}}},
+    {"type":"object","additionalProperties":false,"required":["version","ok","authority","source","blocks","sections","clauses","references","proposals","tables","warnings"],"properties":{
+      "version":{"const":"rc4.document.1"},"ok":{"const":true},"authority":{"const":false},"source":{"$ref":"#/$defs/source"},
+      "blocks":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/cite"}},
+      "sections":{"$ref":"#/$defs/group"},"clauses":{"$ref":"#/$defs/group"},"references":{"$ref":"#/$defs/group"},
+      "proposals":{"$ref":"#/$defs/group"},"warnings":{"$ref":"#/$defs/group"},"tables":{"$ref":"#/$defs/group"}}}
+  ]
+}
