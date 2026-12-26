@@ -6,6 +6,7 @@ import {passages,check,sha} from './intake.mjs';
 export const binding=config=>sha(canonical(config));
 const markers=new Map([['One unit equals one round.','rule'],['All listed terms apply.','precedence'],['Inventory complete.','inventory']]);
 export function propose(docs){
+ check(docs.length<=64&&docs.reduce((n,d)=>n+d.blocks.length,0)<=500,'REVIEW_LIMIT');
  const proposals=[],edges=[],conflicts=[];
  for(const d of docs)for(const p of passages(d)){
    const text=p.text.trim();
@@ -18,7 +19,7 @@ export function propose(docs){
    const [,kind,actor,action,n,key,date,target]=m;
    const term={kind,actor,action,n:Number(n),key,date,target:target??null,ref};
    if(kind!=='Record')for(const t of proposals){
-     if(['Allow','Deny'].includes(t.kind)&&t.kind!==kind&&actor===t.actor&&action===t.action)conflicts.push([t.ref,ref]);
+     if(['Allow','Deny'].includes(t.kind)&&t.kind!==kind&&actor===t.actor&&action===t.action){check(conflicts.length<1000,'REVIEW_LIMIT');conflicts.push([t.ref,ref]);}
    }
    proposals.push(term);
  }

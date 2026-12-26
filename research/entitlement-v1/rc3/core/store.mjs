@@ -1,3 +1,4 @@
+import {canonical} from '../../integration/intake.mjs';
 import {DatabaseSync} from 'node:sqlite';
 import {check,id,shape,sha,ingest,validate,passages} from './intake.mjs';
 const json=JSON.stringify;
@@ -11,6 +12,7 @@ CREATE TABLE review(s TEXT PRIMARY KEY,token TEXT);
 PRAGMA user_version=1;`;
 export function open(path,scope,read){
  check(shape(scope,'tenant project contract')&&Object.values(scope).every(id));
+ scope={...scope};
  const s=json([scope.tenant,scope.project,scope.contract]);
  const db=new DatabaseSync(path);
  const run=(sql,...args)=>db.prepare(sql).run(...args);
@@ -52,11 +54,12 @@ export function open(path,scope,read){
  }
  return {
    close:()=>db.close(),
-   status:()=>tx(false,n=>({version:n,pending:pending()})),
+   status:()=>tx(false,n=>{guard(true);return {version:n,pending:pending()};}),
    publish(x,e,r,expected,interrupt=()=>{}){
-     guard(true);
+     const epoch=guard(true);
      check(time(e)&&time(r));
-     const wire=json(x),d=ingest(JSON.parse(wire));
+     const wire=canonical(x),d=ingest(JSON.parse(wire));
+     check(guard(true)===epoch,'ACCESS');
      return tx(true,n=>{
        const k=json([x.id,x.revision]);
        check(id(x.id)&&id(x.revision));

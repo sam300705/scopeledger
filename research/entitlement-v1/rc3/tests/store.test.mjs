@@ -52,3 +52,21 @@ suite('cutoffs, policy, isolation and revocation',(a,connect,access)=>{
  access.allowed=false;
  assert.throws(()=>a.export(T,T,'p',u),/ACCESS/);
 });
+suite('reader capabilities and withdrawn access',(a,connect,access)=>{
+ a.publish(x,T,T,0);
+ assert.equal(a.publish(Object.fromEntries(Object.entries(x).reverse()),T,T,0),1);
+ const token=a.approve(T,T,'p',1);
+ access.editor=false;
+ assert.equal(a.view(T,T,'p',token).length,1);
+ for(const action of [()=>a.status(),()=>a.reset(1),()=>a.approve(T,T,'p',1),()=>a.publish(x,T,T,1)])
+  assert.throws(action,/ACCESS/);
+ access.allowed=false;
+ let ran=false;
+ for(const action of [()=>a.view(T,T,'p',token),()=>a.export(T,T,'p',token),()=>a.search(T,T,'p',token,()=>{ran=true;},'a')])
+  assert.throws(action,/ACCESS/);
+ assert.equal(ran,false);
+});
+suite('publication rollback on changed editor epoch',(a,connect,access)=>{
+ assert.throws(()=>a.publish(x,T,T,0,()=>access.epoch++),/ACCESS/);
+ assert.equal(connect().status().version,0);
+});

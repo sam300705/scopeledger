@@ -69,6 +69,14 @@ function evidence(m,ref){
  add(left,'p','Search suggestions can miss paraphrases or surface unrelated terms. They grant no authority.');
  const q=add(left,'input');q.type='search';q.placeholder='Search this snapshot';q.setAttribute('aria-label',q.placeholder);
  const list=add(left,'div');
+ const panel=add(left,'details');
+ add(panel,'summary','Extracted proposals · '+m.plan.proposals.length);
+ add(panel,'p','Parsed from synthetic language before verification. These suggestions cannot change a decision.');
+ for(const t of m.plan.proposals){
+   const label=t.actor?[t.kind,t.actor,t.action,t.n,'rounds'].join(' '):t.kind;
+   const row=button(panel,label,()=>show(t.ref,true));
+   add(row,'small',t.ref.sourceId+' · '+t.ref.revision+' · proposed');
+ }
  const rows=m.docs.flatMap(d=>d.blocks.map(({startByte,endByte,text})=>({id:d.id,revision:d.revision,startByte,endByte,text})));
  function show(p,focus){
   right.replaceChildren();

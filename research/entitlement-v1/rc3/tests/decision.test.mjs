@@ -43,3 +43,7 @@ test('a review is required and cannot cross policy bindings',()=>{
   assert.equal(decide(db,config,token,9).decision.amounts.covered,3);
  }finally{db.close();}
 });
+test('oversized review cannot produce a partial balance',()=>{
+ const r=sample([...terms,...Array(500).fill('Allow R consume 3 rounds.')]);
+ assert.deepEqual(r,{decision:{outcome:'blocked'}});
+});
