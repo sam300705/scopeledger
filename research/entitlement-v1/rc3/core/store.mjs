@@ -90,7 +90,7 @@ export function open(path,scope,read){
      return tx(false,n=>{
        const snap=snapshot(T,K,policy,n);
        check(snap.token===token&&one('SELECT token FROM review WHERE s=?',s)?.token===token,'STALE');
-       return render(snap.records.map(x=>x.d));
+       return render(snap.records.map(x=>x.d),snap.records,JSON.parse(s));
      });
    },
    search(T,K,policy,token,retrieve,query,k=3){
