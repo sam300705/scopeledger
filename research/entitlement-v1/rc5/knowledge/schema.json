@@ -1,0 +1,314 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Za-z]+_[0-9a-f]{64}$"
+    },
+    "citation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceId",
+        "revision",
+        "quote",
+        "startByte",
+        "endByte"
+      ],
+      "properties": {
+        "sourceId": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startByte": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "endByte": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "citations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/citation"
+      }
+    },
+    "warning": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "question",
+        "citations"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "enum": [
+            "ambiguous",
+            "missingTarget",
+            "hierarchyGap",
+            "unsupportedLayout",
+            "ambiguousAlias",
+            "replacementCycle",
+            "unresolvedRelation",
+            "missingDocument",
+            "disconnected",
+            "messageMetadata",
+            "missingObligation",
+            "opposedModality",
+            "opposedQuantity",
+            "opposedDate",
+            "uncertainDate",
+            "conditionEvidence"
+          ]
+        },
+        "question": {
+          "type": "string"
+        },
+        "citations": {
+          "$ref": "#/$defs/citations"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "attributes",
+        "citations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "document",
+            "revision",
+            "evidence",
+            "clause",
+            "article",
+            "section",
+            "schedule",
+            "annex",
+            "definition",
+            "cell",
+            "organization",
+            "person",
+            "alias",
+            "permission",
+            "prohibition",
+            "obligation",
+            "condition",
+            "dependency",
+            "exception",
+            "beneficiary",
+            "deadline",
+            "deliverable",
+            "effectiveDate",
+            "revisionAllowance",
+            "serviceLimit",
+            "quantity",
+            "agreement",
+            "amendment",
+            "relation",
+            "statementOfWork",
+            "purchaseOrder",
+            "changeRequest",
+            "invoice",
+            "payment",
+            "expenditure",
+            "message",
+            "approval",
+            "acknowledgment",
+            "acceptance",
+            "rejection",
+            "delivery"
+          ]
+        },
+        "attributes": {
+          "type": "object"
+        },
+        "citations": {
+          "$ref": "#/$defs/citations"
+        }
+      }
+    },
+    "edge": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "from",
+        "to",
+        "citations"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "revisionOf",
+            "contains",
+            "states",
+            "partOf",
+            "within",
+            "uses",
+            "references",
+            "underHeader",
+            "rowLabel",
+            "aliasOf",
+            "represents",
+            "actor",
+            "benefits",
+            "hasBeneficiary",
+            "hasDeadline",
+            "hasException",
+            "hasDependency",
+            "hasCondition",
+            "quantifies",
+            "amends",
+            "replaces",
+            "modifies",
+            "supplements",
+            "incorporates",
+            "targets",
+            "clauseLineage",
+            "concerns",
+            "possibleConflict",
+            "requiresReviewOf"
+          ]
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "citations": {
+          "$ref": "#/$defs/citations"
+        }
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "ok",
+        "reason"
+      ],
+      "properties": {
+        "version": {
+          "const": "rc5.knowledge.1"
+        },
+        "ok": {
+          "const": false
+        },
+        "reason": {
+          "enum": [
+            "INVALID",
+            "CONFLICT",
+            "LIMIT"
+          ]
+        }
+      }
+    },
+    {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "ok",
+        "authority",
+        "nodes",
+        "edges",
+        "warnings"
+      ],
+      "properties": {
+        "version": {
+          "const": "rc5.knowledge.1"
+        },
+        "ok": {
+          "const": true
+        },
+        "authority": {
+          "const": false
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "edges": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/edge"
+          }
+        },
+        "warnings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/warning"
+          }
+        }
+      }
+    }
+  ],
+  "title": "ScopeLedger rc5.knowledge.1 response",
+  "x-budgets": {
+    "stdinBytes": 67108864,
+    "visibleRevisions": 10000,
+    "visibleTextBytes": 16777216,
+    "nonblankLinesPerRevision": 20000,
+    "codePointsPerLine": 8192,
+    "maxEachNodesEdgesWarnings": 250000,
+    "cumulativeCitationBytes": 67108864,
+    "inputDocument": "RC3 v1",
+    "tableAnalysis": "RC4 local limits"
+  },
+  "x-reasons": {
+    "INVALID": "Malformed wire, timestamp or visible RC3 document",
+    "CONFLICT": "Incompatible duplicate identity",
+    "LIMIT": "Budget exhausted"
+  },
+  "x-attributes": {
+    "document": "sourceId",
+    "revision": "sourceId revision rawSha256 textSha256 effectiveAt recordedAt",
+    "evidence": "page block",
+    "article section clause annex schedule": "number",
+    "definition": "term meaning",
+    "cell": "table row column",
+    "organization person": "name role",
+    "alias": "name declaredName",
+    "permission prohibition obligation": "actor modal action object qualifiers",
+    "condition exception beneficiary dependency deadline": "value cue?",
+    "serviceLimit deliverable effectiveDate revisionAllowance": "value",
+    "quantity": "literal unit",
+    "relation": "verb target revision clause",
+    "agreement amendment": "title",
+    "message": "literal sender? sentAt? body?",
+    "invoice payment expenditure": "literal currency? amountLiteral?",
+    "statementOfWork purchaseOrder changeRequest approval acceptance acknowledgment rejection delivery": "literal"
+  }
+}
