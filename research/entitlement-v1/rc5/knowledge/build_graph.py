@@ -6,6 +6,7 @@ from pathlib import Path
 import re
 from structure_graph import Document
 import claims
+import lineage
 import sys
 
 sys.dont_write_bytecode = True
@@ -119,6 +120,7 @@ def build(q):
     rows = visible(q)
     g = Graph()
     documents = {}
+    docs = {}
     for key, r in rows.items():
         lines, grid = compile_record(r)
         c = citation(key, lines[0])
@@ -132,6 +134,8 @@ def build(q):
         doc.structure()
         doc.tables(grid, citation)
         claims.extract(doc)
+        docs[key] = doc
+    lineage.connect(g, docs)
     return g.response()
 
 

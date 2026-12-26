@@ -60,3 +60,26 @@ class Tests(unittest.TestCase):
                                    "Orion must not edit logo after delivery\nAllow Orion view logo")))
         self.assertTrue({"serviceLimit","quantity","revisionAllowance","deliverable",
                          "dependency","prohibition","permission"} <= kinds(g))
+
+    def test_lineage(self):
+        x = record("Agreement: Design\n1. Deliverable: Original")
+        y = record("Amendment: Later\n2. Replaces Atlas@r1 clause 1", rev="r2")
+        g = b.build(request(x, y))
+        self.assertTrue({"replaces","clauseLineage"} <= kinds(g,"edges"))
+        self.assertIn("deliverable", kinds(g))
+        self.assertFalse(g["warnings"])
+
+    def test_links_and_cycle(self):
+        x = record("Replaces B@r1\nIncorporates C@r1\nSupplements C@r1\nModifies C@r1")
+        g = b.build(request(x, record("Replaces Atlas@r1","B"), record("C","C"), record("D","D")))
+        self.assertEqual({w["code"] for w in g["warnings"]}, {"replacementCycle","disconnected"})
+        self.assertTrue({"incorporates","supplements","modifies"} <= kinds(g,"edges"))
+
+    def test_cutoffs(self):
+        a = record("Amends B@r1")
+        late = record("SECRET", "B", e=3, k=6)
+        for t,k in [(2,6),(3,5)]:
+            self.assertEqual(b.build(request(a, late, T=t, K=k)), b.build(request(a)))
+        self.assertEqual(b.build(request(a))["warnings"][0]["code"], "missingDocument")
+        self.assertIn("amends", kinds(b.build(request(a,late,T=3,K=6)),"edges"))
+        self.assertEqual(b.build(request(record("secret", k=7), K=6)), b.build(request()))

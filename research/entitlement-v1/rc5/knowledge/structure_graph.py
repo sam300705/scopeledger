@@ -16,6 +16,7 @@ class Document:
         self.evidence = []
         self.labels = defaultdict(list)
         self.claims = defaultdict(list)
+        self.clause_at = {}
         self.body = []
         self.scope = []
         for line, c in zip(lines, self.cites):
@@ -67,12 +68,16 @@ class Document:
                 self.link("partOf", node, stack[-1][2] if stack else self.rev)
                 stack.append((kind, label, node))
                 text = text[title.end():].lstrip(".: ") if title else number[2]
+            if stack and stack[-1][0] == "clause":
+                self.clause_at[i] = stack[-1][2]
             self.body.append(text)
             scope = tuple(row[2] for row in stack if row[0] != "clause")
             self.scope.append(scope)
             if stack:
                 self.g.edge("within", self.evidence[i], stack[-1][2], c)
             for m in LINK.finditer(text):
+                if re.search(r"(@[\w-]+|revision\s+[\w-]+)\s+$", text[:m.start()], re.I):
+                    continue
                 refs.append((i, m[1].lower(), m[2]))
             term = DEFINE.fullmatch(text)
             if term:
