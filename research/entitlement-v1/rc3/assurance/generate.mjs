@@ -7,7 +7,7 @@ let state = 73129
 function shuffle(rows) {
   for (let i = rows.length - 1; i > 0; i--) {
     state = (Math.imul(state,1664525) + 1013904223) >>> 0
-    const j = state % (i + 1)
+    const j = Math.floor(state / 2**32 * (i + 1))
     ;[rows[i],rows[j]] = [rows[j],rows[i]]
   }
   return rows
