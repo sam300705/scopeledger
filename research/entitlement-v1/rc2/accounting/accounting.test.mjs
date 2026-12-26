@@ -95,6 +95,7 @@ test('exact retries, changed identity and ambiguous chronology',()=>{
   assert.deepEqual(run([...rows,...structuredClone(rows)]),run(rows));
   for(const patch of [{id:'x'},{key:'x'},{n:2}]) reject([...rows,{...rows[0],...patch}]);
   reject([rows[0],{...rows[1],seq:1}]);
+  reject([rows[0],{...rows[1],key:rows[0].key}]);
 });
 test('decimal and dimension boundaries',()=>{
   assert.equal(parseQuantity('12.30',2),1230);
