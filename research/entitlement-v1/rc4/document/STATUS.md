@@ -6,3 +6,5 @@ Verified base 0d3195726a860308987b5972bfe428d544df398b on research/sl-rc4-lead. 
 06–10 — Reconstruct explicit headings, nested clauses and defined terms. python3 -B -m unittest -q passed.
 
 11–15 — Map cells, repeated page margins and candidate references. python3 -B -m unittest -q passed.
+
+16–20 — Identify literal revision, date, role and unit candidates and flag conflicts. python3 -B -m unittest -q passed.

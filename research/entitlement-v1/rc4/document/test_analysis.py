@@ -58,3 +58,23 @@ class Analysis(unittest.TestCase):
         self.assertEqual([(c["column"], c["citation"]["block"]) for c in cells], [(0, 1), (1, 2)])
         with self.assertRaises(ValueError):
             recover(d, raw+b"x")
+
+    def test_proposals(self):
+        r = a.analyze(sample())
+        attrs = [p["attributes"] for p in r["proposals"]]
+        self.assertIn(dict(literal="2026-05-01"), attrs)
+        self.assertIn(dict(role="Client", name="Café 🪐"), attrs)
+        self.assertIn(dict(literal="2", unit="hours"), attrs)
+        self.assertIn(dict(document="Atlas", revision="r2"), [p["attributes"] for p in r["references"]])
+        issue = next(x for x in r["warnings"] if x["kind"] == "possibleContradiction")
+        self.assertEqual([c["page"] for c in issue["citations"]], [1, 3])
+
+    def test_polarity(self):
+        for second, count in (("Deny printing", 1), ("Deny editing", 0), ("Allow printing", 0)):
+            r = a.analyze(document([(None, "Allow printing\n"+second)]))
+            self.assertEqual(sum(w["kind"]=="possibleContradiction" for w in r["warnings"]), count)
+
+    def test_invalid_date(self):
+        r = a.analyze(document([(None, "Effective: 2026-02-29\nEffective: 02/03/2027")]))
+        self.assertFalse(r["proposals"])
+        self.assertEqual(sum(x["kind"]=="ambiguousOrInvalidDate" for x in r["warnings"]), 2)

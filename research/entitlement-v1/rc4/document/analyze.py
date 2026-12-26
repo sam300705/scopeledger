@@ -4,6 +4,7 @@ import json
 import re
 import sys
 from structure import structure
+from terms import proposals
 from layout import margins, grid, references
 
 VERSION = "rc4.document.1"
@@ -90,6 +91,7 @@ def analyze(d):
     structure(out, (r for r in rows if r["startByte"] not in repeated), add)
     grid(rows, out, add)
     references(rows, out, add)
+    proposals(rows, out, add)
     return out
 
 
