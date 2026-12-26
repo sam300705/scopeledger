@@ -1,0 +1,4 @@
+# RC4 document analysis
+Verified base 0d3195726a860308987b5972bfe428d544df398b on research/sl-rc4-lead. Output research/sl-rc4-p1. Public synthetic research only.
+
+01–05 — Validate RC3 identity and preserve ordered page evidence. python3 -B -m unittest -q passed.

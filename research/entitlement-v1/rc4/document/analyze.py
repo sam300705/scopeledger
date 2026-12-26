@@ -1,0 +1,97 @@
+"""Offline candidate extraction over a validated RC3 Document."""
+import hashlib
+import json
+import re
+import sys
+
+VERSION = "rc4.document.1"
+MAX_WIRE = 16 << 20
+GROUPS = "sections clauses references proposals tables warnings".split()
+
+
+def require(ok):
+    if not ok:
+        raise ValueError()
+
+
+def unique(pairs):
+    result = dict(pairs)
+    require(len(result) == len(pairs))
+    return result
+
+
+def read(raw):
+    require(len(raw) <= MAX_WIRE)
+    return json.loads(raw.decode("utf8"), object_pairs_hook=unique)
+
+
+def validate(d):
+    require(type(d) is dict and set(d) == set("v ok id revision rawSha256 textSha256 text blocks".split()))
+    require(type(d["v"]) is int and d["v"] == 1 and d["ok"] is True)
+    for k in ("id", "revision"):
+        require(re.fullmatch(r"[a-zA-Z0-9_-]{1,64}", d[k]))
+    require(re.fullmatch("[0-9a-f]{64}", d["rawSha256"]))
+    require(isinstance(d["text"], str) and "\r" not in d["text"])
+    raw = d["text"].encode()
+    require(0 < len(raw) <= 1 << 20 and hashlib.sha256(raw).hexdigest() == d["textSha256"])
+    blocks = d["blocks"]
+    require(type(blocks) is list and 0 < len(blocks) <= 10000)
+    cursor = previous = 0
+    for i, block in enumerate(blocks):
+        require(type(block) is dict and set(block) == set("index page text startByte endByte".split()))
+        require(all(type(block[k]) is int for k in ("index", "startByte", "endByte")))
+        page = block["page"]
+        if page is not None:
+            require(type(page) is int and previous < page <= 200 and (not i or previous))
+            previous = page
+        else:
+            require(previous == 0)
+        text = block["text"]
+        require(isinstance(text, str) and text.strip())
+        if i:
+            require(raw[cursor:cursor+1] == b"\n")
+            cursor += 1
+        require(block["index"] == i and block["startByte"] == cursor)
+        data = text.encode()
+        require(raw.startswith(data, cursor))
+        cursor += len(data)
+        require(cursor == block["endByte"])
+    require(cursor == len(raw))
+
+
+def cite(block, start, text):
+    return dict(block=block["index"], page=block["page"], startByte=start,
+                endByte=start+len(text.encode()), quote=text)
+
+
+def lines(d):
+    for block in d["blocks"]:
+        offset = block["startByte"]
+        for text in block["text"].split("\n"):
+            if text.strip():
+                yield cite(block, offset, text)
+            offset += len(text.encode()) + 1
+
+
+def add(out, group, kind, evidence, certainty="candidate", **attrs):
+    out[group].append(dict(kind=kind, certainty=certainty, citations=evidence, attributes=attrs))
+
+
+def analyze(d):
+    validate(d)
+    out = dict(version=VERSION, ok=True, authority=False,
+               source={k: d[k] for k in ("id", "revision", "rawSha256", "textSha256")},
+               blocks=[cite(b, b["startByte"], b["text"]) for b in d["blocks"]],
+               **{k: [] for k in GROUPS})
+    return out
+
+
+def run(raw):
+    try:
+        return analyze(read(raw))
+    except (ValueError, TypeError, RecursionError, OverflowError):
+        return dict(version=VERSION, ok=False, reason="INVALID")
+
+
+if __name__ == "__main__":
+    print(json.dumps(run(sys.stdin.buffer.read(MAX_WIRE+1)), ensure_ascii=True, separators=(",", ":")))
