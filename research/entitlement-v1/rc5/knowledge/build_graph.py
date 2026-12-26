@@ -7,6 +7,7 @@ import re
 from structure_graph import Document
 import claims
 import lineage
+import reasoning
 import sys
 
 sys.dont_write_bytecode = True
@@ -135,7 +136,8 @@ def build(q):
         doc.tables(grid, citation)
         claims.extract(doc)
         docs[key] = doc
-    lineage.connect(g, docs, timestamp)
+    neighbors = lineage.connect(g, docs, timestamp)
+    reasoning.reason(g, docs, neighbors)
     return g.response()
 
 

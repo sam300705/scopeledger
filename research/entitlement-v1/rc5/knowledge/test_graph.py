@@ -48,7 +48,7 @@ class Tests(unittest.TestCase):
         self.assertTrue({"organization","person","alias","deadline","obligation","exception",
                          "beneficiary","condition"} <= kinds(g))
         self.assertTrue({"aliasOf","actor","represents","benefits"} <= kinds(g, "edges"))
-        self.assertFalse(g["warnings"])
+        self.assertEqual({w["code"] for w in g["warnings"]}, {"conditionEvidence"})
 
     def test_near_names(self):
         g = b.build(request(record("Client: Orb\nOrbs may use X\nAlias: O = Orbs")))
@@ -106,3 +106,27 @@ class Tests(unittest.TestCase):
         g = b.build(request(record("1. A must do X\n1. A must do Y"),
                             record("Delivery: Atlas@r1 clause 1","B")))
         self.assertNotIn("concerns", kinds(g,"edges"))
+
+    def test_opposition(self):
+        x = record("A may edit X\nLimit: 2 rounds\nDeadline: 2026-02-01")
+        y = record("A may not edit X\nLimit: 3 rounds\nDeadline: 2026-03-01", rev="r2")
+        g = b.build(request(x,y))
+        self.assertTrue({"opposedModality","opposedDate","opposedQuantity"} <= {w["code"] for w in g["warnings"]})
+        self.assertEqual(sum(e["kind"]=="possibleConflict" for e in g["edges"]), 3)
+        self.assertNotIn("possibleConflict", kinds(b.build(request(x,record("Limit: 3 rounds","Other"))),"edges"))
+
+    def test_prerequisites(self):
+        import queries
+        g = b.build(request(record("1. Deliverable: Art\n2. Mira shall deliver art after clause 1")))
+        ns = {n["kind"]: n["id"] for n in g["nodes"]}
+        self.assertIn("requiresReviewOf", kinds(g,"edges"))
+        self.assertEqual(len(queries.path(g,ns["obligation"],ns["dependency"])),1)
+        self.assertTrue(queries.path(g,ns["document"],ns["obligation"]))
+
+    def test_history(self):
+        from queries import historical
+        from examples import at
+        q = request(record("Provider: Mira\nLimit: 5 days\nAmendment: New", k=3))
+        for group in ["people","terms","amendments","evidence"]:
+            self.assertFalse(historical(q,at(1),at(2),group))
+            self.assertTrue(historical(q,at(1),at(3),group))

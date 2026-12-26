@@ -11,3 +11,5 @@ Verified starting commit 2eaa9c4893111758b395d91c96e44a6f5b46fd3b, planning 2668
 16–20 — Retain cited amendment lineage and independently filter effective and knowledge time. Focused suite passed.
 
 21–25 — Cite operational assertions and connect only explicit unique obligation targets. Focused suite passed.
+
+26–30 — Surface conflict witnesses, prerequisite paths and historical review queries. Focused suite passed.
