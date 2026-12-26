@@ -5,3 +5,5 @@
 10. Eight language families plus 50 separately composed prompts. Prompt and pool checks passed.
 
 15. Added role, direction, alias, ambiguity and absence controls. 100 individual prompts total.
+
+20. Added three-document chains, dual clocks, replacements and opposing evidence. 150 literal prompts.

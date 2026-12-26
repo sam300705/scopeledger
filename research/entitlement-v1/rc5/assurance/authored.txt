@@ -58,3 +58,33 @@ Guests collect robes at check-in.|When is bathwear handed out?|Where can arrival
 Pool access excludes infants.|Can a baby enter the pool?|Who is barred from swimming by age?
 Cancellations inside one hour forfeit payment.|What happens if I cancel thirty minutes ahead?|How late a cancellation costs the full booking?
 The therapist chooses massage oil.|Who selects the treatment oil?|Is oil selection left to the practitioner?
+@glider
+Tow flights stop at noon.|Can a launch tow start after lunch at one?|When does towing cease?
+A red windsock suspends takeoffs.|What signal grounds departures?|Does a crimson sock mean clear to launch?
+Instructors assign ballast.|Who sets extra cockpit weight?|May pupils choose their own ballast?
+Logbooks need two signatures.|Is a single signoff valid in the flight diary?|Count the endorsements per log.
+Visitors watch from the ridge.|Where must onlookers gather?|Who gets the hillside viewing area?
+@kiln
+Firing starts when twenty bowls accumulate.|What batch size triggers the furnace?|Are nineteen bowls enough to begin?
+Glaze must contain no lead.|Can I bring leaded enamel?|Which metal is excluded from the coating?
+Potters pack finished ware.|Who boxes the fired ceramics?|Does packing fall on the makers?
+Shelves cool for a full day.|How long before a hot shelf is ready again?|Is overnight cooling for eight hours enough?
+Broken handles earn no credit.|Is there compensation for snapped grips?|Name a breakage excluded from account credit.
+@birdhide
+Binoculars stay inside the hut.|Can the optics go on a field walk?|Where must borrowed field glasses remain?
+Members enter before sunrise.|Who can get in before dawn?|Is early entry available to subscribers?
+No artificial bird calls allowed.|Can I play a recorded warbler to lure birds?|What sound trick is banned?
+Tripods occupy marked bays.|Where should camera stands go?|Are three-legged mounts assigned spaces?
+Nesting reports go to the warden.|Who receives breeding observations?|Where do I submit a nest report?
+@laundry
+Whites travel in blue sacks.|Which bag color identifies white linen?|What goes into azure laundry bags?
+Express loads cost double.|What multiplier applies to rush washing?|Do urgent batches carry a premium?
+The attendant weighs dry garments.|Who measures the load mass?|Are clothes wet when weighed?
+Silk dries in shade.|May silk hang in direct sunlight?|Where does delicate silk dry?
+Lost socks are held for a month.|How long can I reclaim an odd sock?|Do stray socks stay six weeks?
+@puppy
+Pups need proof of vaccination.|What health document admits a young dog?|Is a vaccine record mandatory?
+Trainers fit harnesses.|Who adjusts the puppy restraints?|Are harnesses fitted by instructors?
+Treats must be nut free.|Can biscuits contain peanuts?|Which ingredient category is excluded from rewards?
+Play groups cap at six.|Could seven puppies share a group?|What is the play cohort maximum?
+Owners attend the final lesson.|Which class requires the handler’s owner presence?|Who joins the last session besides pups?
