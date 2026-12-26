@@ -1,0 +1,9 @@
+# Boundaries
+
+No customers, recruited participants or external AI services. All language and labels were composed by the assurance AI. The 250 independently written literal questions meet the direct-composition interpretation of hand authorship. Human-authored count is zero. If human writing is required, the gap is 250. No independent human adjudication or legal validity assessment was performed.
+
+The grid supplies 2,460 cases but only 123 question forms before substitution. Some nouns are awkward in certain domains. Each memo has five facts, each asked two ways. Family bootstrap keeps shared forms together, yet shared actors, assets, vocabulary and distractors still correlate across families. This corpus is neither representative of user traffic nor a production quality estimate. Authorship and audit are separate code paths with the same author. An exact label match cannot rule out all semantic ambiguity. No post-measurement corrections applied.
+
+Negative means no complete answer available. Some partial evidence is potentially useful to a clarification interface. Every returned hit on those cases is penalized here. Distinguish this from access leakage. Cross-language items mix English identifiers with three non-English question frames. No general translation, human fluency, legal reasoning, ingestion or graph evaluation is implied.
+
+Pools are small, preauthorized and synthetic. Every positive fits k=3. Guarded inputs disallow writes and can break structuredClone of proxies. The harness checks exact projection and withheld controls. It assumes trusted synchronous processes and cannot certify access enforcement, inspect all internal state or prove absence of arbitrary side effects. Model artifact digests verify the selected distribution. No upstream model audit. Warm caches, repeated phrases, quantization, CPU contention and worker startup limit timing comparisons. Latencies are observations and are excluded from byte-for-byte score replay.

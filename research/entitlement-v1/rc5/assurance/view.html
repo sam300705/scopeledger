@@ -1,0 +1,79 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RC5 | ScopeLedger evidence review</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1240px;padding:3vw;font:16px/1.5 system-ui;color:#172836;background:#f6f5f1}
+h1{font:clamp(32px,4vw,54px)/1.1 Georgia;margin:16px 0}header{border-top:6px solid #116758;padding:16px 0}
+small{letter-spacing:2px;color:#116758;font-weight:bold}table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+td,th{padding:8px;text-align:right;border-bottom:1px solid #ccd}td:first-child,th:first-child{text-align:left}tr:last-child{background:#d8ebe7}
+.grid{display:flex;gap:12px;flex-wrap:wrap}label{font-size:13px;font-weight:bold}select,input,button{font:16px system-ui;padding:9px;display:block;background:white;border:1px solid #879997;border-radius:5px;max-width:100%}
+button{cursor:pointer}button:disabled{cursor:default}details{border-left:4px solid #9cb8b4;background:white;padding:12px;margin:7px 0}summary{cursor:pointer}
+strong,.gain{color:#12664b}.loss{color:#9b351c}pre{font:14px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 18px}#stats{padding:14px;background:#163b46;color:white}mark{background:#fce5a1}
+</style>
+<header><small>SCOPELEDGER / RC5 / INDEPENDENT ASSURANCE</small>
+<h1>Evidence retrieval review</h1>2,710 synthetic requests · 66 scenario families · 5 pinned candidates</header>
+<div style="overflow:auto"><table><thead><tr><th>Candidate</th><th>R@1</th><th>R@3</th><th>P@3</th><th>MRR</th><th>Multi full</th><th>False hits</th><th>Abstain</th><th>Invalid</th><th>p50 ms</th><th>p95 ms</th><th>p99 ms</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p>Overall results. Lower false hits and invalid rates are better. Rank and explore are historical RC4 experiments. Timings include first-call work.</p>
+<h2>Compare evidence against RC3</h2>
+<div class="grid">
+<label>Candidate<select id="candidate"></select></label><label>Family<select id="family"></select></label>
+<label>Language<select id="language"></select></label><label>Evidence<select id="depth"></select></label>
+<label>Change<select id="change"></select></label><label>Outcome<select id="outcome"></select></label>
+<label>Question or ID<input type="search" id="search"></label></div>
+<p id="stats" aria-live="polite"></p>
+<div class="grid"><button id="prev">Previous</button><span id="page"></span><button id="next">Next</button></div>
+<p>Expand a case to inspect every exact quote highlighted in its source, with document, revision and half-open UTF-8 byte offsets. A dash means no rank.</p>
+<section id="list"></section>
+<script>
+const {summary,cases,names}=/*DATA*/
+const el=id=>document.getElementById(id)
+function add(root,tag,text){const x=document.createElement(tag);x.textContent=text;root.append(x);return x}
+const pct=x=>(100*x).toFixed(2)+'%'
+for(const row of summary){
+ const tr=add(el('summary'),'tr','')
+ row.forEach((x,i)=>add(tr,'td',i===0?x:i<9?pct(x):x.toFixed(3)))
+}
+const options={candidate:names.slice(1).reverse(),family:['All',...new Set(cases.map(r=>r.f))],
+ language:['All','en','es','fr','de'],depth:['All','0','1','2','3'],
+ change:['All','Gain','Loss','Tie'],outcome:['All','Complete','Partial','Miss','False hit','Correct abstention','Invalid']}
+for(const [id,values] of Object.entries(options))for(const v of values)add(el(id),'option',v)
+let page=0
+function show(){
+ const val=id=>el(id).value, match=(id,x)=>val(id)==='All'||val(id)===String(x)
+ const j=names.indexOf(val('candidate')), q=val('search').toLowerCase()
+ const filtered=[]
+ for(const r of cases){
+  const [c,rr,any,error]=r.outcomes[j],base=r.outcomes[0]
+  const delta=r.depth?c-base[0]:Number(base[2])-Number(any)
+  const change=delta>0?'Gain':delta<0?'Loss':'Tie'
+  const outcome=error?'Invalid':r.depth?c===1?'Complete':c?'Partial':'Miss':any?'False hit':'Correct abstention'
+  if(match('family',r.f)&&match('language',r.l)&&match('depth',r.depth)&&match('change',change)&&match('outcome',outcome)&&('#'+r.i+' '+r.q.toLowerCase()).includes(q))filtered.push({r,change,outcome})
+ }
+ const a=filtered.filter(x=>x.r.depth),n=filtered.filter(x=>!x.r.depth)
+ const mean=(rows,k)=>rows.length?pct(rows.reduce((s,x)=>s+Number(x.r.outcomes[j][k]),0)/rows.length):'–'
+ el('stats').textContent=filtered.length+' matched · recall@3 '+mean(a,0)+' · MRR '+mean(a,1)+' · false hits '+mean(n,2)
+ el('prev').disabled=page===0
+ el('next').disabled=(page+1)*40>=filtered.length
+ el('page').textContent=filtered.length?'Page '+(page+1)+' / '+Math.ceil(filtered.length/40):'No matches'
+ el('list').replaceChildren()
+ for(const {r,change,outcome} of filtered.slice(page*40,page*40+40)){
+  const panel=add(el('list'),'details','')
+  const title=add(panel,'summary','#'+r.i+' · '+change+' · '+outcome+' · '+r.q)
+  title.className=change.toLowerCase()
+  panel.ontoggle=()=>{
+   if(!panel.open||panel.children.length>1)return
+   add(panel,'p',r.f+' · '+r.d+' · '+r.l+' · '+r.depth+' required')
+   for(const [text,[id,rev,s,e],gold,ranks,src] of r.lines){
+    add(panel,gold?'strong':'div',(gold?'Gold':'Other')+' · '+id+' / rev '+rev+' ['+s+', '+e+') · RC3 '+(ranks[0]||'–')+' · '+names[j]+' '+(ranks[j]||'–'))
+    const bytes=new TextEncoder().encode(src),decode=x=>new TextDecoder().decode(x)
+    const pre=add(panel,'pre',decode(bytes.slice(0,s)))
+    add(pre,'mark',decode(bytes.slice(s,e)))
+    pre.append(decode(bytes.slice(e)))
+   }
+  }
+ }
+}
+for(const id of [...Object.keys(options),'search'])el(id).oninput=()=>{page=0;show()}
+el('prev').onclick=()=>{page--;show()}
+el('next').onclick=()=>{page++;show()}
+show()
+</script></html>

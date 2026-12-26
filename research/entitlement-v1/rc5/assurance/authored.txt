@@ -1,0 +1,150 @@
+@balloon
+Pilot must land before sunset.|How late may the balloon stay aloft?|Can the pilot wait until dark to touch down?
+Passengers leave glass ashore.|Are bottles made of glass welcome aboard?|What fragile material stays on the ground?
+Fog cancels the ascent without charge.|Do we pay if mist grounds the flight?|Which weather event wipes the launch fee?
+Baskets accommodate four adults.|Can five grownups ride together?|State the gondola headcount limit.
+The chase crew supplies breakfast.|Who feeds us in the morning?|What meal comes from the ground team?
+@piano
+School covers tuning twice yearly.|How many tunings come out of the school budget?|Who pays for half-yearly pitch adjustments?
+No drinks rest on the lid.|Can I park tea on the instrument?|Which objects must stay off the piano cover?
+Students book practice through reception.|Where should a pupil reserve rehearsal time?|Who manages student practice slots?
+Pedal repairs require written quotes.|Can a spoken estimate authorize pedal work?|Which repair needs pricing in writing?
+Recitals finish by nine at night.|Could a concert run to 21:30?|When must the last performance end?
+@camp
+Campers boil river water first.|Is untreated stream water drinkable under camp rules?|What preparation precedes drinking from the river?
+Only guides light fires.|Can a visitor start the campfire?|Whose privilege is ignition?
+Coyotes trigger immediate evacuation.|Which animal forces everyone out?|What happens on a coyote sighting?
+The ranger lends maps against ID.|What must I show to borrow a trail chart?|Who issues maps on identification?
+Tents stay beyond the dune fence.|May we pitch inside the dune boundary?|Where is tent placement allowed?
+@cafe
+Coffee refills cost fifty cents.|Is another cup of coffee free?|Quote the top-up price for coffee.
+Roasters deliver on Thursdays.|What weekday brings fresh beans?|Who handles the Thursday drop?
+Dogs are restricted to the patio.|Can my terrier sit indoors?|Where may canine companions wait?
+Staff share tips equally.|Do servers pool gratuities evenly?|How are customer tips allocated?
+Unused vouchers expire in March.|Can a dormant coupon survive April?|Which month ends voucher validity?
+@choir
+Altos wear green scarves.|Which section gets emerald neckwear?|What accessory distinguishes an alto?
+Choir trustees license recordings.|Whose assent permits issuing a concert tape?|Who controls rights to recorded performances?
+The conductor appoints deputies.|Can singers name a substitute leader themselves?|Who picks assistant conductors?
+Auditions waive fees for minors.|Do children pay to try out?|Which applicants audition gratis?
+Buses depart after applause ends.|When do coaches roll away from the hall?|Does the fleet leave while clapping continues?
+@aqueduct
+Farmers clear silt each spring.|Who removes sediment from the channel?|When is the farmers’ dredging round?
+Gates close during lightning.|May sluices stay open in a thunderstorm with flashes?|What weather shuts the gates?
+Engineers alone set flow limits.|Who determines allowable throughput?|Can irrigators choose the flow ceiling?
+New connections cost eighty crowns.|Price a fresh hookup.|Are additional water connections complimentary?
+The west bank receives priority in drought.|Which shore gets scarce water first?|When does the western shore take precedence?
+@bicycle
+Riders bring their own helmets.|Will headgear be provided for cyclists?|What protective kit must I supply?
+Wheel locks require a deposit.|Does borrowing an immobilizer tie up cash?|Which security accessory needs a pledge?
+Tandems stay on paved lanes.|Can a two-seater use dirt paths?|What surface is compulsory for tandem riding?
+Punctures are patched at no charge.|Who pays for fixing a flat here?|Is tire patching included?
+Hire ends when the key returns.|Does parking alone stop my rental clock?|Which handover closes the bicycle hire?
+@loom
+Dyers guarantee color for six washes.|How long should the shade last in laundry cycles?|Is fading after the fifth wash covered?
+Shuttles belong to the guild.|Who owns the loom shuttles?|Can a weaver claim title to a shuttle?
+Apprentices receive cotton only.|May trainees draw silk thread?|Which fiber goes to novices?
+Knots larger than peas fail inspection.|What size defect disqualifies a knot?|Would a walnut-sized knot pass?
+Orders above ten yards ship free.|Is freight waived on eleven yards?|At what length does free carriage begin?
+@puppets
+Strings are replaced after each tour.|How often is rigging renewed?|What servicing follows a marionette tour?
+Children sit in front.|Where are young spectators seated?|Who gets the forward rows?
+The author reserves translation rights.|Who can permit another language version?|Did the writer retain control of translations?
+Props travel in padded trunks.|How must stage objects be transported?|What cushioning is required for props?
+The puppeteer provides voices live.|Are character lines prerecorded?|Who speaks for the dolls on stage?
+@spa
+Sauna sessions last twelve minutes.|Can I steam for a quarter hour?|How long is one heat session?
+Guests collect robes at check-in.|When is bathwear handed out?|Where can arrivals pick up robes?
+Pool access excludes infants.|Can a baby enter the pool?|Who is barred from swimming by age?
+Cancellations inside one hour forfeit payment.|What happens if I cancel thirty minutes ahead?|How late a cancellation costs the full booking?
+The therapist chooses massage oil.|Who selects the treatment oil?|Is oil selection left to the practitioner?
+@glider
+Tow flights stop at noon.|Can a launch tow start after lunch at one?|When does towing cease?
+A red windsock suspends takeoffs.|What signal grounds departures?|Does a crimson sock mean clear to launch?
+Instructors assign ballast.|Who sets extra cockpit weight?|May pupils choose their own ballast?
+Logbooks need two signatures.|Is a single signoff valid in the flight diary?|Count the endorsements per log.
+Visitors watch from the ridge.|Where must onlookers gather?|Who gets the hillside viewing area?
+@kiln
+Firing starts when twenty bowls accumulate.|What batch size triggers the furnace?|Are nineteen bowls enough to begin?
+Glaze must contain no lead.|Can I bring leaded enamel?|Which metal is excluded from the coating?
+Potters pack finished ware.|Who boxes the fired ceramics?|Does packing fall on the makers?
+Shelves cool for a full day.|How long before a hot shelf is ready again?|Is overnight cooling for eight hours enough?
+Broken handles earn no credit.|Is there compensation for snapped grips?|Name a breakage excluded from account credit.
+@birdhide
+Binoculars stay inside the hut.|Can the optics go on a field walk?|Where must borrowed field glasses remain?
+Members enter before sunrise.|Who can get in before dawn?|Is early entry available to subscribers?
+No artificial bird calls allowed.|Can I play a recorded warbler to lure birds?|What sound trick is banned?
+Tripods occupy marked bays.|Where should camera stands go?|Are three-legged mounts assigned spaces?
+Nesting reports go to the warden.|Who receives breeding observations?|Where do I submit a nest report?
+@laundry
+Whites travel in blue sacks.|Which bag color identifies white linen?|What goes into azure laundry bags?
+Express loads cost double.|What multiplier applies to rush washing?|Do urgent batches carry a premium?
+The attendant weighs dry garments.|Who measures the load mass?|Are clothes wet when weighed?
+Silk dries in shade.|May silk hang in direct sunlight?|Where does delicate silk dry?
+Lost socks are held for a month.|How long can I reclaim an odd sock?|Do stray socks stay six weeks?
+@puppy
+Pups need proof of vaccination.|What health document admits a young dog?|Is a vaccine record mandatory?
+Trainers fit harnesses.|Who adjusts the puppy restraints?|Are harnesses fitted by instructors?
+Treats must be nut free.|Can biscuits contain peanuts?|Which ingredient category is excluded from rewards?
+Play groups cap at six.|Could seven puppies share a group?|What is the play cohort maximum?
+Owners attend the final lesson.|Which class requires the handler’s owner presence?|Who joins the last session besides pups?
+@vineyard
+Pickers leave green grapes untouched.|Should unripe bunches be harvested?|What stays on the vine for ripening?
+Rain postpones pruning by two days.|How far does rain push back trimming?|Can pruning resume the morning after rainfall?
+The estate provides gloves.|Who equips hands for picking?|Are protective gloves supplied by the property?
+Bins carry vineyard codes.|What identifier travels on harvest containers?|Where must the grower code appear?
+Lunch breaks last forty minutes.|Do workers have a whole hour for lunch?|State the midday rest duration.
+@skating
+Helmets mandatory for beginners.|Can a novice skate bareheaded?|Who must wear a crash helmet?
+Ice closes for resurfacing at six.|When is the rink cleared for smoothing?|What maintenance stops skating at six?
+Rental skates include laces.|Do I need to bring boot strings?|What fastening comes with hired boots?
+Spin practice uses the center circle.|Where are pirouettes practiced?|Which move belongs in the middle ring?
+Spectators pay half price.|What fraction does an observer pay?|Is watching cheaper than skating?
+@cider
+Pressing requires sound fruit.|Can rotten apples enter the press?|What condition must the fruit be in?
+Customers keep the pomace.|Who gets the crushed leftovers?|May a client take home the pulp?
+Bottles need heat sterilization.|How must containers be sanitized?|Is a cold rinse sufficient for bottles?
+Juice collection closes Friday.|Which day ends pickup of fresh juice?|Could I collect juice the following Saturday?
+The mill measures output in liters.|How is the juice yield quantified?|Are gallons the official mill measure?
+@ceremony
+Couples furnish their own rings.|Who supplies wedding bands?|Do rings come from the pair themselves?
+Witnesses must be adults.|Could a thirteen-year-old witness the vows?|What age status qualifies a witness?
+Flowers stay off the aisle.|Where are petals prohibited?|Can bouquets line the center walkway?
+The organist selects entrance music.|Who picks the processional tune?|Is the musician in charge of entry selections?
+Confetti is limited to paper.|Can we throw plastic sprinkles?|Which material is permitted for celebratory flakes?
+@hiking
+The summit party leaves at five.|What time does the climbing group set off?|Who departs at five?
+Each walker carries two liters.|How much water per hiker?|Does one liter meet the personal carry rule?
+The guide checks boots.|Who inspects trail footwear?|What gear does the leader examine?
+Snow closes the upper route.|What shuts the high trail?|Can the upper path be used under snowfall?
+Stragglers wait at the cairn.|Where should lagging walkers stop?|Who waits beside the stone marker?
+@ferry
+Cabins open one hour before sailing.|When may I enter my berth relative to departure?|Are rooms available two hours before we sail?
+Drivers remain with cars on boarding.|Can a motorist leave the vehicle during embarkation?|Who stays in the car while loading?
+Pets require reserved kennels.|Must I book space for a dog?|What accommodation is mandatory for animals?
+Lost luggage goes to pier seven.|Where are misplaced bags taken?|What property is sent to the seventh pier?
+The captain orders evacuations.|Who commands abandonment of ship?|Which officer can order everyone off?
+@radio
+Callers receive ninety seconds.|What is my on-air time allowance as a caller?|May a phone contribution last two minutes?
+Sponsors cannot choose guests.|Can advertisers dictate interviewees?|Which decision is withheld from sponsors?
+Traffic updates interrupt debates.|What takes priority over studio arguments?|May road news cut into discussion?
+Producers archive interviews.|Who files recorded conversations?|What material is preserved by production staff?
+Contests exclude station employees.|Can the host win a listener prize?|Who is ineligible for competitions through employment?
+@fishery
+Anglers release undersized trout.|What happens to small trout after capture?|Can a fisher keep a trout below legal length?
+Night fishing needs a special stamp.|What extra endorsement covers angling after dark?|Is the ordinary pass enough at night?
+Bait sales stop at dusk.|How late can we buy worms?|Does the bait counter trade after twilight?
+Nets must be knotless.|May I use knotted mesh?|What feature is forbidden in landing nets?
+Rangers count catches weekly.|Who tallies landed fish?|How frequent is the catch census?
+@carnival
+Tokens expire at midnight.|Do ride coins carry over to tomorrow?|What hour invalidates game tokens?
+The tallest slide excludes toddlers.|Can a two-year-old use the highest chute?|Who cannot ride the biggest slide?
+Food stalls accept cash only.|Will a card work at the snack booth?|What tender must diners bring?
+Parade marshals wear orange.|How can I spot the procession stewards by color?|Who dresses in orange for the parade?
+Rain moves concerts indoors.|Where does the band perform in wet weather?|What causes music events to relocate inside?
+@pottery
+Clay is sold by weight.|Is the raw material priced by mass or volume?|What determines the cost of a clay lump?
+Members borrow wheels on weekends.|When may subscribers take a potter’s wheel on loan?|Who has weekend wheel borrowing rights?
+The studio stamps each base.|Who marks the underside of every piece?|Where does the workshop put its seal?
+Visitors observe behind glass.|What separates observers from the work area?|Can guests stand on the working side of the window?
+Uncollected vases are donated after sixty days.|How long before forgotten vases go to charity?|What becomes of a vase left for seventy days?
