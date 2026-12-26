@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>ScopeLedger · Retrieval review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5ef;color:#183a36;font:16px/1.5 system-ui}header{background:#143332;color:white;padding:18px 5%;font-size:20px}main{max-width:1024px;margin:auto;padding:28px 4%}h1{font:clamp(32px,5vw,48px) Georgia;margin:4px 0}h2{font-size:20px;margin:10px 0}p{color:#476362}label,small{font-size:14px;font-weight:600}select{font:inherit;background:white;color:inherit;border:1px solid #abbeb9;border-radius:6px;padding:10px;width:100%;margin:6px 0 16px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}section{padding:16px;background:white;border-radius:12px;min-width:0;border:1px solid #d1ded9}section:last-child{border-top:4px solid #257467}table{border-collapse:collapse;width:100%;margin-bottom:22px}td,th{padding:9px;text-align:right;border-bottom:1px solid #c7d7d1}th:first-child{text-align:left}article{padding:13px 0;border-top:1px solid #d1ded9;overflow-wrap:anywhere}article small{display:block;color:#18695c}.miss{color:#8b4b24}select:focus{outline:3px solid #b9681e}@media(max-width:620px){.pair{grid-template-columns:1fr}td,th{padding:6px;font-size:14px}}
+</style>
+<header>ScopeLedger &nbsp; <small>RC4 &nbsp; / &nbsp; Offline research</small></header>
+<main><h1>Which passages surfaced?</h1>
+<p>These synthetic examples were visible during development. A matching passage may prohibit the action. Search cannot authorize it.</p>
+<label>Evaluation set<select id="set"><option value="rc3">RC3 diagnostic · 330 questions</option><option value="challenge">Captain challenge · 192 questions</option></select></label>
+<table><thead><tr><th>Whole set</th><th>RC3</th><th>RC4</th></tr></thead><tbody></tbody></table>
+<label>Question<select id="pick"></select></label>
+<div id="detail" aria-live="polite"></div>
+<p>Recall averages the fraction of expected passages found in the first three results. The negative count includes any result on a question with no expected passage. Rank one counts questions with an expected first hit.</p>
+</main><script>
+const data=/*data*/;
+const set=document.querySelector('#set'),pick=document.querySelector('#pick'),detail=document.querySelector('#detail');
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n;}
+function show(){
+ const r=data[set.value].samples[pick.value];
+ detail.replaceChildren();add(detail,'h2',r.query);add(detail,'p',r.family+' · Expected passages '+r.expected);
+ const pair=add(detail,'div','');pair.className='pair';
+ for(const [name,hits] of [['RC3',r.before],['RC4',r.after]]){
+  const box=add(pair,'section','');add(box,'h2',name);
+  if(!hits.length)add(box,'p','No suggestion');
+  hits.forEach((hit,i)=>{
+   const line=add(box,'article','');
+   add(line,'small',(i+1)+(hit.correct?' · Expected':' · Other passage')).className=hit.correct?'':'miss';
+   add(line,'span',hit.text);
+  });
+ }
+}
+function load(){
+ const d=data[set.value],body=document.querySelector('tbody');
+ body.replaceChildren();
+ for(const [name,fmt] of [['Recall at 3',v=>(100*v.recallAt3).toFixed(1)+'%'],['Rank one',v=>v.first+' / '+v.answerable],['Negative hits',v=>v.negativeHits+' / '+(v.queries-v.answerable)],['Invalid calls',v=>v.invalidHits]]){
+  const tr=add(body,'tr','');add(tr,'th',name);
+  for(const v of [d.baseline,d.candidate])add(tr,'td',fmt(v));
+ }
+ pick.replaceChildren();
+ d.samples.forEach((r,i)=>add(pick,'option',r.family+' · '+r.query).value=i);
+ pick.selectedIndex=d.samples.findIndex(r=>r.after.some(h=>h.correct)&&!r.before.some(h=>h.correct));
+ if(pick.selectedIndex<0)pick.selectedIndex=0;
+ show();
+}
+set.onchange=load;pick.onchange=show;load();
+</script></html>
