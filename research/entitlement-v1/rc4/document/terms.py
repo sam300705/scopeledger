@@ -38,6 +38,8 @@ def proposals(rows, out, add):
         act = ACTION.match(body)
         if act:
             compare(("polarity", act[2].casefold().rstrip(".")), act[1].lower(), line)
+        if QUANTITY.match(text):
+            body = text
         for m in QUANTITY.finditer(body):
             add(out, "proposals", "quantity", [line],
                 "uncertain" if "," in m[1] else "candidate", literal=m[1], unit=m[2])

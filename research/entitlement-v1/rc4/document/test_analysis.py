@@ -123,3 +123,32 @@ class Analysis(unittest.TestCase):
         self.assertEqual(a.run(wire), dict(version=a.VERSION, ok=False, reason="LIMIT"))
         r = a.analyze(document([(None, "x"*8193)]))
         self.assertIn("oversizeLineSkipped", [x["kind"] for x in r["warnings"]])
+
+    def test_quantity_not_clause(self):
+        r = a.analyze(document([(None, "3 rounds\n4.5 hours")]))
+        self.assertEqual([p["attributes"]["literal"] for p in r["proposals"]], ["3", "4.5"])
+        self.assertEqual(r["clauses"], [])
+
+    def test_rc3_cli(self):
+        import subprocess, sys
+        from pathlib import Path
+        from audit import audit
+        rc3 = Path(__file__).resolve().parents[2]/"rc3"/"ingestion"
+        for fmt in ("txt", "pdf", "docx"):
+            wire = subprocess.check_output([sys.executable, "-B", rc3/"fixtures.py", fmt])
+            raw = subprocess.check_output([sys.executable, "-B", rc3/"ingest.py"], input=wire)
+            result = subprocess.check_output([sys.executable, "-B", "analyze.py"], input=raw)
+            self.assertGreater(audit(json.loads(raw), json.loads(result)), 0)
+
+    def test_unsupported_adapter_layout(self):
+        import subprocess, sys, base64
+        from docx_adapter import RC3, recover
+        code = """import fixtures as f, sys
+sys.stdout.buffer.write(f.docx('<w:tbl><w:tr><w:tc>'+f.para('a')+f.para('b')+'</w:tc></w:tr></w:tbl>'))"""
+        data = subprocess.check_output([sys.executable, "-B", "-c", code], cwd=RC3)
+        wire = dict(id="demo", revision="1", v=1, format="docx", base64=base64.b64encode(data).decode())
+        d = json.loads(subprocess.check_output([sys.executable, "-B", RC3/"ingest.py"],
+                                               input=json.dumps(wire).encode()))
+        self.assertTrue(d["ok"])
+        with self.assertRaises(ValueError):
+            recover(d, data)

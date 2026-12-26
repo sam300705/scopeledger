@@ -1,5 +1,6 @@
 """Parents point into result arrays, never to guessed names."""
 import re
+from terms import QUANTITY
 
 HEADING = re.compile(r"^(#{1,6})\s+(.+)|^(?:SECTION|ARTICLE|SECCIÓN|ABSCHNITT)\s+([\d.IVXLCDM]+)\b.*", re.I)
 CLAUSE = re.compile(r"^(?:clause\s+)?([0-9]{1,5}(?:\.[0-9]{1,5}){0,8})[.)]?\s+(.+)", re.I)
@@ -25,7 +26,7 @@ def structure(out, rows, add):
             clauses.clear()
             continue
         m = CLAUSE.match(text)
-        if m:
+        if m and not QUANTITY.match(text):
             number, text = m.groups()
             prefix = number.rpartition(".")[0]
             while clauses and clauses[-1][0] != prefix:
