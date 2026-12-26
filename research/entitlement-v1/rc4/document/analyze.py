@@ -12,6 +12,10 @@ MAX_WIRE = 16 << 20
 GROUPS = "sections clauses references proposals tables warnings".split()
 
 
+class Limit(Exception):
+    pass
+
+
 def require(ok):
     if not ok:
         raise ValueError()
@@ -77,6 +81,9 @@ def lines(d):
 
 
 def add(out, group, kind, evidence, certainty="candidate", **attrs):
+    out["_bytes"] += sum(c["endByte"]-c["startByte"] for c in evidence)
+    if out["_bytes"] > 4 << 20 or sum(len(out[k]) for k in GROUPS) >= 20000:
+        raise Limit()
     out[group].append(dict(kind=kind, certainty=certainty, citations=evidence, attributes=attrs))
 
 
@@ -86,18 +93,41 @@ def analyze(d):
                source={k: d[k] for k in ("id", "revision", "rawSha256", "textSha256")},
                blocks=[cite(b, b["startByte"], b["text"]) for b in d["blocks"]],
                **{k: [] for k in GROUPS})
-    rows = list(lines(d))
+    out["_bytes"] = 0
+    if d["blocks"][0]["page"] is None:
+        add(out, "warnings", "layoutUnavailable", [out["blocks"][0]], "uncertain")
+    else:
+        previous = 0
+        for block in out["blocks"]:
+            if block["page"] != previous+1:
+                add(out, "warnings", "pageGap", [block], "uncertain", after=previous)
+            previous = block["page"]
+    rows = []
+    for row in lines(d):
+        if len(rows) >= 20000:
+            raise Limit()
+        if len(row["quote"]) > 8192:
+            add(out, "warnings", "oversizeLineSkipped", [row], "uncertain")
+            continue
+        rows.append(row)
+        if any(c in row["quote"] for c in ("\ufffd", "\u202e", "\u200b", "\x00", "\ufffc")):
+            add(out, "warnings", "suspectText", [row], "uncertain")
     repeated = margins(rows, out, add)
     structure(out, (r for r in rows if r["startByte"] not in repeated), add)
     grid(rows, out, add)
     references(rows, out, add)
     proposals(rows, out, add)
+    if not any(out[k] for k in GROUPS if k != "warnings"):
+        add(out, "warnings", "noRecognizedStructure", [out["blocks"][0]], "uncertain")
+    del out["_bytes"]
     return out
 
 
 def run(raw):
     try:
         return analyze(read(raw))
+    except Limit:
+        return dict(version=VERSION, ok=False, reason="LIMIT")
     except (ValueError, TypeError, RecursionError, OverflowError):
         return dict(version=VERSION, ok=False, reason="INVALID")
 

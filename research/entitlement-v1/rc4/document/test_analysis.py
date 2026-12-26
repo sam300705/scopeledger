@@ -78,3 +78,48 @@ class Analysis(unittest.TestCase):
         r = a.analyze(document([(None, "Effective: 2026-02-29\nEffective: 02/03/2027")]))
         self.assertFalse(r["proposals"])
         self.assertEqual(sum(x["kind"]=="ambiguousOrInvalidDate" for x in r["warnings"]), 2)
+
+    def test_multilingual(self):
+        from audit import audit
+        d = document([(None, "SECCIÓN 1\nCliente: Jose\u0301\nFecha efectiva: 2024-02-29\n"
+                       "客户：星河🌙\n工作 3小时\nVoir 4 heures\nKunde: Bären\n"
+                       "項目|数\n🌙|九\n\u200b")])
+        r = a.analyze(d)
+        self.assertGreater(audit(d, r), 10)
+        self.assertEqual([p["attributes"]["name"] for p in r["proposals"] if p["kind"] == "party"],
+                         ["Jose\u0301", "星河🌙", "Bären"])
+        self.assertIn("suspectText", [x["kind"] for x in r["warnings"]])
+        self.assertEqual([p["attributes"]["unit"] for p in r["proposals"] if p["kind"]=="quantity"],
+                         ["小时", "heures"])
+
+    def test_bad_input(self):
+        failure = {"version": a.VERSION, "ok": False, "reason": "INVALID"}
+        for wire in (b"", b"null", b"[]", b"\xff", b'{"ok":true,"ok":true}', b"{",
+                     json.dumps(sample()).encode()*2):
+            self.assertEqual(a.run(wire), failure)
+        for patch in (dict(v=True), dict(ok=1), dict(id=""), dict(text="changed"),
+                      dict(blocks=[]), dict(revision="+"*3), dict(textSha256=None),
+                      dict(rawSha256="z"*64), dict(unknown="private"), dict(text="\ud800")):
+            self.assertEqual(a.run(json.dumps(dict(sample(), **patch)).encode()), failure)
+
+    def test_bad_spans(self):
+        for key, value in (("index", True), ("endByte", 0), ("startByte", 0), ("text", "wrong"),
+                           ("page", None), ("page", 1), ("page", 201), ("page", 2.0)):
+            d = sample()
+            d["blocks"][1][key] = value
+            self.assertEqual(a.run(json.dumps(d).encode()),
+                             dict(version=a.VERSION, ok=False, reason="INVALID"))
+
+    def test_uncertainty(self):
+        r = a.analyze(document([(None, "1. First\n1. Again\nsee clause 1\nA|B\nC|D|E")]))
+        self.assertTrue({"ambiguousTarget", "ambiguousGrid", "layoutUnavailable"} <=
+                        {w["kind"] for w in r["warnings"]})
+        self.assertIsNone(r["references"][0]["attributes"]["target"])
+        self.assertFalse(r["tables"])
+        self.assertIn("pageGap", [x["kind"] for x in a.analyze(sample())["warnings"]])
+
+    def test_resource(self):
+        wire = json.dumps(document([(None, "x\n"*20001)])).encode()
+        self.assertEqual(a.run(wire), dict(version=a.VERSION, ok=False, reason="LIMIT"))
+        r = a.analyze(document([(None, "x"*8193)]))
+        self.assertIn("oversizeLineSkipped", [x["kind"] for x in r["warnings"]])
