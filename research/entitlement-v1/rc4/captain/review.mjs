@@ -1,4 +1,4 @@
-import {check,id,locate,passages,sha} from '../../rc3/core/intake.mjs';
+import {check,id,shape,locate,passages,sha} from '../../rc3/core/intake.mjs';
 import {concepts} from './concepts.mjs';
 const identity=d=>d.id+'@'+d.revision;
 export function instant(s){
@@ -6,12 +6,12 @@ export function instant(s){
  return s;
 }
 export function verifyDoc(d){
- check(d?.ok===true&&d.v===1&&id(d.id)&&id(d.revision)&&typeof d.text==='string'&&d.text.isWellFormed()&&
+ check(shape(d,"v ok id revision text textSha256 rawSha256 blocks")&&d.ok===true&&d.v===1&&id(d.id)&&id(d.revision)&&typeof d.text==='string'&&d.text.isWellFormed()&&
  Buffer.byteLength(d.text)<=1048576&&d.textSha256===sha(d.text)&&/^[a-f0-9]{64}$/.test(d.rawSha256)&&
  Array.isArray(d.blocks)&&d.blocks.length&&d.blocks.length<=10000,'SOURCE');
  let offset=0;
  for(const [i,b] of d.blocks.entries()){
-   check(b.index===i&&b.startByte===offset&&typeof b.text==='string'&&b.text.length&&b.text.isWellFormed()&&
+   check(shape(b,'index page startByte endByte text')&&b.index===i&&b.startByte===offset&&typeof b.text==='string'&&b.text.length&&b.text.isWellFormed()&&
       (b.page===null||(Number.isInteger(b.page)&&b.page>=1&&b.page<=200)),'BLOCK');
    offset+=Buffer.byteLength(b.text);
    check(b.endByte===offset++,'OFFSET');
