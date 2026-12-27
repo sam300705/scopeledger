@@ -1,20 +1,19 @@
-import {createRequire} from 'node:module'
-import {existsSync} from 'node:fs'
 import {fields,snapshot,validateQuery,verifySources} from './input.mjs'
 import {compile,rank} from './rank.mjs'
 
-// Missing partner code is expected only before integration. Broken imports fail loudly.
-const moduleURL = new URL('../evidence/index.mjs',import.meta.url)
-const inspector = existsSync(moduleURL) ? createRequire(import.meta.url)('../evidence/index.mjs').inspect : null
+import {inspect as inspector} from '../evidence/index.mjs'
+import {parseFacts,select} from './structured.mjs'
+
 const hold = reason => ({hits:[],reasons:[reason]})
 
 export function prepare(passages,{readSource,inspect=inspector}={}) {
   const rows = snapshot(passages)
   if(readSource) verifySources(rows,readSource)
-  const index = rows.map(compile)
+  const index = rows.map(p=>({...compile(p),facts:parseFacts(p.text)}))
   return function review(query) {
     validateQuery(query)
-    const hits = rank(query,index)
+    query = query.trim().replace(/\.$/,'')
+    const hits = select(query,index) ?? rank(query,index)
     if(!hits.length) return hold('no-complete-match')
     if(!inspect) return hold('inspector-pending')
     try {

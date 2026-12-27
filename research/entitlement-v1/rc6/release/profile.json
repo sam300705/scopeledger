@@ -1,0 +1,11 @@
+{
+  "node": "v24.22.3",
+  "passages": 500,
+  "indexMs": 36.739,
+  "firstQueryMs": 28.046,
+  "coldTotalMs": 64.785,
+  "warmQueries": 100,
+  "p50Ms": 4.406,
+  "p95Ms": 10.979,
+  "processTreePeakKiB": 60792
+}
