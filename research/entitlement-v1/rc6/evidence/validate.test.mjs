@@ -52,3 +52,10 @@ test('overlapping excerpts must agree in bytes per revision',()=>{
   fail(query('?',a,passage('zz','Atlas','r1',2)),[hit(a)],'INCONSISTENT_SOURCE');
   assert.ok(validate(query('?',a,passage('zz','Atlas','r2',2)),[hit(a)]).selected);
 });
+
+test('mixed malformed lists have deterministic failure precedence',()=>{
+  const unknown = {...h,id:'Missing'};
+  for (const hits of [[null,unknown],[unknown,null]]) fail(q,hits,'INVALID_HIT');
+  for (const hits of [[h,h,unknown],[unknown,h,h]]) fail(q,hits,'UNKNOWN_HIT');
+  for (const xs of [[p,p,null],[null,p,p]]) fail(query('?',...xs),[h],'INVALID_PASSAGE');
+});

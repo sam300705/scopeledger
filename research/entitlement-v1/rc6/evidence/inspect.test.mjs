@@ -64,3 +64,25 @@ test('unknown inputs and missing hits cannot pass',()=>{
   const a=passage('Ada may edit icons.'), b=passage('Ada may not edit icons.','B');
   assert.deepEqual(inspect(query('Can Ada edit icons?',a,b),[hit(a)]),uncertain('OPPOSED_TERMS'));
 });
+
+test('clarify unsupported notice polarity and dimensions',()=>{
+  assert.deepEqual(ask('How much notice must Ira give to cancel?',
+    'Ira may not cancel with 2 days notice.'),no('UNSUPPORTED_EVIDENCE'));
+  assert.deepEqual(ask('Can Ira cancel?','Ira may cancel with 4 seats notice.'),no('UNSUPPORTED_EVIDENCE'));
+});
+
+test('a zero rule cannot be dropped to make a conflicting rule appear sufficient',()=>{
+  assert.deepEqual(ask('How many hours per day?','1 day equals 7 hours.','1 day equals 0 hours.'),
+    uncertain('OPPOSED_TERMS'));
+});
+
+test('unresolved personal pronouns require clarification',()=>{
+  assert.deepEqual(ask('Can I edit files?', 'I may edit files.'),no('UNSUPPORTED_QUERY'));
+  assert.deepEqual(ask('Can we edit files?', 'We may edit files.'),no('UNSUPPORTED_QUERY'));
+});
+
+test('multiple shortfalls give unique sorted codes with no source details',()=>{
+  const answer=ask("Convert Ira's hours to days?",'Zed has 4 hours.');
+  assert.deepEqual(answer,no('MISSING_GRANT','MISSING_RATE'));
+  assert.equal(JSON.stringify(answer).includes('Zed'),false);
+});

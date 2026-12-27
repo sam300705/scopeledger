@@ -57,3 +57,19 @@ test('wrong dimensions, pasted instructions and unknown compound clauses hold',(
   }
   expect(inspectRows(all,all,'How many rounds remain and can Morgan cancel?'),'insufficient','UNSUPPORTED_QUERY');
 });
+
+test('multi-line evidence may cover a complete chain in three ranked ranges',()=>{
+  const amended = p('Amendment adds 2 rounds to Base@v1 for Morgan effective 2026-02-01.\n'+spent.text,
+                    'Change','v2');
+  expect(inspectRows([base,amended]),'complete');
+  const rival = p('Morgan consumed 0 rounds under Change@v2 through 2026-03-01.','Rival');
+  expect(inspectRows([base,amended,rival],[base,amended]),'ambiguous','OPPOSED_TERMS');
+});
+
+test('equal dates, duplicate bases and opposed active revisions require review',()=>{
+  const sameDay = p('Adds 2 rounds to Base@v1 for Morgan effective 2026-01-01.','Change','v2');
+  expect(inspectRows([base,sameDay,spent]),'ambiguous','AMBIGUOUS_ORDER');
+  expect(inspectRows([base,{...base,id:'Other'}]),'ambiguous','MULTIPLE_BASES');
+  const rival = p('Morgan used 4 rounds under Base@v1 through 2026-03-01.','Rival');
+  expect(inspectRows([...all,rival],all),'ambiguous','CONFLICTING_REVISION');
+});
