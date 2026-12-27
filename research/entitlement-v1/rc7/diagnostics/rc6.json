@@ -1,0 +1,16 @@
+{
+  "requests": 2880,
+  "inspected": 2880,
+  "answerable": 2160,
+  "completeShortlist": 2160,
+  "recall": 174,
+  "multi": 720,
+  "completeMulti": 0,
+  "unsupported": 720,
+  "falseHits": 0,
+  "reasons": {
+    "UNSUPPORTED_QUERY": 2376,
+    "UNRESOLVED_TERMS": 49,
+    "MISSING_GRANT": 281
+  }
+}

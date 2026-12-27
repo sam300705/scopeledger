@@ -1,5 +1,7 @@
 # ScopeLedger RC7 · Recover supported answers
 
+[Candidate 1 handoff, stage results and historical limitations](diagnostics/README.md) · Independent evaluation pending.
+
 RC6 missed all 2,160 supported questions before inspection. A zero false-hit rate from universal abstention is unacceptable. RC7 must measure how often relevant evidence reaches inspection, how often the inspector recognizes sufficient evidence and what the final retriever actually returns.
 
 Start from the common RC7 dispatch commit directly above audited RC6 54d89b215172b4fdb29130c1d67910e20e6c7e55 in sam300705/scopeledger. Use only your assigned branch. Estimates include integration and audit effort.
