@@ -61,19 +61,16 @@ export function validate(q,hits) {
   let bytes = 0;
   for (const p of q.passages) {
     if (!valid(p,true) || (bytes+=Buffer.byteLength(p.text))>1048576) return hold('INVALID_PASSAGE');
-    if (pool.has(tuple(p))) return hold('DUPLICATE_PASSAGE');
     pool.set(tuple(p),p);
   }
+  if (pool.size!==q.passages.length) return hold('DUPLICATE_PASSAGE');
   if (!consistent(q.passages)) return hold('INCONSISTENT_SOURCE');
   if (!list(hits,3)) return hold('INVALID_HIT');
   if (!hits.length) return hold('NO_HITS');
-  const selected = new Set();
-  for (const hit of hits) {
-    if (!valid(hit,false)) return hold('INVALID_HIT');
-    const p = pool.get(tuple(hit));
-    if (!p) return hold('UNKNOWN_HIT');
-    if (selected.has(p)) return hold('DUPLICATE_HIT');
-    selected.add(p);
-  }
-  return {pool:[...pool.values()], selected};
+  if (hits.some(hit=>!valid(hit,false))) return hold('INVALID_HIT');
+  const selected = new Set(hits.map(hit=>pool.get(tuple(hit))));
+  if (selected.has(undefined)) return hold('UNKNOWN_HIT');
+  if (selected.size!==hits.length) return hold('DUPLICATE_HIT');
+  // Key order makes diagnostic precedence independent of ranking and pool order.
+  return {pool:[...pool.keys()].sort().map(key=>pool.get(key)), selected};
 }

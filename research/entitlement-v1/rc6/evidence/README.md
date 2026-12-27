@@ -27,3 +27,19 @@ For “How many rounds remain for Morgan as of 2026-03-01 after amendment Change
 A dated “How many rounds are granted to Morgan as of 2026-03-01?” needs the first two. The named amendment suffix is optional. An explicit replacement can read “Supersedes Base@v1 with 5 rounds for Morgan effective 2026-02-12.” Dates are real ISO calendar days, inclusive. Require one active base and strictly increasing explicit links, never lexical revision priority. Future changes do not participate. All current links must be ranked. Consumption is an asserted cumulative total through that day against the active reference. An explicit zero is acceptable. No arithmetic or authority checks occur here.
 
 MISSING_DATE and INVALID_DATE hold unavailable or invalid dates. MISSING_AMENDMENT, SUPERSEDED_TERMS, STALE_CONSUMPTION and MISSING_CONSUMPTION hold incomplete chains. MULTIPLE_BASES, BRANCHED_AMENDMENT, CYCLIC_AMENDMENT, AMBIGUOUS_ORDER, UNLINKED_AMENDMENT and CONFLICTING_REVISION require clarification. A query or ranked source containing directive markers gives UNTRUSTED_TEXT. Other unrecognized ranked lines also block. Never execute evidence.
+
+## Run and integrate
+
+From research/entitlement-v1/rc6 run bash evidence/verify.sh with Node 24. No package installation or network calls. Import the named synchronous function from evidence/index.mjs.
+
+~~~js
+import {inspect} from './evidence/index.mjs';
+const text = 'Mira may edit icons.';
+const hit = {id:'Terms',revision:'r1',startByte:0,endByte:Buffer.byteLength(text)};
+const input = {query:'May Mira edit icons?',k:3,passages:[{...hit,text}]};
+console.log(inspect(input,[hit]));
+~~~
+
+Never attach labels, private scope data or extra fields. Pass the original authorized query and the ranked array without dropping inconvenient hits. The function inspects every ranked line. It preserves inputs and returns only status and reasons. Require a fresh check after any scope, inventory, cutoff or ranking change. Eligibility and verification against an authoritative source remain separate upstream obligations. The RC5 substitution hold and RC3 comparison baseline are unchanged.
+
+Use validate.test.mjs, inspect.test.mjs and timeline.test.mjs for targeted checks, pairs.mjs for the local fixture generator and replay.mjs for paired diagnostics. See FAILURE-ANALYSIS.md for boundaries and residual risks.

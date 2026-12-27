@@ -29,6 +29,9 @@ export function grammar(definitions) {
         if (['actor','party','asset'].includes(key) &&
             /\b(?:and|or|if|unless|except|only|not|never|without|before|after|but|for|by|to|with|from|until|during|then|also|while|when|as|on|in|under|per|provided|excluding)\b/iu.test(value))
           return null;
+        if (['actor','party'].includes(key) &&
+            /^(?:i|we|you|he|she|they|it|us|me|them|someone|anyone|everyone|nobody|unknown)$/iu.test(value))
+          return null;
         if (['unit','from','to'].includes(key)) fact[key] = lower==='copies'?'copy':lower.replace(/s$/,'');
         else if (['action','direction','mode','sign'].includes(key)) fact[key] = lower;
         else fact[key] = value;

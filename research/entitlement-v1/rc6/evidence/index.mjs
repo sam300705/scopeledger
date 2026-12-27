@@ -37,10 +37,10 @@ function rate(q, facts) {
     if (distinct(prices,f=>numeric(f.price))>1) return unclear('OPPOSED_TERMS');
     return selected(prices) ? complete() : hold('MISSING_RATE');
   }
-  const rates = facts.filter(f=>f.kind==='rate' && f.from===q.from && f.to===q.to && numeric(f.amount)!=='0');
+  const rates = facts.filter(f=>f.kind==='rate' && f.from===q.from && f.to===q.to);
   if (distinct(rates,f=>numeric(f.amount))>1) return unclear('OPPOSED_TERMS');
   const reasons = [];
-  if (!selected(rates)) reasons.push('MISSING_RATE');
+  if (!selected(rates.filter(f=>numeric(f.amount)!=='0'))) reasons.push('MISSING_RATE');
   if (q.actor) {
     const source = grant({actor:q.actor,unit:q.from},facts);
     if (source.status==='ambiguous') return source;
@@ -54,6 +54,8 @@ function cancellation(q,facts) {
     f.actor===q.actor && f.asset===q.asset);
   const modes = rows.filter(f=>f.mode);
   const periods = rows.filter(f=>f.amount && ['hour','day','week','month','minute'].includes(f.unit));
+  if (periods.length !== rows.filter(f=>f.amount).length || periods.some(denied))
+    return hold('UNSUPPORTED_EVIDENCE');
   if (distinct(modes,denied)>1 || distinct(periods,amountKey)>1 ||
       (rows.some(f=>f.kind==='silent') && (periods.length || modes.length)))
     return unclear('OPPOSED_TERMS');
