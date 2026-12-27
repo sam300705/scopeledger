@@ -12,3 +12,7 @@ Next checkpoint is development fixtures. No RC6 candidate or benchmark is frozen
 python3 -B lab/browser.py passed six cases at 320, 390, 768 and 1280 pixels with keyboard navigation, reasons, linked evidence and suppression. Local file navigation was blocked by Chromium policy, so Playwright loaded the generated HTML with set_content in an offline context. Run node lab/build.mjs to emit the self-contained page.
 
 node release/profile.mjs measured 500 synthetic passages with 100 different warm queries. See release/profile.json for the sample. Cold includes indexing and first retrieval after module imports. Node performs all work without subprocesses, so Linux maxRSS covers the retrieval process tree. No model weights are used. This controlled workload cannot establish production latency or benchmark quality.
+
+10. Candidate 1 incorporates unchanged Plus 1 e3c383c05fe5e9947754cc99bdf8148fc7112441. bash check.sh passed 70 Captain tests, 23 partner tests, paired development replay, offline browser checks and the 500-passage profile. No RC6 Plus 2 content accessed. Freeze the candidate at this commit. Do not adjust the code or thresholds against independent questions.
+
+11. Historical checks reproduced RC5 and RC4 holds. RC3 --full including RC2 and original synthetic acceptance passed after exposing the repository's TypeScript bin directory on PATH. Independent RC6 replay and raw audit pending both pins.
