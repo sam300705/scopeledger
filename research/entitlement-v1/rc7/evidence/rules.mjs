@@ -1,5 +1,6 @@
 import {hold,unclear} from './wire.mjs';
-import {question,parse,norm,unsafe,duration,validDay} from './language.mjs';
+import {change,chain} from './timeline.mjs';
+import {question,parse,norm,unsafe,duration} from './language.mjs';
 
 export const group=rows=>new Set(rows.map(f=>f.p));
 export const differs=(rows,key)=>new Set(rows.map(key)).size>1;
@@ -15,25 +16,13 @@ function permission(q,rows) {
   return single(exact,f=>f.negative,'MISSING_PERMISSION');
 }
 
-function grant(q,rows) {
-  const all=rows.filter(f=>f.kind==='grant' && f.a===q.a);
-  if (q.d && !validDay(q.d)) return hold('INVALID_DATE');
-  if (all.some(f=>f.d && !validDay(f.d))) return hold('INVALID_DATE');
-  if (q.d && all.some(f=>!f.d && (!q.u||q.u===f.u))) return hold('MISSING_DATE');
-  const current=all.filter(f=>!q.d || f.d<=q.d);
-  if (!q.u && differs(current,f=>f.u)) return unclear('AMBIGUOUS_UNIT');
-  const match=current.filter(f=>!q.u||q.u===f.u);
-  if (rows.some(f=>f.kind==='unitless' && f.a===q.a)) return hold('MISSING_UNIT');
-  return single(match,f=>f.n,'MISSING_GRANT');
-}
-
 function assess(q,rows) {
   for (const name of [q.a,q.b].filter(Boolean)) {
     if (differs(rows.filter(f=>f.kind==='identity' && f.a===name),f=>f.b))
       return unclear('CONFLICTING_IDENTITY');
   }
   if (q.kind==='permission') return permission(q,rows);
-  if (q.kind==='grant') return grant(q,rows);
+  if (q.kind==='grant'||q.kind==='remaining') return chain(q,rows);
   if (q.kind==='price') return single(rows.filter(f=>f.kind==='price' && f.a===q.a),
     f=>f.currency+f.n,'MISSING_PRICE');
   if (q.kind==='rate'||q.kind==='conversion') {
@@ -42,7 +31,7 @@ function assess(q,rows) {
     if (rates.some(f=>f.n==='0')) return hold('INVALID_RATE');
     const result=single(rates,f=>f.n,'MISSING_RATE');
     if (result.status || !q.a) return result;
-    const source=grant(q,rows);
+    const source=chain(q,rows);
     return source.status ? source : [...source,...result];
   }
   if (q.kind==='cancel'||q.kind==='notice') {
@@ -61,13 +50,20 @@ function assess(q,rows) {
 export function requirements(text,pool) {
   const q=question(text);
   if (!q || unsafe(text)) return hold('UNSUPPORTED_QUERY');
+  if (q.ref) q.ref=text.match(/[A-Za-z0-9_-]+@[A-Za-z0-9_-]+/)?.[0];
   const rows=[];
   for (const p of pool) {
     if (unsafe(p.text)) continue;
     for (const line of p.text.split(/[\r\n]+|(?<=[.!?])\s+/u)) {
       if (!line.trim() || line.length>1024) continue;
-      const f=parse(line);
+      const f=parse(line)??change(line);
       if (f) rows.push({...f,p});
+      else {
+        const lower=norm(line);
+        const related=q.a && lower.includes(q.a);
+        const risky=/\b(?:supersedes?|amendment|amended|revoked|void|withdrawn|expired|replaces?|overrides?|except|unless|forbidden|prohibited|barred|denied|cannot|not|no longer|cancelled)\b/u;
+        if (related && risky.test(lower)) return unclear('UNRESOLVED_CLAUSE');
+      }
     }
   }
   return assess(q,rows);
