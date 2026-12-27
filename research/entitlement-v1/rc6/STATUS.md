@@ -16,3 +16,5 @@ node release/profile.mjs measured 500 synthetic passages with 100 different warm
 10. Candidate 1 incorporates unchanged Plus 1 e3c383c05fe5e9947754cc99bdf8148fc7112441. bash check.sh passed 70 Captain tests, 23 partner tests, paired development replay, offline browser checks and the 500-passage profile. No RC6 Plus 2 content accessed. Freeze the candidate at this commit. Do not adjust the code or thresholds against independent questions.
 
 11. Historical checks reproduced RC5 and RC4 holds. RC3 --full including RC2 and original synthetic acceptance passed after exposing the repository's TypeScript bin directory on PATH. Independent RC6 replay and raw audit pending both pins.
+
+12. Interim decision and commercial integration plan are in release/REVIEW.md. Frozen candidate 951405045f0d46ccf28b0c87db0e108b776789b3 passed bash check.sh again. A fresh git archive passed the documented manifest and development commands. The independent evaluation is outstanding. Keep RC3 as baseline and hold substitution.
