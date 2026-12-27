@@ -1,0 +1,104 @@
+{
+  "uniqueSources": 15264,
+  "scopes": 2160,
+  "poolsBySize": {
+    "7": {
+      "queries": 2736,
+      "goldSizes": {
+        "0": 720,
+        "1": 1440,
+        "2": 576
+      }
+    },
+    "8": {
+      "queries": 144,
+      "goldSizes": {
+        "3": 144
+      }
+    }
+  },
+  "singlePassageCoverage": {
+    "answerable": 0,
+    "unsupported": 0
+  },
+  "coverage": {
+    "questionsParsed": 0,
+    "passagesParsed": 0,
+    "passageOccurrences": 20304,
+    "fallbackWithHits": 0
+  },
+  "rc3": {
+    "citations": 8640,
+    "abstentions": 0,
+    "counts": {
+      "answerable": 2160,
+      "unsupported": 720,
+      "multi": 720,
+      "rank1": 1404,
+      "rank2": 720,
+      "rank3": 36,
+      "baselineHits": 2160,
+      "complete": 576,
+      "falseHits": 720,
+      "invalidCitations": 0,
+      "scopeLeaks": 0,
+      "replayMismatches": 0,
+      "seriousRegressions": 0,
+      "families": 36
+    }
+  },
+  "rc5": {
+    "citations": 8635,
+    "abstentions": 0,
+    "counts": {
+      "answerable": 2160,
+      "unsupported": 720,
+      "multi": 720,
+      "rank1": 1368,
+      "rank2": 620,
+      "rank3": 167,
+      "baselineHits": 2160,
+      "complete": 542,
+      "falseHits": 720,
+      "invalidCitations": 0,
+      "scopeLeaks": 0,
+      "replayMismatches": 0,
+      "seriousRegressions": 0,
+      "families": 36
+    },
+    "decision": "hold",
+    "failures": [
+      "gain",
+      "multiComplete",
+      "falseHits"
+    ]
+  },
+  "rc6": {
+    "citations": 0,
+    "abstentions": 2880,
+    "counts": {
+      "answerable": 2160,
+      "unsupported": 720,
+      "multi": 720,
+      "rank1": 0,
+      "rank2": 0,
+      "rank3": 0,
+      "baselineHits": 2160,
+      "complete": 0,
+      "falseHits": 0,
+      "invalidCitations": 0,
+      "scopeLeaks": 0,
+      "replayMismatches": 0,
+      "seriousRegressions": 36,
+      "families": 36
+    },
+    "decision": "hold",
+    "failures": [
+      "recall",
+      "gain",
+      "mrr",
+      "multiComplete",
+      "regressions"
+    ]
+  }
+}

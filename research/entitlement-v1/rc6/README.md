@@ -1,5 +1,8 @@
 # ScopeLedger RC6 · Evidence sufficiency
-[Candidate 1 freeze, reproducibility and decision record](release/REVIEW.md)
+
+**Final decision — hold RC6.** [Captain audit and reproduction](audit/README.md) · [Independent assessment](assurance/ASSESSMENT.md)
+
+[Historical candidate freeze and handoff](release/REVIEW.md)
 
 
 Start from the dispatch commit on research/sl-rc6-lead, directly above RC5 6f787480b1444e8fff0fa200f7d3bd9e4c829ee2. Use sam300705/scopeledger. Keep RC3 as the comparison baseline and RC5 on hold. Research only, offline synthetic inputs. No customer data, real decisions, external inference, main merges or deployment. Never edit prior releases.
