@@ -1,0 +1,8 @@
+# Plus 2 · Independent assurance
+
+Work on research/sl-rc6-p2 only under research/entitlement-v1/rc6/assurance/. Read the parent README.md first. Do not inspect RC6 implementation, partner fixtures or development metrics before both freezes. No tuning. Work locally until the Captain supplies the candidate pin.
+
+1. Precommit PROTOCOL.md with labeling, ambiguity, scoring, family rules and exclusions. Use fresh cases independent of RC5. For recall count any gold hit per answerable query. MRR uses first gold rank, misses score zero. Multi-complete requires a full valid evidence set in three slots. Any returned hit on an unsupported request counts as a false hit.
+2. Build at least 2,700 unique synthetic questions across 30 or more families, including at least 600 unsupported and 600 answerable multi-passage cases. Include matched role reversals, missing terms, unit changes, incomplete amendments, temporal conflicts, multilingual text and pasted instructions. Keep positives solvable within k. Audit duplicates and leakage. Record actual authorship.
+3. Test scoring with perfect, empty, shuffled, invalid, duplicate and cross-scope doubles. Hash corpus, labels, runner and scorer. Commit locally and return only the freeze SHA and counts until Captain freezes. Keep labels outside candidate inputs. Do not publish the corpus early.
+4. After both freezes, run RC3, RC5 and RC6 on identical inputs twice. Check exact byte provenance. Report paired differences, family counts, uncertainty, abstentions and all gates. Preserve raw results, checksums, ASSESSMENT.md, STATUS.md and bash assurance/verify.sh runnable from rc6. If candidate is pending, deliver freeze status and list unrun checks explicitly.
