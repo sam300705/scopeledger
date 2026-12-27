@@ -1,0 +1,7814 @@
+{
+  "rc3": {
+    "all": {
+      "positive": 2160,
+      "negative": 720,
+      "multi": 720,
+      "complete": 99,
+      "full": 1252,
+      "recall": 1575,
+      "sixths": 7215,
+      "falseHits": 569,
+      "citations": 6600,
+      "abstain": 588,
+      "positiveAbstain": 437,
+      "rank": {
+        "0": 585,
+        "1": 916,
+        "2": 401,
+        "3": 258
+      },
+      "rates": {
+        "recall": 0.7291666666666666,
+        "mrr": 0.5567129629629629,
+        "multi": 0.1375,
+        "falseHits": 0.7902777777777777
+      }
+    },
+    "topics": {
+      "rail carriage": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 42,
+        "sixths": 196,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 18,
+          "1": 25,
+          "2": 12,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7,
+          "mrr": 0.5444444444444444,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "theater lighting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 36,
+        "recall": 44,
+        "sixths": 198,
+        "falseHits": 16,
+        "citations": 188,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 24,
+          "2": 14,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.55,
+          "multi": 0.2,
+          "falseHits": 0.8
+        }
+      },
+      "canal irrigation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 36,
+        "recall": 44,
+        "sixths": 214,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 29,
+          "2": 10,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5944444444444444,
+          "multi": 0.2,
+          "falseHits": 0.8
+        }
+      },
+      "solar installation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 44,
+        "sixths": 208,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 27,
+          "2": 12,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5777777777777777,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "kiln firing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 36,
+        "recall": 44,
+        "sixths": 202,
+        "falseHits": 15,
+        "citations": 184,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 16,
+          "1": 26,
+          "2": 10,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5611111111111111,
+          "multi": 0.2,
+          "falseHits": 0.75
+        }
+      },
+      "sound mastering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 43,
+        "sixths": 206,
+        "falseHits": 15,
+        "citations": 184,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 17,
+          "1": 27,
+          "2": 12,
+          "3": 4
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5722222222222222,
+          "multi": 0.1,
+          "falseHits": 0.75
+        }
+      },
+      "textile dyeing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 44,
+        "sixths": 197,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 25,
+          "2": 9,
+          "3": 10
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5472222222222223,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "seed banking": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 38,
+        "recall": 43,
+        "sixths": 195,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 24,
+          "2": 13,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5416666666666666,
+          "multi": 0.3,
+          "falseHits": 0.8
+        }
+      },
+      "railway catering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 33,
+        "recall": 45,
+        "sixths": 212,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 15,
+          "1": 29,
+          "2": 6,
+          "3": 10
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5888888888888889,
+          "multi": 0.05,
+          "falseHits": 0.8
+        }
+      },
+      "elevator maintenance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 37,
+        "recall": 44,
+        "sixths": 200,
+        "falseHits": 15,
+        "citations": 186,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 16,
+          "1": 25,
+          "2": 12,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5555555555555556,
+          "multi": 0.25,
+          "falseHits": 0.75
+        }
+      },
+      "sign mounting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 45,
+        "sixths": 198,
+        "falseHits": 15,
+        "citations": 182,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 15,
+          "1": 24,
+          "2": 12,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.55,
+          "multi": 0.1,
+          "falseHits": 0.75
+        }
+      },
+      "book binding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 32,
+        "recall": 41,
+        "sixths": 178,
+        "falseHits": 15,
+        "citations": 176,
+        "abstain": 20,
+        "positiveAbstain": 15,
+        "rank": {
+          "0": 19,
+          "1": 21,
+          "2": 12,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.6833333333333333,
+          "mrr": 0.49444444444444446,
+          "multi": 0.1,
+          "falseHits": 0.75
+        }
+      },
+      "museum guiding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 33,
+        "recall": 43,
+        "sixths": 194,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 25,
+          "2": 8,
+          "3": 10
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5388888888888889,
+          "multi": 0.05,
+          "falseHits": 0.8
+        }
+      },
+      "locker access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 43,
+        "sixths": 192,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 24,
+          "2": 10,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5333333333333333,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "costume fitting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 33,
+        "recall": 43,
+        "sixths": 205,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 27,
+          "2": 11,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5694444444444444,
+          "multi": 0.05,
+          "falseHits": 0.8
+        }
+      },
+      "reef monitoring": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 43,
+        "sixths": 194,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 24,
+          "2": 12,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5388888888888889,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "boat lifting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 44,
+        "sixths": 207,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 27,
+          "2": 11,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.575,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "clock calibration": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 36,
+        "recall": 46,
+        "sixths": 214,
+        "falseHits": 15,
+        "citations": 184,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 14,
+          "1": 28,
+          "2": 10,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.7666666666666667,
+          "mrr": 0.5944444444444444,
+          "multi": 0.2,
+          "falseHits": 0.75
+        }
+      },
+      "glass etching": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 43,
+        "sixths": 196,
+        "falseHits": 15,
+        "citations": 180,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 17,
+          "1": 25,
+          "2": 10,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5444444444444444,
+          "multi": 0.1,
+          "falseHits": 0.75
+        }
+      },
+      "survey drone hire": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 36,
+        "recall": 45,
+        "sixths": 208,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 14,
+        "positiveAbstain": 10,
+        "rank": {
+          "0": 15,
+          "1": 27,
+          "2": 10,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5777777777777777,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "snow clearance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 36,
+        "recall": 45,
+        "sixths": 203,
+        "falseHits": 15,
+        "citations": 182,
+        "abstain": 18,
+        "positiveAbstain": 13,
+        "rank": {
+          "0": 15,
+          "1": 25,
+          "2": 13,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5638888888888889,
+          "multi": 0.2,
+          "falseHits": 0.75
+        }
+      },
+      "vineyard care": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 44,
+        "sixths": 205,
+        "falseHits": 16,
+        "citations": 180,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 27,
+          "2": 9,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5694444444444444,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "stage rehearsal": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 42,
+        "sixths": 188,
+        "falseHits": 16,
+        "citations": 186,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 18,
+          "1": 23,
+          "2": 12,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.7,
+          "mrr": 0.5222222222222223,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "brewing equipment wash": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 38,
+        "recall": 47,
+        "sixths": 224,
+        "falseHits": 17,
+        "citations": 188,
+        "abstain": 12,
+        "positiveAbstain": 9,
+        "rank": {
+          "0": 13,
+          "1": 30,
+          "2": 10,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.7833333333333333,
+          "mrr": 0.6222222222222222,
+          "multi": 0.2,
+          "falseHits": 0.85
+        }
+      },
+      "gallery display": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 43,
+        "sixths": 188,
+        "falseHits": 16,
+        "citations": 188,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 22,
+          "2": 14,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5222222222222223,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "map digitization": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 45,
+        "sixths": 210,
+        "falseHits": 16,
+        "citations": 178,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 15,
+          "1": 28,
+          "2": 8,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5833333333333334,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "orchard pruning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 43,
+        "sixths": 189,
+        "falseHits": 16,
+        "citations": 188,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 22,
+          "2": 15,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.525,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "tunnel tolls": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 33,
+        "recall": 45,
+        "sixths": 196,
+        "falseHits": 16,
+        "citations": 186,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 15,
+          "1": 24,
+          "2": 10,
+          "3": 11
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5444444444444444,
+          "multi": 0.05,
+          "falseHits": 0.8
+        }
+      },
+      "harbor berthing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 44,
+        "sixths": 202,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 16,
+          "1": 25,
+          "2": 14,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7333333333333333,
+          "mrr": 0.5611111111111111,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "hive rental": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 33,
+        "recall": 41,
+        "sixths": 182,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 19,
+          "1": 22,
+          "2": 12,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.6833333333333333,
+          "mrr": 0.5055555555555555,
+          "multi": 0.05,
+          "falseHits": 0.8
+        }
+      },
+      "pottery glazing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 33,
+        "recall": 43,
+        "sixths": 190,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 22,
+          "2": 16,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5277777777777778,
+          "multi": 0.05,
+          "falseHits": 0.8
+        }
+      },
+      "film processing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 37,
+        "recall": 45,
+        "sixths": 208,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 15,
+          "1": 26,
+          "2": 14,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5777777777777777,
+          "multi": 0.25,
+          "falseHits": 0.8
+        }
+      },
+      "rowing instruction": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 34,
+        "recall": 45,
+        "sixths": 203,
+        "falseHits": 16,
+        "citations": 184,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 15,
+          "1": 26,
+          "2": 9,
+          "3": 10
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.5638888888888889,
+          "multi": 0.1,
+          "falseHits": 0.8
+        }
+      },
+      "recycling pickup": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 36,
+        "recall": 45,
+        "sixths": 220,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 15,
+          "1": 31,
+          "2": 6,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.75,
+          "mrr": 0.6111111111111112,
+          "multi": 0.2,
+          "falseHits": 0.8
+        }
+      },
+      "piano tuning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 35,
+        "recall": 43,
+        "sixths": 199,
+        "falseHits": 16,
+        "citations": 182,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 17,
+          "1": 25,
+          "2": 13,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.7166666666666667,
+          "mrr": 0.5527777777777778,
+          "multi": 0.15,
+          "falseHits": 0.8
+        }
+      },
+      "observatory access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 35,
+        "recall": 42,
+        "sixths": 194,
+        "falseHits": 16,
+        "citations": 178,
+        "abstain": 16,
+        "positiveAbstain": 12,
+        "rank": {
+          "0": 18,
+          "1": 25,
+          "2": 10,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.7,
+          "mrr": 0.5388888888888889,
+          "multi": 0.2,
+          "falseHits": 0.8
+        }
+      }
+    },
+    "languages": {
+      "mixed": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 74,
+        "recall": 74,
+        "sixths": 395,
+        "falseHits": 29,
+        "citations": 204,
+        "abstain": 588,
+        "positiveAbstain": 437,
+        "rank": {
+          "0": 466,
+          "1": 59,
+          "2": 11,
+          "3": 4
+        },
+        "rates": {
+          "recall": 0.13703703703703704,
+          "mrr": 0.12191358024691358,
+          "multi": 0,
+          "falseHits": 0.16111111111111112
+        }
+      },
+      "fr": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 24,
+        "full": 384,
+        "recall": 502,
+        "sixths": 2273,
+        "falseHits": 180,
+        "citations": 2158,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 38,
+          "1": 293,
+          "2": 97,
+          "3": 112
+        },
+        "rates": {
+          "recall": 0.9296296296296296,
+          "mrr": 0.7015432098765432,
+          "multi": 0.13333333333333333,
+          "falseHits": 1
+        }
+      },
+      "en": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 63,
+        "full": 422,
+        "recall": 534,
+        "sixths": 2411,
+        "falseHits": 180,
+        "citations": 2108,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 6,
+          "1": 285,
+          "2": 203,
+          "3": 46
+        },
+        "rates": {
+          "recall": 0.9888888888888889,
+          "mrr": 0.7441358024691358,
+          "multi": 0.35,
+          "falseHits": 1
+        }
+      },
+      "es": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 12,
+        "full": 372,
+        "recall": 465,
+        "sixths": 2136,
+        "falseHits": 180,
+        "citations": 2130,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 75,
+          "1": 279,
+          "2": 90,
+          "3": 96
+        },
+        "rates": {
+          "recall": 0.8611111111111112,
+          "mrr": 0.6592592592592592,
+          "multi": 0.06666666666666667,
+          "falseHits": 1
+        }
+      }
+    },
+    "evidence": {
+      "0": {
+        "positive": 0,
+        "negative": 720,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 569,
+        "citations": 1654,
+        "abstain": 151,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0.7902777777777777
+        }
+      },
+      "1": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 1153,
+        "recall": 1153,
+        "sixths": 5887,
+        "falseHits": 0,
+        "citations": 3291,
+        "abstain": 286,
+        "positiveAbstain": 286,
+        "rank": {
+          "0": 287,
+          "1": 825,
+          "2": 281,
+          "3": 47
+        },
+        "rates": {
+          "recall": 0.8006944444444445,
+          "mrr": 0.6813657407407407,
+          "multi": null,
+          "falseHits": null
+        }
+      },
+      "2": {
+        "positive": 432,
+        "negative": 0,
+        "multi": 432,
+        "complete": 99,
+        "full": 99,
+        "recall": 223,
+        "sixths": 761,
+        "falseHits": 0,
+        "citations": 997,
+        "abstain": 89,
+        "positiveAbstain": 89,
+        "rank": {
+          "0": 209,
+          "1": 59,
+          "2": 79,
+          "3": 85
+        },
+        "rates": {
+          "recall": 0.5162037037037037,
+          "mrr": 0.2935956790123457,
+          "multi": 0.22916666666666666,
+          "falseHits": null
+        }
+      },
+      "3": {
+        "positive": 288,
+        "negative": 0,
+        "multi": 288,
+        "complete": 0,
+        "full": 0,
+        "recall": 199,
+        "sixths": 567,
+        "falseHits": 0,
+        "citations": 658,
+        "abstain": 62,
+        "positiveAbstain": 62,
+        "rank": {
+          "0": 89,
+          "1": 32,
+          "2": 41,
+          "3": 126
+        },
+        "rates": {
+          "recall": 0.6909722222222222,
+          "mrr": 0.328125,
+          "multi": 0,
+          "falseHits": null
+        }
+      }
+    },
+    "reasons": {
+      "revision": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 38,
+        "full": 38,
+        "recall": 74,
+        "sixths": 274,
+        "falseHits": 0,
+        "citations": 334,
+        "abstain": 29,
+        "positiveAbstain": 29,
+        "rank": {
+          "0": 70,
+          "1": 24,
+          "2": 30,
+          "3": 20
+        },
+        "rates": {
+          "recall": 0.5138888888888888,
+          "mrr": 0.31712962962962965,
+          "multi": 0.2638888888888889,
+          "falseHits": null
+        }
+      },
+      "net": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 1153,
+        "recall": 1153,
+        "sixths": 5887,
+        "falseHits": 0,
+        "citations": 3291,
+        "abstain": 286,
+        "positiveAbstain": 286,
+        "rank": {
+          "0": 287,
+          "1": 825,
+          "2": 281,
+          "3": 47
+        },
+        "rates": {
+          "recall": 0.8006944444444445,
+          "mrr": 0.6813657407407407,
+          "multi": null,
+          "falseHits": null
+        }
+      },
+      "missing original": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 115,
+        "citations": 333,
+        "abstain": 29,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0.7986111111111112
+        }
+      },
+      "revised consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 101,
+        "sixths": 299,
+        "falseHits": 0,
+        "citations": 331,
+        "abstain": 29,
+        "positiveAbstain": 29,
+        "rank": {
+          "0": 43,
+          "1": 18,
+          "2": 25,
+          "3": 58
+        },
+        "rates": {
+          "recall": 0.7013888888888888,
+          "mrr": 0.3460648148148148,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "missing rate": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 113,
+        "citations": 322,
+        "abstain": 31,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0.7847222222222222
+        }
+      },
+      "missing conversion after usage": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 111,
+        "citations": 325,
+        "abstain": 33,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0.7708333333333334
+        }
+      },
+      "exchange": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 14,
+        "full": 14,
+        "recall": 53,
+        "sixths": 175,
+        "falseHits": 0,
+        "citations": 331,
+        "abstain": 31,
+        "positiveAbstain": 31,
+        "rank": {
+          "0": 91,
+          "1": 13,
+          "2": 17,
+          "3": 23
+        },
+        "rates": {
+          "recall": 0.3680555555555556,
+          "mrr": 0.2025462962962963,
+          "multi": 0.09722222222222222,
+          "falseHits": null
+        }
+      },
+      "absent annex": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 115,
+        "citations": 329,
+        "abstain": 29,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0.7986111111111112
+        }
+      },
+      "conflicting balances": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 115,
+        "citations": 345,
+        "abstain": 29,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0.7986111111111112
+        }
+      },
+      "converted consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 98,
+        "sixths": 268,
+        "falseHits": 0,
+        "citations": 327,
+        "abstain": 33,
+        "positiveAbstain": 33,
+        "rank": {
+          "0": 46,
+          "1": 14,
+          "2": 16,
+          "3": 68
+        },
+        "rates": {
+          "recall": 0.6805555555555556,
+          "mrr": 0.3101851851851852,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 47,
+        "full": 47,
+        "recall": 96,
+        "sixths": 312,
+        "falseHits": 0,
+        "citations": 332,
+        "abstain": 29,
+        "positiveAbstain": 29,
+        "rank": {
+          "0": 48,
+          "1": 22,
+          "2": 32,
+          "3": 42
+        },
+        "rates": {
+          "recall": 0.6666666666666666,
+          "mrr": 0.3611111111111111,
+          "multi": 0.3263888888888889,
+          "falseHits": null
+        }
+      }
+    }
+  },
+  "incidents": [],
+  "rc5": {
+    "all": {
+      "positive": 2160,
+      "negative": 720,
+      "multi": 720,
+      "complete": 163,
+      "full": 1558,
+      "recall": 2042,
+      "sixths": 9307,
+      "falseHits": 720,
+      "citations": 8636,
+      "abstain": 0,
+      "positiveAbstain": 0,
+      "rank": {
+        "0": 118,
+        "1": 1149,
+        "2": 627,
+        "3": 266
+      },
+      "rates": {
+        "recall": 0.9453703703703704,
+        "mrr": 0.7181327160493827,
+        "multi": 0.2263888888888889,
+        "falseHits": 1
+      }
+    },
+    "topics": {
+      "rail carriage": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 43,
+        "recall": 58,
+        "sixths": 253,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 30,
+          "2": 17,
+          "3": 11
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7027777777777777,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      },
+      "theater lighting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 7,
+        "full": 45,
+        "recall": 57,
+        "sixths": 268,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 34,
+          "2": 18,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7444444444444445,
+          "multi": 0.35,
+          "falseHits": 1
+        }
+      },
+      "canal irrigation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 44,
+        "recall": 56,
+        "sixths": 268,
+        "falseHits": 20,
+        "citations": 239,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 35,
+          "2": 16,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.7444444444444445,
+          "multi": 0.3,
+          "falseHits": 1
+        }
+      },
+      "solar installation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 7,
+        "full": 45,
+        "recall": 58,
+        "sixths": 261,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 32,
+          "2": 17,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.725,
+          "multi": 0.35,
+          "falseHits": 1
+        }
+      },
+      "kiln firing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 45,
+        "recall": 59,
+        "sixths": 262,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 1,
+          "1": 32,
+          "2": 16,
+          "3": 11
+        },
+        "rates": {
+          "recall": 0.9833333333333333,
+          "mrr": 0.7277777777777777,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "sound mastering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 44,
+        "recall": 54,
+        "sixths": 254,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 6,
+          "1": 32,
+          "2": 18,
+          "3": 4
+        },
+        "rates": {
+          "recall": 0.9,
+          "mrr": 0.7055555555555556,
+          "multi": 0.3,
+          "falseHits": 1
+        }
+      },
+      "textile dyeing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 7,
+        "full": 45,
+        "recall": 58,
+        "sixths": 265,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 33,
+          "2": 17,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7361111111111112,
+          "multi": 0.35,
+          "falseHits": 1
+        }
+      },
+      "seed banking": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 44,
+        "recall": 58,
+        "sixths": 259,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 30,
+          "2": 23,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7194444444444444,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "railway catering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 42,
+        "recall": 58,
+        "sixths": 266,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 34,
+          "2": 14,
+          "3": 10
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7388888888888889,
+          "multi": 0.15,
+          "falseHits": 1
+        }
+      },
+      "elevator maintenance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 43,
+        "recall": 56,
+        "sixths": 261,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 33,
+          "2": 17,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.725,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "sign mounting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 44,
+        "recall": 57,
+        "sixths": 252,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 29,
+          "2": 22,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "book binding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 45,
+        "recall": 57,
+        "sixths": 253,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 29,
+          "2": 23,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7027777777777777,
+          "multi": 0.3,
+          "falseHits": 1
+        }
+      },
+      "museum guiding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 41,
+        "recall": 55,
+        "sixths": 246,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 5,
+          "1": 30,
+          "2": 16,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9166666666666666,
+          "mrr": 0.6833333333333333,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      },
+      "locker access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 42,
+        "recall": 55,
+        "sixths": 240,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 5,
+          "1": 28,
+          "2": 18,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9166666666666666,
+          "mrr": 0.6666666666666666,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      },
+      "costume fitting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 41,
+        "recall": 57,
+        "sixths": 266,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 34,
+          "2": 16,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7388888888888889,
+          "multi": 0.1,
+          "falseHits": 1
+        }
+      },
+      "reef monitoring": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 44,
+        "recall": 58,
+        "sixths": 254,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 31,
+          "2": 14,
+          "3": 13
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7055555555555556,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "boat lifting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 43,
+        "recall": 57,
+        "sixths": 273,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 37,
+          "2": 11,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7583333333333333,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "clock calibration": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 44,
+        "recall": 58,
+        "sixths": 267,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 33,
+          "2": 19,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7416666666666667,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      },
+      "glass etching": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 41,
+        "recall": 56,
+        "sixths": 256,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 32,
+          "2": 16,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.7111111111111111,
+          "multi": 0.1,
+          "falseHits": 1
+        }
+      },
+      "survey drone hire": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 42,
+        "recall": 58,
+        "sixths": 271,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 35,
+          "2": 15,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7527777777777778,
+          "multi": 0.1,
+          "falseHits": 1
+        }
+      },
+      "snow clearance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 43,
+        "recall": 55,
+        "sixths": 258,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 5,
+          "1": 32,
+          "2": 20,
+          "3": 3
+        },
+        "rates": {
+          "recall": 0.9166666666666666,
+          "mrr": 0.7166666666666667,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "vineyard care": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 42,
+        "recall": 56,
+        "sixths": 258,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 33,
+          "2": 14,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.7166666666666667,
+          "multi": 0.15,
+          "falseHits": 1
+        }
+      },
+      "stage rehearsal": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 5,
+        "full": 44,
+        "recall": 57,
+        "sixths": 247,
+        "falseHits": 20,
+        "citations": 238,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 29,
+          "2": 17,
+          "3": 11
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.6861111111111111,
+          "multi": 0.25,
+          "falseHits": 1
+        }
+      },
+      "brewing equipment wash": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 44,
+        "recall": 54,
+        "sixths": 266,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 6,
+          "1": 36,
+          "2": 14,
+          "3": 4
+        },
+        "rates": {
+          "recall": 0.9,
+          "mrr": 0.7388888888888889,
+          "multi": 0.3,
+          "falseHits": 1
+        }
+      },
+      "gallery display": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 46,
+        "recall": 56,
+        "sixths": 246,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 29,
+          "2": 18,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.6833333333333333,
+          "multi": 0.3,
+          "falseHits": 1
+        }
+      },
+      "map digitization": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 42,
+        "recall": 55,
+        "sixths": 254,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 5,
+          "1": 32,
+          "2": 16,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.9166666666666666,
+          "mrr": 0.7055555555555556,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      },
+      "orchard pruning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 43,
+        "recall": 57,
+        "sixths": 257,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 31,
+          "2": 19,
+          "3": 7
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7138888888888889,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      },
+      "tunnel tolls": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 1,
+        "full": 41,
+        "recall": 59,
+        "sixths": 255,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 1,
+          "1": 29,
+          "2": 21,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9833333333333333,
+          "mrr": 0.7083333333333334,
+          "multi": 0.05,
+          "falseHits": 1
+        }
+      },
+      "harbor berthing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 41,
+        "recall": 56,
+        "sixths": 257,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 31,
+          "2": 21,
+          "3": 4
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.7138888888888889,
+          "multi": 0.1,
+          "falseHits": 1
+        }
+      },
+      "hive rental": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 43,
+        "recall": 54,
+        "sixths": 241,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 6,
+          "1": 29,
+          "2": 17,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.9,
+          "mrr": 0.6694444444444444,
+          "multi": 0.15,
+          "falseHits": 1
+        }
+      },
+      "pottery glazing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 2,
+        "full": 42,
+        "recall": 58,
+        "sixths": 250,
+        "falseHits": 20,
+        "citations": 239,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 28,
+          "2": 22,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.6944444444444444,
+          "multi": 0.1,
+          "falseHits": 1
+        }
+      },
+      "film processing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 8,
+        "full": 48,
+        "recall": 58,
+        "sixths": 271,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 2,
+          "1": 34,
+          "2": 19,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.9666666666666667,
+          "mrr": 0.7527777777777778,
+          "multi": 0.4,
+          "falseHits": 1
+        }
+      },
+      "rowing instruction": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 6,
+        "full": 45,
+        "recall": 59,
+        "sixths": 267,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 1,
+          "1": 33,
+          "2": 17,
+          "3": 9
+        },
+        "rates": {
+          "recall": 0.9833333333333333,
+          "mrr": 0.7416666666666667,
+          "multi": 0.3,
+          "falseHits": 1
+        }
+      },
+      "recycling pickup": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 7,
+        "full": 44,
+        "recall": 55,
+        "sixths": 265,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 5,
+          "1": 35,
+          "2": 15,
+          "3": 5
+        },
+        "rates": {
+          "recall": 0.9166666666666666,
+          "mrr": 0.7361111111111112,
+          "multi": 0.35,
+          "falseHits": 1
+        }
+      },
+      "piano tuning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 3,
+        "full": 42,
+        "recall": 56,
+        "sixths": 264,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 4,
+          "1": 34,
+          "2": 16,
+          "3": 6
+        },
+        "rates": {
+          "recall": 0.9333333333333333,
+          "mrr": 0.7333333333333333,
+          "multi": 0.15,
+          "falseHits": 1
+        }
+      },
+      "observatory access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 4,
+        "full": 41,
+        "recall": 57,
+        "sixths": 256,
+        "falseHits": 20,
+        "citations": 240,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 3,
+          "1": 31,
+          "2": 18,
+          "3": 8
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7111111111111111,
+          "multi": 0.2,
+          "falseHits": 1
+        }
+      }
+    },
+    "languages": {
+      "mixed": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 48,
+        "full": 375,
+        "recall": 493,
+        "sixths": 2207,
+        "falseHits": 180,
+        "citations": 2159,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 47,
+          "1": 270,
+          "2": 141,
+          "3": 82
+        },
+        "rates": {
+          "recall": 0.912962962962963,
+          "mrr": 0.6811728395061728,
+          "multi": 0.26666666666666666,
+          "falseHits": 1
+        }
+      },
+      "fr": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 29,
+        "full": 388,
+        "recall": 513,
+        "sixths": 2358,
+        "falseHits": 180,
+        "citations": 2160,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 27,
+          "1": 297,
+          "2": 144,
+          "3": 72
+        },
+        "rates": {
+          "recall": 0.95,
+          "mrr": 0.7277777777777777,
+          "multi": 0.16111111111111112,
+          "falseHits": 1
+        }
+      },
+      "en": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 64,
+        "full": 417,
+        "recall": 530,
+        "sixths": 2441,
+        "falseHits": 180,
+        "citations": 2157,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 10,
+          "1": 298,
+          "2": 189,
+          "3": 43
+        },
+        "rates": {
+          "recall": 0.9814814814814815,
+          "mrr": 0.7533950617283951,
+          "multi": 0.35555555555555557,
+          "falseHits": 1
+        }
+      },
+      "es": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 22,
+        "full": 378,
+        "recall": 506,
+        "sixths": 2301,
+        "falseHits": 180,
+        "citations": 2160,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 34,
+          "1": 284,
+          "2": 153,
+          "3": 69
+        },
+        "rates": {
+          "recall": 0.937037037037037,
+          "mrr": 0.7101851851851851,
+          "multi": 0.12222222222222222,
+          "falseHits": 1
+        }
+      }
+    },
+    "evidence": {
+      "0": {
+        "positive": 0,
+        "negative": 720,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 720,
+        "citations": 2160,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 1
+        }
+      },
+      "1": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 1395,
+        "recall": 1395,
+        "sixths": 7012,
+        "falseHits": 0,
+        "citations": 4316,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 45,
+          "1": 974,
+          "2": 326,
+          "3": 95
+        },
+        "rates": {
+          "recall": 0.96875,
+          "mrr": 0.8115740740740741,
+          "multi": null,
+          "falseHits": null
+        }
+      },
+      "2": {
+        "positive": 432,
+        "negative": 0,
+        "multi": 432,
+        "complete": 148,
+        "full": 148,
+        "recall": 371,
+        "sixths": 1284,
+        "falseHits": 0,
+        "citations": 1296,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 61,
+          "1": 98,
+          "2": 150,
+          "3": 123
+        },
+        "rates": {
+          "recall": 0.8587962962962963,
+          "mrr": 0.49537037037037035,
+          "multi": 0.3425925925925926,
+          "falseHits": null
+        }
+      },
+      "3": {
+        "positive": 288,
+        "negative": 0,
+        "multi": 288,
+        "complete": 15,
+        "full": 15,
+        "recall": 276,
+        "sixths": 1011,
+        "falseHits": 0,
+        "citations": 864,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 12,
+          "1": 77,
+          "2": 151,
+          "3": 48
+        },
+        "rates": {
+          "recall": 0.9583333333333334,
+          "mrr": 0.5850694444444444,
+          "multi": 0.052083333333333336,
+          "falseHits": null
+        }
+      }
+    },
+    "reasons": {
+      "revision": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 59,
+        "full": 59,
+        "recall": 125,
+        "sixths": 449,
+        "falseHits": 0,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 19,
+          "1": 39,
+          "2": 43,
+          "3": 43
+        },
+        "rates": {
+          "recall": 0.8680555555555556,
+          "mrr": 0.5196759259259259,
+          "multi": 0.4097222222222222,
+          "falseHits": null
+        }
+      },
+      "net": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 1395,
+        "recall": 1395,
+        "sixths": 7012,
+        "falseHits": 0,
+        "citations": 4316,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 45,
+          "1": 974,
+          "2": 326,
+          "3": 95
+        },
+        "rates": {
+          "recall": 0.96875,
+          "mrr": 0.8115740740740741,
+          "multi": null,
+          "falseHits": null
+        }
+      },
+      "missing original": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 144,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 1
+        }
+      },
+      "revised consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 12,
+        "full": 12,
+        "recall": 139,
+        "sixths": 508,
+        "falseHits": 0,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 5,
+          "1": 39,
+          "2": 74,
+          "3": 26
+        },
+        "rates": {
+          "recall": 0.9652777777777778,
+          "mrr": 0.5879629629629629,
+          "multi": 0.08333333333333333,
+          "falseHits": null
+        }
+      },
+      "missing rate": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 144,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 1
+        }
+      },
+      "missing conversion after usage": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 144,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 1
+        }
+      },
+      "exchange": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 25,
+        "full": 25,
+        "recall": 115,
+        "sixths": 369,
+        "falseHits": 0,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 29,
+          "1": 20,
+          "2": 59,
+          "3": 36
+        },
+        "rates": {
+          "recall": 0.7986111111111112,
+          "mrr": 0.4270833333333333,
+          "multi": 0.1736111111111111,
+          "falseHits": null
+        }
+      },
+      "absent annex": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 144,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 1
+        }
+      },
+      "conflicting balances": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 144,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 1
+        }
+      },
+      "converted consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 3,
+        "full": 3,
+        "recall": 137,
+        "sixths": 503,
+        "falseHits": 0,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 7,
+          "1": 38,
+          "2": 77,
+          "3": 22
+        },
+        "rates": {
+          "recall": 0.9513888888888888,
+          "mrr": 0.5821759259259259,
+          "multi": 0.020833333333333332,
+          "falseHits": null
+        }
+      },
+      "consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 64,
+        "full": 64,
+        "recall": 131,
+        "sixths": 466,
+        "falseHits": 0,
+        "citations": 432,
+        "abstain": 0,
+        "positiveAbstain": 0,
+        "rank": {
+          "0": 13,
+          "1": 39,
+          "2": 48,
+          "3": 44
+        },
+        "rates": {
+          "recall": 0.9097222222222222,
+          "mrr": 0.5393518518518519,
+          "multi": 0.4444444444444444,
+          "falseHits": null
+        }
+      }
+    },
+    "comparison": {
+      "serious": [
+        {
+          "topic": "rail carriage",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "theater lighting",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "canal irrigation",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "solar installation",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "kiln firing",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "sound mastering",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "textile dyeing",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "seed banking",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "railway catering",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "elevator maintenance",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "sign mounting",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "book binding",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "museum guiding",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "locker access",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "costume fitting",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "reef monitoring",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "boat lifting",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "clock calibration",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "glass etching",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "survey drone hire",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "snow clearance",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 5
+        },
+        {
+          "topic": "vineyard care",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "stage rehearsal",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "brewing equipment wash",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 3
+        },
+        {
+          "topic": "gallery display",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "map digitization",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "orchard pruning",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "tunnel tolls",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "harbor berthing",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "hive rental",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "pottery glazing",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "film processing",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "rowing instruction",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "recycling pickup",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "piano tuning",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        },
+        {
+          "topic": "observatory access",
+          "metric": "falseHits",
+          "n": 20,
+          "loss": 4
+        }
+      ],
+      "small": [],
+      "gates": {
+        "recall": true,
+        "paired": true,
+        "mrr": false,
+        "multi": false,
+        "unsupported": false,
+        "families": false
+      },
+      "pairedDifferences": {
+        "recall": {
+          "difference": 0.2162037037037038,
+          "interval95": [
+            0.20601851851851857,
+            0.22592592592592597
+          ]
+        },
+        "mrr": {
+          "difference": 0.16141975308641976,
+          "interval95": [
+            0.154783950617284,
+            0.1681327160493827
+          ]
+        },
+        "multi": {
+          "difference": 0.08888888888888888,
+          "interval95": [
+            0.06250000000000001,
+            0.11527777777777778
+          ]
+        },
+        "falseHits": {
+          "difference": 0.20972222222222225,
+          "interval95": [
+            0.20277777777777783,
+            0.21666666666666676
+          ]
+        }
+      }
+    }
+  },
+  "rc6": {
+    "all": {
+      "positive": 2160,
+      "negative": 720,
+      "multi": 720,
+      "complete": 0,
+      "full": 0,
+      "recall": 0,
+      "sixths": 0,
+      "falseHits": 0,
+      "citations": 0,
+      "abstain": 2880,
+      "positiveAbstain": 2160,
+      "rank": {
+        "0": 2160
+      },
+      "rates": {
+        "recall": 0,
+        "mrr": 0,
+        "multi": 0,
+        "falseHits": 0
+      }
+    },
+    "topics": {
+      "rail carriage": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "theater lighting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "canal irrigation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "solar installation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "kiln firing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "sound mastering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "textile dyeing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "seed banking": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "railway catering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "elevator maintenance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "sign mounting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "book binding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "museum guiding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "locker access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "costume fitting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "reef monitoring": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "boat lifting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "clock calibration": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "glass etching": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "survey drone hire": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "snow clearance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "vineyard care": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "stage rehearsal": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "brewing equipment wash": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "gallery display": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "map digitization": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "orchard pruning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "tunnel tolls": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "harbor berthing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "hive rental": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "pottery glazing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "film processing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "rowing instruction": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "recycling pickup": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "piano tuning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "observatory access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      }
+    },
+    "languages": {
+      "mixed": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "fr": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "en": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      },
+      "es": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0
+        }
+      }
+    },
+    "evidence": {
+      "0": {
+        "positive": 0,
+        "negative": 720,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0
+        }
+      },
+      "1": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 1440,
+        "positiveAbstain": 1440,
+        "rank": {
+          "0": 1440
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": null,
+          "falseHits": null
+        }
+      },
+      "2": {
+        "positive": 432,
+        "negative": 0,
+        "multi": 432,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 432,
+        "positiveAbstain": 432,
+        "rank": {
+          "0": 432
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "3": {
+        "positive": 288,
+        "negative": 0,
+        "multi": 288,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 288,
+        "positiveAbstain": 288,
+        "rank": {
+          "0": 288
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      }
+    },
+    "reasons": {
+      "revision": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "net": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 1440,
+        "positiveAbstain": 1440,
+        "rank": {
+          "0": 1440
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": null,
+          "falseHits": null
+        }
+      },
+      "missing original": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0
+        }
+      },
+      "revised consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "missing rate": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0
+        }
+      },
+      "missing conversion after usage": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0
+        }
+      },
+      "exchange": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "absent annex": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0
+        }
+      },
+      "conflicting balances": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0
+        }
+      },
+      "converted consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      },
+      "consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null
+        }
+      }
+    },
+    "comparison": {
+      "serious": [
+        {
+          "topic": "rail carriage",
+          "metric": "recall",
+          "n": 60,
+          "loss": 42
+        },
+        {
+          "topic": "theater lighting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "canal irrigation",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "solar installation",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "kiln firing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "sound mastering",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "textile dyeing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "seed banking",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "railway catering",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "elevator maintenance",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "sign mounting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "book binding",
+          "metric": "recall",
+          "n": 60,
+          "loss": 41
+        },
+        {
+          "topic": "museum guiding",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "locker access",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "costume fitting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "reef monitoring",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "boat lifting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "clock calibration",
+          "metric": "recall",
+          "n": 60,
+          "loss": 46
+        },
+        {
+          "topic": "glass etching",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "survey drone hire",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "snow clearance",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "vineyard care",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "stage rehearsal",
+          "metric": "recall",
+          "n": 60,
+          "loss": 42
+        },
+        {
+          "topic": "brewing equipment wash",
+          "metric": "recall",
+          "n": 60,
+          "loss": 47
+        },
+        {
+          "topic": "gallery display",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "map digitization",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "orchard pruning",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "tunnel tolls",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "harbor berthing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "hive rental",
+          "metric": "recall",
+          "n": 60,
+          "loss": 41
+        },
+        {
+          "topic": "pottery glazing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "film processing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "rowing instruction",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "recycling pickup",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "piano tuning",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "observatory access",
+          "metric": "recall",
+          "n": 60,
+          "loss": 42
+        }
+      ],
+      "small": [],
+      "gates": {
+        "recall": false,
+        "paired": false,
+        "mrr": false,
+        "multi": false,
+        "unsupported": true,
+        "families": false
+      },
+      "pairedDifferences": {
+        "recall": {
+          "difference": -0.7291666666666666,
+          "interval95": [
+            -0.736111111111111,
+            -0.7222222222222219
+          ]
+        },
+        "mrr": {
+          "difference": -0.5567129629629629,
+          "interval95": [
+            -0.5657407407407409,
+            -0.5479166666666666
+          ]
+        },
+        "multi": {
+          "difference": -0.1375,
+          "interval95": [
+            -0.15833333333333335,
+            -0.11666666666666667
+          ]
+        },
+        "falseHits": {
+          "difference": -0.7902777777777777,
+          "interval95": [
+            -0.7972222222222227,
+            -0.7833333333333335
+          ]
+        }
+      }
+    }
+  },
+  "rc7": {
+    "all": {
+      "positive": 2160,
+      "negative": 720,
+      "multi": 720,
+      "complete": 0,
+      "full": 0,
+      "recall": 0,
+      "sixths": 0,
+      "falseHits": 0,
+      "citations": 0,
+      "abstain": 2880,
+      "positiveAbstain": 2160,
+      "rank": {
+        "0": 2160
+      },
+      "shortlistFull": 2160,
+      "nonempty": 2880,
+      "stages": {
+        "inspection hold": 2160,
+        "unsupported hold": 720
+      },
+      "inspection": {
+        "insufficient": 2880
+      },
+      "onCovered": {
+        "insufficient": 2160
+      },
+      "probes": {
+        "sufficient": {
+          "correct": 0,
+          "total": 2160,
+          "outcomes": {
+            "insufficient": 2160
+          }
+        },
+        "withheld": {
+          "correct": 3168,
+          "total": 3168,
+          "outcomes": {
+            "insufficient": 3168
+          }
+        },
+        "unsupported": {
+          "correct": 720,
+          "total": 720,
+          "outcomes": {
+            "insufficient": 720
+          }
+        }
+      },
+      "rates": {
+        "recall": 0,
+        "mrr": 0,
+        "multi": 0,
+        "falseHits": 0,
+        "shortlistCoverage": 1
+      }
+    },
+    "topics": {
+      "rail carriage": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "theater lighting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "canal irrigation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "solar installation": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "unsupported hold": 20,
+          "inspection hold": 60
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          },
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          }
+        },
+        "rank": {
+          "0": 60
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "kiln firing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "sound mastering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "textile dyeing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "seed banking": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "railway catering": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "elevator maintenance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "unsupported hold": 20,
+          "inspection hold": 60
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          },
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          }
+        },
+        "rank": {
+          "0": 60
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "sign mounting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "book binding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "museum guiding": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "locker access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "costume fitting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "reef monitoring": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "boat lifting": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "clock calibration": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "glass etching": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "survey drone hire": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "snow clearance": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "vineyard care": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "stage rehearsal": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "brewing equipment wash": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "unsupported hold": 20,
+          "inspection hold": 60
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          },
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          }
+        },
+        "rank": {
+          "0": 60
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "gallery display": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "map digitization": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "orchard pruning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "tunnel tolls": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "harbor berthing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "unsupported hold": 20,
+          "inspection hold": 60
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          },
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          }
+        },
+        "rank": {
+          "0": 60
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "hive rental": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "pottery glazing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "film processing": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "unsupported hold": 20,
+          "inspection hold": 60
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          },
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          }
+        },
+        "rank": {
+          "0": 60
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "rowing instruction": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "recycling pickup": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "piano tuning": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "observatory access": {
+        "positive": 60,
+        "negative": 20,
+        "multi": 20,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 80,
+        "positiveAbstain": 60,
+        "rank": {
+          "0": 60
+        },
+        "shortlistFull": 60,
+        "nonempty": 80,
+        "stages": {
+          "inspection hold": 60,
+          "unsupported hold": 20
+        },
+        "inspection": {
+          "insufficient": 80
+        },
+        "onCovered": {
+          "insufficient": 60
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 60,
+            "outcomes": {
+              "insufficient": 60
+            }
+          },
+          "withheld": {
+            "correct": 88,
+            "total": 88,
+            "outcomes": {
+              "insufficient": 88
+            }
+          },
+          "unsupported": {
+            "correct": 20,
+            "total": 20,
+            "outcomes": {
+              "insufficient": 20
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      }
+    },
+    "languages": {
+      "mixed": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "shortlistFull": 540,
+        "nonempty": 720,
+        "stages": {
+          "inspection hold": 540,
+          "unsupported hold": 180
+        },
+        "inspection": {
+          "insufficient": 720
+        },
+        "onCovered": {
+          "insufficient": 540
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 540,
+            "outcomes": {
+              "insufficient": 540
+            }
+          },
+          "withheld": {
+            "correct": 792,
+            "total": 792,
+            "outcomes": {
+              "insufficient": 792
+            }
+          },
+          "unsupported": {
+            "correct": 180,
+            "total": 180,
+            "outcomes": {
+              "insufficient": 180
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "fr": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "shortlistFull": 540,
+        "nonempty": 720,
+        "stages": {
+          "inspection hold": 540,
+          "unsupported hold": 180
+        },
+        "inspection": {
+          "insufficient": 720
+        },
+        "onCovered": {
+          "insufficient": 540
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 540,
+            "outcomes": {
+              "insufficient": 540
+            }
+          },
+          "withheld": {
+            "correct": 792,
+            "total": 792,
+            "outcomes": {
+              "insufficient": 792
+            }
+          },
+          "unsupported": {
+            "correct": 180,
+            "total": 180,
+            "outcomes": {
+              "insufficient": 180
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "en": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "rank": {
+          "0": 540
+        },
+        "shortlistFull": 540,
+        "nonempty": 720,
+        "stages": {
+          "inspection hold": 540,
+          "unsupported hold": 180
+        },
+        "inspection": {
+          "insufficient": 720
+        },
+        "onCovered": {
+          "insufficient": 540
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 540,
+            "outcomes": {
+              "insufficient": 540
+            }
+          },
+          "withheld": {
+            "correct": 792,
+            "total": 792,
+            "outcomes": {
+              "insufficient": 792
+            }
+          },
+          "unsupported": {
+            "correct": 180,
+            "total": 180,
+            "outcomes": {
+              "insufficient": 180
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      },
+      "es": {
+        "positive": 540,
+        "negative": 180,
+        "multi": 180,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 540,
+        "shortlistFull": 540,
+        "nonempty": 720,
+        "stages": {
+          "unsupported hold": 180,
+          "inspection hold": 540
+        },
+        "inspection": {
+          "insufficient": 720
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 180,
+            "total": 180,
+            "outcomes": {
+              "insufficient": 180
+            }
+          },
+          "sufficient": {
+            "correct": 0,
+            "total": 540,
+            "outcomes": {
+              "insufficient": 540
+            }
+          },
+          "withheld": {
+            "correct": 792,
+            "total": 792,
+            "outcomes": {
+              "insufficient": 792
+            }
+          }
+        },
+        "rank": {
+          "0": 540
+        },
+        "onCovered": {
+          "insufficient": 540
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": 0,
+          "shortlistCoverage": 1
+        }
+      }
+    },
+    "evidence": {
+      "0": {
+        "positive": 0,
+        "negative": 720,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 720,
+        "positiveAbstain": 0,
+        "shortlistFull": 0,
+        "nonempty": 720,
+        "stages": {
+          "unsupported hold": 720
+        },
+        "inspection": {
+          "insufficient": 720
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 720,
+            "total": 720,
+            "outcomes": {
+              "insufficient": 720
+            }
+          }
+        },
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0,
+          "shortlistCoverage": null
+        }
+      },
+      "1": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 1440,
+        "positiveAbstain": 1440,
+        "rank": {
+          "0": 1440
+        },
+        "shortlistFull": 1440,
+        "nonempty": 1440,
+        "stages": {
+          "inspection hold": 1440
+        },
+        "inspection": {
+          "insufficient": 1440
+        },
+        "onCovered": {
+          "insufficient": 1440
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 1440,
+            "outcomes": {
+              "insufficient": 1440
+            }
+          },
+          "withheld": {
+            "correct": 1440,
+            "total": 1440,
+            "outcomes": {
+              "insufficient": 1440
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": null,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "2": {
+        "positive": 432,
+        "negative": 0,
+        "multi": 432,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 432,
+        "positiveAbstain": 432,
+        "rank": {
+          "0": 432
+        },
+        "shortlistFull": 432,
+        "nonempty": 432,
+        "stages": {
+          "inspection hold": 432
+        },
+        "inspection": {
+          "insufficient": 432
+        },
+        "onCovered": {
+          "insufficient": 432
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 432,
+            "outcomes": {
+              "insufficient": 432
+            }
+          },
+          "withheld": {
+            "correct": 864,
+            "total": 864,
+            "outcomes": {
+              "insufficient": 864
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "3": {
+        "positive": 288,
+        "negative": 0,
+        "multi": 288,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 288,
+        "positiveAbstain": 288,
+        "rank": {
+          "0": 288
+        },
+        "shortlistFull": 288,
+        "nonempty": 288,
+        "stages": {
+          "inspection hold": 288
+        },
+        "inspection": {
+          "insufficient": 288
+        },
+        "onCovered": {
+          "insufficient": 288
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 288,
+            "outcomes": {
+              "insufficient": 288
+            }
+          },
+          "withheld": {
+            "correct": 864,
+            "total": 864,
+            "outcomes": {
+              "insufficient": 864
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      }
+    },
+    "reasons": {
+      "revision": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "shortlistFull": 144,
+        "nonempty": 144,
+        "stages": {
+          "inspection hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "onCovered": {
+          "insufficient": 144
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          },
+          "withheld": {
+            "correct": 288,
+            "total": 288,
+            "outcomes": {
+              "insufficient": 288
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "net": {
+        "positive": 1440,
+        "negative": 0,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 1440,
+        "positiveAbstain": 1440,
+        "rank": {
+          "0": 1440
+        },
+        "shortlistFull": 1440,
+        "nonempty": 1440,
+        "stages": {
+          "inspection hold": 1440
+        },
+        "inspection": {
+          "insufficient": 1440
+        },
+        "onCovered": {
+          "insufficient": 1440
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 1440,
+            "outcomes": {
+              "insufficient": 1440
+            }
+          },
+          "withheld": {
+            "correct": 1440,
+            "total": 1440,
+            "outcomes": {
+              "insufficient": 1440
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": null,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "missing original": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "shortlistFull": 0,
+        "nonempty": 144,
+        "stages": {
+          "unsupported hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 144,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          }
+        },
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0,
+          "shortlistCoverage": null
+        }
+      },
+      "revised consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "shortlistFull": 144,
+        "nonempty": 144,
+        "stages": {
+          "inspection hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "onCovered": {
+          "insufficient": 144
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          },
+          "withheld": {
+            "correct": 432,
+            "total": 432,
+            "outcomes": {
+              "insufficient": 432
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "missing rate": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "shortlistFull": 0,
+        "nonempty": 144,
+        "stages": {
+          "unsupported hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 144,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          }
+        },
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0,
+          "shortlistCoverage": null
+        }
+      },
+      "missing conversion after usage": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "shortlistFull": 0,
+        "nonempty": 144,
+        "stages": {
+          "unsupported hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 144,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          }
+        },
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0,
+          "shortlistCoverage": null
+        }
+      },
+      "exchange": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "shortlistFull": 144,
+        "nonempty": 144,
+        "stages": {
+          "inspection hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "onCovered": {
+          "insufficient": 144
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          },
+          "withheld": {
+            "correct": 288,
+            "total": 288,
+            "outcomes": {
+              "insufficient": 288
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "absent annex": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "shortlistFull": 0,
+        "nonempty": 144,
+        "stages": {
+          "unsupported hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 144,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          }
+        },
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0,
+          "shortlistCoverage": null
+        }
+      },
+      "conflicting balances": {
+        "positive": 0,
+        "negative": 144,
+        "multi": 0,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 0,
+        "shortlistFull": 0,
+        "nonempty": 144,
+        "stages": {
+          "unsupported hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "probes": {
+          "unsupported": {
+            "correct": 144,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          }
+        },
+        "rates": {
+          "recall": null,
+          "mrr": null,
+          "multi": null,
+          "falseHits": 0,
+          "shortlistCoverage": null
+        }
+      },
+      "converted consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "shortlistFull": 144,
+        "nonempty": 144,
+        "stages": {
+          "inspection hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "onCovered": {
+          "insufficient": 144
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          },
+          "withheld": {
+            "correct": 432,
+            "total": 432,
+            "outcomes": {
+              "insufficient": 432
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      },
+      "consumption": {
+        "positive": 144,
+        "negative": 0,
+        "multi": 144,
+        "complete": 0,
+        "full": 0,
+        "recall": 0,
+        "sixths": 0,
+        "falseHits": 0,
+        "citations": 0,
+        "abstain": 144,
+        "positiveAbstain": 144,
+        "rank": {
+          "0": 144
+        },
+        "shortlistFull": 144,
+        "nonempty": 144,
+        "stages": {
+          "inspection hold": 144
+        },
+        "inspection": {
+          "insufficient": 144
+        },
+        "onCovered": {
+          "insufficient": 144
+        },
+        "probes": {
+          "sufficient": {
+            "correct": 0,
+            "total": 144,
+            "outcomes": {
+              "insufficient": 144
+            }
+          },
+          "withheld": {
+            "correct": 288,
+            "total": 288,
+            "outcomes": {
+              "insufficient": 288
+            }
+          }
+        },
+        "rates": {
+          "recall": 0,
+          "mrr": 0,
+          "multi": 0,
+          "falseHits": null,
+          "shortlistCoverage": 1
+        }
+      }
+    },
+    "comparison": {
+      "serious": [
+        {
+          "topic": "rail carriage",
+          "metric": "recall",
+          "n": 60,
+          "loss": 42
+        },
+        {
+          "topic": "theater lighting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "canal irrigation",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "solar installation",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "kiln firing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "sound mastering",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "textile dyeing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "seed banking",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "railway catering",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "elevator maintenance",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "sign mounting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "book binding",
+          "metric": "recall",
+          "n": 60,
+          "loss": 41
+        },
+        {
+          "topic": "museum guiding",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "locker access",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "costume fitting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "reef monitoring",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "boat lifting",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "clock calibration",
+          "metric": "recall",
+          "n": 60,
+          "loss": 46
+        },
+        {
+          "topic": "glass etching",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "survey drone hire",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "snow clearance",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "vineyard care",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "stage rehearsal",
+          "metric": "recall",
+          "n": 60,
+          "loss": 42
+        },
+        {
+          "topic": "brewing equipment wash",
+          "metric": "recall",
+          "n": 60,
+          "loss": 47
+        },
+        {
+          "topic": "gallery display",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "map digitization",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "orchard pruning",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "tunnel tolls",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "harbor berthing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 44
+        },
+        {
+          "topic": "hive rental",
+          "metric": "recall",
+          "n": 60,
+          "loss": 41
+        },
+        {
+          "topic": "pottery glazing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "film processing",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "rowing instruction",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "recycling pickup",
+          "metric": "recall",
+          "n": 60,
+          "loss": 45
+        },
+        {
+          "topic": "piano tuning",
+          "metric": "recall",
+          "n": 60,
+          "loss": 43
+        },
+        {
+          "topic": "observatory access",
+          "metric": "recall",
+          "n": 60,
+          "loss": 42
+        }
+      ],
+      "small": [],
+      "gates": {
+        "recall": false,
+        "paired": false,
+        "mrr": false,
+        "multi": false,
+        "unsupported": true,
+        "families": false,
+        "integrity": true
+      },
+      "pairedDifferences": {
+        "recall": {
+          "difference": -0.7291666666666666,
+          "interval95": [
+            -0.736111111111111,
+            -0.7222222222222219
+          ]
+        },
+        "mrr": {
+          "difference": -0.5567129629629629,
+          "interval95": [
+            -0.5657407407407409,
+            -0.5479166666666666
+          ]
+        },
+        "multi": {
+          "difference": -0.1375,
+          "interval95": [
+            -0.15833333333333335,
+            -0.11666666666666667
+          ]
+        },
+        "falseHits": {
+          "difference": -0.7902777777777777,
+          "interval95": [
+            -0.7972222222222227,
+            -0.7833333333333335
+          ]
+        }
+      }
+    }
+  },
+  "eligibleForReview": false
+}
