@@ -1,5 +1,7 @@
 # ScopeLedger RC7 · Recover supported answers
 
+[Next Captain — resume checkpoint 15](../../../CAPTAIN_HANDOVER.md)
+
 [Candidate 1 handoff, stage results and historical limitations](diagnostics/README.md) · Independent evaluation pending.
 
 RC6 missed all 2,160 supported questions before inspection. A zero false-hit rate from universal abstention is unacceptable. RC7 must measure how often relevant evidence reaches inspection, how often the inspector recognizes sufficient evidence and what the final retriever actually returns.
