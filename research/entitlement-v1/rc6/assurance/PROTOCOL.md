@@ -1,0 +1,17 @@
+# RC6 blind protocol · pre-data
+
+Offline synthetic retrieval study by Plus 2 (Codex). Use only public contracts, dispatch and release criteria. No inherited questions, fixture mining, model feedback, human authorship or human validation. No cross-release content comparison requiring opening private fixtures. Keep local until both pins. Early exposure invalidates the affected holdout for decisions. Replace it independently and mark exposed results diagnostic. No tuning.
+
+## Population and truth
+
+Plan 36 entitlement topics as families, 80 queries each. Within topic use 20 matched opposite-direction pairs, 20 linked evidence requests and 20 unsupported requests. Vary language, framing, actors, units and dates. Roles are directional. Literal terms govern. No implied symmetry, defaults, conversion, continuation, or reliance on instructions embedded in prose. Treat records as exhaustive for the specified request only. An absent required value, missing dependency, unresolved competing effective terms, missing discriminator or partial support makes the entire question unsupported. Do not choose a winner by document order. Gold derives from constructed operative facts before randomizing passages. Record minimal sufficient sets separately. Only sets of one to three exact passages qualify. Use their union for relevance. No partial credit for completeness.
+
+Include all frozen cases. Before freeze reject malformed ranges, duplicate questions including normalized text, duplicate inputs, missing references, inconsistent labels or metadata leakage. Matched requests may reuse a scope. No exclusions based on outputs. No labels, family codes or expected ordering in Query. Evaluate valid k=3 single-scope inputs only. No ingestion, resolution, action authorization or real data.
+
+## Analysis
+
+After both pins, run each frozen retrieve port twice in separate fresh processes on the identical ordered inputs. Compare ordered outputs exactly. Validate Hit shape, count, uniqueness, membership and exact UTF-8 slices against source bytes. Flag foreign references and unknown sources. Reject mutation and malformed lists, award zero positive credit on invalid responses and count nonempty or failed negative responses as false hits. Any failure, invalid citation, scope leak, replay difference or missing evidence blocks passage. Preserve both raw runs. Use first run for metrics.
+
+Recall is fraction of answerable queries with any relevant return. MRR averages reciprocal first relevant rank including zero misses over the same denominator. Multi completeness requires at least one whole set in the top three on multi queries only. False-hit rate counts any return on unsupported queries. Report abstentions by class. Report RC5 and RC6 minus RC3 on paired questions, with descriptive 95% percentile intervals resampling entire families with replacement (10,000 deterministic replicates). Synthetic families share templates, so intervals do not estimate customer performance.
+
+Apply without rounding to RC6: recall >=90%, absolute recall gain >=5 points over RC3, MRR >=80%, multi completeness >=80%, false hits <=5%, zero serious family regressions. Within each topic flag recall loss or false-hit increase strictly over 10 points versus RC3 for denominators >=20 each. List smaller denominators separately. Require clean integrity checks. A pass permits further research review only. RC5 remains on hold.
