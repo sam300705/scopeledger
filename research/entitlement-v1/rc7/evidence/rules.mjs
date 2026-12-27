@@ -1,6 +1,6 @@
 import {hold,unclear} from './wire.mjs';
 import {change,chain} from './timeline.mjs';
-import {question,parse,norm,unsafe,duration} from './language.mjs';
+import {question,parse,statements,norm,unsafe,duration} from './language.mjs';
 
 export const group=rows=>new Set(rows.map(f=>f.p));
 export const differs=(rows,key)=>new Set(rows.map(key)).size>1;
@@ -51,20 +51,29 @@ export function requirements(text,pool) {
   const q=question(text);
   if (!q || unsafe(text)) return hold('UNSUPPORTED_QUERY');
   if (q.ref) q.ref=text.match(/[A-Za-z0-9_-]+@[A-Za-z0-9_-]+/)?.[0];
-  const rows=[];
+  const actor=q.a && new RegExp(String.raw`(?<![\p{L}\p{N}_-])`+q.a+String.raw`(?![\p{L}\p{N}_-])`,'u');
+  const rows=[], stale=new Set();
   for (const p of pool) {
     if (unsafe(p.text)) continue;
-    for (const line of p.text.split(/[\r\n]+|(?<=[.!?])\s+/u)) {
-      if (!line.trim() || line.length>1024) continue;
+    for (const line of statements(p.text)) {
+      if (!line.trim()) continue;
+      if (line.length>1024) {
+        if (!actor || actor.test(norm(line))) return hold('UNSUPPORTED_LENGTH');
+        continue;
+      }
       const f=parse(line)??change(line);
       if (f) rows.push({...f,p});
       else {
         const lower=norm(line);
-        const related=q.a && lower.includes(q.a);
         const risky=/\b(?:supersedes?|amendment|amended|revoked|void|withdrawn|expired|replaces?|overrides?|except|unless|forbidden|prohibited|barred|denied|cannot|not|no longer|cancelled)\b/u;
-        if (related && risky.test(lower)) return unclear('UNRESOLVED_CLAUSE');
+        if (/\b(?:supersede[sd]?|replace[sd]?|revoked?|expired|withdrawn)\b/u.test(lower))
+          for (const id of line.match(/[A-Za-z0-9_-]+@[A-Za-z0-9_-]+/g)??[]) stale.add(id);
+        if (actor?.test(lower) && risky.test(lower)) return unclear('UNRESOLVED_CLAUSE');
       }
     }
   }
-  return assess(q,rows);
+  const needed=assess(q,rows);
+  if (!needed.status && needed.some(set=>[...set].some(p=>stale.has(p.id+'@'+p.revision))))
+    return unclear('SUPERSEDED_TERMS');
+  return needed;
 }

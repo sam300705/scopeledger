@@ -66,6 +66,7 @@ const questions=grammar([
   ['permission',':a (?:peut-il|peut-elle|peut|puede) '+tail],
   ['permission','(?:can|may) :x be :v by :a(?: :dir :b)?'],
   ['permission','(?:can|may) :x be :v :dir :b by :a'],
+  ['grant','what (?:is the |is )?:u (?:limit|allowance) for :a'+date],
   ['grant','how many :u (?:does|can) :a (?:have|get|receive|use)'+date],
   ['grant','how many :u (?:are |were )?(?:included for|granted to|allocated to|available to) :a'+date],
   ['grant','(?:cuántas|cuántos) :u (?:tiene|recibe) :a'+date],
@@ -74,12 +75,14 @@ const questions=grammar([
   ['grant','what is the (?:allowance|grant|limit) for :a'+date],
   ['rate','(?:how many|cuántas|cuántos|combien de) :t (?:per|in a|are in a|por|par) :u'],
   ['rate',"combien d':t par :u"],
+  ['rate','how many :t (?:make up|equal|are in) (?:one|1) :u'],
   ['rate','what is the (?:conversion )?rate (?:from|for) :u to :t'],
   ['conversion','(?:convert|convierte|convertir) :n :u (?:to|into|a|en) :t'],
   ['conversion','how many :t (?:are there in|in|are in|is) :n :u'],
   ['conversion',"convert :a's :u (?:to|into) :t"],
   ['price',"what is :a's hourly rate"],
   ['price','what is the hourly rate for :a'],
+  ['cancel','what (?:are the cancellation terms|is the cancellation policy) for :a'],
   ['cancel','(?:can|may|puede) :a (?:cancel|cancelar)(?: the)?(?: :x)?'],
   ['cancel',':a (?:peut|peut-il|peut-elle) annuler(?: :x)?'],
   ['notice','how much notice (?:must|does) :a give to cancel'],
@@ -93,6 +96,9 @@ const questions=grammar([
   ['remaining','combien de :u reste-t-il à :a'+date]
 ]);
 const facts=grammar([
+  ['rate','(?:conversion rate: )?(?:1|one|each) :u (?:corresponds to|converts to|is equivalent to) :n :t'],
+  ['rate','(?:conversion rate: )?(?:1|one|each|un|une|una) :u (?:equals|is|=|equivale a|vaut|équivaut à) :n :t'],
+  ['rate','(?:conversion rate: )?:n :t (?:per|por|par) :u'],
   ['permission',':a :mode '+tail],
   ['permission',':sign :a '+tail],
   ['permission',':x :mode be :v by :a(?: :dir :b)?'],
@@ -103,20 +109,19 @@ const facts=grammar([
   ['identity',':a (?:means|is identified as|is also known as) :b'],
   ['grant',':a (?:has|gets|receives|is granted|was granted|is entitled to|is allocated|tiene|recibe|a droit à|dispose de|a) :n :u'+when],
   ['grant',':n :u (?:are|were) (?:granted|allocated) to :a'+when],
-  ['grant','(?:grant|base grant|allowance|limit)(?: for)? :a:? :n :u'+when],
+  ['grant',":a's (?:allowance|limit|grant) is :n :u"+when],
+  ['grant','(?:grant for|base grant for|allowance for|limit for) :a:? :n :u'+when],
   ['grant',':a \\| :n \\| :u(?: \\| :d)?'],
   ['grant',':a \\| :n :u(?: \\| :d)?'],
   ['unitless',':a (?:has|receives|is granted|tiene|a) :n'],
-  ['rate','(?:conversion rate: )?(?:1|one|each|un|une) :u (?:equals|is|=|equivale a|vaut|équivaut à) :n :t'],
-  ['rate','(?:conversion rate: )?:n :t (?:per|por|par) :u'],
   ['price',":a charges :n (?<currency>usd|eur|gbp|cad|aud|inr) per hour"],
   ['price',":a's hourly rate is :n (?<currency>usd|eur|gbp|cad|aud|inr)"],
   ['cancel',":a :mode (?:cancel|cancelar|annuler)(?: the)?(?: :x)? with :n :u(?:')? notice"],
   ['cancel',':a :mode (?:cancel|cancelar|annuler)(?: the)?(?: :x)?'],
   ['notice',':a must give :n :u (?:of )?notice to cancel'],
-  ['notice','cancellation (?:requires|notice for :a:) :n :u(?: notice)?'],
+  ['notice','cancellation notice for :a: :n :u'],
   ['notice',':a debe dar :n :u de aviso para cancelar'],
-  ['notice','préavis pour :a :? ?:n :u'],
+  ['notice','préavis pour :a ?: :n :u'],
   ['silent','cancellation (?:terms )?for :a (?:is |are )?(?:unspecified|not specified|unknown|silent)']
 ]);
 export const question=s=>questions(norm(s));
@@ -125,4 +130,32 @@ export function parse(s) {
   const f=facts(line);
   if (f?.kind==='permission' && f.b && !f.dir) f.dir='to';
   return f;
+}
+
+// A recognized header overrides the default positional table grammar.
+const headers=dict(['actor sender party from','recipient receiver destination to','action verb',
+  'asset object item','decision permission status','amount quantity','unit units','date effective']);
+export function* statements(text) {
+  let columns;
+  for (const line of text.split(/[\r\n]+|(?<=[.!?])\s+/u)) {
+    if (!line.trim()) continue;
+    if (!/[|\t]/.test(line)) {
+      columns=undefined;
+      yield line;
+      continue;
+    }
+    const cells=line.trim().replace(/^\||\|$/g,'').split(/[|\t]/).map(s=>s.trim());
+    const keys=cells.map(s=>headers.get(norm(s)));
+    if (keys.filter(Boolean).length>=2 && (keys.includes('action')||keys.includes('amount'))) {
+      columns=keys;
+      continue;
+    }
+    if (!columns) { yield line; continue; }
+    if (columns.length!==cells.length || columns.includes(undefined) ||
+        new Set(columns).size!==columns.length || cells.some(s=>!s)) continue;
+    const row=Object.fromEntries(columns.map((k,i)=>[k,cells[i]]));
+    const order=row.action ? ['actor','action','asset',...(row.recipient?['recipient']:[]),'decision']
+      : ['actor','amount','unit',...(row.date?['date']:[])];
+    if (order.length===cells.length && order.every(k=>row[k])) yield order.map(k=>row[k]).join(' | ');
+  }
 }
