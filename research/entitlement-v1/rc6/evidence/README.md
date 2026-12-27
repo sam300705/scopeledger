@@ -13,3 +13,17 @@ Use full English clauses, one per line with optional period. Match names and ass
 Examples include “Can Autumn send draft files to Kei?” with “Autumn may send draft files to Kei.” and “How many hours does Lin have?” with “Lin has 5 hours.” An untyped allowance question requires a unique dimension. “How many hours per day?” and “Convert 2 days to hours?” require an explicit positive directional rule such as “1 day equals 7 hours.” A conversion of Lin’s days requires the rule plus a days grant to Lin. Hourly price questions require a stated price and currency. No arithmetic, reciprocal or cross-currency assumptions. Cancellation permission requires an explicit modal statement, while notice questions require a stated duration.
 
 Semantic holds include REVERSED_ACTORS, ACTOR_MISMATCH, MISSING_PERMISSION, MISSING_GRANT, UNIT_MISMATCH, MISSING_RATE, MISSING_CANCELLATION, MISSING_NOTICE, UNSUPPORTED_QUERY and UNSUPPORTED_EVIDENCE. CONFLICTING_IDENTITY, AMBIGUOUS_UNIT and OPPOSED_TERMS require disambiguation. INVALID_INPUT is the generic defensive exception boundary. Each passage must fit the local 8,192 UTF-16 code unit analysis budget.
+
+## Dated evidence chains
+
+For “How many rounds remain for Morgan as of 2026-03-01 after amendment Change@v2?” supply these ranked passages with their exact IDs and revisions.
+
+| Source | Literal evidence |
+|---|---|
+| Base@v1 | Morgan is granted 8 rounds effective 2026-01-01. |
+| Change@v2 | Amendment adds 2 rounds to Base@v1 for Morgan effective 2026-02-01. |
+| Ledger@r1 | Morgan has consumed 7 rounds under Change@v2 through 2026-03-01. |
+
+A dated “How many rounds are granted to Morgan as of 2026-03-01?” needs the first two. The named amendment suffix is optional. An explicit replacement can read “Supersedes Base@v1 with 5 rounds for Morgan effective 2026-02-12.” Dates are real ISO calendar days, inclusive. Require one active base and strictly increasing explicit links, never lexical revision priority. Future changes do not participate. All current links must be ranked. Consumption is an asserted cumulative total through that day against the active reference. An explicit zero is acceptable. No arithmetic or authority checks occur here.
+
+MISSING_DATE and INVALID_DATE hold unavailable or invalid dates. MISSING_AMENDMENT, SUPERSEDED_TERMS, STALE_CONSUMPTION and MISSING_CONSUMPTION hold incomplete chains. MULTIPLE_BASES, BRANCHED_AMENDMENT, CYCLIC_AMENDMENT, AMBIGUOUS_ORDER, UNLINKED_AMENDMENT and CONFLICTING_REVISION require clarification. A query or ranked source containing directive markers gives UNTRUSTED_TEXT. Other unrecognized ranked lines also block. Never execute evidence.

@@ -4,7 +4,7 @@ const name = word+'(?: '+word+'){0,2}';
 const unit = 'hours?|days?|minutes?|rounds?|revisions?|credits?|seats?|copies|copy|weeks?|months?|pages?|edits?|units?';
 const number = '(?:0|[1-9][0-9]{0,11})(?:[.][0-9]{1,6})?';
 const verb = 'use|edit|view|share|approve|publish|copy|export|send|deliver|transfer|license|download|print|modify|access|receive|review|sell|distribute|reproduce|display|sign|upload|request|change|delete';
-const slots = {actor:name, party:name, asset:name+"?", action:verb, unit, from:unit, to:unit,
+const slots = {actor:name+"?", party:name, asset:name+"?", action:verb, unit, from:unit, to:unit,
   amount:number, price:number, currency:'USD|GBP|EUR|CAD|AUD|JPY|INR',
   mode:'may not|must not|cannot|can|may|is allowed to|is forbidden to',
   sign:'allow|deny', direction:'to|from|for|with|by',
