@@ -1,0 +1,9 @@
+# Plus 1 · Independent evidence-set inspector · 15 units
+
+Start research/sl-rc8-p1 at the exact dispatch pin in the Captain handover. Confirm its parent is the RC7 audit. Work only under research/entitlement-v1/rc8/inspector/. Read the shared README, contracts.d.ts and validate.mjs. No candidate or benchmark dependency.
+
+1. **3 units.** Build original, matched synthetic positive and negative controls for the four languages and both pool sizes. Capture independently phrased questions and sources. Include one-, two- and three-source decisions. Preserve byte-exact evidence. Record authorship and limitations.
+2. **4 units.** Export synchronous inspect(query, proposed) in index.mjs. Resolve role direction, subject, time, unit, requested operation and modality independently. Support unseen constructions through semantic alignment. Document offline dependencies and license. Never approve from similarity alone.
+3. **4 units.** Bind all required facts to the proposed citations. Check conflicts and precedence against the full authorized pool. Suppress when a link, amount, conversion, approval or effective date is unresolved. Return typed decisions and explicit failure reasons. Reject omitted or extraneous support and empty lists.
+4. **3 units.** Test permutations, paraphrases, omitted facts, contradictory evidence outside proposals, drafts, quotations, injection text, malformed citations, mutation and cross-scope reuse. Measure complete-set acceptance and false approvals by stratum against README thresholds. Test 500 passages.
+5. **1 unit.** Provide bash inspector/verify.sh from rc8, test fixtures, results, reproducible setup, hashes and STATUS.md. Verify changed paths from dispatch, commit, push your assigned branch when activated and verify SHA. Return the pin and unresolved issues to Captain only. Never access assurance or modify shared files.
