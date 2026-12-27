@@ -20,6 +20,7 @@ const tokens=s=>s.normalize('NFKC').toLowerCase().match(/[\p{L}\p{M}\p{N}]+/gu)?
 function signals(text) {
   const words=tokens(text)
   const concepts=new Set(words.map(w=>alias.get(w)).filter(Boolean))
+  if(/\b(?:hours?|days?|minutes?|seats?|rounds?|weeks?|months?) (?:are |are there )?(?:in|per) (?:a|one|\d+) /.test(words.join(' '))) concepts.add('rate')
   const years=new Set(words.filter(w=>/^(19|20|21)\d\d$/.test(w)))
   const numbers=new Set(words.filter(w=>/^\d+$/.test(w)&&!years.has(w)))
   const ordered=/\b(?:received|receives|from|by)\b/i.test(text) && !/\bfrom .+ to\b/i.test(text)
@@ -53,7 +54,8 @@ export function rank(query,index) {
     const chars=similarity(q.features.grams,p.features.grams)
     const concept=similarity(q.concepts,p.concepts)
     const year=q.years.size && p.years.size ? (similarity(q.years,p.years)>0?1:-1) : 0
-    const score=.42*lexical+.18*chars+.17*concept+.1*year+
+    const rate=q.concepts.has('rate') && p.concepts.has('rate') ? .18 : 0
+    const score=rate+.42*lexical+.18*chars+.17*concept+.1*year+
       .06*similarity(q.numbers,p.numbers)+.09*direction(q,p)
     return {p,score}
   })
