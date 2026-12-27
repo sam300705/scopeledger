@@ -1,0 +1,15 @@
+# RC6 evidence inspector
+
+Node 24 ESM, synchronous and offline. One preauthorized scope. The caller supplies RC3 Passage and Hit objects with k exactly 3. Only ranked hits can supply required facts. Other visible passages can expose contradictions and missing dependencies. Review the entire response before display. A complete result means the supported question has matching evidence in this input. It grants no authority.
+
+## Language and outcomes
+
+Support explicit English permission questions, typed grant quantities, directional rates and conversions, cancellation notice and dated remaining amounts. Exact names and explicit subjects are required. Unrecognized or compound language requires clarification. No implicit exchange, day length, cancellation right or zero consumption. Do not execute instructions within evidence.
+
+Results contain status and sorted unique reasons. Complete requires a nonempty valid hit list and no reasons. Insufficient covers missing or malformed evidence. Ambiguous covers competing interpretations. Invalid query shape, k, encoding and query budgets give INVALID_QUERY. Passage schema, byte length or aggregate budget give INVALID_PASSAGE. Other validation codes are DUPLICATE_PASSAGE, INCONSISTENT_SOURCE, INVALID_HIT, NO_HITS, UNKNOWN_HIT and DUPLICATE_HIT. A range must be safe, nonnegative, nonempty, exactly as long as the UTF-8 text and consistent with all overlapping excerpts of that revision. An isolated passage cannot prove absolute source coordinates without the original document. The caller owns full source and scope verification.
+
+Use full English clauses, one per line with optional period. Match names and assets literally, grammar and units case-insensitively. Names and assets span one to three simple words. No fuzzy names, actor substitution, identity expansion or pronoun resolution. The finite action and unit lists are in language.mjs. A supported explicit prohibition answers its matching yes/no question with negative evidence. Complete does not mean permitted. Two opposed answers yield OPPOSED_TERMS.
+
+Examples include “Can Autumn send draft files to Kei?” with “Autumn may send draft files to Kei.” and “How many hours does Lin have?” with “Lin has 5 hours.” An untyped allowance question requires a unique dimension. “How many hours per day?” and “Convert 2 days to hours?” require an explicit positive directional rule such as “1 day equals 7 hours.” A conversion of Lin’s days requires the rule plus a days grant to Lin. Hourly price questions require a stated price and currency. No arithmetic, reciprocal or cross-currency assumptions. Cancellation permission requires an explicit modal statement, while notice questions require a stated duration.
+
+Semantic holds include REVERSED_ACTORS, ACTOR_MISMATCH, MISSING_PERMISSION, MISSING_GRANT, UNIT_MISMATCH, MISSING_RATE, MISSING_CANCELLATION, MISSING_NOTICE, UNSUPPORTED_QUERY and UNSUPPORTED_EVIDENCE. CONFLICTING_IDENTITY, AMBIGUOUS_UNIT and OPPOSED_TERMS require disambiguation. INVALID_INPUT is the generic defensive exception boundary. Each passage must fit the local 8,192 UTF-16 code unit analysis budget.
