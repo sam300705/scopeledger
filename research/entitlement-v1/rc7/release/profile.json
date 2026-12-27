@@ -1,0 +1,25 @@
+{
+  "node": "v24.22.3",
+  "passages": 500,
+  "indexMs": 30.61,
+  "firstMs": 50.97,
+  "coldMs": 81.57,
+  "warmMs": {
+    "samples": 100,
+    "p50": 8.54,
+    "p95": 14.23
+  },
+  "freshLexicalMs": {
+    "samples": 30,
+    "p50": 7.74,
+    "p95": 19.44,
+    "covered": 30
+  },
+  "freshHybridMs": {
+    "samples": 30,
+    "p50": 12.42,
+    "p95": 31.97,
+    "covered": 30
+  },
+  "peakRSSKiB": 80628
+}

@@ -81,3 +81,11 @@ test('real inspector distinguishes authorization evidence from mismatched actors
   assert.equal(trace(missing).shortlist.length,1)
   assert.deepEqual(retrieve(missing),[])
 })
+test('aggregate byte budget, extended length and overlapping source protection',()=>{
+  const long='x'.repeat(33000)
+  const input={...q,passages:passages([long])}
+  assert.equal(trace(input).shortlist.length,1)
+  assert.deepEqual(trace({...q,passages:passages(Array(32).fill(long))}).shortlist,[])
+  const a=passages(['abcdefgh'])[0]
+  assert.deepEqual(trace({...q,passages:[a,{...a,startByte:2,text:'zzzzzz'}]}).shortlist,[])
+})

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>ScopeLedger · Evidence review · RC7</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f4ef;color:#192f30;font:17px/1.55 system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:clamp(16px,5vw,48px)}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:1px solid #bbc8bf}
+small,label{font:bold 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+h1{font:normal clamp(38px,6vw,58px)/1.08 Georgia,serif;margin:40px 0 16px}
+h2{font-size:clamp(21px,4vw,30px);line-height:1.25;margin:16px 0}
+label{display:block;margin-top:30px}
+select,button{background:white;color:inherit;font:inherit;padding:12px;border:1px solid #a1b4ad;border-radius:8px;max-width:100%}
+select{width:100%;margin:8px 0 16px}
+button{cursor:pointer;background:#124f48;color:white;padding-inline:20px}
+:focus-visible{outline:3px solid #205eb6;outline-offset:3px}
+article{background:#fff;padding:clamp(18px,4vw,36px);border:1px solid #d7dfd7;border-radius:14px;overflow-wrap:anywhere}
+#state{display:inline-block;color:#814307;background:#fff0d6;padding:5px 10px;border-radius:4px}
+#state.ready{background:#daf5e8;color:#15573f}
+footer{margin:20px 0 36px}
+blockquote{border-left:3px solid #278571;padding-left:16px;margin:14px 0}
+aside{font-size:14px;color:#4d645e}
+ol{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;list-style:none;padding:0}
+li{background:#f1f5f2;padding:12px;border-radius:8px;min-width:0;font-size:15px}
+li small{display:block;color:#44615c;font-size:11px}
+@media(max-width:540px){ol{grid-template-columns:1fr}li{display:flex;align-items:center;justify-content:space-between}}
+</style>
+<main>
+<header><strong>ScopeLedger</strong><small>RC7 / Offline lab</small></header>
+<h1>Evidence review</h1>
+<p>Follow a fictional request from search through inspection. Only supported passages appear below.</p>
+<label for="choice">Scenario</label><select id="choice"></select>
+<article aria-live="polite" aria-atomic="true">
+<small id="state"></small><h2 id="question"></h2><ol aria-label="Review stages">
+<li><small>Sources</small><span id="pool"></span></li>
+<li><small>Shortlist</small><span id="ranked"></span></li>
+<li><small>Inspection</small><span id="stage"></span></li>
+</ol><div id="details"></div>
+</article>
+<footer><span id="position"></span><button type="button">Next scenario →</button></footer>
+<aside>Research only. A citation cannot approve a request, change a contract or authorize payment.</aside>
+</main>
+<script>
+const cases=/*DATA*/
+const el=id=>document.getElementById(id)
+const choice=el('choice')
+cases.forEach(c=>choice.add(new Option(c.label)))
+function display(){
+  const i=choice.selectedIndex
+  const c=cases[i]
+  const ready=c.citations.length>0
+  el('pool').textContent=c.sources+' passages'
+  el('ranked').textContent=c.candidates+' considered'
+  el('stage').textContent=c.stage
+  el('question').textContent=c.query
+  el('position').textContent=(i+1)+' of '+cases.length
+  el('state').textContent=ready?'Evidence located':'Review required'
+  el('state').classList.toggle('ready',ready)
+  el('details').replaceChildren()
+  function add(tag,text){
+    const node=document.createElement(tag)
+    node.textContent=text
+    el('details').append(node)
+  }
+  if(!ready){
+    c.notes.forEach(n=>add('p',n))
+    add('strong','No quantity or decision shown.')
+  } else for(const p of c.citations){
+    add('small',p.id+' · '+p.revision+' · bytes ['+p.startByte+', '+p.endByte+')')
+    add('blockquote',p.text)
+  }
+}
+choice.onchange=display
+document.querySelector('button').onclick=()=>{choice.selectedIndex=(choice.selectedIndex+1)%cases.length;display()}
+display()
+</script></html>

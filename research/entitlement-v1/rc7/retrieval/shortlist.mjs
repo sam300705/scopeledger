@@ -1,5 +1,6 @@
 import {features,similarity} from './lexical.mjs'
-import {snapshot,validateQuery,key} from '../../rc6/retrieval/input.mjs'
+import {snapshot} from './scope.mjs'
+import {validateQuery,key} from '../../rc6/retrieval/input.mjs'
 
 // Dictionary expansion affects ranking only. It cannot certify evidence.
 const groups=[

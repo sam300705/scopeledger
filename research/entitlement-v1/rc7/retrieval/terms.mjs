@@ -1,5 +1,6 @@
 // Directed annual allowances. Keep issuer, recipient, year, service and unit
 // independent. A matching reverse-direction fact cannot supply the grant.
+import {annualQuery,yearTerms} from './annual.mjs'
 import {norm,unsafe} from '../evidence/language.mjs'
 import {key} from '../../rc6/retrieval/input.mjs'
 
@@ -23,14 +24,14 @@ function parseStatement(s) {
 }
 
 export function annual(query,shortlist) {
-  const q=parseQuestion(norm(query.query))
+  const q=annualQuery(norm(query.query))??parseQuestion(norm(query.query))
   if(!q) return null
   const amounts=new Set(),keys=new Set()
   for(const p of query.passages) {
     if(unsafe(p.text)) continue
     const s=norm(p.text)
     if(s.length>1024) continue
-    const f=parseStatement(s)
+    const f=yearTerms(s)??parseStatement(s)
     if(!f && [q.issuer,q.recipient,q.year,q.service].every(x=>s.includes(x)))
       return {status:'ambiguous',selected:[],reasons:['UNRESOLVED_TERMS']}
     if(f && Object.keys(q).every(k=>q[k]===f[k])) {

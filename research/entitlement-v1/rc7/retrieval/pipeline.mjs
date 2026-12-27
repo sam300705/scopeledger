@@ -1,4 +1,5 @@
-import {fields,key,snapshot,validateQuery,verifySources} from '../../rc6/retrieval/input.mjs'
+import {snapshot,verifySources} from './scope.mjs'
+import {fields,key,validateQuery} from '../../rc6/retrieval/input.mjs'
 import {rank,indexPassages} from './shortlist.mjs'
 
 const empty=code=>({shortlist:[],inspection:null,hits:[],reasons:[code]})
