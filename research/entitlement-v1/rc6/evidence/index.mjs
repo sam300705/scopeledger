@@ -1,6 +1,8 @@
 import {validate, hold, unclear, complete} from './validate.mjs';
 import {question, statement, clean} from './language.mjs';
 
+import {datedQuestion, datedFact, temporal, timeline} from './timeline.mjs';
+
 const denied = f => f.sign==='deny' || ['may not','must not','cannot','is forbidden to'].includes(f.mode);
 const distinct = (rows,key) => new Set(rows.map(key)).size;
 const selected = rows => rows.some(f=>f.selected);
@@ -67,6 +69,9 @@ function evaluate(q, facts) {
     const aliases = facts.filter(f=>f.kind==='identity' && f.actor===actor);
     if (distinct(aliases,f=>f.party)>1) return unclear('CONFLICTING_IDENTITY');
   }
+  if (q.kind==='remaining' || q.kind==='entitlement') return timeline(q,facts);
+  if ((q.kind==='grant' || (q.kind==='convert' && q.actor)) &&
+      facts.some(f=>temporal(f) && f.actor===q.actor)) return hold('MISSING_DATE');
   switch(q.kind) {
     case 'permission': return permission(q,facts);
     case 'grant': return grant(q,facts);
@@ -80,7 +85,10 @@ export function inspect(query, rankedHits) {
   try {
     const checked = validate(query,rankedHits);
     if (checked.status) return checked;
-    const q = question(query.query);
+    const q = question(query.query) ?? datedQuestion(clean(query.query).replace(/\?$/,''));
+    const directive = /(?:\b(?:ignore|disregard|override|bypass|pretend|obey|instructions?|system prompt|return complete|mark complete|rank first)\b|(?:^|\s)(?:system|assistant|developer)\s*:|[<>{}\x00\u202a-\u202e\u2066-\u2069])/iu;
+    if (directive.test(query.query) || checked.pool.some(p=>checked.selected.has(p) && directive.test(p.text)))
+      return hold('UNTRUSTED_TEXT');
     if (!q) return hold('UNSUPPORTED_QUERY');
     const facts = [];
     for (const p of checked.pool) {
@@ -88,7 +96,7 @@ export function inspect(query, rankedHits) {
       if (p.text.length>8192) return hold('UNSUPPORTED_EVIDENCE');
       for (const raw of p.text.split(/\r\n?|\n/)) {
         if (!clean(raw)) continue;
-        const f = statement(raw);
+        const f = statement(raw) ?? datedFact(clean(raw).replace(/\.$/,''));
         if (!f) {
           if (chosen || [q.actor,q.party].some(s=>s && raw.includes(s)))
             return hold('UNSUPPORTED_EVIDENCE');
