@@ -15,3 +15,20 @@ Protocol 51811e4, corpus checkpoint 7fa8b12. From rc6 run `bash assurance/verify
 Unrun pending pin: executable tree, dependency and model verification, two fresh runs per port, real output provenance, scope and replay checks, paired metrics, uncertainty, family regressions, abstentions, release gates and ASSESSMENT.md. No candidate decision. RC5 stays on hold.
 
 After pin verification, from assurance run `node runner.mjs PORT_PATH results/PORT.N.json` with each absolute frozen entry point and a fresh output directory (PORT = rc3, rc5, rc6 and N = 1, 2). Then run `node report.mjs results > results/report.json` and `sha256sum results/*.json > results/SHA256SUMS`. Preserve raw results and add live reproduction checks separately from frozen checks. Do not modify frozen inputs or scoring.
+
+## Candidate 1 independent evaluation
+
+Reverified clean benchmark HEAD 1309a2b36a9d79f1367594fdb65ebf32ac2b5ef8 and bash verify.sh before fetching the supplied pin. No candidate changes, benchmark edits or exclusions. Commands from assurance unless indicated.
+
+```sh
+git fetch --no-tags origin 951405045f0d46ccf28b0c87db0e108b776789b3
+npm_config_cache=/workspace/scratch/npm PIP_CACHE_DIR=/workspace/scratch/pip bash ../../rc5/retrieval/setup.sh
+bash replay.sh results
+bash verify-results.sh
+```
+
+Initial npm default cache was unwritable. Retried acquisition with workspace caches. RC5 archive integrity and embedded tokenizer and quantized model digest checks passed. Linux x64, Node v24.22.3, Python 3.12.14 and setup-pinned wheels. Recomputed RC6 release manifest including Node binary and all listed files, verified evidence tree f7cb8a720214dff8ebbc3070dd9564ffdd232570 against e3c383c05fe5e9947754cc99bdf8148fc7112441. No external RC6 models or packages. Verified RC2 through RC5 unchanged. Used git archive and fresh processes with no network inference. Public RC5 smoke passed.
+
+Diagnostic export initially failed from a nested working directory. Repeated from Git root. Separate reasons.mjs check against unmodified prepare reproduced every RC6 hit list. See verify-results.sh for exact reproduction. Diagnostic counts do not enter scoring.
+
+All six runs completed, 17,280 queries processed. Stored checksums, byte comparisons, frozen report regeneration and independent Python cross-check passed. RC6 passes one of six decision gates. Hold. See ASSESSMENT.md. No changes to frozen files except this append-only status log.

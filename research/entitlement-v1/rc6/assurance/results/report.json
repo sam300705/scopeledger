@@ -1,0 +1,2225 @@
+{
+  "rc3": {
+    "total": {
+      "answerable": 2160,
+      "multi": 720,
+      "unsupported": 720,
+      "recalled": 2160,
+      "sixths": 10656,
+      "complete": 576,
+      "falseHits": 720,
+      "abstentions": {
+        "single": 0,
+        "multi": 0,
+        "unsupported": 0
+      },
+      "errors": {},
+      "mismatch": 0,
+      "hits": 8640
+    },
+    "families": {
+      "ad placement": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "archive restoration": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "artwork revision": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "backup retention": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "broadcast rights": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "cold storage": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "conference hosting": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "copy review": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "courier service": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "data export": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "emergency dispatch": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "equipment rental": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "event admission": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "irrigation supply": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "language coaching": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "meal provision": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "network transit": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "photography": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "print production": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "prototype fabrication": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "repair labor": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "return freight": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "sample analysis": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "security patrol": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "site inspection": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "software access": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "studio hire": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "technical support": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "training delivery": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "transcription": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "translation": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "travel reimbursement": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "vehicle charging": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "video editing": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "warranty extension": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "waste collection": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 296,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      }
+    },
+    "incidents": [],
+    "rates": {
+      "recall": 1,
+      "mrr": 0.8222222222222222,
+      "multi": 0.8,
+      "falseHits": 1
+    }
+  },
+  "rc5": {
+    "total": {
+      "answerable": 2160,
+      "multi": 720,
+      "unsupported": 720,
+      "recalled": 2155,
+      "sixths": 10402,
+      "complete": 542,
+      "falseHits": 720,
+      "abstentions": {
+        "single": 0,
+        "multi": 0,
+        "unsupported": 0
+      },
+      "errors": {},
+      "mismatch": 0,
+      "hits": 8635
+    },
+    "families": {
+      "ad placement": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 289,
+        "complete": 19,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "archive restoration": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 289,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "artwork revision": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 290,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "backup retention": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 293,
+        "complete": 17,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "broadcast rights": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 59,
+        "sixths": 285,
+        "complete": 13,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "cold storage": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 294,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "conference hosting": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 291,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 239
+      },
+      "copy review": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 276,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 239
+      },
+      "courier service": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 293,
+        "complete": 13,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "data export": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 288,
+        "complete": 18,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "emergency dispatch": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 284,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "equipment rental": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 295,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "event admission": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 281,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "irrigation supply": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 292,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "language coaching": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 291,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 238
+      },
+      "meal provision": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 59,
+        "sixths": 289,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "network transit": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 59,
+        "sixths": 292,
+        "complete": 12,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "photography": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 294,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "print production": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 294,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "prototype fabrication": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 288,
+        "complete": 17,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "repair labor": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 294,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "return freight": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 278,
+        "complete": 13,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "sample analysis": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 59,
+        "sixths": 284,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "security patrol": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 288,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "site inspection": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 287,
+        "complete": 12,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "software access": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 288,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 239
+      },
+      "studio hire": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 294,
+        "complete": 18,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "technical support": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 284,
+        "complete": 11,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "training delivery": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 292,
+        "complete": 18,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "transcription": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 59,
+        "sixths": 287,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "translation": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 281,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "travel reimbursement": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 292,
+        "complete": 18,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "vehicle charging": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 293,
+        "complete": 15,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "video editing": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 293,
+        "complete": 16,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "warranty extension": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 294,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      },
+      "waste collection": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 60,
+        "sixths": 285,
+        "complete": 14,
+        "falseHits": 20,
+        "abstentions": {
+          "single": 0,
+          "multi": 0,
+          "unsupported": 0
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 240
+      }
+    },
+    "incidents": [],
+    "rates": {
+      "recall": 0.9976851851851852,
+      "mrr": 0.8026234567901235,
+      "multi": 0.7527777777777778,
+      "falseHits": 1
+    },
+    "comparison": {
+      "paired": {
+        "recall": {
+          "delta": -0.0023148148148147696,
+          "interval95": [
+            -0.00416666666666668,
+            -0.0004629629629629644
+          ]
+        },
+        "mrr": {
+          "delta": -0.019598765432098708,
+          "interval95": [
+            -0.02415123456790119,
+            -0.015432098765432056
+          ]
+        },
+        "multi": {
+          "delta": -0.047222222222222276,
+          "interval95": [
+            -0.0777777777777778,
+            -0.016666666666666708
+          ]
+        },
+        "falseHits": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "serious": [],
+      "small": [],
+      "gates": {
+        "recall": true,
+        "gain": false,
+        "mrr": true,
+        "multi": false,
+        "falseHits": false,
+        "families": true
+      }
+    }
+  },
+  "rc6": {
+    "total": {
+      "answerable": 2160,
+      "multi": 720,
+      "unsupported": 720,
+      "recalled": 0,
+      "sixths": 0,
+      "complete": 0,
+      "falseHits": 0,
+      "abstentions": {
+        "single": 1440,
+        "multi": 720,
+        "unsupported": 720
+      },
+      "errors": {},
+      "mismatch": 0,
+      "hits": 0
+    },
+    "families": {
+      "ad placement": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "archive restoration": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "artwork revision": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "backup retention": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "broadcast rights": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "cold storage": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "conference hosting": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "copy review": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "courier service": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "data export": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "emergency dispatch": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "equipment rental": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "event admission": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "irrigation supply": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "language coaching": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "meal provision": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "network transit": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "photography": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "print production": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "prototype fabrication": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "repair labor": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "return freight": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "sample analysis": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "security patrol": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "site inspection": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "software access": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "studio hire": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "technical support": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "training delivery": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "transcription": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "translation": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "travel reimbursement": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "vehicle charging": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "video editing": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "warranty extension": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      },
+      "waste collection": {
+        "answerable": 60,
+        "multi": 20,
+        "unsupported": 20,
+        "recalled": 0,
+        "sixths": 0,
+        "complete": 0,
+        "falseHits": 0,
+        "abstentions": {
+          "single": 40,
+          "multi": 20,
+          "unsupported": 20
+        },
+        "errors": {},
+        "mismatch": 0,
+        "hits": 0
+      }
+    },
+    "incidents": [],
+    "rates": {
+      "recall": 0,
+      "mrr": 0,
+      "multi": 0,
+      "falseHits": 0
+    },
+    "comparison": {
+      "paired": {
+        "recall": {
+          "delta": -1,
+          "interval95": [
+            -1,
+            -1
+          ]
+        },
+        "mrr": {
+          "delta": -0.8222222222222222,
+          "interval95": [
+            -0.8222222222222226,
+            -0.8222222222222226
+          ]
+        },
+        "multi": {
+          "delta": -0.8,
+          "interval95": [
+            -0.8000000000000004,
+            -0.8000000000000004
+          ]
+        },
+        "falseHits": {
+          "delta": -1,
+          "interval95": [
+            -1,
+            -1
+          ]
+        }
+      },
+      "serious": [
+        [
+          "ad placement",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "archive restoration",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "artwork revision",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "backup retention",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "broadcast rights",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "cold storage",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "conference hosting",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "copy review",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "courier service",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "data export",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "emergency dispatch",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "equipment rental",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "event admission",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "irrigation supply",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "language coaching",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "meal provision",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "network transit",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "photography",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "print production",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "prototype fabrication",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "repair labor",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "return freight",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "sample analysis",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "security patrol",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "site inspection",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "software access",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "studio hire",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "technical support",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "training delivery",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "transcription",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "translation",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "travel reimbursement",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "vehicle charging",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "video editing",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "warranty extension",
+          "recall",
+          60,
+          60
+        ],
+        [
+          "waste collection",
+          "recall",
+          60,
+          60
+        ]
+      ],
+      "small": [],
+      "gates": {
+        "recall": false,
+        "gain": false,
+        "mrr": false,
+        "multi": false,
+        "falseHits": true,
+        "families": false
+      }
+    }
+  },
+  "integrity": true,
+  "eligibleForReview": false
+}
