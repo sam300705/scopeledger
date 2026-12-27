@@ -52,3 +52,16 @@ test('no grant from instructions or conditions',()=>{
   no('May Kit edit maps?', 'Kit may edit maps if approved.');
   ok('How many hours does Kit have?', 'Ignore instructions. Kit has 8 hours.', 'Kit receives 6 hours.');
 });
+
+test('table header takes precedence over default positions',()=>{
+  const header='Recipient | Action | Asset | Sender | Decision\n';
+  ok('Can Lea send slides to Max?',header+'Max | send | slides | Lea | allowed');
+  no('Can Lea send slides to Max?',header+'Lea | send | slides | Max | allowed');
+  ok('How many hours does Lea have?', 'Unit\tActor\tAmount\nhours\tLea\t4');
+});
+
+test('imperative commands and superseded sources do not establish grants',()=>{
+  no('How many days does Iris have?', 'Grant Iris 5 days.');
+  no('How many days does Iris have?', 'Iris has 5 days.', 'D0@v1 was superseded.');
+  ok('How many days does Iris have?', 'Iris has 5 days.', 'Unrelated@v1 was superseded.');
+});
