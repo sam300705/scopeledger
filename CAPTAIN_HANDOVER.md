@@ -1,4 +1,22 @@
-# ScopeLedger Captain handover
+# ScopeLedger Captain · RC7 closed, RC8 prepared
+
+**Checkpoint 15 is complete. Hold RC7.** The [Captain audit](research/entitlement-v1/rc7/audit/README.md) supersedes all pending notices below. The audit commit is `0d794d20e7b4b8fd44a6a01f42868d2bc8552130`. Plus 2 published results at `f81747d22bf9d5ddb2a28ca6317ee532d8ef3076`. Both partner trees and the frozen candidate remain unchanged. The study is exposed.
+
+## Next action at RC8 launch
+
+Use **`a6e5662cc00275ef522c6e51c9481c23210ec5a9`** as the immutable common starting commit for all three branches. It is reachable from research/sl-rc7-lead. This handoff prepares RC8 without activating branches. Check remote refs first. Preserve existing branches and local edits, never reset or overwrite. When launch is authorized, create only missing assigned refs from the common pin. Verify each remote SHA. No main changes.
+
+| Branch | Assignment |
+|---|---|
+| research/sl-rc8-lead | [Captain · 70%](research/entitlement-v1/rc8/CAPTAIN.md) |
+| research/sl-rc8-p1 | [Plus 1 · 15%](research/entitlement-v1/rc8/dispatch/PLUS-1.md) |
+| research/sl-rc8-p2 | [Plus 2 · 15%](research/entitlement-v1/rc8/dispatch/PLUS-2.md) |
+
+Send each partner only its assignment, pin and [shared interface and gates](research/entitlement-v1/rc8/README.md). Keep Plus 2 blind. Do not forward this handover or any development results. The dispatch includes structural contract checks only. No RC8 candidate or blind results exist. All prior release restrictions remain in force.
+
+---
+
+## Archived RC7 handover before checkpoint 15
 
 **Resume RC7 at checkpoint 15 of 15.** The next Captain owns the independent audit, release decision, research direction and product engineering. Keep Candidate 1 frozen. The release is on hold. Do not restart prior work.
 
